@@ -692,7 +692,7 @@ body.norp .right{display:none}
     <section class="view chat" id="v-chat">
       <div class="cbar"><b id="cName">Chat</b><span class="muted" id="cModel">DeepSeek</span><button class="act" id="cNew">Nieuwe chat</button></div>
       <div class="msgs" id="cMsgs" role="log" aria-live="polite" aria-label="Chatgesprek"></div>
-      <div class="composer"><div class="box"><textarea id="cInp" rows="1" aria-label="Bericht aan de chatbot" placeholder="Stel een vraag, of: maak een afbeelding van …"></textarea><button class="icobtn" id="cImg" type="button" aria-pressed="false" title="Afbeelding maken: je volgende bericht wordt een afbeelding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><button class="send" id="cSend" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div></div>
+      <div class="composer"><div class="box"><textarea id="cInp" rows="1" aria-label="Bericht aan de chatbot" placeholder="Typ een vraag of beeldverzoek …"></textarea><button class="icobtn" id="cImg" type="button" aria-pressed="false" title="Afbeelding maken: je volgende bericht wordt een afbeelding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><button class="send" id="cSend" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div></div>
     </section>
 
     <!-- VAKKEN -->
@@ -3141,7 +3141,7 @@ $('#cInp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.prev
 $('#cInp').oninput=e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'};
 $('#cNew').onclick=()=>{if(CH){CH.gestopt=1;CH.abort()}chatNew();chatRender()};
 $('#cMsgs').onclick=e=>{if(CH)return;if(e.target.closest('[data-cretry]'))return chatSend(true);const g=e.target.closest('[data-cagain]');if(g){const u=S.chat.msgs.slice(0,+g.dataset.cagain).filter(m=>m.role==='user').pop();if(u)chatBeeld(u)}};
-function chatImgBtn(){const b=$('#cImg');b.classList.toggle('on',CIMG);b.setAttribute('aria-pressed',String(CIMG));$('#cInp').placeholder=CIMG?'Beschrijf de afbeelding die je wilt …':'Stel een vraag, of: maak een afbeelding van …'}
+function chatImgBtn(){const b=$('#cImg');b.classList.toggle('on',CIMG);b.setAttribute('aria-pressed',String(CIMG));$('#cInp').placeholder=CIMG?'Beschrijf de afbeelding die je wilt …':'Typ een vraag of beeldverzoek …'}
 $('#cImg').onclick=()=>{CIMG=!CIMG;chatImgBtn();$('#cInp').focus()};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
 function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
