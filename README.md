@@ -35,15 +35,9 @@ Feedback op reflecties kan van Claude komen. Stel daarvoor een eigen API-sleutel
 - Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen.
 - Zonder sleutel geeft een ingebouwde coach eenvoudige feedback, zonder internet.
 
-## Lokaal draaien
+## Starten
 
-Open `index.html` via een lokale webserver, zodat microfoon en bestanden werken:
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-Daarna: http://localhost:8765/index.html. Op macOS doet `start-aid.applescript` dit met één klik.
+Open https://ipeppie392.github.io/aid-agent/ in een browser (Chrome, Edge, Safari of Firefox). Er hoeft niets gedownload, geïnstalleerd of lokaal gestart te worden. Op macOS opent `start-aid.applescript` dezelfde link met één klik.
 
 ## Bronnen
 
