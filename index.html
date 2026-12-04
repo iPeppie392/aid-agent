@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23476a9f%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-size=%2217%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EN%3C/text%3E%3C/svg%3E">
 <title>A.I.D, Agent</title>
 <style>/* Inter lokaal meegeleverd: werkt ook zonder internet */@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2')}
 /* MBTI-test */
@@ -17,7 +18,7 @@
 @media (max-width:640px){.mpair{grid-template-columns:1fr}.mscale{grid-template-columns:1fr 1fr}}
 /* Chat met DeepSeek: turquoise, valt op in het geheel */
 :root{--tq:#40e0d0;--tqbg:rgba(64,224,208,.12)}
-.nav button[data-g="chat"]{color:var(--tq);background:var(--tqbg);box-shadow:inset 0 0 0 1px rgba(64,224,208,.45)}
+.nav button[data-g="chat"]{color:var(--tq);font-weight:600}
 .nav button[data-g="chat"]:hover,.nav button[data-g="chat"].active{background:rgba(64,224,208,.24);color:#e9fffc;box-shadow:inset 0 0 0 1px var(--tq)}
 #v-chat{flex-direction:column;background:linear-gradient(rgba(8,12,18,.4),rgba(8,12,18,.72)),url(assets/chat-achtergrond.jpg) center 30%/cover no-repeat #0a0d14}
 .cbar{display:flex;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid rgba(64,224,208,.4);background:rgba(8,12,18,.82)}
@@ -41,6 +42,9 @@
 .cimg{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid rgba(64,224,208,.5);background:#05080d}
 .cimgph{display:flex;align-items:center;justify-content:center;gap:8px;width:min(420px,62vw);aspect-ratio:1;border:1px dashed rgba(64,224,208,.55);border-radius:8px;color:var(--muted)}
 #cImg.on{background:var(--tq);color:#06201d;border-color:var(--tq)}
+@media (max-width:640px){#agToast{top:8px;right:8px;left:8px;max-width:none}}
+.wbtn{flex:none}
+@media (max-width:640px){.spgrid{grid-template-columns:1fr!important}#tourBtn{display:none}}
 #cSend{background:var(--tq)}#cSend svg{stroke:#06201d}#cSend.stop{background:var(--bad)}#cSend.stop svg{stroke:#fff}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
 </style>
@@ -201,7 +205,7 @@ input[type=range]{accent-color:var(--accent);width:160px}
 #tourCard select{max-width:180px}
 @media (prefers-reduced-motion:reduce){#tourSpot{transition:none}}
 .agchip.ok{border-color:rgba(94,158,126,.6)}.agchip.bad{border-color:rgba(207,107,107,.6)}
-#agToast{position:fixed;right:16px;bottom:16px;z-index:10030;max-width:min(420px,calc(100vw - 32px));background:var(--panel2);border:1px solid #3a4559;border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;display:none;gap:4px 10px;grid-template-columns:1fr auto;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:calc(13px*var(--fs));line-height:1.5}
+#agToast{position:fixed;right:16px;top:62px;z-index:10030;max-width:min(420px,calc(100vw - 32px));background:var(--panel2);border:1px solid #3a4559;border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;display:none;gap:4px 10px;grid-template-columns:1fr auto;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:calc(13px*var(--fs));line-height:1.5}
 #agToast.show{display:grid}#agToast b{grid-column:1}#agToast span{grid-column:1}#agToast button{grid-column:2;grid-row:1/3;align-self:start}
 .seg .act.sel{border-color:var(--accent);background:rgba(91,127,184,.18)}
 .meter{font-size:calc(12px*var(--fs));color:var(--muted)}
@@ -858,10 +862,9 @@ body.norp .right{display:none}
         </div>
         <div class="grid">
           <div class="card wide"><h4><span>Gegevens<button class="ib" type="button" aria-label="Uitleg" data-tip="Alles staat alleen in deze browser op deze computer. Worden de browsergegevens gewist, dan is alles weg. Maak daarom regelmatig een back-up; daarmee kun je ook overstappen naar een andere computer.">i</button></span><span class="muted" id="bkLast"></span></h4>
-            <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button></div></div>
-          <div class="card wide"><h4><span>Leeragent<button class="ib" type="button" aria-label="Uitleg" data-tip="De leeragent (een AI-model) beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. De leeragent is standaard actief via de server; een toegangscode is niet nodig. Alternatief: een eigen API-sleutel van Anthropic (Claude). De sleutel blijft alleen in deze browser en komt niet in back-ups. Kosten gaan per gebruik via het Anthropic-account van de sleutel. Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen. Typ nooit vertrouwelijke of gerubriceerde informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
+            <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button><button class="act" id="tourBtn2">Rondleiding opnieuw</button></div></div>
+          <div class="card wide"><h4><span>Leeragent<button class="ib" type="button" aria-label="Uitleg" data-tip="De leeragent (een AI-model) beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. De leeragent is standaard actief via de server; een toegangscode is niet nodig. Je hoeft hier niets in te stellen. Alleen leerstappen, scores en je eigen tekst worden verstuurd, geen namen; typ geen vertrouwelijke informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
             <div class="row" style="margin-bottom:6px"><input class="in" id="agUrl" placeholder="Server, bijv. https://aid-agent.….workers.dev" aria-label="Adres van de leeragent-server" style="flex:2;min-width:200px"><input class="in" id="agCode" placeholder="Toegangscode (optioneel)" aria-label="Toegangscode leeragent (optioneel)" style="flex:1;min-width:120px" autocomplete="off"><button class="btn sm" id="agSave">Verbinden</button></div>
-            <div class="row"><input class="in" type="password" id="aiKey" placeholder="API-sleutel (sk-ant-…)" aria-label="API-sleutel Anthropic" style="flex:1;min-width:200px" autocomplete="off"><button class="btn sm" id="aiSave">Opslaan en testen</button><button class="act" id="aiDel">Verwijderen</button></div>
             <p class="muted" id="aiMsg" style="font-size:calc(12px*var(--fs));margin-top:6px"></p></div>
           <div class="card wide"><h4><span>Profielen<button class="ib" type="button" aria-label="Uitleg" data-tip="Gebruiken meerdere lerenden deze computer, maak dan per lerende een profiel. Elk profiel heeft een eigen voortgang, portfolio en lesstof.">i</button></span><button class="act" id="npBtn">Nieuw profiel</button></h4><div id="profList"></div></div>
         </div>
@@ -1142,7 +1145,7 @@ dictate($('#micBtn'),$('#inp'));
 let pending=null, phase=-1, lessonCard=null;
 function bubble(who,html,extra,box='#msgs'){
   const m=document.createElement('div');m.className='msg '+who;
-  m.innerHTML=`<div class="av">${who==='bot'?'AID':'JIJ'}</div><div><div class="bubble">${html}</div>${extra||''}</div>`;
+  m.innerHTML=`<div class="av">${who==='bot'?esc(BN().slice(0,2).toUpperCase()):'Jij'}</div><div><div class="bubble">${html}</div>${extra||''}</div>`;
   $(box).append(m);$(box).scrollTop=1e9;return m;
 }
 function teacher(html,opts={}){
@@ -1353,53 +1356,33 @@ $('#ncCancel').onclick=()=>$('#addCard').style.display='none';
 $('#ncSave').onclick=()=>{const t=$('#ncT').value.trim(),q=$('#ncQ').value.trim(),a=$('#ncA').value.trim();if(!t||!q||!a)return;
   S.cards.push({id:'c'+now(),topic:t,q,a,ex:'',box:1,due:0,seen:0,vak:S.vak});save();['#ncT','#ncQ','#ncA'].forEach(s=>$(s).value='');$('#addCard').style.display='none';refreshAll();nextCard()};
 
-/* ---------- AI-assistent (Claude, eigen API-sleutel) ---------- */
-const AI_KEY='aid-ai',AI_SDK='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.11.0/+esm';
-const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AI_KEY))||{}}catch(e){return{}}};
-const aiOn=()=>!!aiCfg().key;
-let AIC=null;
-async function aiClient(){const k=aiCfg().key;if(!k)throw new Error('Geen API-sleutel ingesteld.');
-  if(!AIC||AIC.k!==k){const m=await import(AI_SDK),Anthropic=m.default||m.Anthropic;AIC={k,cl:new Anthropic({apiKey:k,dangerouslyAllowBrowser:true})}}return AIC.cl}
-async function aiAsk(system,user,schema){const cl=await aiClient();
-  const r=await cl.beta.messages.create({model:'claude-opus-5-5',max_tokens:4000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
-    output_config:schema?{effort:'low',format:{type:'json_schema',schema}}:{effort:'low'},system,messages:[{role:'user',content:user}]});
-  if(r.stop_reason==='refusal')throw new Error('De AI-assistent heeft deze vraag niet beantwoord.');
-  const txt=r.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');return schema?JSON.parse(txt):txt}
-function aiErr(e){const st=e&&e.status;return st===401?'De API-sleutel is ongeldig.':st===429?'Te veel aanvragen of tegoed op; probeer het later opnieuw.':st>=500?'De AI-dienst is tijdelijk niet bereikbaar.':/Failed to fetch|NetworkError|import/i.test(String(e&&e.message))?'Geen verbinding met de AI-dienst (internet nodig).':(e&&e.message)||'Onbekende fout.'}
-function renderAI(){const st=$('#aiState');if(!st)return;const m=agMode(),on=m!=='lokaal';st.className='pill '+(on?'ok':'');st.textContent=m==='server'?'server':m==='sleutel'?'eigen sleutel':'niet ingesteld';const c=agCfg(),u=$('#agUrl'),cd=$('#agCode');if(u&&document.activeElement!==u)u.value=c.url;if(cd&&document.activeElement!==cd)cd.value=c.code;setAgState(AGSTATE.st);const k=$('#aiKey');if(k&&document.activeElement!==k)k.value=on?'••••••••••••':''}
-$('#aiSave').onclick=async()=>{const v=$('#aiKey').value.trim();if(!v||v.startsWith('••'))return;localStorage.setItem(AI_KEY,JSON.stringify({key:v}));AIC=null;$('#aiMsg').textContent='Testen…';
-  try{await aiAsk('Antwoord met precies één woord.','Zeg: verbonden');$('#aiMsg').textContent='Verbonden met de AI-assistent.'}catch(e){$('#aiMsg').textContent='Opgeslagen, maar de test mislukte: '+aiErr(e)}renderAI()};
+function renderAI(){const st=$('#aiState');if(!st)return;const m=agMode(),on=m!=='lokaal';st.className='pill '+(on?'ok':'');st.textContent=m==='server'?'server':'niet ingesteld';const c=agCfg(),u=$('#agUrl'),cd=$('#agCode');if(u&&document.activeElement!==u)u.value=c.url;if(cd&&document.activeElement!==cd)cd.value=c.code;setAgState(AGSTATE.st)}
+$('#tourBtn2').onclick=()=>tourStart(0);
 $('#agSave').onclick=async()=>{const url=$('#agUrl').value.trim(),code=$('#agCode').value.trim();localStorage.setItem(AG_KEY,JSON.stringify({url,code}));$('#aiMsg').textContent='Verbinden…';
   try{const r=await fetch(url.replace(/\/$/,'')+'/v1/status');const d=await r.json();$('#aiMsg').textContent=r.ok?`Verbonden met de leeragent (${d.model}).`:'Server gevonden, maar de status is niet in orde.'}catch(e){$('#aiMsg').textContent='Geen verbinding met dit adres.'}renderAI()};
-$('#aiDel').onclick=()=>{localStorage.removeItem(AI_KEY);AIC=null;$('#aiMsg').textContent='Sleutel verwijderd.';renderAI()};
 
 /* ---------- LEERAGENT: beoordeelt en stuurt bij na elke leerstap ----------
-   Drie manieren, van voorkeur naar terugval:
-   1. server: de altijd-aan Worker (sleutel en geheugen veilig op de server)
-   2. sleutel: eigen API-sleutel in deze browser (zelfde verzoek, zie agent/verzoek.js)
-   3. lokaal: de ingebouwde regels (geen internet nodig) */
+   server: de altijd-aan Worker (DeepSeek, met Workers AI als terugval);
+   lokaal: de ingebouwde regels, als de server niet bereikbaar is. */
 const AGENT_URL_STD='https://aid-agent.aid-agent-worker.workers.dev',AG_KEY='aid-agent';
 /* uitnodigingslink: ?toegang=CODE koppelt deze browser meteen aan de leeragent */
 (function(){try{const u=new URL(location.href),t=u.searchParams.get('toegang');if(t&&/^[a-z0-9-]{6,40}$/i.test(t)){let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}c.code=t;localStorage.setItem(AG_KEY,JSON.stringify(c));u.searchParams.delete('toegang');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}})();
 const agCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}return{url:(c.url||AGENT_URL_STD||'').trim(),code:(c.code||'').trim()}};
-function agMode(){const c=agCfg();if(c.url)return'server';if(aiOn())return'sleutel';return'lokaal'}
+function agMode(){return agCfg().url?'server':'lokaal'}
 if(!S.agentId)S.agentId=Array.from(crypto.getRandomValues(new Uint8Array(14)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 if(!S.agent)S.agent={log:[],mem:'',next:null,cnt:{}};
-let AGCFG=null,AGSTATE={st:'',msg:''};
-async function agConfig(){if(!AGCFG)AGCFG=await(await fetch('agent/agent.json')).json();return AGCFG}
+let AGSTATE={st:'',msg:''};
 function setAgState(st,msg){AGSTATE={st,msg:msg||''};const c=$('#agChip');if(!c)return;const m=agMode();
   c.textContent=m==='lokaal'?'Leeragent: lokaal':st==='bezig'?'Leeragent beoordeelt…':st==='fout'?'Leeragent: niet bereikbaar':'Leeragent: actief';
-  c.className='act agchip '+(m==='lokaal'?'':st==='fout'?'bad':'ok');c.title=msg||(m==='server'?'Verbonden met de leeragent-server':m==='sleutel'?'Leeragent via eigen API-sleutel':'Geen leeragent ingesteld: de ingebouwde regels sturen bij')}
+  c.className='act agchip '+(m==='lokaal'?'':st==='fout'?'bad':'ok');c.title=msg||(m==='server'?'Verbonden met de leeragent-server':'Geen leeragent ingesteld: de ingebouwde regels sturen bij')}
 async function agentCall(taak,gegevens){const m=agMode();if(m==='lokaal')return null;
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),55000);setAgState('bezig');
   try{let res;
     if(m==='server'){const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,taak,gegevens}),signal:ctrl.signal});
       const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.fout||('HTTP '+r.status)),{status:r.status});res=d.resultaat}
-    else{const cfg=await agConfig(),{bouwVerzoek,leesAntwoord}=await import('./agent/verzoek.js'),cl=await aiClient();
-      res=leesAntwoord(await cl.beta.messages.create(bouwVerzoek(cfg,taak,gegevens,S.agent.mem),{signal:ctrl.signal}))}
     if(res&&typeof res.geheugen==='string'&&res.geheugen.trim()){S.agent.mem=res.geheugen.slice(0,1200);save()}
     setAgState('actief');return res}
-  catch(e){setAgState('fout',e.name==='AbortError'?'De leeragent reageerde niet op tijd.':m==='server'&&e.message?e.message:aiErr(e));return null}
+  catch(e){setAgState('fout',e.name==='AbortError'?'De leeragent reageerde niet op tijd.':e.message||'Geen verbinding met de leeragent.');return null}
   finally{clearTimeout(to)}}
 function agentContext(topic){const sr=successRate();return{vak:vakNaam(),startstijl:S.route.start||'',mbti:S.route.type||'',
   voorkeuren:{ervaring:S.pref.niveau||'',uitleg:S.pref.uitleg||'',oefenen:S.pref.oefen||'',motivatie:S.pref.motivatie||''},
@@ -1432,7 +1415,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-agdo]')){const 
   if(e.target.closest('#agChip'))agentPanel()});
 async function agentPanel(){const m=agMode(),lg=S.agent.log;let mem=S.agent.mem;
   if(m==='server'){try{const c=agCfg();const r=await fetch(`${c.url.replace(/\/$/,'')}/v1/geheugen?code=${encodeURIComponent(c.code)}&leerling=${S.agentId}`);const d=await r.json();if(r.ok)mem=d.geheugen}catch(e){}}
-  modal(`Leeragent ${BN()}`,`<p style="line-height:1.6">${m==='lokaal'?'Er is nog geen leeragent ingesteld. De ingebouwde regels sturen bij. Stel de leeragent in bij Planning › Doelen en instellingen › Leeragent.':`De leeragent beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. ${m==='server'?'Verbonden met de server.':'Werkt via een eigen API-sleutel.'}`}</p>
+  modal(`Leeragent ${BN()}`,`<p style="line-height:1.6">${m==='lokaal'?'Er is nog geen leeragent ingesteld. De ingebouwde regels sturen bij. Stel de leeragent in bij Planning › Doelen en instellingen › Leeragent.':`De leeragent beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. Verbonden met de server.`}</p>
     <h4 style="margin-top:6px">Wat de agent over je bijhoudt</h4><pre>${esc(mem||'Nog niets.')}</pre>
     <h4>Laatste beslissingen</h4>${lg.length?`<div style="max-height:260px;overflow:auto">${lg.slice(0,15).map(x=>`<div class="lrow"><div><b>${esc(x.soort)}${x.onderwerp?' · '+esc(x.onderwerp):''}</b> <span class="muted">${fmtDT(x.t)}</span><small>${esc(x.beoordeling)} ${x.aanpassing&&x.aanpassing.reden?'Aanpassing: '+esc([x.aanpassing.stijl,x.aanpassing.denkniveau,x.aanpassing.steun&&('steun '+x.aanpassing.steun)].filter(Boolean).join(', '))+' – '+esc(x.aanpassing.reden):''}</small></div></div>`).join('')}</div>`:'<p class="muted">Nog geen beslissingen.</p>'}
     <div class="row" style="margin-top:8px"><button class="act" id="agWipe">Geheugen wissen</button><button class="act" id="agSet">Instellingen</button></div>`);
@@ -1574,7 +1557,7 @@ function spRecord(ch,ok){const s=SP.stat[ch]=SP.stat[ch]||{n:0,f:0};s.n++;if(!ok
 function spResult(ok,topic,detail){S.beh.push({topic,v:ok?1:0,t:now(),src:'spel'});agentTick('spel',topic,6);bl(topic,ok?'toepassen':'onthouden',ok?.8:.3);save();$('#spFb').innerHTML=`<div class="rbanner" style="--c:${ok?'var(--ok)':'var(--bad)'};margin-top:10px">${ok?'Correct.':'Niet correct.'} ${detail}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-sp="next">Volgende</button></div>`;const n=$('[data-sp="next"]');n&&n.focus()}
 function renderSpel(){const B=$('#spBody');if(!B)return;SP.stat=S.spel||SP.stat;$$('#spLang .act').forEach(x=>x.classList.toggle('sel',x.dataset.sl===SP.lang));$$('#spMode .act').forEach(x=>x.classList.toggle('sel',x.dataset.sm===SP.mode));
   const weak=spWeak();const wk=weak.length?`<p class="muted" style="font-size:calc(12px*var(--fs));margin-top:10px">Vaakst fout: ${weak.map(c=>`${c} (${natoOf(c)?natoOf(c)[1]:c})`).join(', ')}. Deze komen vaker terug.</p>`:'';
-  if(SP.mode==='tab'){B.innerHTML=`<div class="grid" style="grid-template-columns:2fr 1fr"><div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Codewoord</th><th>Uitspraak (Engels)</th><th>Uitspraak voor Nederlanders</th><th></th></tr>${NATO.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td><button class="say" data-spsay="${x[1]}" aria-label="Uitspreken ${x[1]}">uitspreken</button></td></tr>`).join('')}</table></div>
+  if(SP.mode==='tab'){B.innerHTML=`<div class="grid spgrid" style="grid-template-columns:2fr 1fr"><div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Codewoord</th><th>Uitspraak (Engels)</th><th>Uitspraak voor Nederlanders</th><th></th></tr>${NATO.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td><button class="say" data-spsay="${x[1]}" aria-label="Uitspreken ${x[1]}">uitspreken</button></td></tr>`).join('')}</table></div>
     <div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Engels</th><th>Nederlands</th></tr>${NUM_EN.map((e,i)=>`<tr><td>${i}</td><td>${e}</td><td>${NUM_NL[i]}</td></tr>`).join('')}</table>
     <p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.55;margin-top:10px">Aankondigen: <b>I spell</b> / <b>ik spel</b> voor letters, <b>figures</b> / <b>cijfers</b> voor getallen. Cijfers altijd één voor één.</p></div></div>`;return}
   if(!SP.q)return spNext();
@@ -2161,7 +2144,8 @@ function answerIQ(raw,v){
 function profileSummary(){return IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(([t,v])=>`• <b>${t}:</b> ${esc(v)}`).join('<br>')}
 function finishIntake(ack){
   S.intake.done=true;
-  pf('profiel','Leerprofiel vastgelegd',IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(([t,v])=>`${t}: ${v}`).join('\n'));
+  const pt=IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(([t,v])=>`${t}: ${v}`).join('\n'),lp=S.portfolio.filter(e=>e.type==='profiel').pop();
+  if(!lp||lp.tekst!==pt)pf('profiel','Leerprofiel vastgelegd',pt);
   save();refreshAll();
   iteacher(`${ack?ack+'<br><br>':''}Bedankt${naam()}, nu ken ik je een stuk beter. Dit heb ik over je geleerd:<br><br>${profileSummary()}<br><br>Al mijn lessen, opdrachten en feedback stem ik hier vanaf nu op af. Klopt dit?`,
     [['Klopt, plan mijn week',()=>{planWeek();iteacher('Je week staat in de agenda, afgestemd op jouw sessieduur en leermoment. Op de <b>Werkplaats</b> zie je wat er nog moet gebeuren.',[['Naar werkplaats',()=>go('wp')]])}],
