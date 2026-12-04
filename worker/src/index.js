@@ -228,7 +228,13 @@ export async function handle(req, env, client) {
     if (!berichten.length || berichten[berichten.length - 1].role !== "user") return json({ fout: "Geen vraag ontvangen." }, 400);
     const naam = typeof body.naam === "string" && body.naam.trim() ? body.naam.trim().slice(0, 40) : "Nikita";
     if (client) return new Response(`test: ${berichten[berichten.length - 1].content}`, { headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
-    return chat(env, [{ role: "system", content: chatSysteem(naam) }, ...berichten]);
+    // context uit de app: vak, leerlijn, resultaten, voorkeuren, agenda en doelen van de lerende
+    let ctx = "";
+    if (body.context && typeof body.context === "object") {
+      const c = JSON.stringify(body.context).slice(0, 5000);
+      ctx = `\n\nJe bent gekoppeld aan de leeromgeving van deze lerende. Actuele gegevens uit de app (alleen gebruiken, niets bijverzinnen):\n${c}\n\nGebruik dit om persoonlijk en concreet te helpen: spreek de lerende aan met de naam als die bekend is, sluit aan bij het actieve vak, de huidige opdracht, wat lastig is en wat beheerst wordt, en bij de voorkeuren. Verwijs waar het helpt naar het juiste onderdeel van de app: Leerlijn (opdrachten), Les (uitleg en vragen), Oefenen (herhaalkaarten), Spelalfabet, Radioverkeer, Werkplaats, Planning (agenda en doelen), Voortgang, Portfolio, Reflectie, Lesstof en Leergesprek. Vraagt iemand naar zijn voortgang, planning of wat hij nu moet doen, antwoord dan op basis van deze gegevens.`;
+    }
+    return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx }, ...berichten]);
   }
 
   if (url.pathname === "/v1/beeld" && req.method === "POST") {
