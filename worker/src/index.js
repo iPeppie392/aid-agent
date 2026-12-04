@@ -52,7 +52,8 @@ export function normaliseer(waarde, schema) {
   if (schema.type === "number") return Number.isFinite(+waarde) ? Math.max(0, Math.min(1, +waarde)) : 0;
   const s = typeof waarde === "string" ? waarde.trim() : waarde == null ? "" : String(waarde);
   if (schema.enum) { const k = s.toLowerCase(); return schema.enum.includes(k) ? k : schema.enum.includes("") ? "" : schema.enum[0]; }
-  return s.replace(/!/g, ".").slice(0, 1500);
+  // DeepSeek schiet soms in het Chinees; zulke tekens horen niet in de Nederlandse feedback
+  return s.replace(/!/g, ".").replace(/[\u2E80-\u9FFF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF\uFF00-\uFFEF]+/g, " ").replace(/ {2,}/g, " ").replace(/ ([.,;:])/g, "$1").trim().slice(0, 1500);
 }
 
 // Haalt de tekst uit het antwoord; modellen geven die in verschillende vormen terug.
