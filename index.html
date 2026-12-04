@@ -448,6 +448,8 @@ input[type=range]{height:24px}
 @media (pointer:coarse){.act,.btn,.btn.sm{min-height:40px;padding-block:6px}.wbtn,.icobtn,.send{min-width:40px;min-height:40px}.ib{width:32px;height:32px}.nav button{min-height:44px}.sptab .say{min-height:36px}}
 /* telefoon en tablet: invoer minstens 16px, anders zoomt iOS in bij typen */
 @media (max-width:640px),(pointer:coarse){input:not([type=checkbox]):not([type=range]),select,textarea,.box textarea{font-size:16px!important}}
+/* aanraakschermen: geen 'blijvende' hover-stijl na een tik */
+@media (hover:none){.nav button:hover:not(.active){background:transparent;color:var(--muted)}.act:hover:not(:disabled){border-color:var(--line);box-shadow:none}.seg .act.sel:hover,.act.sug:hover{border-color:var(--accent)}.btn:hover{filter:none}.icobtn:hover{border-color:var(--line)}.icobtn.on:hover{border-color:var(--accent)}}
 /* leesbaarheid: nergens kleiner dan 11px */
 small{font-size:max(11px,.85em)}
 .ib{font-size:11px}
