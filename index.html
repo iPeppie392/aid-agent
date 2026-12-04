@@ -147,6 +147,12 @@ input[type=range]{accent-color:var(--accent);width:160px}
 #subnav .act{padding:3px 10px}
 .sptab{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fs))}.sptab td,.sptab th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.sptab th{color:var(--muted);font-weight:500}.sptab td:first-child{font-weight:700;width:34px}.sptab .say{all:unset;cursor:pointer;color:var(--accent);font-size:calc(12px*var(--fs))}
 .spbig{font-size:calc(40px*var(--fs));font-weight:700;letter-spacing:4px;margin:6px 0}
+.vkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.vk{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}.vk.on{border-color:var(--accent)}
+.vk h3{font-size:calc(17px*var(--fs));display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vkst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.vkst div{background:var(--bg2);border-radius:8px;padding:6px 8px;font-size:calc(11px*var(--fs));color:var(--muted)}.vkst b{display:block;font-size:calc(16px*var(--fs));color:var(--text)}
+.vkact{display:flex;flex-wrap:wrap;gap:6px}
+.rfq{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.rfq label{font-weight:600;font-size:calc(13px*var(--fs))}
 .seg .act.sel{border-color:var(--accent);background:rgba(91,127,184,.18)}
 .meter{font-size:calc(12px*var(--fs));color:var(--muted)}
 /* Agenda */
@@ -433,6 +439,7 @@ body.norp .right{display:none}
       <div><button class="botname" data-rename title="Naam van je instructeur wijzigen"><h1 class="bn">Nikita</h1></button><small>A.I.D, Agent · theorie-instructeur</small></div>
     </div>
     <nav class="nav" id="nav">
+      <button data-g="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg><span>Vakken</span></button>
       <button class="active" data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
@@ -543,6 +550,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="grid">
           <div class="card wide">
+            <div class="row" style="margin-bottom:10px"><label class="row" style="gap:8px"><span class="muted" style="font-size:calc(12px*var(--fs))">Toevoegen aan vak</span><select class="in" id="lsVak" aria-label="Vak voor nieuwe lesstof"></select></label></div>
             <h4><span>Bestanden<button class="ib" type="button" aria-label="Uitleg" data-tip="Koppen in de tekst (bijv. “## Prowords” of “3.2 Radio check”) worden onderwerpen. Regels als “Begrip: uitleg” worden vraagkaarten.">i</button></span></h4>
             <div class="drop" id="drop" style="padding:28px 16px"><b style="color:var(--text);font-size:calc(14px*var(--fs))">Sleep je lesstof hierheen</b><br>of klik om bestanden te kiezen<br><span class="muted">TXT · MD · PDF · DOCX · meerdere tegelijk</span><input type="file" id="file" aria-label="Lesstof kiezen" multiple accept=".txt,.md,.markdown,.csv,.pdf,.docx" hidden></div>
             
@@ -578,6 +586,26 @@ body.norp .right{display:none}
           <button class="send" id="send" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
         </div>
         <div class="hint">Opdrachten<button class="ib" type="button" aria-label="Uitleg" data-tip="Voorbeelden: “start les”, “overhoor me”, “wat staat er in mijn agenda?”, “doel: …”, “hoe sta ik ervoor?”">i</button></div>
+      </div>
+    </section>
+
+    <!-- VAKKEN -->
+    <section class="view" id="v-vk">
+      <div class="pad">
+        <div class="vkgrid" id="vkList"></div>
+      </div>
+    </section>
+
+    <!-- REFLECTIE -->
+    <section class="view" id="v-refl">
+      <div class="pad">
+        <div class="grid">
+          <div class="card" style="grid-column:span 3">
+            <h4><span>Reflectie<button class="ib" type="button" aria-label="Uitleg" data-tip="Kijk kort terug op wat je deed. Schrijf eerst zelf. Daarna kun je feedback vragen: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in je portfolio komt alleen jouw eigen tekst.">i</button></span><span class="row" style="gap:6px"><select class="in" id="rfTopic" aria-label="Onderwerp van de reflectie"></select></span></h4>
+            <div id="rfForm"></div>
+          </div>
+          <div class="card" style="grid-column:span 1"><h4><span>Feedback</span><span class="pill" id="rfMode"></span></h4><div id="rfFb" class="muted" style="font-size:calc(13px*var(--fs));line-height:1.6">Schrijf je reflectie en vraag daarna om feedback.</div></div>
+        </div>
       </div>
     </section>
 
@@ -728,6 +756,9 @@ body.norp .right{display:none}
         <div class="grid">
           <div class="card wide"><h4><span>Gegevens<button class="ib" type="button" aria-label="Uitleg" data-tip="Alles staat alleen in deze browser op deze computer. Worden de browsergegevens gewist, dan is alles weg. Maak daarom regelmatig een back-up; daarmee kun je ook overstappen naar een andere computer.">i</button></span><span class="muted" id="bkLast"></span></h4>
             <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button></div></div>
+          <div class="card wide"><h4><span>AI-assistent<button class="ib" type="button" aria-label="Uitleg" data-tip="Optioneel. Met een eigen API-sleutel van Anthropic geeft Claude feedback op reflecties. De sleutel blijft alleen in deze browser en komt niet in back-ups. Kosten gaan per gebruik via het Anthropic-account van de sleutel. Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen. Typ nooit vertrouwelijke of gerubriceerde informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
+            <div class="row"><input class="in" type="password" id="aiKey" placeholder="API-sleutel (sk-ant-…)" aria-label="API-sleutel Anthropic" style="flex:1;min-width:200px" autocomplete="off"><button class="btn sm" id="aiSave">Opslaan en testen</button><button class="act" id="aiDel">Verwijderen</button></div>
+            <p class="muted" id="aiMsg" style="font-size:calc(12px*var(--fs));margin-top:6px"></p></div>
           <div class="card wide"><h4><span>Profielen<button class="ib" type="button" aria-label="Uitleg" data-tip="Gebruiken meerdere lerenden deze computer, maak dan per lerende een profiel. Elk profiel heeft een eigen voortgang, portfolio en lesstof.">i</button></span><button class="act" id="npBtn">Nieuw profiel</button></h4><div id="profList"></div></div>
         </div>
         <div class="row"><button class="btn ghost sm" id="resetBtn">Alles wissen en opnieuw beginnen</button></div>
@@ -880,6 +911,9 @@ function renameBot(){modal('Naam van je instructeur',`<p style="line-height:1.6"
   const i=$('#botIn');i.focus();i.select();const ok=()=>{const v=i.value.trim();if(!v)return;S.profile.bot=v;save();$('#modal').classList.remove('show');refreshAll();speak(`Vanaf nu heet ik ${v}.`)};
   $('#botOk').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
 if(!S.bloom)S.bloom={};
+if(!S.vakken)S.vakken=[{id:'mc',naam:S.profile.vak||'Militaire communicatie'}];
+if(!S.vak||!S.vakken.some(v=>v.id===S.vak))S.vak=S.vakken[0].id;
+S.sources.forEach(x=>{if(!x.vak)x.vak=x.id==='seed'?'mc':S.vakken[0].id});
 /* nieuwe basisonderwerpen ook toevoegen aan bestaande profielen */
 SEED.forEach((sd,i)=>{if(!S.cards.some(c=>c.src==='seed'&&c.topic===sd[0]))S.cards.push({id:'cs'+i+'_'+now().toString(36),src:'seed',topic:sd[0],q:sd[1],a:sd[2],ex:sd[3],box:1,due:0,seen:0});else{const c=S.cards.find(c=>c.src==='seed'&&c.topic===sd[0]);if(c.a!==sd[2]&&c.topic==='Cijfers uitspreken'){c.q=sd[1];c.a=sd[2];c.ex=sd[3]}}});
 S.cards.forEach(c=>{c.src=c.src||'seed'});
@@ -887,8 +921,12 @@ let saveWarned=false;
 const save=()=>{try{const o={...S,sources:S.sources.map(({text,...r})=>r)};localStorage.setItem(LS,JSON.stringify(o));const me=PROF.list.find(x=>x.id===PROF.active);if(me&&me.naam!==(S.profile.naam||'')){me.naam=S.profile.naam||'';saveProf()}}catch(e){if(e&&e.name==='QuotaExceededError'&&!saveWarned){saveWarned=true;alert('De opslag in je browser is vol. Maak een back-up (Mijn doelen › Gegevens) en verwijder oude gegevens, anders wordt nieuwe voortgang niet bewaard.')}}};
 
 /* ---------- derived ---------- */
-const dueCards=()=>S.cards.filter(c=>c.due<=now());
-const ownCards=()=>{const o=S.cards.filter(c=>c.src!=='seed');return o.length?o:S.cards.slice()};
+/* Vakken: elk vak bundelt eigen lesstof; leerlijn, les, oefenen en werkplaats werken met het actieve vak */
+const vakOfCard=c=>{if(c.vak)return c.vak;const s=S.sources.find(x=>x.id===c.src);return s&&s.vak||'mc'};
+const vakCards=id=>S.cards.filter(c=>vakOfCard(c)===(id||S.vak));
+const vakNaam=id=>((S.vakken||[]).find(v=>v.id===(id||S.vak))||{}).naam||'';
+const dueCards=()=>vakCards().filter(c=>c.due<=now());
+const ownCards=()=>{const vc=vakCards(),o=vc.filter(c=>c.src!=='seed');return o.length?o:vc.slice()};
 const mins=d=>S.log[ymd(d)]||0;
 function streak(){let d=new Date(),n=0;if(!mins(d))d=addDays(d,-1);while(mins(d)>0){n++;d=addDays(d,-1)}return n}
 function weekMins(){const d=new Date(),dow=(d.getDay()+6)%7;let s=0;for(let i=0;i<=dow;i++)s+=mins(addDays(d,-i));return s}
@@ -1108,12 +1146,8 @@ function goPhase(p){
   if(p===3){pending=null;teacher(`<b>Zelfstandig oefenen.</b> Nu zonder hulp en door elkaar met andere onderwerpen (interleaving). Daardoor leer je herkennen welke kennis je wanneer nodig hebt.`,{tag:'4 · zelfstandig',buttons:[['Overhoor me hier',()=>quiz()],['Naar Oefenen',()=>go('oef')],['Door naar reflectie',()=>goPhase(4)]]})}
   if(p===4){reflect(true)}
 }
-const RQ=['Wat ging er goed in deze sessie?','Wat vond je nog lastig?','Wat is je volgende stap, en wanneer doe je die?'];
-function reflect(inLesson){
-  if(inLesson){phase=4;renderSteps()}
-  pending={type:'reflect',i:0,ans:[]};
-  teacher(`<b>Reflectie</b> (zelfregulerend leren). Drie korte vragen.<span class="q">1. ${RQ[0]}</span>`,{tag:'5 · reflectie'});
-}
+const RQ=['Wat ging er goed?','Wat ging anders dan verwacht, en waarom?','Wat doe je volgende keer, en wanneer?'];
+function reflect(inLesson){if(inLesson){phase=4;renderSteps()}go('refl')}
 
 /* intent router */
 function handle(t){
@@ -1218,7 +1252,90 @@ function renderFlash(stage='q'){
 $('#addCardBtn').onclick=()=>{$('#addCard').style.display='block';$('#ncT').focus()};
 $('#ncCancel').onclick=()=>$('#addCard').style.display='none';
 $('#ncSave').onclick=()=>{const t=$('#ncT').value.trim(),q=$('#ncQ').value.trim(),a=$('#ncA').value.trim();if(!t||!q||!a)return;
-  S.cards.push({id:'c'+now(),topic:t,q,a,ex:'',box:1,due:0,seen:0});save();['#ncT','#ncQ','#ncA'].forEach(s=>$(s).value='');$('#addCard').style.display='none';refreshAll();nextCard()};
+  S.cards.push({id:'c'+now(),topic:t,q,a,ex:'',box:1,due:0,seen:0,vak:S.vak});save();['#ncT','#ncQ','#ncA'].forEach(s=>$(s).value='');$('#addCard').style.display='none';refreshAll();nextCard()};
+
+/* ---------- AI-assistent (Claude, eigen API-sleutel) ---------- */
+const AI_KEY='aid-ai',AI_SDK='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.11.0/+esm';
+const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AI_KEY))||{}}catch(e){return{}}};
+const aiOn=()=>!!aiCfg().key;
+let AIC=null;
+async function aiClient(){const k=aiCfg().key;if(!k)throw new Error('Geen API-sleutel ingesteld.');
+  if(!AIC||AIC.k!==k){const m=await import(AI_SDK),Anthropic=m.default||m.Anthropic;AIC={k,cl:new Anthropic({apiKey:k,dangerouslyAllowBrowser:true})}}return AIC.cl}
+async function aiAsk(system,user,schema){const cl=await aiClient();
+  const r=await cl.beta.messages.create({model:'claude-opus-5-5',max_tokens:4000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+    output_config:schema?{effort:'low',format:{type:'json_schema',schema}}:{effort:'low'},system,messages:[{role:'user',content:user}]});
+  if(r.stop_reason==='refusal')throw new Error('De AI-assistent heeft deze vraag niet beantwoord.');
+  const txt=r.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');return schema?JSON.parse(txt):txt}
+function aiErr(e){const st=e&&e.status;return st===401?'De API-sleutel is ongeldig.':st===429?'Te veel aanvragen of tegoed op; probeer het later opnieuw.':st>=500?'De AI-dienst is tijdelijk niet bereikbaar.':/Failed to fetch|NetworkError|import/i.test(String(e&&e.message))?'Geen verbinding met de AI-dienst (internet nodig).':(e&&e.message)||'Onbekende fout.'}
+function renderAI(){const st=$('#aiState');if(!st)return;const on=aiOn();st.className='pill '+(on?'ok':'');st.textContent=on?'ingesteld':'niet ingesteld';const k=$('#aiKey');if(k&&document.activeElement!==k)k.value=on?'••••••••••••':''}
+$('#aiSave').onclick=async()=>{const v=$('#aiKey').value.trim();if(!v||v.startsWith('••'))return;localStorage.setItem(AI_KEY,JSON.stringify({key:v}));AIC=null;$('#aiMsg').textContent='Testen…';
+  try{await aiAsk('Antwoord met precies één woord.','Zeg: verbonden');$('#aiMsg').textContent='Verbonden met de AI-assistent.'}catch(e){$('#aiMsg').textContent='Opgeslagen, maar de test mislukte: '+aiErr(e)}renderAI()};
+$('#aiDel').onclick=()=>{localStorage.removeItem(AI_KEY);AIC=null;$('#aiMsg').textContent='Sleutel verwijderd.';renderAI()};
+
+/* ---------- reflectie met feedback (AI of ingebouwde coach) ---------- */
+let RF={ans:['','',''],fb:null,src:null,busy:false};
+const RF_SCHEMA={type:'object',additionalProperties:false,required:['samenvatting','perVraag','doorvragen'],properties:{samenvatting:{type:'string'},
+  perVraag:{type:'array',items:{type:'object',additionalProperties:false,required:['vraag','feedback','voorstel'],properties:{vraag:{type:'integer'},feedback:{type:'string'},voorstel:{type:'string'}}}},
+  doorvragen:{type:'array',items:{type:'string'}}}};
+const RF_SYS=`Je bent een reflectiecoach voor volwassen militairen in een opleiding militaire communicatie. Je geeft feedback op een korte reflectie met drie vragen (wat ging goed; wat ging anders dan verwacht en waarom; wat doe je volgende keer en wanneer), naar het voorbeeld van een after action review.
+Schrijf in het Nederlands, zakelijk en respectvol, zonder emoticons en zonder uitroeptekens. Houd elke feedback kort: één of twee zinnen.
+- feedback: benoem wat al concreet is en wat ontbreekt (een voorbeeld, een oorzaak, een concrete actie of een moment).
+- voorstel: alleen als de lerende het zelf scherper kan formuleren, een kort voorbeeld in de woorden van de lerende zelf, zonder nieuwe feiten toe te voegen die niet in het antwoord of de context staan. Laat leeg als het antwoord al concreet is.
+- doorvragen: hooguit drie open vragen die helpen dieper na te denken.
+- samenvatting: één zin over de reflectie als geheel.
+Beoordeel geen persoon, alleen de reflectie. Verzin geen gebeurtenissen.`;
+function rfContext(topic){const ev=S.beh.filter(e=>!topic||e.topic===topic).slice(-6);const sc=ev.length?Math.round(ev.reduce((a,e)=>a+e.v,0)/ev.length*100):null;const pd=S.pathDone[topic];
+  return`Vak: ${vakNaam()}. Onderwerp: ${topic||'algemeen'}.${pd?` Laatste opdracht: aanpak ${pd.style}, beoordeling "${pd.rating}".`:''}${sc!==null?` Gemiddelde score recente oefeningen: ${sc}%.`:''}`}
+function coachFeedback(a,topic){const fb=[],vague=/\b(beter|meer|minder|goed|prima|ok|oké|lastig|moeilijk)\b/i;
+  a.forEach((t,i)=>{const w=t.trim().split(/\s+/).filter(Boolean).length;let f='',v='';
+    if(!t.trim())f='Nog niet ingevuld.';
+    else if(w<6)f='Maak het concreter: noem een voorbeeld uit de opdracht.';
+    else if(vague.test(t)&&w<15)f=`Wat bedoel je precies met “${t.match(vague)[0]}”? Waaraan merk je dat?`;
+    if(!f&&i===1&&!/\b(omdat|doordat|want|waardoor|door)\b/i.test(t))f='Benoem ook de oorzaak: waarom ging het anders?';
+    if(!f&&i===2&&!/\b(morgen|vandaag|volgende|week|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|sessie|keer|oefening|dienst|\d)\b/i.test(t))f='Wanneer doe je het? Koppel je actie aan een moment.';
+    fb.push({vraag:i+1,feedback:f||'Concreet geformuleerd.',voorstel:v})});
+  return{samenvatting:'Feedback van de ingebouwde coach (zonder AI).',perVraag:fb,doorvragen:[topic?`Hoe pas je dit toe bij ${topic} in het veld?`:'Hoe pas je dit toe in het veld?','Wat zou een collega anders hebben gedaan?']}}
+function renderRefl(){const F=$('#rfForm');if(!F)return;const sel=$('#rfTopic');const tops=[...new Set(vakCards().map(c=>c.topic))];
+  const cur=sel.value||(LP&&LP.card.topic)||Object.entries(S.pathDone).sort((a,b)=>b[1].t-a[1].t).map(x=>x[0])[0]||'';
+  sel.innerHTML=`<option value="">Algemeen</option>`+tops.map(t=>`<option ${t===cur?'selected':''}>${esc(t)}</option>`).join('');
+  $('#rfMode').textContent=aiOn()?'AI-assistent':'ingebouwde coach';$('#rfMode').className='pill '+(aiOn()?'pu':'');
+  F.innerHTML=RQ.map((q,i)=>`<div class="rfq"><label for="rf${i}">${i+1}. ${q}</label><div class="box"><textarea id="rf${i}" rows="2" aria-label="${q}">${esc(RF.ans[i])}</textarea><button class="icobtn" data-rfmic="${i}" title="Dicteren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button></div></div>`).join('')+
+    `<div class="row"><button class="btn ghost sm" id="rfAsk">${aiOn()?'Feedback van AI vragen':'Feedback van coach'}</button><button class="btn sm" id="rfSave">Opslaan in portfolio</button>${aiOn()?'':'<span class="muted" style="font-size:calc(12px*var(--fs))">AI-feedback instellen: Planning › Doelen en instellingen › AI-assistent</span>'}</div>`;
+  RQ.forEach((q,i)=>{const t=$('#rf'+i);t.oninput=()=>{RF.ans[i]=t.value};dictate(F.querySelector(`[data-rfmic="${i}"]`),t)});
+  $('#rfAsk').onclick=askReflFeedback;$('#rfSave').onclick=saveRefl;renderReflFb()}
+function renderReflFb(){const el=$('#rfFb');if(!el)return;if(RF.busy){el.innerHTML='Bezig met feedback…';return}if(!RF.fb){el.textContent=RF.err||'Schrijf je reflectie en vraag daarna om feedback.';return}
+  const f=RF.fb;el.innerHTML=`<p style="color:var(--text);margin-bottom:8px">${esc(f.samenvatting)}</p>`+f.perVraag.map(x=>`<div style="margin-bottom:10px"><b style="color:var(--text)">Vraag ${x.vraag}</b><br>${esc(x.feedback)}${x.voorstel?`<div class="ans" style="margin-top:6px;padding:8px;border:1px dashed var(--line);border-radius:8px"><span class="muted">Voorstel:</span> ${esc(x.voorstel)}<div style="margin-top:6px"><button class="act" data-rfuse="${x.vraag-1}">Overnemen in vraag ${x.vraag}</button></div></div>`:''}</div>`).join('')+
+    (f.doorvragen.length?`<b style="color:var(--text)">Om verder over na te denken</b><ul style="margin:6px 0 0 18px">${f.doorvragen.slice(0,3).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:'')}
+async function askReflFeedback(){RQ.forEach((q,i)=>RF.ans[i]=$('#rf'+i).value);if(!RF.ans.some(a=>a.trim())){RF.err='Vul eerst minstens één vraag in.';RF.fb=null;return renderReflFb()}
+  const topic=$('#rfTopic').value;RF.err=null;
+  if(!aiOn()){RF.fb=coachFeedback(RF.ans,topic);RF.src='coach';return renderReflFb()}
+  RF.busy=true;renderReflFb();
+  try{RF.fb=await aiAsk(RF_SYS,`${rfContext(topic)}\n\nReflectie:\n${RQ.map((q,i)=>`${i+1}. ${q}\n${RF.ans[i]||'(niet ingevuld)'}`).join('\n\n')}`,RF_SCHEMA);RF.src='ai'}
+  catch(e){RF.fb=coachFeedback(RF.ans,topic);RF.fb.samenvatting=`AI-feedback lukte niet (${aiErr(e)}). Hieronder feedback van de ingebouwde coach.`;RF.src='coach'}
+  RF.busy=false;renderReflFb()}
+function saveRefl(){RQ.forEach((q,i)=>RF.ans[i]=$('#rf'+i).value.trim());if(!RF.ans.some(Boolean))return;const topic=$('#rfTopic').value;
+  S.refl.unshift({d:ymd(new Date()),topic,a:RF.ans.slice()});
+  pf('reflectie',`Reflectie${topic?': '+topic:''}`,RQ.map((q,i)=>`${q}\n${RF.ans[i]||'–'}`).join('\n\n')+(RF.src?`\n\n(Feedback gevraagd aan ${RF.src==='ai'?'de AI-assistent':'de ingebouwde coach'}; de tekst is van de lerende.)`:''),{topic},'lerende');
+  addMinutes(3);RF={ans:['','',''],fb:null,src:null,busy:false};save();refreshAll();renderRefl();$('#rfFb').textContent='Opgeslagen in je portfolio.'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');if(!b)return;const i=+b.dataset.rfuse,x=RF.fb&&RF.fb.perVraag.find(y=>y.vraag===i+1);if(!x)return;RF.ans[i]=x.voorstel;const t=$('#rf'+i);if(t){t.value=x.voorstel;t.focus()}});
+
+/* ---------- vakkenoverzicht ---------- */
+function setVak(id){if(!S.vakken.some(v=>v.id===id))return;S.vak=id;S.profile.vak=vakNaam(id);S.desk.topic='';LP=null;TOUT=null;save();refreshAll()}
+function vakStats(id){const cs=S.cards.filter(c=>vakOfCard(c)===id),topics=[...new Set(cs.map(c=>c.topic))],tset=new Set(topics);
+  const kern=topics.length?topics.reduce((a,t)=>a+KERN.filter(k=>((S.bloom[t]||{})[k]||0)>=.6).length,0)/(topics.length*KERN.length):0;
+  const ts=S.beh.filter(e=>tset.has(e.topic)).map(e=>e.t);return{topics:topics.length,beheerst:cs.filter(c=>c.box>=4).length,due:cs.filter(c=>c.due<=now()).length,kern,last:ts.length?Math.max(...ts):0,bronnen:S.sources.filter(x=>x.vak===id).length}}
+function renderVakken(){const el=$('#vkList');if(!el)return;
+  const acts=v=>[['ll','Leerlijn'],['les','Les'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(v.id==='mc'?[['spel','Spelalfabet'],['radio','Radioverkeer']]:[]);
+  el.innerHTML=S.vakken.map(v=>{const x=vakStats(v.id),on=v.id===S.vak;return`<div class="vk ${on?'on':''}"><h3><span>${esc(v.naam)}</span>${on?'<span class="pill ok">actief</span>':''}</h3>
+    <div class="vkst"><div><b>${x.topics}</b>onderwerpen</div><div><b>${x.beheerst}</b>beheerst</div><div><b>${x.due}</b>te herhalen</div><div><b>${Math.round(x.kern*100)}%</b>kernwaarden</div></div>
+    <div class="muted" style="font-size:calc(12px*var(--fs))">${x.bronnen} ${x.bronnen===1?'bron':'bronnen'} · ${x.last?'laatst geoefend '+fmtDT(x.last):'nog niet geoefend'}</div>
+    <div class="vkact">${acts(v).map(([k,l])=>`<button class="${k==='ll'?'btn sm':'act'}" data-vk="${v.id}:${k}">${l}${k==='oef'&&x.due?` (${x.due})`:''}</button>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end"><button class="act" data-vkren="${v.id}" style="font-size:calc(11px*var(--fs))">Naam wijzigen</button></div></div>`}).join('')+
+    `<div class="vk" style="border-style:dashed"><h3>Nieuw vak</h3><p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.5">Een vak bundelt eigen lesstof met een eigen leerlijn, oefeningen en voortgang.</p><div class="row"><input class="in" id="vkNew" placeholder="Naam van het vak" aria-label="Naam nieuw vak" style="flex:1;min-width:160px"><button class="btn sm" id="vkAdd">Toevoegen</button></div></div>`;
+  $('#vkAdd').onclick=()=>{const n=$('#vkNew').value.trim();if(!n)return;const id='v'+now().toString(36);S.vakken.push({id,naam:n});setVak(id);go('ls')};
+  const ls=$('#lsVak');if(ls){ls.innerHTML=S.vakken.map(v=>`<option value="${v.id}" ${v.id===S.vak?'selected':''}>${esc(v.naam)}</option>`).join('')}}
+document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vk]')){const[id,v]=b.dataset.vk.split(':');setVak(id);go(v);return}
+  if(b=e.target.closest('[data-vkren]')){const v=S.vakken.find(x=>x.id===b.dataset.vkren);modal('Naam van het vak',`<input class="in" id="vkRn" value="${esc(v.naam)}" aria-label="Naam van het vak" style="width:100%"><div class="row" style="margin-top:8px"><button class="btn sm" id="vkRnOk">Opslaan</button></div>`);$('#vkRnOk').onclick=()=>{const n=$('#vkRn').value.trim();if(n){v.naam=n;if(v.id===S.vak)S.profile.vak=n;save();refreshAll()}$('#modal').classList.remove('show')}}});
 
 /* ---------- NAVO-spelalfabet ---------- */
 const NATO=[['A','Alfa','AL-fah','Alfa'],['B','Bravo','BRAH-voh','Bravo'],['C','Charlie','CHAR-lee','Tsjarlie'],['D','Delta','DELL-tah','Delta'],['E','Echo','ECK-oh','Ekko'],['F','Foxtrot','FOKS-trot','Fokstrot'],['G','Golf','GOLF','Golf'],['H','Hotel','hoh-TELL','Ho-tel'],['I','India','IN-dee-ah','India'],['J','Juliett','JEW-lee-ett','Dzjoe-li-et'],['K','Kilo','KEY-loh','Kie-lo'],['L','Lima','LEE-mah','Lie-ma'],['M','Mike','MIKE','Majk'],['N','November','no-VEM-ber','No-vember'],['O','Oscar','OSS-cah','Oskar'],['P','Papa','pah-PAH','Pa-pa'],['Q','Quebec','keh-BECK','Ke-bek'],['R','Romeo','ROW-me-oh','Ro-mee-o'],['S','Sierra','see-AIR-rah','Sie-erra'],['T','Tango','TANG-go','Tango'],['U','Uniform','YOU-nee-form','Joe-nie-form'],['V','Victor','VIK-tah','Viktor'],['W','Whiskey','WISS-key','Wis-kie'],['X','X-ray','ECKS-ray','Eks-ree'],['Y','Yankee','YANG-key','Jen-kie'],['Z','Zulu','ZOO-loo','Zoe-loe']];
@@ -1485,7 +1602,7 @@ function refreshSide(){
 }
 function renderBoxes(){$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=S.cards.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){renderBotName();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){renderBotName();renderVakken();renderAI();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
@@ -1520,7 +1637,8 @@ function addSource(name,type,text){
   text=(text||'').replace(/\r/g,'').trim();
   if(text.length<20){teacher(`Ik kon in <b>${esc(name)}</b> (bijna) geen tekst vinden. Is het misschien een scan? Probeer een tekstversie of spreek de stof in.`);return null}
   const id='s'+now().toString(36)+Math.random().toString(36).slice(2,5),cards=extractCards(text,id,name);
-  const s={id,name,type,added:ymd(new Date()),chars:text.length,text:text.slice(0,200000)};
+  const tv=(document.getElementById('lsVak')||{}).value||S.vak;
+  const s={id,name,type,added:ymd(new Date()),chars:text.length,text:text.slice(0,200000),vak:tv};
   const hadSeed=S.sources.some(x=>x.id==='seed')&&!S.sources.some(x=>x.id!=='seed');
   S.sources.push(s);S.cards.push(...cards);IDB.put(srcKey(id),s.text).catch(()=>{});save();refreshAll();showResult(s,cards);
   const btns=cards.length?[['Start les',()=>{go('les');startLesson(cards[0])}],['Naar werkplaats',()=>go('wp')]]:[];
@@ -2678,16 +2796,16 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
-const GROUPS={wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
+const GROUPS={vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf','refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
 function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
-  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel()}
+  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
   const ev=S.agenda.filter(e=>e.date===t&&!e.done),ex=examDays();
