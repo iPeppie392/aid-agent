@@ -33,6 +33,8 @@ Je krijgt een adres zoals `https://aid-agent.<account>.workers.dev`. Vul dat adr
 |---|---|---|
 | GET | `/v1/status` | Controle: draait de agent, welk model |
 | POST | `/v1/agent` | `{code, leerling, taak, gegevens}` → besluit van de agent (`taak`: antwoord, stap of reflectie) |
+| POST | `/v1/chat` | `{leerling, naam, context, berichten}` → antwoord van de chatbot, woord voor woord (stream). `context` = gegevens van de lerende uit de app |
+| POST | `/v1/beeld` | `{leerling, vraag}` → afbeelding (Flux via Workers AI; DeepSeek schrijft de prompt) |
 | GET | `/v1/geheugen?code=…&leerling=…` | Inzage in wat de agent over een lerende bijhoudt |
 | DELETE | `/v1/geheugen` | Geheugen van een lerende wissen |
 
