@@ -54,6 +54,7 @@ export async function handle(req, env, client) {
 
   if (url.pathname === "/v1/agent" && req.method === "POST") {
     if (!cfg.taken[body.taak]) return json({ fout: "Onbekende taak." }, 400);
+    if (!client && !env.ANTHROPIC_API_KEY) return json({ fout: "De server heeft nog geen API-sleutel." }, 503);
     if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
     const gegevens = JSON.stringify(body.gegevens || {});
     if (gegevens.length > 20_000) return json({ fout: "Gegevens te groot." }, 413);
