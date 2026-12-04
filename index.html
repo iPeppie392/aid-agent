@@ -1056,9 +1056,9 @@ const stemmen=taal=>(TTS?speechSynthesis.getVoices():[]).filter(v=>stemScore(v,t
 const stemNaam=v=>v.name.replace(/^Microsoft /,'').replace(/ - .*$/,'').replace(/\s*\((Natural|Online)\)/g,' (natuurlijk)').trim();
 /* Serverstem: natuurlijke neurale stemmen (Microsoft Azure) via de leeragent-server. Valt terug op de browserstem. */
 const SRV_NL=[['nl-NL-FennaNeural','Fenna'],['nl-NL-ColetteNeural','Colette'],['nl-NL-MaartenNeural','Maarten']],SRV_EN='en-GB-RyanNeural';
-let SRV_STEM=false;const AU=new Audio(),AUC=new Map();let SPQ=0,AUklaar=null;
+let SRV_STEM=false,SRV_KLAAR=false,SRVP=null;const AU=new Audio(),AUC=new Map();let SPQ=0,AUklaar=null;
 const srvNL=()=>{if(!SRV_STEM)return null;const k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';return k&&k.startsWith('srv:')?k.slice(4):!k||!stemmen('nl-NL').some(v=>v.name===k)?SRV_NL[0][0]:null};
-async function srvStemCheck(){try{const c=agCfg();if(!c.url)return;const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();SRV_STEM=!!d.stem}catch(e){SRV_STEM=false}renderStemKeuze()}
+function srvStemCheck(){return SRVP=(async()=>{try{const c=agCfg();if(c.url){const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();SRV_STEM=!!d.stem}}catch(e){SRV_STEM=false}SRV_KLAAR=true;renderStemKeuze()})()}
 function stilte(){SPQ++;AU.pause();if(AUklaar){AUklaar();AUklaar=null}if(TTS)speechSynthesis.cancel();setTalk(false)}
 function haalAudio(t,stem,tempo){const k=stem+'|'+tempo+'|'+t;if(AUC.has(k))return AUC.get(k);const c=agCfg();
   const p=fetch(c.url.replace(/\/$/,'')+'/v1/stem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,tekst:t,stem,tempo})}).then(async r=>{if(!r.ok)throw new Error('stem '+r.status);return URL.createObjectURL(await r.blob())});
@@ -1079,15 +1079,16 @@ function renderStemKeuze(){const el=document.getElementById('pStem');if(!el)retu
 if(TTS){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
 function speak(text,force){
   if(!S.profile.spraak&&!force)return;
+  if(!SRV_KLAAR&&SRVP){SRVP.then(()=>speak(text,force));return}
   stilte();
   const t=String(text).replace(/<[^>]+>/g,' ').replace(/[“”*#]/g,'').replace(/\s+/g,' ').trim();if(!t)return;
   const sv=srvNL();if(sv){speakSrv(t,sv,+S.profile.rate||1,{start:()=>setTalk(true),eind:()=>setTalk(false)}).then(ok=>{if(!ok&&TTS)spreekBrowser(t)});return}
   spreekBrowser(t)}
-function spreekBrowser(t){if(!TTS)return;
+function spreekBrowser(t){if(!TTS)return;const my=SPQ;
   // korte stukken per zin: lange teksten breken in Chrome halverwege af en klinken vloeiender met natuurlijke pauzes
   const D=stukken(t,180);
   D.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang=voice?voice.lang:'nl-NL';if(voice)u.voice=voice;u.rate=+S.profile.rate||1;
-    if(!i)u.onstart=()=>setTalk(true);if(i===D.length-1)u.onend=()=>setTalk(false);u.onerror=()=>setTalk(false);speechSynthesis.speak(u)});
+    if(!i)u.onstart=()=>{if(my===SPQ)setTalk(true)};if(i===D.length-1)u.onend=()=>{if(my===SPQ)setTalk(false)};u.onerror=()=>{if(my===SPQ)setTalk(false)};speechSynthesis.speak(u)});
 }
 function setTalk(on){$$('.orb').forEach(o=>o.classList.toggle('talk',on));setStatus(on?'talk':'',on?''+BN()+' spreekt…':''+BN()+' luistert')}
 function setStatus(cls,txt){$('#dot').className='dot '+cls;$('#stat').textContent=txt}
