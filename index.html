@@ -1317,7 +1317,7 @@ async function agentCall(taak,gegevens){const m=agMode();if(m==='lokaal')return 
       res=leesAntwoord(await cl.beta.messages.create(bouwVerzoek(cfg,taak,gegevens,S.agent.mem),{signal:ctrl.signal}))}
     if(res&&typeof res.geheugen==='string'&&res.geheugen.trim()){S.agent.mem=res.geheugen.slice(0,1200);save()}
     setAgState('actief');return res}
-  catch(e){setAgState('fout',e.name==='AbortError'?'De leeragent reageerde niet op tijd.':aiErr(e));return null}
+  catch(e){setAgState('fout',e.name==='AbortError'?'De leeragent reageerde niet op tijd.':m==='server'&&e.message?e.message:aiErr(e));return null}
   finally{clearTimeout(to)}}
 function agentContext(topic){const sr=successRate();return{vak:vakNaam(),startstijl:S.route.start||'',mbti:S.route.type||'',
   voorkeuren:{ervaring:S.pref.niveau||'',uitleg:S.pref.uitleg||'',oefenen:S.pref.oefen||'',motivatie:S.pref.motivatie||''},
