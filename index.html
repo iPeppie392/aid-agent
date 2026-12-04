@@ -547,7 +547,9 @@ body.norp .right{display:none}
   .week{grid-template-columns:1fr!important;gap:6px}.day{min-height:0}
   #kpis{grid-template-columns:1fr 1fr!important;gap:8px}#kpis .kpi{font-size:22px}
   .vkact{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vkact>*{width:100%}
-  #rfForm select,#v-refl select{max-width:100%;min-width:0}
+  .card>h4{flex-wrap:wrap;gap:6px}.card>h4>.row,.card>h4>.seg{flex:1 1 100%;min-width:0}
+  #rfTopic,.card>h4 select{width:100%;max-width:100%;min-width:0}
+  #spLang{display:flex}#spLang .act{flex:1;text-align:center}
   #agToast{top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));font-size:13px}
   #agToast span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .pad{padding:12px}
@@ -3180,7 +3182,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
   return{naam:S.profile.naam||'',instructeur:BN(),scherm:v?TITLES[v.id.slice(2)]||'':'',vak:vakNaam(),alle_vakken:S.vakken.map(x=>x.naam),
     leerlijn:{af:P.filter(c=>S.pathDone[c.topic]).length,totaal:P.length,huidige_opdracht:cur?cur.topic:'',onderwerpen:P.map(c=>c.topic)},
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
-    mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
+    leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
     toets:S.profile.exam||'',geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800)}}catch(e){return{}}}
 async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
