@@ -27,6 +27,10 @@ OPEN_ORIGINS = "*"
 DAGLIMIET = "0"
 DAGLIMIET_LEERLING = "0"
 
+# Stem (ElevenLabs): geheim ELEVENLABS_API_KEY; welke stemmen de app aanbiedt.
+ELEVEN_MODEL = "eleven_flash_v2_5"
+ELEVEN_STEMMEN = '{"nl-vrouw":{"id":"EXAVITQu4vr4xnSDxMaL","naam":"Sarah"},"nl-man":{"id":"JBFqnCBsd6RMkjVDRZzb","naam":"George"},"en":{"id":"onwK4e9ZLuTAKqWW03F9","naam":"Daniel"}}'
+
 # Optioneel: met een Anthropic-sleutel gebruikt de agent Claude in plaats van Workers AI.
 # Geheimen (nooit in deze file):
 #   npx wrangler secret put DEEPSEEK_API_KEY      (DeepSeek, eerste keus)
