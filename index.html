@@ -6,7 +6,7 @@
 <title>A.I.D, Agent</title>
 <style>/* Inter lokaal meegeleverd: werkt ook zonder internet */@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2')}</style>
 <style>
-:root{--fs:1;--bg:#0a0d14;--bg2:#0f1320;--panel:#131828;--panel2:#181f33;--line:#232b45;--text:#e6e9f2;--muted:#8b93ad;--accent:#5b7fb8; --btn:#476a9f;--accent2:#7d74a8;--ok:#5e9e7e;--warn:#c79a4b;--bad:#cf6b6b;--glow:0 0 0 1px rgba(91,127,184,.45);--r:10px}
+:root{--fs:1;--bg:#0a0d14;--bg2:#0f1320;--panel:#131828;--panel2:#181f33;--line:#232b45;--text:#e6e9f2;--muted:#8b93ad;--accent:#86a5db; --btn:#476a9f;--accent2:#a39bd6;--ok:#5e9e7e;--warn:#c79a4b;--bad:#cf6b6b;--glow:0 0 0 1px rgba(91,127,184,.45);--r:10px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:calc(14px*var(--fs));overflow:hidden}
@@ -15,7 +15,7 @@ button{font:inherit;color:inherit}
 /* Sidebar */
 .side{background:rgba(15,19,32,.85);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 8px;backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:8px;padding:0 4px 10px}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;box-shadow:var(--glow);position:relative;flex:none}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--btn);display:grid;place-items:center;box-shadow:var(--glow);position:relative;flex:none}
 
 .logo span{position:relative;z-index:1;font-weight:700;font-size:calc(18px*var(--fs));color:#fff}
 .brand h1{font-size:calc(22px*var(--fs));font-weight:700;letter-spacing:.3px;line-height:1.1}
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit}
 .nav button:hover{background:var(--panel);color:var(--text)}
 .nav button.active{background:rgba(91,127,184,.14);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
 .nav svg{width:15px;height:15px;flex:none}
-.nav .badge{margin-left:auto;font-size:calc(11px*var(--fs));background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px;font-weight:600}
+.nav .badge{margin-left:auto;font-size:calc(11px*var(--fs));background:var(--btn);color:#fff;border-radius:99px;padding:1px 7px;font-weight:600}
 .side .foot{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.5}
 .side .foot b{color:var(--text);font-size:calc(22px*var(--fs));display:block}
 .bar{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
 .step{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:calc(12px*var(--fs));padding:6px 12px 6px 6px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted);transition:.15s}
 .step i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:calc(11px*var(--fs));font-weight:700;background:var(--bg2)}
 .step.cur{color:var(--text);border-color:var(--accent);box-shadow:var(--glow)}
-.step.cur i{background:var(--accent);color:#fff}
+.step.cur i{background:var(--btn);color:#fff}
 .step.done i{background:var(--ok);color:#0e1f18}
 /* Chat */
 .chat{flex-direction:column}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .msg.user{align-self:flex-end;flex-direction:row-reverse}
 .av{width:26px;height:26px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:calc(11px*var(--fs));font-weight:700}
-.msg.bot .av{background:var(--accent)}
+.msg.bot .av{background:var(--btn);color:#fff}
 .msg.user .av{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
 .bubble{background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:10px;line-height:1.6}
 .bubble b{color:#c4cbdc}
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 .box:focus-within{border-color:var(--accent);box-shadow:var(--glow)}
 .box textarea,.inp{all:unset;flex:1;resize:none;min-height:22px;max-height:140px;line-height:1.5;padding:7px 0;color:var(--text);white-space:pre-wrap}
 textarea::placeholder,input::placeholder{color:var(--muted)}
-.send{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accent);flex:none}
+.send{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--btn);flex:none}
 .send svg{width:15px;height:15px}
 .hint{font-size:calc(11px*var(--fs));color:var(--muted);margin-top:8px;text-align:center}
 /* Generic */
@@ -433,6 +433,21 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 /* toetsenbord: zichtbare focus op alles wat bedienbaar is */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tog:focus-visible,[tabindex]:focus-visible{outline:2px solid #8fb0e6;outline-offset:2px;border-radius:6px}
 .box textarea:focus-visible{outline:none}
+/* WCAG 2.2 AA: klikdoelen minstens 24x24 (2.5.8), contrast pills (1.4.3), focus niet verborgen (2.4.11) */
+.act,.btn,.btn.sm{min-height:24px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.wbtn{width:24px;height:24px}
+.ib{width:24px;height:24px;border:0;margin-left:2px;background:radial-gradient(circle,transparent 0 7.5px,var(--muted) 8px 8.8px,transparent 9.3px)}
+.ib:hover,.ib:focus-visible,.ib.on{background:radial-gradient(circle,rgba(134,165,219,.25) 0 7.5px,var(--accent) 8px 8.8px,transparent 9.3px);border:0}
+.sptab .say{min-height:24px;padding:0 6px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--btn)}
+input[type=range]{height:24px}
+.tog{width:44px;height:24px}.tog::after{width:18px;height:18px}.tog.on::after{left:23px}
+.pill.bad{color:#e89292}
+.pad,.msgs,.desk,.rdlog{scroll-padding-bottom:84px}
+/* aanraakschermen: grotere doelen (Apple 44pt, Material 48dp) */
+@media (pointer:coarse){.act,.btn,.btn.sm{min-height:40px;padding-block:6px}.wbtn,.icobtn,.send{min-width:40px;min-height:40px}.ib{width:32px;height:32px}.nav button{min-height:44px}.sptab .say{min-height:36px}}
+/* telefoon en tablet: invoer minstens 16px, anders zoomt iOS in bij typen */
+@media (max-width:640px),(pointer:coarse){input:not([type=checkbox]):not([type=range]),select,textarea,.box textarea{font-size:16px!important}}
 /* leesbaarheid: nergens kleiner dan 11px */
 small{font-size:max(11px,.85em)}
 .ib{font-size:11px}
@@ -479,7 +494,7 @@ body.norp .right{display:none}
       <button class="active" data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
-      <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span><em class="badge" id="pfBadge" style="background:var(--accent2)"></em></button>
+      <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span><em class="badge" id="pfBadge"></em></button>
       <button data-g="ls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg><span>Lesstof</span></button>
       <button data-g="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Leergesprek</span></button>
       <div class="navsep"></div>
@@ -1230,16 +1245,7 @@ function resolve(p,t){
   if(p.type==='activate'){const o=overlap(t,c.a);teacher((/geen idee|weet (het )?niet/i.test(t)?'Prima, eerlijk is goed. Dan bouwen we het samen op.':o.hit.length?`Mooi, je kent al begrippen als <b>${o.hit.slice(0,3).join(', ')}</b>. Daar bouwen we op voort.`:'Dank je. Goed dat je je voorkennis ophaalt: zo kan nieuwe kennis zich daaraan vastmaken.'),{buttons:[['Naar uitleg',()=>goPhase(1)]]});return}
   if(p.type==='explain'){const o=overlap(t,c.a);bl(c.topic,'begrijpen',Math.min(1,o.score*1.6));save();teacher(o.score>=.2?`${praise()} Je pakt de kern: <b>${o.hit.slice(0,3).join(', ')}</b>.`:`Dank je. Wat ik nog mis: <b>${o.miss.slice(0,3).join(', ')}</b>. Lees die zin in de uitleg nog eens; daar gaat het om.`,{buttons:[['Begeleid oefenen',()=>goPhase(2)]]});return}
   if(p.type==='guided')return checkAnswer(c,t,2,(g,msg)=>teacher(`<b>Feed forward:</b> ${msg}`,{buttons:[['Zelfstandig oefenen',()=>goPhase(3)]]}));
-  if(p.type==='reflect'){
-    p.ans.push(t);
-    if(p.ans.length<3){pending=p;return teacher(`<span class="q">${p.ans.length+1}. ${RQ[p.ans.length]}</span>`)}
-    S.refl.unshift({d:ymd(new Date()),topic:lessonCard?lessonCard.topic:'Algemeen',a:p.ans});
-    if(lessonCard)bl(lessonCard.topic,'evalueren',.7);
-    pf('reflectie',`Reflectie: ${lessonCard?lessonCard.topic:'algemeen'}`,`Wat ging goed: ${p.ans[0]}\nWat was lastig: ${p.ans[1]}\nVolgende stap: ${p.ans[2]}`,{topic:lessonCard&&lessonCard.topic,bloom:'evalueren'});
-    save();refreshAll();
-    if(phase===4){phase=5;renderSteps()}
-    return teacher(`Dank je voor je reflectie. Ik heb hem opgeslagen bij je voortgang. ${/morgen|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|\d/.test(p.ans[2].toLowerCase())?'Je volgende stap staat ingepland.':'Tip: plan je volgende stap meteen in, dan doe je hem ook echt.'}`,{buttons:[['Zet in agenda',()=>{const d=ymd(addDays(new Date(),1));S.agenda.push({id:'e'+now(),date:d,time:S.profile.tijd,kind:'Les',title:p.ans[2].slice(0,60),done:false});save();refreshAll();teacher(`Ingepland voor morgen om ${S.profile.tijd}.`)}],['Nieuwe les',()=>startLesson()]]});
-  }
+
 }
 function agendaTalk(){
   const t=ymd(new Date()),items=S.agenda.filter(e=>e.date>=t&&!e.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
@@ -1386,18 +1392,6 @@ async function agentPanel(){const m=agMode(),lg=S.agent.log;let mem=S.agent.mem;
 
 /* ---------- reflectie met feedback (AI of ingebouwde coach) ---------- */
 let RF={ans:['','',''],fb:null,src:null,busy:false};
-const RF_SCHEMA={type:'object',additionalProperties:false,required:['samenvatting','perVraag','doorvragen'],properties:{samenvatting:{type:'string'},
-  perVraag:{type:'array',items:{type:'object',additionalProperties:false,required:['vraag','feedback','voorstel'],properties:{vraag:{type:'integer'},feedback:{type:'string'},voorstel:{type:'string'}}}},
-  doorvragen:{type:'array',items:{type:'string'}}}};
-const RF_SYS=`Je bent een reflectiecoach voor volwassen militairen in een opleiding militaire communicatie. Je geeft feedback op een korte reflectie met drie vragen (wat ging goed; wat ging anders dan verwacht en waarom; wat doe je volgende keer en wanneer), naar het voorbeeld van een after action review.
-Schrijf in het Nederlands, zakelijk en respectvol, zonder emoticons en zonder uitroeptekens. Houd elke feedback kort: één of twee zinnen.
-- feedback: benoem wat al concreet is en wat ontbreekt (een voorbeeld, een oorzaak, een concrete actie of een moment).
-- voorstel: alleen als de lerende het zelf scherper kan formuleren, een kort voorbeeld in de woorden van de lerende zelf, zonder nieuwe feiten toe te voegen die niet in het antwoord of de context staan. Laat leeg als het antwoord al concreet is.
-- doorvragen: hooguit drie open vragen die helpen dieper na te denken.
-- samenvatting: één zin over de reflectie als geheel.
-Beoordeel geen persoon, alleen de reflectie. Verzin geen gebeurtenissen.`;
-function rfContext(topic){const ev=S.beh.filter(e=>!topic||e.topic===topic).slice(-6);const sc=ev.length?Math.round(ev.reduce((a,e)=>a+e.v,0)/ev.length*100):null;const pd=S.pathDone[topic];
-  return`Vak: ${vakNaam()}. Onderwerp: ${topic||'algemeen'}.${pd?` Laatste opdracht: aanpak ${pd.style}, beoordeling "${pd.rating}".`:''}${sc!==null?` Gemiddelde score recente oefeningen: ${sc}%.`:''}`}
 function coachFeedback(a,topic){const fb=[],vague=/\b(beter|meer|minder|goed|prima|ok|oké|lastig|moeilijk)\b/i;
   a.forEach((t,i)=>{const w=t.trim().split(/\s+/).filter(Boolean).length;let f='',v='';
     if(!t.trim())f='Nog niet ingevuld.';
@@ -1428,6 +1422,7 @@ async function askReflFeedback(){RQ.forEach((q,i)=>RF.ans[i]=$('#rf'+i).value);i
 function saveRefl(){RQ.forEach((q,i)=>RF.ans[i]=$('#rf'+i).value.trim());if(!RF.ans.some(Boolean))return;const topic=$('#rfTopic').value;
   S.refl.unshift({d:ymd(new Date()),topic,a:RF.ans.slice()});
   pf('reflectie',`Reflectie${topic?': '+topic:''}`,RQ.map((q,i)=>`${q}\n${RF.ans[i]||'–'}`).join('\n\n')+(RF.src?`\n\n(Feedback gevraagd aan ${RF.src==='ai'?'de leeragent':'de ingebouwde coach'}; de tekst is van de lerende.)`:''),{topic},'lerende');
+  if(topic)bl(topic,'evalueren',.7);if(typeof phase!=='undefined'&&phase===4){phase=5;renderSteps()}
   agentStep('reflectie',{onderwerp:topic,antwoorden:RF.ans.slice()});addMinutes(3);RF={ans:['','',''],fb:null,src:null,busy:false};save();refreshAll();renderRefl();$('#rfFb').textContent='Opgeslagen in je portfolio.'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');if(!b)return;const i=+b.dataset.rfuse,x=RF.fb&&RF.fb.perVraag.find(y=>y.vraag===i+1);if(!x)return;RF.ans[i]=x.voorstel;const t=$('#rf'+i);if(t){t.value=x.voorstel;t.focus()}});
 
@@ -2251,7 +2246,6 @@ const BL=[
   {k:'creeren',n:'Creëren',v:'iets nieuws maken'}];
 const KERN=['toepassen','analyseren','evalueren','creeren'];
 const BLn=k=>{const i=BL.findIndex(b=>b.k===k);return i<0?'':`${i+1} · ${BL[i].n}`};
-const RED='#a8453c';
 function bl(topic,level,v){if(!topic||!level)return;S.bloom[topic]=S.bloom[topic]||{};S.bloom[topic][level]=Math.max(S.bloom[topic][level]||0,Math.round(v*100)/100)}
 const reached=(topic,k)=>((S.bloom[topic]||{})[k]||0)>=.6;
 function nextLevel(topic,g){
@@ -2672,7 +2666,6 @@ $('#pfPrintBtn').onclick=printPF;
 
 /* ---------- Zo doe jij het! (voortgangsgrafiek, middelpunt) ---------- */
 const BAND={kunstenaar:'#b9826f',ontwerper:'#6f8fc9',ambachtsman:'#bfa24e'};
-const SUB={kunstenaar:['als een kunstenaar','vanuit verwondering'],ontwerper:['als een ontwerper','vanuit een probleem'],ambachtsman:['als een ambachtsman','iets concreets leren']};
 const opdrachtEvents=()=>S.beh.filter(e=>e.src==='opdracht'&&e.bloom&&!e.skip);
 const ratingLabel=v=>v>=.9?'ging goed':v>=.5?'ging wel':'lastig';
 function journeySVG(){
