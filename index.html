@@ -433,6 +433,9 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 /* toetsenbord: zichtbare focus op alles wat bedienbaar is */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tog:focus-visible,[tabindex]:focus-visible{outline:2px solid #8fb0e6;outline-offset:2px;border-radius:6px}
 .box textarea:focus-visible{outline:none}
+/* leesbaarheid: nergens kleiner dan 11px */
+small{font-size:max(11px,.85em)}
+.ib{font-size:11px}
 /* zijpaneel in- en uitklappen */
 body.norp .app{grid-template-columns:176px 1fr}
 body.norp .right{display:none}
@@ -933,7 +936,7 @@ S.sources.forEach(x=>{if(!x.vak)x.vak=x.id==='seed'?'mc':S.vakken[0].id});
 SEED.forEach((sd,i)=>{if(!S.cards.some(c=>c.src==='seed'&&c.topic===sd[0]))S.cards.push({id:'cs'+i+'_'+now().toString(36),src:'seed',topic:sd[0],q:sd[1],a:sd[2],ex:sd[3],box:1,due:0,seen:0});else{const c=S.cards.find(c=>c.src==='seed'&&c.topic===sd[0]);if(c.a!==sd[2]&&c.topic==='Cijfers uitspreken'){c.q=sd[1];c.a=sd[2];c.ex=sd[3]}}});
 S.cards.forEach(c=>{c.src=c.src||'seed'});
 let saveWarned=false;
-const save=()=>{try{const o={...S,sources:S.sources.map(({text,...r})=>r)};localStorage.setItem(LS,JSON.stringify(o));const me=PROF.list.find(x=>x.id===PROF.active);if(me&&me.naam!==(S.profile.naam||'')){me.naam=S.profile.naam||'';saveProf()}}catch(e){if(e&&e.name==='QuotaExceededError'&&!saveWarned){saveWarned=true;alert('De opslag in je browser is vol. Maak een back-up (Mijn doelen › Gegevens) en verwijder oude gegevens, anders wordt nieuwe voortgang niet bewaard.')}}};
+const save=()=>{try{const o={...S,sources:S.sources.map(({text,...r})=>r)};localStorage.setItem(LS,JSON.stringify(o));const me=PROF.list.find(x=>x.id===PROF.active);if(me&&me.naam!==(S.profile.naam||'')){me.naam=S.profile.naam||'';saveProf()}}catch(e){if(e&&e.name==='QuotaExceededError'&&!saveWarned){saveWarned=true;alert('De opslag in je browser is vol. Maak een back-up (Planning › Doelen en instellingen › Gegevens) en verwijder oude gegevens, anders wordt nieuwe voortgang niet bewaard.')}}};
 
 /* ---------- derived ---------- */
 /* Vakken: elk vak bundelt eigen lesstof; leerlijn, les, oefenen en werkplaats werken met het actieve vak */
@@ -941,7 +944,7 @@ const vakOfCard=c=>{if(c.vak)return c.vak;const s=S.sources.find(x=>x.id===c.src
 const vakCards=id=>S.cards.filter(c=>vakOfCard(c)===(id||S.vak));
 const vakNaam=id=>((S.vakken||[]).find(v=>v.id===(id||S.vak))||{}).naam||'';
 const dueCards=()=>vakCards().filter(c=>c.due<=now());
-const ownCards=()=>{const vc=vakCards(),o=vc.filter(c=>c.src!=='seed');return o.length?o:vc.slice()};
+const ownCards=()=>{const vc=vakCards();return vc.filter(c=>c.src!=='seed').concat(vc.filter(c=>c.src==='seed'))};
 const mins=d=>S.log[ymd(d)]||0;
 function streak(){let d=new Date(),n=0;if(!mins(d))d=addDays(d,-1);while(mins(d)>0){n++;d=addDays(d,-1)}return n}
 function weekMins(){const d=new Date(),dow=(d.getDay()+6)%7;let s=0;for(let i=0;i<=dow;i++)s+=mins(addDays(d,-i));return s}
@@ -1168,7 +1171,9 @@ function reflect(inLesson){if(inLesson){phase=4;renderSteps()}go('refl')}
 /* intent router */
 function handle(t){
   const l=t.toLowerCase();
-  if(pending){const p=pending;pending=null;return think(()=>resolve(p,t))}
+  const opdracht=/^(hoe sta ik ervoor|overhoor me|wat staat er in mijn agenda|mijn agenda|agenda|stop|start les|nieuwe les)\??$/i.test(t.trim())||/^doel[:\s]/i.test(t);
+  if(pending&&!opdracht){const p=pending;pending=null;return think(()=>resolve(p,t))}
+  if(opdracht)pending=null;
   think(()=>{
     if(/^doel[:\s]/i.test(t)){const g=t.replace(/^doel[:\s]*/i,'').trim();addGoal(g,'');return}
     if(/(start|begin).*les|^les\b|nieuwe les|leer me/.test(l))return startLesson(matchCard(l));
@@ -1177,7 +1182,7 @@ function handle(t){
     if(/lesstof|bron|upload|bestand|inspreken/.test(l))return teacher('Nieuwe lesstof voeg je toe in de tab <b>Lesstof</b>: sleep er bestanden in, of dicteer of neem de stof op. Ik maak er daarna zelf vragen en lessen van.',{buttons:[['Naar Lesstof',()=>go('ls')]]});
     if(/agenda|planning|rooster|wanneer|vandaag|morgen/.test(l))return agendaTalk();
     if(/voortgang|hoe sta ik|resultaat|cijfer|score/.test(l))return progressTalk();
-    if(/doel|wil |eis|wens|nodig/.test(l))return teacher('Laten we een leerdoel maken. Een goed doel is <b>specifiek</b>, <b>meetbaar</b> en heeft een <b>deadline</b>. Typ bijvoorbeeld: <i>doel: binnen 2 weken 10 kaarten in bak 4</i>. Je kunt ook in <b>Mijn doelen</b> aangeven wat je van mij nodig hebt.',{buttons:[['Naar Mijn doelen',()=>go('dl')]]});
+    if(/doel|wil |eis|wens|nodig/.test(l))return teacher('Laten we een leerdoel maken. Een goed doel is <b>specifiek</b>, <b>meetbaar</b> en heeft een <b>deadline</b>. Typ bijvoorbeeld: <i>doel: binnen 2 weken 10 kaarten in bak 4</i>. Je kunt ook bij <b>Planning › Doelen en instellingen</b> aangeven wat je van mij nodig hebt.',{buttons:[['Naar doelen en instellingen',()=>go('dl')]]});
     if(/moe|geen zin|moeilijk|lastig|snap .*niet|stress|zenuw|kan dit niet/.test(l))return motivate();
     if(/reflect/.test(l))return reflect();
     const c=matchCard(l)||findCard(t);
@@ -2437,7 +2442,7 @@ function renderRun(){
 }
 function motiveLine(){const m=S.pref.motivatie,done=Object.keys(S.pathDone).length,tot=pathTopics().length;
   if(m==='voortgang')return`<br><span class="muted">Voortgang: ${done} van ${tot} stappen van de leerlijn gedaan.</span>`;
-  if(m==='doelen'){const g=(S.goals||[]).find(x=>x.p<100);return g?`<br><span class="muted">Dit brengt je dichter bij je doel: ${esc(g.t)}.</span>`:'<br><span class="muted">Stel bij Mijn doelen een concreet doel in om de bijdrage per opdracht te zien.</span>'}
+  if(m==='doelen'){const g=(S.goals||[]).find(x=>x.p<100);return g?`<br><span class="muted">Dit brengt je dichter bij je doel: ${esc(g.t)}.</span>`:'<br><span class="muted">Stel bij Planning › Doelen en instellingen een concreet doel in om de bijdrage per opdracht te zien.</span>'}
   if(m==='uitdaging')return'<br><span class="muted">Je kunt bij de volgende opdracht een andere aanpak of een hoger denkniveau kiezen.</span>';
   if(m==='herinnering')return'<br><span class="muted">In de Agenda zie je wanneer je volgende herhaling gepland staat.</span>';return''}
 /* ---------- portfolio: gevuld door A.I.D en de lerende, verzegeld ---------- */
@@ -2607,9 +2612,9 @@ $('#pfFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retu
   if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){alert('Alleen PDF-bestanden kunnen aan je portfolio worden toegevoegd.');return}
   pfPending=f;const F=$('#pfForm');F.style.display='';
   F.innerHTML=`<h4>PDF toevoegen aan je portfolio</h4><div class="row" style="margin-bottom:10px"><span class="pill ac">${esc(f.name)}</span><span class="muted" style="font-size:calc(12px*var(--fs))">${(f.size/1024).toFixed(0)} kB</span></div>
-  <input class="in" id="pfT" placeholder="Titel, bijv. Uitwerking oproepvolgorde" style="width:100%;margin-bottom:10px">
-  <textarea class="in" id="pfN" placeholder="Korte toelichting (optioneel): wat laat dit bewijs zien?"></textarea>
-  <div class="row" style="margin-top:10px"><select class="in" id="pfTopic"><option value="">Koppel aan onderwerp (optioneel)</option>${[...new Set(S.cards.map(c=>c.topic))].map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
+  <input class="in" id="pfT" aria-label="Titel van het bewijs" placeholder="Titel, bijv. Uitwerking oproepvolgorde" style="width:100%;margin-bottom:10px">
+  <textarea class="in" id="pfN" aria-label="Toelichting bij het bewijs" placeholder="Korte toelichting (optioneel): wat laat dit bewijs zien?"></textarea>
+  <div class="row" style="margin-top:10px"><select class="in" id="pfTopic" aria-label="Onderwerp van het bewijs"><option value="">Koppel aan onderwerp (optioneel)</option>${[...new Set(S.cards.map(c=>c.topic))].map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
   <label class="row" style="margin-top:12px;font-size:calc(13px*var(--fs));cursor:pointer"><input type="checkbox" id="pfOk"> Ik begrijp dat dit na toevoegen verzegeld is: niets kan nog veranderd of verwijderd worden, alleen spelfouten verbeteren.</label>
   <div class="row" style="margin-top:12px"><button class="btn sm" id="pfSave">Toevoegen aan portfolio</button><button class="btn ghost sm" id="pfCancel">Annuleren</button></div>`;
   $('#pfCancel').onclick=()=>{pfPending=null;F.style.display='none'};
@@ -2848,7 +2853,7 @@ function addToNote(c,txt){S.notes[c.topic]=(S.notes[c.topic]||'')+(S.notes[c.top
 /* Schrijven */
 function rSchrijven(c,b){
   b.innerHTML=`<div class="wtool"><button class="act" data-wr="cornell" title="Vast notitiesjabloon">Sjabloon</button><button class="icobtn" id="wrMic" title="Dicteren" style="width:30px;height:30px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><button class="act" data-wr="spell">Abc spelling</button><div class="sp"></div><span class="muted" style="font-size:calc(11px*var(--fs))" id="wrCount"></span></div>
-  <textarea class="note" placeholder="Jouw aantekeningen bij “${esc(c.topic)}”. Tip: kies Sjabloon voor een vaste indeling.">${esc(S.notes[c.topic]||'')}</textarea>
+  <textarea class="note" aria-label="Aantekeningen" placeholder="Jouw aantekeningen bij “${esc(c.topic)}”. Tip: kies Sjabloon voor een vaste indeling.">${esc(S.notes[c.topic]||'')}</textarea>
   <div id="wrSpell"></div>
   <div class="wfoot"><span>Automatisch bewaard</span><span class="blchip">${BLn('begrijpen')}</span><span class="muted">samenvatten in eigen woorden</span></div>`;
   const t=b.querySelector('.note'),cnt=()=>{const n=(t.value.match(/\S+/g)||[]).length;$('#wrCount').textContent=n+' woorden'};cnt();
@@ -2866,7 +2871,7 @@ function rSchrijven(c,b){
 let lsnRate=1,lsnRec=null;
 function rLuisteren(c,b){
   const items=(S.media[c.topic]||[]).filter(m=>m.type==='audio');
-  b.innerHTML=`<div><b style="font-size:calc(13px*var(--fs))">Uitleg beluisteren</b><div class="wtool" style="margin-top:8px"><button class="act" data-ls="play">▶ Afspelen</button><button class="act" data-ls="pause">Pauze</button><button class="act" data-ls="stop">Stop</button><select class="in" data-ls="rate" style="padding:4px 8px;font-size:calc(12px*var(--fs))">${[.8,.9,1,1.15,1.3].map(r=>`<option value="${r}" ${r===lsnRate?'selected':''}>${r}×</option>`).join('')}</select></div></div>
+  b.innerHTML=`<div><b style="font-size:calc(13px*var(--fs))">Uitleg beluisteren</b><div class="wtool" style="margin-top:8px"><button class="act" data-ls="play">▶ Afspelen</button><button class="act" data-ls="pause">Pauze</button><button class="act" data-ls="stop">Stop</button><select class="in" data-ls="rate" style="padding:4px 8px;font-size:calc(12px*var(--fs))" aria-label="Voorleestempo">${[.8,.9,1,1.15,1.3].map(r=>`<option value="${r}" ${r===lsnRate?'selected':''}>${r}×</option>`).join('')}</select></div></div>
   <div><b style="font-size:calc(13px*var(--fs))">Jezelf horen</b><p class="muted" style="font-size:calc(12px*var(--fs));margin:4px 0 8px">Leg het onderwerp hardop uit en luister het terug. ${BN()} controleert of de kernbegrippen erin zitten.</p><div class="wtool"><button class="act" data-ls="rec">${lsnRec?'Stop opname':'Neem jezelf op'}</button><button class="act" data-ls="add">+ Audiobestand</button></div><div class="muted" style="font-size:calc(12px*var(--fs));margin-top:6px" id="lsnLive"></div></div>
   <div class="mlist">${items.map(m=>`<div class="mitem" style="cursor:default;flex-direction:column;align-items:stretch"><span>${esc(m.name)}</span><audio controls data-mid="${m.id}" style="width:100%;height:32px"></audio>${m.tr?`<span class="muted">“${esc(m.tr)}”</span>`:''}</div>`).join('')||'<span class="muted" style="font-size:calc(12px*var(--fs))">Nog geen eigen audio bij dit onderwerp.</span>'}</div>
   <div class="wfoot"><span class="blchip">${BLn('onthouden')}</span><span class="blchip">${BLn('begrijpen')}</span><span>horen en hardop uitleggen</span></div>`;
@@ -2906,7 +2911,7 @@ function rVideo(c,b){
   b.innerHTML=`${cur?(cur.type==='youtube'?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${cur.yt}?rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(cur.name)}"></iframe>`:`<video class="vid" controls data-mid="${cur.id}"></video>`):`<div class="vid" style="display:grid;place-items:center;color:var(--muted);font-size:calc(13px*var(--fs));background:var(--bg2)">Nog geen video bij “${esc(c.topic)}”</div>`}
   ${cur&&cur.type!=='youtube'?`<div class="wtool">${[.75,1,1.25,1.5].map(r=>`<button class="act" data-vr="${r}">${r}×</button>`).join('')}<div class="sp"></div><button class="act" data-vn="1">Notitie op dit moment</button></div>`:cur?`<div class="wtool"><div class="sp"></div><button class="act" data-vn="1">✎ Notitie bij deze video</button></div>`:''}
   <div class="mlist">${items.map(m=>`<div class="mitem ${cur&&m.id===cur.id?'sel':''}" data-vsel="${m.id}">${esc(m.name)}</div>`).join('')}</div>
-  <div class="wtool"><input class="in" data-vu placeholder="Plak een YouTube-link" style="flex:1;min-width:140px;padding:5px 8px;font-size:calc(12px*var(--fs))"><button class="act" data-va="yt">Toevoegen</button><button class="act" data-va="file">+ Videobestand</button></div>
+  <div class="wtool"><input class="in" data-vu aria-label="YouTube-link" placeholder="Plak een YouTube-link" style="flex:1;min-width:140px;padding:5px 8px;font-size:calc(12px*var(--fs))"><button class="act" data-va="yt">Toevoegen</button><button class="act" data-va="file">+ Videobestand</button></div>
   <div class="wfoot"><span class="blchip">${BLn('onthouden')}</span><span class="blchip">${BLn('begrijpen')}</span><span>pauzeer en maak notities</span></div>`;
   const v=b.querySelector('video[data-mid]');if(v)IDB.get(v.dataset.mid).then(x=>{if(x)v.src=URL.createObjectURL(x)}).catch(()=>{});
   b.onclick=e=>{const d=e.target.dataset;
