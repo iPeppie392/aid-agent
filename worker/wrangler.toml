@@ -17,8 +17,12 @@ binding = "AI"
 
 [vars]
 AI_MODEL = "@cf/openai/gpt-oss-120b"
+# Eerste keus; bij een fout volgt de terugval (deepseek → workers-ai).
+AI_PROVIDER = "deepseek"
+DEEPSEEK_MODEL = "deepseek-flash"
 
 # Optioneel: met een Anthropic-sleutel gebruikt de agent Claude in plaats van Workers AI.
 # Geheimen (nooit in deze file):
-#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put DEEPSEEK_API_KEY      (DeepSeek, eerste keus)
+#   npx wrangler secret put ANTHROPIC_API_KEY     (optioneel, Claude)
 #   npx wrangler secret put TOEGANGSCODES   (komma-gescheiden, bijv. groep1-x7k2,instructeur-9qp4)

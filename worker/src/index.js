@@ -74,11 +74,36 @@ async function viaWorkersAI(env, verzoek, schema, model) {
   return normaliseer(parseLos(aiTekst(r)), schema);
 }
 
+/* ---------- DeepSeek (OpenAI-compatibele API) ---------- */
+const dsModel = (env) => env.DEEPSEEK_MODEL || "deepseek-flash";
+async function viaDeepSeek(env, verzoek, schema, model) {
+  const messages = [
+    { role: "system", content: `${verzoek.system}\n\nAntwoord uitsluitend met één JSON-object (json) dat aan dit schema voldoet, zonder tekst ervoor of erna:\n${JSON.stringify(schema)}` },
+    ...verzoek.messages,
+  ];
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 40_000);
+  try {
+    const r = await fetch("https://api.deepseek.com/chat/completions", {
+      method: "POST", signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.DEEPSEEK_API_KEY}` },
+      body: JSON.stringify({ model: model || dsModel(env), messages, response_format: { type: "json_object" }, max_tokens: 4000, temperature: 0.3 }),
+    });
+    if (!r.ok) throw new Error(`DeepSeek ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    return normaliseer(parseLos(aiTekst(await r.json())), schema);
+  } finally { clearTimeout(to); }
+}
+/* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
+function volgorde(env, gevraagd) {
+  const p = gevraagd || env.AI_PROVIDER || (env.ANTHROPIC_API_KEY ? "claude" : env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
+  return [p, "deepseek", "workers-ai"].filter((x, i, a) => a.indexOf(x) === i).filter((x) => (x === "deepseek" ? !!env.DEEPSEEK_API_KEY : x === "claude" ? !!env.ANTHROPIC_API_KEY : !!env.AI));
+}
+const modelNaam = (env, p) => (p === "deepseek" ? dsModel(env) : p === "claude" ? cfg.model : aiModel(env));
+
 export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
 
-  if (url.pathname === "/v1/status") return json({ ok: true, model: env.ANTHROPIC_API_KEY ? cfg.model : aiModel(env), versie: cfg.versie });
+  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie }); }
 
   let body = {};
   if (req.method === "POST" || req.method === "DELETE") {
@@ -107,21 +132,31 @@ export async function handle(req, env, client) {
     const geheugen = (await env.GEHEUGEN.get(sleutel)) || "";
     const verzoek = bouwVerzoek(cfg, body.taak, JSON.parse(gegevens), geheugen);
     try {
-      let resultaat;
-      if (client || env.ANTHROPIC_API_KEY) {
-        const anthropic = client || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-        resultaat = leesAntwoord(await anthropic.beta.messages.create(verzoek));
-      } else if (env.AI) {
-        // instructeurs (code team-…) kunnen een ander Cloudflare-model uitproberen
-        const proef = typeof body.model === "string" && body.model.startsWith("@cf/") && body.code.startsWith("team-") ? body.model : undefined;
-        resultaat = await viaWorkersAI(env, verzoek, cfg.taken[body.taak].schema, proef);
-      } else {
-        return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
+      let resultaat, gebruikt;
+      if (client) { resultaat = leesAntwoord(await client.beta.messages.create(verzoek)); gebruikt = "test"; }
+      else {
+        // instructeurs (code team-…) kunnen een aanbieder/model uitproberen
+        const team = String(body.code).startsWith("team-");
+        const vraagP = team && ["deepseek", "workers-ai", "claude"].includes(body.aanbieder) ? body.aanbieder : undefined;
+        const vraagM = team && typeof body.model === "string" ? body.model : undefined;
+        const lijst = volgorde(env, vraagP);
+        if (!lijst.length) return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
+        let laatste;
+        for (const p of lijst) {
+          try {
+            const schema = cfg.taken[body.taak].schema;
+            if (p === "claude") resultaat = leesAntwoord(await new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }).beta.messages.create(verzoek));
+            else if (p === "deepseek") resultaat = await viaDeepSeek(env, verzoek, schema, vraagM && !vraagM.startsWith("@cf/") ? vraagM : undefined);
+            else resultaat = await viaWorkersAI(env, verzoek, schema, vraagM && vraagM.startsWith("@cf/") ? vraagM : undefined);
+            gebruikt = p === "deepseek" && vraagM && !vraagM.startsWith("@cf/") ? vraagM : p === "workers-ai" && vraagM && vraagM.startsWith("@cf/") ? vraagM : modelNaam(env, p); break;
+          } catch (e) { laatste = e; }
+        }
+        if (!resultaat) throw laatste || new Error("geen model");
       }
       if (typeof resultaat.geheugen === "string" && resultaat.geheugen.trim()) {
         await env.GEHEUGEN.put(sleutel, resultaat.geheugen.slice(0, 1200));
       }
-      return json({ resultaat });
+      return json({ resultaat, model: gebruikt });
     } catch (e) {
       if (e instanceof Anthropic.RateLimitError) return json({ fout: "De AI-dienst is druk; probeer het zo opnieuw." }, 429);
       if (e instanceof Anthropic.AuthenticationError) return json({ fout: "De API-sleutel van de server is ongeldig." }, 502);
