@@ -51,4 +51,8 @@ const chatReq = (b) => handle(new Request("https://agent.test/v1/chat", { method
 const c1 = await chatReq({ code: "test-123", leerling, berichten: [{ role: "assistant", content: "Hello" }, { role: "user", content: "Hoi" }] });
 check("chat geeft tekst terug", c1.status === 200 && (await c1.text()).includes("Hoi"));
 check("chat zonder vraag geweigerd", (await chatReq({ code: "test-123", leerling, berichten: [] })).status === 400);
+const bReq = (b) => handle(new Request("https://agent.test/v1/beeld", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env, nep);
+const b1 = await bReq({ code: "test-123", leerling, vraag: "een zonsondergang boven zee" });
+check("afbeelding aangevraagd", b1.status === 200 && (await b1.json()).beeld === "dGVzdA==");
+check("afbeelding zonder beschrijving geweigerd", (await bReq({ code: "test-123", leerling, vraag: " " })).status === 400);
 process.exit(fouten ? 1 : 0);

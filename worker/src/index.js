@@ -96,7 +96,7 @@ async function viaDeepSeek(env, verzoek, schema, model) {
 }
 
 /* ---------- Chat: vrije chatbot, antwoord stroomt woord voor woord binnen ---------- */
-const chatSysteem = (naam) => `Je bent ${naam}, een behulpzame chatbot in de leeromgeving A.I.D, Agent. Je beantwoordt vragen over elk onderwerp. Antwoord in de taal van de gebruiker, helder en to the point, in korte alinea's; gebruik Markdown voor opsommingen, vetgedrukte kernwoorden en codeblokken waar dat helpt. Het gesprek is al geopend met de begroeting "Hello, from Russia with love."; herhaal die niet.`;
+const chatSysteem = (naam) => `Je bent ${naam}, een behulpzame chatbot in de leeromgeving A.I.D, Agent. Je beantwoordt vragen over elk onderwerp. Antwoord in de taal van de gebruiker, helder en to the point, in korte alinea's; gebruik Markdown voor opsommingen, vetgedrukte kernwoorden en codeblokken waar dat helpt. Het gesprek is al geopend met de begroeting "Hello, from Russia with love."; herhaal die niet. Afbeeldingen maakt de app zelf met een beeldmodel: als iemand daarom vraagt, zeg dan kort dat het lukt met een bericht dat begint met "Maak een afbeelding van ..." of met de beeldknop naast het invoerveld.`;
 
 // Zet de SSE-stroom van DeepSeek om in platte tekst (alleen de inhoud, geen denkstappen).
 async function pomp(bron, doel) {
@@ -140,6 +140,36 @@ async function chat(env, messages) {
   if (!env.AI) return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
   const r = await env.AI.run(aiModel(env), { messages, max_tokens: 2000, temperature: 0.7 });
   return new Response(String(aiTekst(r) || ""), { headers: { ...kop, "X-Model": aiModel(env) } });
+}
+
+/* ---------- Afbeeldingen: DeepSeek maakt er een goede Engelse prompt van, Flux (Workers AI) tekent ---------- */
+const beeldModel = (env) => env.BEELD_MODEL || "@cf/black-forest-labs/flux-1-schnell";
+const BEELD_SYS = "Zet het beeldverzoek om in één Engelse prompt voor een beeldgenerator: concreet onderwerp, stijl, compositie, kleur en licht, maximaal 70 woorden. Geef alleen de prompt, zonder aanhalingstekens of uitleg. Vraagt het verzoek om seksuele beelden van minderjarigen, expliciet seksueel materiaal, of een realistisch beeld dat een bestaand persoon schaadt of vernedert, antwoord dan uitsluitend: WEIGER";
+async function beeldPrompt(env, vraag) {
+  if (!env.DEEPSEEK_API_KEY) return vraag;
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15_000);
+  try {
+    const r = await fetch("https://api.deepseek.com/chat/completions", {
+      method: "POST", signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.DEEPSEEK_API_KEY}` },
+      body: JSON.stringify({ model: dsModel(env), messages: [{ role: "system", content: BEELD_SYS }, { role: "user", content: vraag }], max_tokens: 1200, temperature: 0.4 }),
+    });
+    if (!r.ok) return vraag;
+    const t = String(aiTekst(await r.json()) || "").trim().replace(/^["']|["']$/g, "");
+    return t || vraag;
+  } catch { return vraag; } finally { clearTimeout(to); }
+}
+async function beeld(env, vraag) {
+  if (!env.AI) return json({ fout: "Er is geen beeldmodel gekoppeld aan de server." }, 503);
+  const prompt = await beeldPrompt(env, vraag);
+  if (/^WEIGER\b/i.test(prompt)) return json({ fout: "Deze afbeelding maak ik niet." }, 422);
+  try {
+    const r = await env.AI.run(beeldModel(env), { prompt: prompt.slice(0, 2000), steps: 6 });
+    if (!r || !r.image) return json({ fout: "Het beeldmodel gaf geen afbeelding terug." }, 502);
+    return json({ beeld: r.image, prompt, model: beeldModel(env).split("/").pop() });
+  } catch (e) {
+    return json({ fout: "Het beeldmodel is nu niet beschikbaar (mogelijk is het dagtegoed op).", detail: String(e && e.message).slice(0, 200) }, 502);
+  }
 }
 
 /* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
@@ -199,6 +229,14 @@ export async function handle(req, env, client) {
     const naam = typeof body.naam === "string" && body.naam.trim() ? body.naam.trim().slice(0, 40) : "Nikita";
     if (client) return new Response(`test: ${berichten[berichten.length - 1].content}`, { headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
     return chat(env, [{ role: "system", content: chatSysteem(naam) }, ...berichten]);
+  }
+
+  if (url.pathname === "/v1/beeld" && req.method === "POST") {
+    if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
+    const vraag = typeof body.vraag === "string" ? body.vraag.trim().slice(0, 1000) : "";
+    if (!vraag) return json({ fout: "Beschrijf welke afbeelding je wilt." }, 400);
+    if (client) return json({ beeld: "dGVzdA==", prompt: vraag, model: "test" });
+    return beeld(env, vraag);
   }
 
   if (url.pathname === "/v1/agent" && req.method === "POST") {
