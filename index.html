@@ -1330,6 +1330,7 @@ async function agentStep(soort,gegevens){if(agMode()==='lokaal')return;const r=a
 function agentTick(soort,topic,n){S.agent.cnt=S.agent.cnt||{};S.agent.cnt[soort]=(S.agent.cnt[soort]||0)+1;if(S.agent.cnt[soort]%n)return;
   const ev=S.beh.filter(e=>e.src===soort||(soort==='vraag'&&e.src==='vraag-eigen')).slice(-n);
   agentStep(soort==='vraag'?'herhalen':soort,{onderwerp:topic,laatste:ev.map(e=>({onderwerp:e.topic,score:Math.round(e.v*100)/100})),zwakke_letters:soort==='spel'?spWeak():undefined})}
+const an_hoger=k=>BL.findIndex(x=>x.k===k)>1;/* bij een foute peiling geen hoger niveau dan begrijpen van de agent overnemen */
 const agentNext=()=>{const n=S.agent&&S.agent.next;return n&&now()-n.t<3*DAY?n:null};
 function agToast(t){if(!t)return;let el=$('#agToast');if(!el){el=document.createElement('div');el.id='agToast';el.setAttribute('role','status');document.body.append(el)}
   el.innerHTML=`<b>${esc(BN())}</b><span>${esc(t)}</span><button class="wbtn" aria-label="Sluiten">✕</button>`;el.classList.add('show');el.querySelector('button').onclick=()=>el.classList.remove('show');clearTimeout(agToast.t);agToast.t=setTimeout(()=>el.classList.remove('show'),12000)}
@@ -2718,7 +2719,7 @@ $('#v-ll').addEventListener('click',e=>{
     const nv=S.pref.niveau;LP.steun=g==='fout'||(g==='deels'&&nv!=='ervaren')||(nv==='nieuw'&&!(g==='goed'&&LP.conf===3));
     {const an=agentNext();LP.agentLvl=an&&!LP.forceLevel&&(!an.onderwerp||an.onderwerp===LP.card.topic)?an:null}
     if(LP.forceLevel){LP.level=LP.forceLevel;LP.tune=''}else{const t=tuneLevel(nextLevel(LP.card.topic,g));LP.level=t.level;LP.tune=t.note;if(t.steun)LP.steun=true;if(t.steun===false&&g==='goed')LP.steun=false}
-    if(LP.agentLvl){const an=LP.agentLvl;if(BL.some(b=>b.k===an.denkniveau)){LP.level=an.denkniveau;LP.tune=`Denkniveau gekozen door de leeragent: ${an.waarom||an.reden}`}if(an.steun==='meer')LP.steun=true;if(an.steun==='minder')LP.steun=false}
+    if(LP.agentLvl&&!(g==='fout'&&an_hoger(LP.agentLvl.denkniveau))){const an=LP.agentLvl;if(BL.some(b=>b.k===an.denkniveau)){LP.level=an.denkniveau;LP.tune=`Denkniveau gekozen door de leeragent: ${an.waarom||an.reden}`}if(an.steun==='meer')LP.steun=true;if(an.steun==='minder')LP.steun=false}
     S.route.log.push({t:now(),topic:LP.card.topic,style:f.s,why:f.why,steun:LP.steun});save();LP.phase='instr';renderLL();renderRun()}
 });
 
