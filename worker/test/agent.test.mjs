@@ -55,28 +55,4 @@ const bReq = (b) => handle(new Request("https://agent.test/v1/beeld", { method: 
 const b1 = await bReq({ code: "test-123", leerling, vraag: "een zonsondergang boven zee" });
 check("afbeelding aangevraagd", b1.status === 200 && (await b1.json()).beeld === "dGVzdA==");
 check("afbeelding zonder beschrijving geweigerd", (await bReq({ code: "test-123", leerling, vraag: " " })).status === 400);
-const sReq = (b) => handle(new Request("https://agent.test/v1/stem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env, nep);
-check("stem zonder sleutel: nette melding", (await sReq({ code: "test-123", leerling, tekst: "Hallo" })).status === 503);
-check("status meldt of er een serverstem is", (await (await handle(new Request("https://agent.test/v1/status"), env)).json()).stem === false);
-// Stemdiensten nagebootst: Gemini (Kore) eerst, bij drukte Flash-Lite, dan ElevenLabs; herhaling uit de opslag
-const echteFetch = globalThis.fetch; let gem = 0, el = 0, gemStatus = 200, laatsteEl = null;
-const wav = btoa("RIFF" + "x".repeat(2000));
-globalThis.fetch = async (u, o) => {
-  if (String(u).includes("generativelanguage")) { gem++; return gemStatus === 200 ? new Response(JSON.stringify({ steps: [{ content: [{ data: wav }] }] }), { status: 200 }) : new Response("{}", { status: gemStatus }); }
-  if (String(u).includes("api.elevenlabs.io")) { el++; laatsteEl = JSON.parse(o.body); return new Response(new Uint8Array([1, 2, 3]), { status: 200 }); }
-  return echteFetch(u, o); };
-const envS = { ...env, GEMINI_API_KEY: "g", ELEVENLABS_API_KEY: "x", STEM_TERUGVAL: "nl-vrouw", STEMMEN: JSON.stringify({ "nl-kore": { dienst: "gemini", stem: "Kore", naam: "Kore" }, "nl-vrouw": { dienst: "eleven", id: "abc", naam: "Sarah" }, en: { dienst: "eleven", id: "def", naam: "Daniel" } }) };
-const st = (b) => handle(new Request("https://agent.test/v1/stem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), envS, nep);
-let s1 = await st({ code: "test-123", leerling, tekst: "Goedemiddag." });
-check("stem: standaard Kore via Gemini (wav)", s1.status === 200 && s1.headers.get("content-type") === "audio/wav" && s1.headers.get("x-stem") === "Kore" && gem === 1);
-s1 = await st({ code: "test-123", leerling, tekst: "Goedemiddag." });
-check("stem: herhaalde zin uit opslag", s1.status === 200 && gem === 1);
-gemStatus = 429;
-s1 = await st({ code: "test-123", leerling, tekst: "Nieuwe zin bij drukte." });
-check("stem: Gemini druk → Flash-Lite → ElevenLabs Sarah", s1.status === 200 && gem === 3 && el === 1 && s1.headers.get("x-stem") === "Sarah", `gemini ${gem}, eleven ${el}`);
-await st({ code: "test-123", leerling, tekst: "Roger, out.", stem: "en" });
-check("stem: Engels via Daniel", laatsteEl.language_code === "en" && el === 2);
-const stat = await (await handle(new Request("https://agent.test/v1/status"), envS)).json();
-check("status: Kore als eerste stem", stat.stem === true && stat.stemmen[0].naam === "Kore", JSON.stringify(stat.stemmen));
-globalThis.fetch = echteFetch;
 process.exit(fouten ? 1 : 0);

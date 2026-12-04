@@ -82,7 +82,6 @@ button{font:inherit;color:inherit}
 .top h2{font-size:calc(18px*var(--fs));font-weight:600}
 .status{display:flex;align-items:center;gap:8px;font-size:calc(12px*var(--fs));color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);}
-.dot.talk{background:var(--accent2);animation:pulse .6s infinite}
 .dot.rec{background:var(--bad);animation:pulse .8s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .sp{flex:1}
@@ -188,7 +187,7 @@ input[type=range]{accent-color:var(--accent);width:160px}
 .itab{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fs))}.itab th{text-align:left;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.itab td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
 .navsep{height:1px;background:var(--line);margin:8px 6px}
 #subnav .act{padding:3px 10px}
-.sptab{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fs))}.sptab td,.sptab th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.sptab th{color:var(--muted);font-weight:500}.sptab td:first-child{font-weight:700;width:34px}.sptab .say{all:unset;cursor:pointer;color:var(--accent);font-size:calc(12px*var(--fs))}
+.sptab{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fs))}.sptab td,.sptab th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.sptab th{color:var(--muted);font-weight:500}.sptab td:first-child{font-weight:700;width:34px}
 .spbig{font-size:calc(40px*var(--fs));font-weight:700;letter-spacing:4px;margin:6px 0}
 .vkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .vk{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}.vk.on{border-color:var(--accent)}
@@ -244,8 +243,6 @@ input[type=range]{accent-color:var(--accent);width:160px}
 .teacher{display:flex;gap:10px;align-items:center}
 .orb{width:38px;height:38px;border-radius:50%;flex:none;position:relative;background:#4b5f86;border:3px solid #6a7da3;border-width:2px}
 
-.orb.talk{animation:talk .35s ease-in-out infinite alternate}
-@keyframes talk{to{transform:scale(1.05)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .teacher b{font-size:calc(15px*var(--fs));display:block}
 .teacher small{color:var(--muted);font-size:calc(12px*var(--fs))}
@@ -481,14 +478,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .wbtn{width:24px;height:24px}
 .ib{width:24px;height:24px;border:0;margin-left:2px;background:radial-gradient(circle,transparent 0 7.5px,var(--muted) 8px 8.8px,transparent 9.3px)}
 .ib:hover,.ib:focus-visible,.ib.on{background:radial-gradient(circle,rgba(134,165,219,.25) 0 7.5px,var(--accent) 8px 8.8px,transparent 9.3px);border:0}
-.sptab .say{min-height:24px;padding:0 6px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--btn)}
 input[type=range]{height:24px}
 .tog{width:44px;height:24px}.tog::after{width:18px;height:18px}.tog.on::after{left:23px}
 .pill.bad{color:#e89292}
 .pad,.msgs,.desk,.rdlog{scroll-padding-bottom:84px}
 /* aanraakschermen: grotere doelen (Apple 44pt, Material 48dp) */
-@media (pointer:coarse){.act,.btn,.btn.sm{min-height:40px;padding-block:6px}.wbtn,.icobtn,.send{min-width:40px;min-height:40px}.ib{width:32px;height:32px}.nav button{min-height:44px}.sptab .say{min-height:36px}}
+@media (pointer:coarse){.act,.btn,.btn.sm{min-height:40px;padding-block:6px}.wbtn,.icobtn,.send{min-width:40px;min-height:40px}.ib{width:32px;height:32px}.nav button{min-height:44px}}
 /* telefoon en tablet: invoer minstens 16px, anders zoomt iOS in bij typen */
 @media (max-width:640px),(pointer:coarse){input:not([type=checkbox]):not([type=range]),select,textarea,.box textarea{font-size:16px!important}}
 /* aanraakschermen: geen 'blijvende' hover-stijl na een tik */
@@ -558,7 +554,6 @@ body.norp .right{display:none}
       <button class="act agchip" id="agChip" title="Leeragent">Leeragent</button>
       <button class="act" id="tourBtn" title="Rondleiding door de app">Rondleiding</button>
       <button class="icobtn" id="rpBtn" title="Zijpaneel tonen/verbergen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
-      <button class="icobtn on" id="ttsBtn" title="Voorlezen aan/uit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
     </header>
 
     <!-- LES -->
@@ -578,7 +573,7 @@ body.norp .right{display:none}
         <div class="card jr" id="jrWP"></div>
         <div class="flow" id="flow"></div>
         <div class="todo">
-          <div class="todo-h"><div class="orb"></div><div><b>Openstaande acties</b><div class="muted" style="font-size:calc(12px*var(--fs))" id="todoSub"></div></div><div class="sp"></div><button class="btn ghost sm" id="todoSay">Voorlezen</button></div>
+          <div class="todo-h"><div class="orb"></div><div><b>Openstaande acties</b><div class="muted" style="font-size:calc(12px*var(--fs))" id="todoSub"></div></div><div class="sp"></div></div>
           <div id="todoList"></div>
         </div>
         <div class="card">
@@ -721,7 +716,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="card"><h4><span>NAVO-spelalfabet<button class="ib" type="button" aria-label="Uitleg" data-tip="Internationaal radiotelefonie-spelalfabet (ICAO/NAVO). Officiële spelling: Alfa en Juliett. Engelse cijferuitspraak volgens ICAO/NAVO. Nederlandse cijferuitspraak volgens het Handboek C2000 van de hulpdiensten; volg altijd de voorschriften van je eigen eenheid. Het Nederlandse telefoonalfabet (Anton, Bernard…) gebruik je niet over de radio.">i</button></span>
           <span class="seg" id="spLang" role="tablist" aria-label="Taal van het net"><button class="act sel" data-sl="en">Engels (NAVO)</button><button class="act" data-sl="nl">Nederlands net</button></span></h4>
-          <div class="seg" id="spMode" style="margin-bottom:10px"><button class="act sel" data-sm="tab">Naslag</button><button class="act" data-sm="flits">Flitsen</button><button class="act" data-sm="spel">Spellen</button><button class="act" data-sm="luister">Luisteren</button></div>
+          <div class="seg" id="spMode" style="margin-bottom:10px"><button class="act sel" data-sm="tab">Naslag</button><button class="act" data-sm="flits">Flitsen</button><button class="act" data-sm="spel">Spellen</button></div>
           <div id="spBody"></div></div>
       </div>
     </section>
@@ -739,7 +734,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="grid">
           <div class="card" style="grid-column:span 1"><h4><span>Scenario's<button class="ib" type="button" aria-label="Uitleg" data-tip="Oefen radioprocedure zoals op een echt net. De netleider (Hotel Two Zero) roept jou op als Hotel Two One. Antwoord door te typen of in te spreken; na elke uitzending zie je per onderdeel wat goed ging. Spreek nooit echte of gerubriceerde informatie in.">i</button></span></h4><div id="rdList"></div></div>
-          <div class="card" style="grid-column:span 3;display:flex;flex-direction:column;min-height:420px"><h4><span id="rdTitle">Radioverkeer</span><span class="row" style="gap:6px"><label class="row" style="gap:6px;font-size:calc(12px*var(--fs));text-transform:none;letter-spacing:0"><input type="checkbox" id="rdNoise" checked> Ruis</label></span></h4>
+          <div class="card" style="grid-column:span 3;display:flex;flex-direction:column;min-height:420px"><h4><span id="rdTitle">Radioverkeer</span><span class="row" style="gap:6px"></span></h4>
             <div id="rdBrief" class="rbanner" style="--c:var(--accent);display:none"></div>
             <div id="rdLog" class="rdlog"></div>
             <div class="box" style="margin-top:10px"><textarea id="rdInp" rows="1" placeholder="Jouw uitzending, bijv. “Hotel Two Zero, this is Hotel Two One, …, over”" aria-label="Jouw uitzending"></textarea>
@@ -847,12 +842,7 @@ body.norp .right{display:none}
             <h4>Wat heb je van je leraar nodig?</h4>
             <textarea class="in" id="pEisen" aria-label="Wat heb je van je instructeur nodig" placeholder="Bijv.: korte uitleg, veel voorbeelden, overhoor me hardop, herinner me als ik een dag oversla…"></textarea>
             <div class="field"><div>Uitleg met voorbeelden</div><div class="tog" data-k="voorbeelden" role="switch" tabindex="0" aria-label="Uitleg met voorbeelden"></div></div>
-            <div class="field"><div>Voorlezen (spraak)</div><div class="tog" data-k="spraak" role="switch" tabindex="0" aria-label="Voorlezen"></div></div>
             <div class="field"><div>Spraak naar tekst<button class="ib" type="button" aria-label="Uitleg" data-tip="Bij voorkeur herkent de browser je spraak op deze computer. Kan dat niet, dan gaat je stem naar de server van de browsermaker (Google of Apple). Gebruik dat nooit voor vertrouwelijke informatie.">i</button><p id="spStatus" class="muted" style="font-size:calc(11px*var(--fs));margin-top:2px"></p></div><select class="in" id="pSpraakSrv" aria-label="Spraak naar tekst"><option value="lokaal">Alleen lokaal</option><option value="server">Server toestaan</option></select></div>
-            <div class="field"><div>Stem<button class="ib" type="button" aria-label="Uitleg" data-tip="De app kiest automatisch de natuurlijkste stem op dit apparaat. Het mooist zijn de stemmen met natuurlijk in de naam (Microsoft Edge) en Google Nederlands (Chrome, Android). Op iPhone en Mac: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands, en download daar een verbeterde stem; daarna staat hij hier in de lijst. Op Android (zoals Samsung Galaxy): Instellingen › Algemeen beheer › Tekst-naar-spraak › kies Spraakservices van Google en installeer de Nederlandse stem; de Samsung-stem klinkt robotachtiger.">i</button></div><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="in" id="pStem" aria-label="Stem" style="max-width:190px"></select><button class="act" id="pStemTest" type="button">Test</button></div></div>
-            <div class="muted" id="pStemTip" style="font-size:calc(11px*var(--fs));margin:-4px 0 6px;display:none;line-height:1.5"></div>
-            <div class="muted" id="pStemBron" style="font-size:calc(11px*var(--fs));margin:-4px 0 6px;text-align:right;display:none">Stemmen: Google Gemini en <a href="https://elevenlabs.io" target="_blank" rel="noopener" style="color:inherit">ElevenLabs</a></div>
-            <div class="field"><div>Spreektempo</div><input type="range" min="0.7" max="1.3" step="0.05" id="pRate" aria-label="Spreektempo"></div>
             <div class="field"><div>Lettergrootte<button class="ib" type="button" aria-label="Uitleg" data-tip="Kleiner = meer ruimte op het scherm">i</button></div><select class="in" id="pFs" aria-label="Lettergrootte"><option value="0.88">Compact</option><option value="1">Normaal (standaard)</option><option value="1.12">Groot</option><option value="1.25">Zeer groot</option></select></div>
             <div class="field"><div>Strengheid feedback<button class="ib" type="button" aria-label="Uitleg" data-tip="Mild = meer aanmoediging, streng = meer uitdaging">i</button></div><select class="in" id="pToon" aria-label="Strengheid feedback"><option value="mild">Mild</option><option value="normaal">Normaal</option><option value="streng">Streng</option></select></div>
           </div>
@@ -979,7 +969,7 @@ function saveProf(){try{localStorage.setItem(PROF_KEY,JSON.stringify(PROF))}catc
 function fresh(){
   const t=new Date();
   return {
-    profile:{naam:'',vak:'Militaire communicatie',exam:'',sessie:25,tijd:'19:00',week:150,eisen:'',voorbeelden:true,spraak:true,rate:1,toon:'normaal'},
+    profile:{naam:'',vak:'Militaire communicatie',exam:'',sessie:25,tijd:'19:00',week:150,eisen:'',voorbeelden:true,toon:'normaal'},
     cards:SEED.map((s,i)=>({id:'c'+i,src:'seed',topic:s[0],q:s[1],a:s[2],ex:s[3],box:1,due:0,seen:0})),
     sources:[{...SEEDSRC}],
     tasks:[],
@@ -1018,7 +1008,7 @@ function renderBotName(){const n=BN();document.querySelectorAll('.bn').forEach(e
   const f=document.getElementById('pBot');if(f&&document.activeElement!==f)f.value=n}
 function renameBot(){modal('Naam van je instructeur',`<p style="line-height:1.6">Geef je instructeur een eigen naam. Die naam zie en hoor je overal in het programma.</p>
   <input class="in" id="botIn" maxlength="24" value="${esc(BN())}" style="width:100%;font-size:calc(18px*var(--fs));margin:10px 0"><div class="row"><button class="btn sm" id="botOk">Opslaan</button></div>`);
-  const i=$('#botIn');i.focus();i.select();const ok=()=>{const v=i.value.trim();if(!v)return;S.profile.bot=v;save();$('#modal').classList.remove('show');refreshAll();speak(`Vanaf nu heet ik ${v}.`)};
+  const i=$('#botIn');i.focus();i.select();const ok=()=>{const v=i.value.trim();if(!v)return;S.profile.bot=v;save();$('#modal').classList.remove('show');refreshAll()};
   $('#botOk').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
 if(!S.bloom)S.bloom={};
 if(!S.vakken)S.vakken=[{id:'mc',naam:S.profile.vak||'Militaire communicatie'}];
@@ -1044,59 +1034,7 @@ function addMinutes(n){const k=ymd(new Date());S.log[k]=(S.log[k]||0)+n;save();r
 function examDays(){if(!S.profile.exam)return null;return Math.ceil((parse(S.profile.exam)-parse(ymd(new Date())))/DAY)}
 const naam=()=>S.profile.naam?(' '+S.profile.naam):'';
 
-/* ---------- speech: text-to-speech ---------- */
-const TTS='speechSynthesis' in window;
-let voice=null;
-/* Beste stem kiezen: neurale en online stemmen (Edge "Natural", Google, Apple "Verbeterd") klinken natuurlijk,
-   compacte ingebouwde stemmen robotachtig. De lerende kan zelf een andere stem kiezen bij Doelen en instellingen. */
-function stemScore(v,taal){const n=v.name||'',l=(v.lang||'').replace('_','-');let s=0;
-  if(l===taal)s+=4;else if(l.slice(0,2)===taal.slice(0,2))s-=8;else return -99;
-  if(/Natural|Neural|Online/i.test(n))s+=12;if(/Google/i.test(n))s+=7;if(/Premium|Enhanced|Verbeterd|Siri|WaveNet/i.test(n))s+=6;
-  if(/Fenna|Colette|Maarten|Claire|Ellen|Sonia|Libby|Ryan|Serena|Daniel/i.test(n))s+=2;if(v.localService===false)s+=3;if(/Samsung|SMT/i.test(n))s-=3;
-  if(/Compact|eSpeak/i.test(n)||(/^Microsoft /.test(n)&&!/Online|Natural/.test(n)))s-=6;return s}
-const stemmen=taal=>(TTS?speechSynthesis.getVoices():[]).filter(v=>stemScore(v,taal)>-99).sort((a,b)=>stemScore(b,taal)-stemScore(a,taal));
-const stemNaam=v=>v.name.replace(/^Microsoft /,'').replace(/ - .*$/,'').replace(/\s*\((Natural|Online)\)/g,' (natuurlijk)').trim();
-/* Serverstem: natuurlijke stemmen (ElevenLabs) via de leeragent-server; welke stemmen er zijn, meldt de server. Valt terug op de browserstem. */
-let SRV_NL=[],SRV_EN=null;
-let SRV_STEM=false,SRV_KLAAR=false,SRVP=null;const AU=new Audio(),AUC=new Map();let SPQ=0,AUklaar=null;
-const srvNL=()=>{if(!SRV_STEM)return null;const k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';return k&&k.startsWith('srv:')?k.slice(4):!k||!stemmen('nl-NL').some(v=>v.name===k)?SRV_NL[0][0]:null};
-function srvStemCheck(){return SRVP=(async()=>{try{const c=agCfg();if(c.url){const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();const L=d.stemmen||[];SRV_NL=L.filter(x=>x.taal==='nl').map(x=>[x.id,x.naam]);SRV_EN=(L.find(x=>x.taal==='en')||{}).id||null;SRV_STEM=!!d.stem&&SRV_NL.length>0}}catch(e){SRV_STEM=false}SRV_KLAAR=true;renderStemKeuze()})()}
-function stilte(){SPQ++;AU.pause();if(AUklaar){AUklaar();AUklaar=null}if(TTS)speechSynthesis.cancel();setTalk(false)}
-function haalAudio(t,stem,tempo){const k=stem+'|'+tempo+'|'+t;if(AUC.has(k))return AUC.get(k);const c=agCfg();
-  const p=fetch(c.url.replace(/\/$/,'')+'/v1/stem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,tekst:t,stem,tempo})}).then(async r=>{if(!r.ok)throw new Error('stem '+r.status);return URL.createObjectURL(await r.blob())});
-  AUC.set(k,p);p.catch(()=>AUC.delete(k));if(AUC.size>80){const[o,v]=AUC.entries().next().value;AUC.delete(o);v.then(u=>URL.revokeObjectURL(u)).catch(()=>{})}return p}
-const stukken=(t,max)=>{const D=[];let c='';for(const z of t.match(/[^.!?;]+[.!?;]*/g)||[t]){if(c&&(c+z).length>max){D.push(c.trim());c=z}else c+=z}if(c.trim())D.push(c.trim());return D};
-/* speel tekst met de serverstem; per zin opgehaald, de volgende alvast klaargezet. Geeft false als het niet lukte. */
-/* één verzoek per bericht: de gratis stemdienst staat een beperkt aantal verzoeken per minuut toe */
-async function speakSrv(t,stem,tempo,bij){const my=++SPQ;const D=stukken(t,1100);bij&&bij.start&&bij.start();
-  let volgende=haalAudio(D[0],stem,tempo);
-  for(let i=0;i<D.length;i++){let url;try{url=await volgende}catch(e){if(my===SPQ){bij&&bij.eind&&bij.eind();return false}return true}
-    if(my!==SPQ)return true;if(i+1<D.length)volgende=haalAudio(D[i+1],stem,tempo);
-    AU.src=url;try{await AU.play()}catch(e){if(my===SPQ){bij&&bij.eind&&bij.eind();return false}return true}
-    await new Promise(r=>{AUklaar=r;AU.onended=()=>r();AU.onerror=()=>r()});if(my!==SPQ)return true}
-  bij&&bij.eind&&bij.eind();bij&&bij.klaar&&bij.klaar();return true}
-function loadVoice(){if(!TTS)return;const L=stemmen('nl-NL'),k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';voice=L.find(v=>v.name===k)||L[0]||null;renderStemKeuze()}
-function renderStemKeuze(){const el=document.getElementById('pStem');if(!el)return;const bron=document.getElementById('pStemBron');if(bron)bron.style.display=SRV_STEM?'':'none';const tip=document.getElementById('pStemTip');if(tip){const b=stemmen('nl-NL')[0],nat=b&&/Natural|Online|Neural|Google/i.test(b.name);tip.style.display=SRV_STEM||nat?'none':'';tip.textContent='Klinkt de stem robotachtig? Open de app in Microsoft Edge (gratis, voor Windows en Mac): daar spreken de natuurlijke stemmen Fenna en Maarten.'}const L=stemmen('nl-NL'),sv=srvNL();
-  el.innerHTML=(SRV_STEM?`<optgroup label="Natuurlijke stemmen">${SRV_NL.map(([id,n],i)=>`<option value="srv:${id}" ${sv===id?'selected':''}>${n}${i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')+
-   (L.length?`<optgroup label="Stemmen van dit apparaat">${L.map((v,i)=>`<option value="${esc(v.name)}" ${!sv&&voice&&v.name===voice.name?'selected':''}>${esc(stemNaam(v))}${!SRV_STEM&&i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')||'<option value="">Geen stem beschikbaar</option>'}
-if(TTS){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
-function speak(text,force){
-  if(!S.profile.spraak&&!force)return;
-  if(!SRV_KLAAR&&SRVP){SRVP.then(()=>speak(text,force));return}
-  stilte();
-  const t=String(text).replace(/<[^>]+>/g,' ').replace(/[“”*#]/g,'').replace(/\s+/g,' ').trim();if(!t)return;
-  const sv=srvNL();if(sv){speakSrv(t,sv,+S.profile.rate||1,{start:()=>setTalk(true),eind:()=>setTalk(false)}).then(ok=>{if(!ok&&TTS)spreekBrowser(t)});return}
-  spreekBrowser(t)}
-function spreekBrowser(t){if(!TTS)return;const my=SPQ;
-  // korte stukken per zin: lange teksten breken in Chrome halverwege af en klinken vloeiender met natuurlijke pauzes
-  const D=stukken(t,180);
-  D.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang=voice?voice.lang:'nl-NL';if(voice)u.voice=voice;u.rate=+S.profile.rate||1;
-    if(!i)u.onstart=()=>{if(my===SPQ)setTalk(true)};if(i===D.length-1)u.onend=()=>{if(my===SPQ)setTalk(false)};u.onerror=()=>{if(my===SPQ)setTalk(false)};speechSynthesis.speak(u)});
-}
-function setTalk(on){$$('.orb').forEach(o=>o.classList.toggle('talk',on));setStatus(on?'talk':'',on?''+BN()+' spreekt…':''+BN()+' luistert')}
 function setStatus(cls,txt){$('#dot').className='dot '+cls;$('#stat').textContent=txt}
-$('#ttsBtn').onclick=()=>{S.profile.spraak=!S.profile.spraak;save();if(!S.profile.spraak)stilte();syncProfile()};
-if(!TTS){$('#ttsBtn').disabled=true;$('#ttsBtn').title='Voorlezen wordt niet ondersteund in deze browser'}
 
 /* ---------- speech: speech-to-text ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1134,7 +1072,7 @@ function dictate(btn,target){
   let r=null;
   btn.onclick=()=>{
     if(r){r.stop();return}
-    stilte();
+    
     const base=target.value?target.value.trim()+' ':'';
     btn.classList.add('live');setStatus('rec','Dicteren…');
     r=listen(t=>{target.value=base+t;target.dispatchEvent(new Event('input'))},()=>{r=null;btn.classList.remove('live');setStatus('',''+BN()+' luistert')});
@@ -1149,7 +1087,7 @@ async function startRec(){
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
   catch(e){teacher('Ik krijg geen toegang tot je microfoon. Sta de microfoon toe en probeer het opnieuw.');return}
-  stilte();
+  
   const mr=new MediaRecorder(stream),chunks=[],t0=now();
   rec={mr,stream,text:'',t0};
   mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
@@ -1189,11 +1127,9 @@ function bubble(who,html,extra,box='#msgs'){
 }
 function teacher(html,opts={}){
   const btns=opts.buttons||[];
-  const meta=`<div class="meta">${opts.tag?`<span class="tag">${opts.tag}</span>`:''}${btns.map((b,i)=>`<button class="act ${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('')}<button class="act" data-say title="Opnieuw voorlezen"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>`;
+  const meta=`<div class="meta">${opts.tag?`<span class="tag">${opts.tag}</span>`:''}${btns.map((b,i)=>`<button class="act ${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('')}</div>`;
   const m=bubble('bot',html,meta,opts.box);
   m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{m.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);b.style.borderColor='var(--accent)';btns[b.dataset.i][1]()});
-  m.querySelector('[data-say]').onclick=()=>speak(html,true);
-  speak(opts.say||html);
   return m;
 }
 function think(fn,ms=650,box){const t=bubble('bot','<span class="typing"><span></span><span></span><span></span></span>','',box);setTimeout(()=>{t.remove();fn()},ms+Math.random()*400)}
@@ -1369,14 +1305,13 @@ function renderFlash(stage='q'){
   const f=$('#flash');
   if(!cur){const nx=S.cards.slice().sort((a,b)=>a.due-b.due)[0];
     f.innerHTML=`<div class="empty" style="margin:auto"><div style="font-size:calc(40px*var(--fs))"></div><b style="color:var(--text);font-size:calc(16px*var(--fs))">Alles herhaald</b><br>De volgende kaart komt ${fmtWhen(nx.due)} terug. Gespreid herhalen werkt het best als je nu even pauze neemt.<br><br><button class="btn sm" onclick="deckMode='mix';document.querySelector('[data-m=mix]').click()">Toch extra oefenen (door elkaar)</button></div>`;return}
-  f.innerHTML=`<div class="row"><span class="pill pu">${esc(cur.topic)}</span><span class="pill ac">bak ${cur.box}</span><div class="sp"></div><button class="act" id="fSay">Voorlezen</button></div>
+  f.innerHTML=`<div class="row"><span class="pill pu">${esc(cur.topic)}</span><span class="pill ac">bak ${cur.box}</span><div class="sp"></div></div>
   <div class="qq">${esc(cur.q)}</div>
   <div><div class="meter" style="margin-bottom:8px">1. Hoe zeker ben je? <span class="muted">(metacognitie)</span></div><div class="seg" id="fConf">${['Gok','Redelijk zeker','Heel zeker'].map((x,i)=>`<button class="act ${conf===i+1?'sel':''}" data-c="${i+1}">${x}</button>`).join('')}</div></div>
   <div><div class="meter" style="margin-bottom:8px">2. Haal het antwoord op uit je geheugen</div>
   <div class="box"><textarea id="fAns" aria-label="Je antwoord" rows="2" placeholder="Typ of dicteer je antwoord…"></textarea><button class="icobtn" id="fMic" title="Dicteren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button></div></div>
   <div class="row"><button class="btn" id="fCheck">Controleer</button><button class="btn ghost" id="fSkip">Overslaan</button></div>
   <div id="fRes"></div>`;
-  $('#fSay').onclick=()=>speak(cur.q,true);
   $('#fConf').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;conf=+b.dataset.c;$$('#fConf .act').forEach(x=>x.classList.toggle('sel',x===b))};
   dictate($('#fMic'),$('#fAns'));
   $('#fSkip').onclick=nextCard;
@@ -1515,7 +1450,7 @@ const TOUR=[
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
  {h:'Leren',t:'Les',sel:'#v-les .composer',v:'les',x:'In de les geeft de instructeur uitleg en stelt vragen. Antwoord door te typen, te dicteren of in te spreken. Typ bijvoorbeeld “start les”, “overhoor me” of “hoe sta ik ervoor?”.'},
  {h:'Leren',t:'Oefenen en herhalen',sel:'#boxes',v:'oef',x:'Herhalen wordt gepland met FSRS: elke kaart komt terug op het moment dat je hem anders zou vergeten. De automatische score is leidend; kies je hoger, dan vraagt de app om een korte bevestiging.'},
- {h:'Leren',t:'NAVO-spelalfabet',sel:'#spBody',v:'spel',x:'Oefen het spelalfabet in vier vormen: naslag met uitspraak, flitsen, spellen en luisteren. Kies bovenaan tussen Engels (NAVO) en een Nederlandstalig net; die verschillen in cijferuitspraak en aankondiging (I spell / ik spel).'},
+ {h:'Leren',t:'NAVO-spelalfabet',sel:'#spBody',v:'spel',x:'Oefen het spelalfabet in drie vormen: naslag met uitspraak, flitsen en spellen. Kies bovenaan tussen Engels (NAVO) en een Nederlandstalig net; die verschillen in cijferuitspraak en aankondiging (I spell / ik spel).'},
  {h:'Leren',t:'Radioverkeer',sel:'#rdList',v:'radio',x:'Oefen radioprocedure in scenario’s met een netleider: radio check, opdracht bevestigen, SAY AGAIN, positie en tijd doorgeven. Na elke uitzending zie je per onderdeel wat goed ging.'},
  {h:'Werkplaats',t:'Werkplaats',sel:'#wpDesk',v:'wp',x:'De werkplaats is een bureaublad met vensters om te lezen, schrijven, luisteren, video te kijken en meerkeuzevragen te maken. Versleep vensters aan de titelbalk, trek aan een rand om te vergroten, en kies bovenaan een indeling.'},
  {h:'Werkplaats',t:'Openstaande acties',sel:'#wpMode',v:'wp',x:'Met Overzicht zie je wat er nog moet gebeuren: herhalen, opdrachten, deadlines en een herinnering om een back-up te maken.'},
@@ -1584,31 +1519,26 @@ const NUM_NL=['nul','één (kort)','twee','de-rie','vier','vijf','zes','zeuven',
 const SP_WORDS=['BD59','KAZERNE','RADIO','H21','GRID','NETLEIDER','ZULU','CP3','MEDEVAC','QRV','WILCO','RV7','FX20','JULIETT'];
 let SP={lang:'en',mode:'tab',q:null,stat:{}};
 const natoOf=ch=>NATO.find(x=>x[0]===ch);
-function spSay(t,lang){stilte();const sv=lang==='nl'?srvNL():SRV_EN;if(sv){speakSrv(t,sv,.9).then(ok=>{if(!ok)spSayB(t,lang)});return}spSayB(t,lang)}
-function spSayB(t,lang){if(!TTS)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='nl'?'nl-NL':'en-GB';const v=lang==='nl'?voice:stemmen('en-GB')[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.9;speechSynthesis.speak(u)}
 function spellOf(w,lang){const parts=[];let mode=null;for(const ch of w){const isD=/\d/.test(ch);if(isD&&mode!=='d'){parts.push(lang==='nl'?'cijfers':'figures');mode='d'}else if(!isD&&mode!=='l'){parts.push(lang==='nl'?'ik spel':'I spell');mode='l'}parts.push(isD?(lang==='nl'?NUM_NL_W:NUM_EN_W)[+ch]:natoOf(ch)[1])}return parts.join(' ')}
 const spNorm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/alpha/g,'alfa').replace(/juliet\b/g,'juliett').replace(/x ray|xray/g,'x-ray').replace(/whisky/g,'whiskey').replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();
 function spWeak(){const e=Object.entries(SP.stat).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n);return e.slice(0,5).map(x=>x[0])}
 function spNext(){const weak=spWeak(),pool=Math.random()<.4&&weak.length?weak:NATO.map(x=>x[0]);const L=pool[Math.floor(Math.random()*pool.length)];
   if(SP.mode==='flits')SP.q={L,t0:now()};
-  if(SP.mode==='luister'){const n=3+Math.floor(Math.random()*3),w=Array.from({length:n},()=>Math.random()<.25?String(Math.floor(Math.random()*10)):NATO[Math.floor(Math.random()*26)][0]).join('');SP.q={w}}
   if(SP.mode==='spel')SP.q={w:SP_WORDS[Math.floor(Math.random()*SP_WORDS.length)]};renderSpel()}
 function spRecord(ch,ok){const s=SP.stat[ch]=SP.stat[ch]||{n:0,f:0};s.n++;if(!ok)s.f++;(S.spel=S.spel||{})[ch]=s;}
 function spResult(ok,topic,detail){S.beh.push({topic,v:ok?1:0,t:now(),src:'spel'});agentTick('spel',topic,6);bl(topic,ok?'toepassen':'onthouden',ok?.8:.3);save();$('#spFb').innerHTML=`<div class="rbanner" style="--c:${ok?'var(--ok)':'var(--bad)'};margin-top:10px">${ok?'Correct.':'Niet correct.'} ${detail}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-sp="next">Volgende</button></div>`;const n=$('[data-sp="next"]');n&&n.focus()}
 function renderSpel(){const B=$('#spBody');if(!B)return;SP.stat=S.spel||SP.stat;$$('#spLang .act').forEach(x=>x.classList.toggle('sel',x.dataset.sl===SP.lang));$$('#spMode .act').forEach(x=>x.classList.toggle('sel',x.dataset.sm===SP.mode));
   const weak=spWeak();const wk=weak.length?`<p class="muted" style="font-size:calc(12px*var(--fs));margin-top:10px">Vaakst fout: ${weak.map(c=>`${c} (${natoOf(c)?natoOf(c)[1]:c})`).join(', ')}. Deze komen vaker terug.</p>`:'';
-  if(SP.mode==='tab'){B.innerHTML=`<div class="grid spgrid" style="grid-template-columns:2fr 1fr"><div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Codewoord</th><th>Uitspraak (Engels)</th><th>Uitspraak voor Nederlanders</th><th></th></tr>${NATO.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td><button class="say" data-spsay="${x[1]}" aria-label="Uitspreken ${x[1]}">uitspreken</button></td></tr>`).join('')}</table></div>
+  if(SP.mode==='tab'){B.innerHTML=`<div class="grid spgrid" style="grid-template-columns:2fr 1fr"><div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Codewoord</th><th>Uitspraak (Engels)</th><th>Uitspraak voor Nederlanders</th></tr>${NATO.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</table></div>
     <div style="overflow-x:auto"><table class="sptab"><tr><th></th><th>Engels</th><th>Nederlands</th></tr>${NUM_EN.map((e,i)=>`<tr><td>${i}</td><td>${e}</td><td>${NUM_NL[i]}</td></tr>`).join('')}</table>
     <p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.55;margin-top:10px">Aankondigen: <b>I spell</b> / <b>ik spel</b> voor letters, <b>figures</b> / <b>cijfers</b> voor getallen. Cijfers altijd één voor één.</p></div></div>`;return}
   if(!SP.q)return spNext();
   if(SP.mode==='flits'){B.innerHTML=`<p class="muted">Typ het codewoord bij deze letter.</p><div class="spbig">${SP.q.L}</div><div class="box"><textarea id="spIn" rows="1" aria-label="Codewoord" placeholder="bijv. Alfa"></textarea></div><div class="row" style="margin-top:8px"><button class="btn sm" data-sp="chk">Controleer</button><button class="act" data-sp="next">Overslaan</button></div><div id="spFb"></div>${wk}`}
   if(SP.mode==='spel'){B.innerHTML=`<p class="muted">Spel dit over de radio, ${SP.lang==='nl'?'op een Nederlandstalig net':'in het Engels'}. Kondig letters en cijfers aan.</p><div class="spbig">${SP.q.w}</div><div class="box"><textarea id="spIn" rows="1" aria-label="Spelling" placeholder="${SP.lang==='nl'?'ik spel … / cijfers …':'I spell … / figures …'}"></textarea><button class="icobtn" id="spMic" title="Inspreken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button></div><div class="row" style="margin-top:8px"><button class="btn sm" data-sp="chk">Controleer</button><button class="act" data-sp="next">Ander woord</button></div><div id="spFb"></div>${wk}`;
     let rec=null;$('#spMic').onclick=()=>{if(rec){rec.stop();rec=null;$('#spMic').classList.remove('live');return}rec=listen(t=>{$('#spIn').value=t},()=>{rec=null;const m=$('#spMic');m&&m.classList.remove('live')},SP.lang==='nl'?'nl-NL':'en-GB');if(rec)$('#spMic').classList.add('live')}}
-  if(SP.mode==='luister'){B.innerHTML=`<p class="muted">Luister en noteer wat er gespeld wordt (letters en cijfers, zonder spaties).</p><div class="row" style="margin:8px 0"><button class="btn sm" data-sp="play">Afspelen</button><button class="act" data-sp="slow">Langzaam</button></div><div class="box"><textarea id="spIn" rows="1" aria-label="Genoteerde letters en cijfers" placeholder="bijv. BD59" style="text-transform:uppercase;letter-spacing:2px"></textarea></div><div class="row" style="margin-top:8px"><button class="btn sm" data-sp="chk">Controleer</button><button class="act" data-sp="next">Nieuwe</button></div><div id="spFb"></div>${wk}`}
   const i=$('#spIn');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();spCheck()}}}}
 function spCheck(){const v=($('#spIn')||{}).value||'';if(!SP.q)return;
   if(SP.mode==='flits'){const want=natoOf(SP.q.L)[1],ok=spNorm(v)===spNorm(want),sec=((now()-SP.q.t0)/1000).toFixed(1);spRecord(SP.q.L,ok);spResult(ok,SP.q.L<='M'?'Alfabet A tot M':'Alfabet N tot Z',`${SP.q.L} = <b>${want}</b> (${natoOf(SP.q.L)[2]}) · ${sec} s.${ok&&sec>3?' Streef naar minder dan 2 seconden.':''}`);SP.q=null;return}
-  if(SP.mode==='luister'){const got=v.toUpperCase().replace(/[^A-Z0-9]/g,''),ok=got===SP.q.w;[...SP.q.w].forEach((c,k)=>{if(/[A-Z]/.test(c))spRecord(c,got[k]===c)});spResult(ok,'Fonetisch alfabet',`Gespeld was <b>${SP.q.w}</b>: ${esc(spellOf(SP.q.w,SP.lang))}.`);SP.q=null;return}
   if(SP.mode==='spel'){const want=spellOf(SP.q.w,SP.lang),W=SP.lang==='nl'?NUM_NL_W:NUM_EN_W,canon=t=>spNorm(t).replace(/\d/g,d=>' '+spNorm(W[+d])+' ').replace(/\bde-?rie\b/g,'drie').replace(/\bzeuven\b/g,'zeven').replace(/\bneegen\b/g,'negen').replace(/\s+/g,' ').trim(),a=canon(v),w=canon(want);
     const annW=SP.lang==='nl'?['ik','spel','cijfers']:['i','spell','figures'],toks=w.split(' '),got=a.split(' ');const miss=[...new Set(toks.filter(t=>!annW.includes(t)&&!got.includes(t)))];const ann=SP.lang==='nl'?/ik spel|cijfers/:/i spell|figures/;
     const letters=[...SP.q.w].filter(c=>/[A-Z]/.test(c));letters.forEach(c=>spRecord(c,got.includes(spNorm(natoOf(c)[1]))));
@@ -1617,9 +1547,7 @@ function spCheck(){const v=($('#spIn')||{}).value||'';if(!SP.q)return;
 document.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-sl]')){SP.lang=b.dataset.sl;SP.q=null;return renderSpel()}
   if(b=t.closest('[data-sm]')){SP.mode=b.dataset.sm;SP.q=null;return renderSpel()}
-  if(b=t.closest('[data-spsay]'))return spSay(b.dataset.spsay,'en');
-  if(b=t.closest('[data-sp]')){const a=b.dataset.sp;if(a==='next'){SP.q=null;return spNext()}if(a==='chk')return spCheck();
-    if(a==='play'||a==='slow'){if(!SP.q)return;const txt=[...SP.q.w].map(c=>/\d/.test(c)?(SP.lang==='nl'?NUM_NL_W:NUM_EN_W)[+c]:natoOf(c)[1]).join(a==='slow'?'. ':', ');spSay(txt,SP.lang)}}});
+  if(b=t.closest('[data-sp]')){const a=b.dataset.sp;if(a==='next'){SP.q=null;return spNext()}if(a==='chk')return spCheck();}});
 
 /* ---------- instructeursoverzicht ---------- */
 const INS_KEY='aid-instructeur';
@@ -1699,23 +1627,16 @@ const RSC=[
 ];
 const NUMW={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'fife',6:'six',7:'seven',8:'eight',9:'niner'};
 function radioNorm(t){return t.toLowerCase().replace(/\d/g,d=>' '+NUMW[d]+' ').replace(/\bfive\b/g,'fife').replace(/\bnine\b/g,'niner').replace(/\bh\s*2\s*0\b/g,'hotel two zero').replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim()}
-let RD=null,rdRec=null,rdNoise=null;
-function rdVoice(){return stemmen('en-GB')[0]}
-function rdStatic(on){try{if(on){if(!$('#rdNoise').checked)return;const ac=rdNoise&&rdNoise.ac||new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.8;const g=ac.createGain();g.gain.value=.035;src.connect(bp).connect(g).connect(ac.destination);src.start();rdNoise={ac,src}}
-  else if(rdNoise&&rdNoise.src){rdNoise.src.stop();rdNoise.src=null}}catch(e){}}
-function rdSay(text,done){stilte();if(SRV_EN){const t=text.replace(/…|ksshh/g,' ');speakSrv(t,SRV_EN,.95,{start:()=>rdStatic(true),eind:()=>rdStatic(false),klaar:done}).then(ok=>{if(!ok)rdSayB(text,done)});return}rdSayB(text,done)}
-function rdSayB(text,done){if(!TTS){done&&done();return}const u=new SpeechSynthesisUtterance(text.replace(/…|ksshh/g,' '));const v=rdVoice();u.lang='en-GB';if(v)u.voice=v;u.rate=.95;
-  u.onstart=()=>rdStatic(true);u.onend=u.onerror=()=>{rdStatic(false);done&&done()};speechSynthesis.speak(u)}
+let RD=null,rdRec=null;
 function rdLine(who,text,checks){const el=document.createElement('div');el.className='rdl'+(who===ME_CS?' me':'');el.innerHTML=`<b>${esc(who===ME_CS?ME_CS+' (jij)':who)}</b><span>${esc(text)}</span>${checks?`<div class="rdchk">${checks.map(c=>`<span class="${c.ok?'y':'n'}">${c.ok?'✓':'✗'} ${esc(c.l)}</span>`).join('')}</div>`:''}`;$('#rdLog').append(el);$('#rdLog').scrollTop=1e6}
 function renderRadio(){const done=S.radio||{};$('#rdList').innerHTML=RSC.map(x=>`<button class="rdsc ${RD&&RD.sc.id===x.id?'on':''}" data-rsc="${x.id}">${esc(x.t)}<small>${esc(x.topic)}${done[x.id]!==undefined?` · laatste score ${Math.round(done[x.id]*100)}%`:''}</small></button>`).join('')}
 function startRadio(id){const sc=RSC.find(x=>x.id===id);RD={sc,turn:0,scores:[],log:[]};$('#rdLog').innerHTML='';$('#rdTitle').textContent=sc.t;const b=$('#rdBrief');b.style.display='';b.innerHTML=`<b>Opdracht:</b> ${esc(sc.brief)} Jij bent <b>${ME_CS}</b>, de netleider is <b>${NL_CS}</b>.`;renderRadio();
-  if(sc.open){rdLine(NL_CS,sc.open);RD.log.push(NL_CS+': '+sc.open);rdSay(sc.open)}$('#rdInp').focus()}
+  if(sc.open){rdLine(NL_CS,sc.open);RD.log.push(NL_CS+': '+sc.open)}$('#rdInp').focus()}
 function radioSend(){if(!RD){return}const raw=$('#rdInp').value.trim();if(!raw)return;$('#rdInp').value='';
   const t=radioNorm(raw),turn=RD.sc.turns[RD.turn],checks=turn.me.map(k=>({l:RCHK[k].l,ok:RCHK[k].f(t)}));
   rdLine(ME_CS,raw,checks);RD.log.push(ME_CS+': '+raw);RD.scores.push(checks.filter(c=>c.ok).length/checks.length);
   const next=()=>{RD.turn++;if(RD.turn>=RD.sc.turns.length)return radioDone()};
-  if(turn.ans){setTimeout(()=>{rdLine(NL_CS,turn.ans);RD.log.push(NL_CS+': '+turn.ans);rdSay(turn.ans,()=>{});next()},700)}else next()}
+  if(turn.ans){setTimeout(()=>{rdLine(NL_CS,turn.ans);RD.log.push(NL_CS+': '+turn.ans);next()},700)}else next()}
 function radioDone(){const sc=RD.sc,v=RD.scores.reduce((a,b)=>a+b,0)/RD.scores.length;agentStep('radio',{onderwerp:sc.topic,scenario:sc.t,score:Math.round(v*100)/100,verloop:RD.log.slice()});(S.radio=S.radio||{})[sc.id]=v;
   S.beh.push({topic:sc.topic,v,t:now(),src:'radio',bloom:'toepassen'});bl(sc.topic,'toepassen',v);addMinutes(3);
   pf('opdracht',`Radio-oefening: ${sc.t}`,`Scenario: ${sc.brief}\nScore: ${Math.round(v*100)}%.\n\nVerloop:\n${RD.log.join('\n')}`,{topic:sc.topic,bloom:'toepassen'});
@@ -1797,15 +1718,11 @@ $('#goals').oninput=e=>{const id=e.target.dataset.g;if(!id)return;const g=S.goal
 $('#goals').onchange=e=>{const id=e.target.dataset.g;if(!id)return;const g=S.goals.find(x=>x.id===id);if(g.p>=100&&!g.pf){g.pf=true;pf('doel','Doel bereikt',`Leerdoel behaald: “${g.t}”${g.d?` (deadline ${g.d})`:''}.`)}save();refreshAll();if(g.p>=100){go('les');teacher(`Doel bereikt: <b>${esc(g.t)}</b>. Wat heeft je geholpen om dit te halen? En wat wordt je volgende doel?`)}};
 $('#goals').onclick=e=>{const id=e.target.dataset.gd;if(!id)return;S.goals=S.goals.filter(g=>g.id!==id);save();refreshAll()};
 function syncProfile(){
-  const p=S.profile;$('#pNaam').value=p.naam;$('#pVak').value=p.vak;$('#pExam').value=p.exam;$('#pSessie').value=p.sessie;$('#pTijd').value=p.tijd;$('#pWeek').value=p.week;$('#pEisen').value=p.eisen;$('#pRate').value=p.rate;$('#pToon').value=p.toon;
-  $$('.tog').forEach(t=>t.classList.toggle('on',!!p[t.dataset.k]));$('#ttsBtn').classList.toggle('on',p.spraak);
+  const p=S.profile;$('#pNaam').value=p.naam;$('#pVak').value=p.vak;$('#pExam').value=p.exam;$('#pSessie').value=p.sessie;$('#pTijd').value=p.tijd;$('#pWeek').value=p.week;$('#pEisen').value=p.eisen;$('#pToon').value=p.toon;
+  $$('.tog').forEach(t=>t.classList.toggle('on',!!p[t.dataset.k]));
 }
-[['#pNaam','naam'],['#pVak','vak'],['#pExam','exam'],['#pSessie','sessie',Number],['#pTijd','tijd'],['#pWeek','week',Number],['#pEisen','eisen'],['#pRate','rate',Number],['#pToon','toon']].forEach(([s,k,f])=>{$(s).onchange=e=>{S.profile[k]=f?f(e.target.value):e.target.value;save();if(k==='sessie'&&!tm.run)setTimer(S.profile.sessie);refreshAll()}});
+[['#pNaam','naam'],['#pVak','vak'],['#pExam','exam'],['#pSessie','sessie',Number],['#pTijd','tijd'],['#pWeek','week',Number],['#pEisen','eisen'],['#pToon','toon']].forEach(([s,k,f])=>{$(s).onchange=e=>{S.profile[k]=f?f(e.target.value):e.target.value;save();if(k==='sessie'&&!tm.run)setTimer(S.profile.sessie);refreshAll()}});
 $$('.tog').forEach(t=>t.onclick=()=>{const k=t.dataset.k;S.profile[k]=!S.profile[k];save();syncProfile()});
-$('#pRate').oninput=e=>{S.profile.rate=+e.target.value};
-$('#pRate').onchange=()=>{save();speak('Zo klink ik nu.',true)};
-$('#pStem').onchange=e=>{S.profile.stem=e.target.value;save();loadVoice();renderStemKeuze();speak(`Hallo, ik ben ${BN()}.`,true)};
-$('#pStemTest').onclick=()=>speak(`Hallo, ik ben ${BN()}, je theorie-instructeur. Zo klink ik als ik je een vraag stel: wat betekent WILCO?`,true);
 $('#pSpraakSrv').onchange=e=>{S.profile.cloudSpraak=e.target.value==='server';save();renderSpeechSetting()};renderSpeechSetting();
 $('#bkBtn').onclick=backupDialog;$('#rsBtn').onclick=importDialog;$('#npBtn').onclick=newProfile;
 $('#resetBtn').onclick=()=>{if(!confirm('Alle voortgang, doelen en agenda wissen? Je portfolio blijft bewaard: dat kan niet gewist worden.'))return;const keep=S.portfolio;S=fresh();S.portfolio=keep;save();location.reload()};
@@ -1941,7 +1858,7 @@ $('#lsRec').onclick=async()=>{
   if(lsRec){if(lsRec.sr)lsRec.sr.stop();setTimeout(()=>lsRec&&lsRec.mr.state!=='inactive'&&lsRec.mr.stop(),350);return}
   if(!navigator.mediaDevices||!window.MediaRecorder){$('#lsSpeechInfo').textContent='Opnemen wordt niet ondersteund in deze browser';return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('#lsSpeechInfo').textContent='Geen toegang tot de microfoon: sta hem toe in je browser';return}
-  stilte();
+  
   lsSpoken=true;
   const mr=new MediaRecorder(stream),chunks=[],t0=now(),base=$('#lsText').value.trim();
   lsRec={mr};
@@ -2037,7 +1954,7 @@ $('#board').onclick=e=>{const d=e.target.dataset;
   if(d.del){S.tasks=S.tasks.filter(x=>x.id!==d.del);S.agenda=S.agenda.filter(a=>a.task!==d.del);save();refreshAll();return}
   if(d.start){startTask(S.tasks.find(x=>x.id===d.start));return}
   const el=e.target.closest('.task');if(!el)return;const x=S.tasks.find(t=>t.id===el.dataset.id);
-  x.status={todo:'doing',doing:'done',done:'todo'}[x.status];syncTaskAgenda(x);save();refreshAll();if(x.status==='done')speak(praise())};
+  x.status={todo:'doing',doing:'done',done:'todo'}[x.status];syncTaskAgenda(x);save();refreshAll();};
 $('#tkAdd').onclick=()=>{const t=$('#tkT').value.trim();if(!t)return;addTask({title:t,kind:$('#tkK').value,due:$('#tkD').value,topic:$('#tkTopic').value,origin:'jij'});$('#tkT').value='';$('#tkD').value='';refreshAll()};
 $('#tkT').onkeydown=e=>{if(e.key==='Enter')$('#tkAdd').click()};
 function aiTasks(){
@@ -2068,7 +1985,6 @@ function renderAgentSkills(){
     ['','Differentiëren',S.route.start?`start: ${LV[S.route.start].n.toLowerCase()} · ${S.beh.filter(e=>e.src==='opdracht').length} opdrachten geobserveerd`:'startpositie nog onbekend',!!S.route.start],
     ['','Leervoorkeur kennen',S.intake.done?`${IQ.filter(q=>prefLabel(q)).length} voorkeuren · ${S.pref.notes.length} notities`:'leergesprek nog niet afgerond',S.intake.done],
     ['','Coachen & reflectie',`${S.refl.length} reflecties · ${S.goals.length} doelen`,true],
-    ['','Voorlezen',TTS?(voice?voice.name:'standaardstem')+(S.profile.spraak?'':' · uit'):'niet ondersteund',TTS&&S.profile.spraak],
     ['','Spraak naar tekst',!SR?'niet in deze browser':SPEECH_LOCAL==='available'?'lokaal op deze computer':S.profile.cloudSpraak?'via server (toegestaan)':'alleen na toestemming',!!SR],
     ['','Opnemen',rec?'met live transcriptie':'niet ondersteund',rec]];
   $('#agentSkills').innerHTML=rows.map(r=>`<div class="sk"><span class="e">${r[0]}</span><div class="tx">${r[1]}<small>${esc(r[2])}</small></div><span class="pill ${r[3]?'ok':'bad'}">${r[3]?'actief':'uit'}</span></div>`).join('');
@@ -2110,7 +2026,6 @@ function renderTodos(){
   const b=$('#todoBadge');b.textContent=TODO.length||'';b.style.display=TODO.length?'':'none';
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-ti]');if(el&&TODO[el.dataset.ti])TODO[el.dataset.ti].b[1]()});
-$('#todoSay').onclick=()=>speak(TODO.length?'Dit moet nog gebeuren. '+TODO.slice(0,5).map(x=>x.t).join('. ')+'.':'Alles is bij.',true);
 function todoTalk(){
   const T=todos();if(!T.length)return teacher('Alles is bij. Wil je extra oefenen, of zal ik nieuwe opdrachten voor je maken?',{buttons:[['Maak opdrachten',aiTasks],['Extra oefenen',()=>quiz()]]});
   teacher(`Dit staat nog open:<br>${T.slice(0,5).map(x=>`${x.ic} <b>${esc(x.t)}</b> <span class="muted">· ${esc(x.s)}</span>`).join('<br>')}<br><br>Begin met het eerste punt, dat heeft de meeste prioriteit.`,{buttons:[[T[0].b[0],T[0].b[1]],['Naar werkplaats',()=>go('wp')]]});
@@ -2137,8 +2052,6 @@ const IQ=[
   ack:{scenario:'Dan koppel ik elke uitleg aan een situatie uit de praktijk.',stap:'Dan knip ik de uitleg op in genummerde stappen.',schema:'Dan geef ik bij elke uitleg een tip voor een schema, en zet ik vaker schema-opdrachten klaar.',kort:'Dan houd ik mijn uitleg kort: eerst de kern, details alleen als je erom vraagt.'}},
  {k:'oefen',t:'Oefenen',q:'Hoe oefen je het liefst?',o:[['Hardop, zoals op de radio','hardop'],['Door te typen','typen'],['Afwisselend','mix']],
   ack:{hardop:'Goed, dat lijkt het meest op de praktijk. Ik vraag je je antwoorden hardop te geven.',typen:'Prima, dan werk je vooral met typen.',mix:'Dan wissel ik af tussen hardop en typen.'}},
- {k:'spraak',t:'Voorlezen',q:'Zal ik mijn uitleg en vragen hardop voorlezen?',o:[['Ja, rustig tempo','rustig'],['Ja, normaal tempo','normaal'],['Nee, liever zelf lezen','nee']],
-  after:v=>{S.profile.spraak=v!=='nee';S.profile.rate=v==='rustig'?.85:1;syncProfile()},ack:{rustig:'Ik praat voortaan wat rustiger.',normaal:'Ik lees alles voor op normaal tempo.',nee:'Dan lees ik niets meer voor. Met de -knop kun je het altijd nog laten horen.'}},
  {k:'sessie',t:'Sessieduur',q:'Hoe lang kun je je meestal goed concentreren in één sessie?',o:[['15 minuten','15'],['25 minuten','25'],['45 minuten','45']],
   after:v=>{S.profile.sessie=+v;if(!tm.run)setTimer(+v)},ack:{15:'Kort en krachtig: sessies van 15 minuten.',25:'Dan plan ik sessies van 25 minuten.',45:'Dan plan ik langere sessies van 45 minuten, met een pauze ertussen.'}},
  {k:'tijd',t:'Leermoment',q:'Wanneer leer je het liefst?',o:[['Ochtend','07:00'],['Middag','13:00'],['Avond','19:00'],['Wisselt met mijn rooster','wissel']],
@@ -2205,8 +2118,6 @@ function adapt(t){
   if(/strenger|harder|meer uitdaging/.test(l)){P.toon='streng';S.pref.toon='streng';ch.push('mijn feedback wordt directer')}
   else if(/milder|vriendelijker|bemoedig|onzeker/.test(l)){P.toon='mild';S.pref.toon='mild';ch.push('ik geef meer aanmoediging')}
   if(/hardop|inspreken/.test(l)){S.pref.oefen='hardop';ch.push('je oefent voortaan hardop')}
-  if(/niet voorlezen|geen spraak|niet praten/.test(l)){P.spraak=false;S.pref.spraak='nee';ch.push('ik lees niets meer voor')}
-  else if(/wel voorlezen|lees .*voor/.test(l)){P.spraak=true;ch.push('ik lees weer voor')}
   if(ch.length)syncProfile();
   return ch;
 }
@@ -2231,7 +2142,7 @@ dictate($('#igMic'),$('#iinp'));
     if(r)return stop();
     if(!navigator.mediaDevices||!window.MediaRecorder){iteacher('Opnemen wordt niet ondersteund in deze browser. Typ of dicteer je antwoord.');return}
     let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){iteacher('Ik krijg geen toegang tot je microfoon. Sta hem toe in je browser en probeer het opnieuw.');return}
-    stilte();
+    
     const mr=new MediaRecorder(stream),ch=[],t0=now();r={mr,text:''};
     mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
     mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(r.iv);
@@ -2520,7 +2431,6 @@ function showTypeResult(c,bron,pct,det){
     <div style="margin-top:14px">${STY.map(s=>`<div class="topic"><div class="row" style="justify-content:space-between"><span>${LV[s].i} ${LV[s].n}</span><span class="muted">${Math.round(p[s]*100)}%</span></div><div class="bar"><i style="width:${p[s]*100}%;background:${LV[s].c}"></i></div></div>`).join('')}</div>
     
     <div class="row"><button class="btn sm" data-ll="next">Start eerste opdracht</button><button class="act" data-ll="test">Andere uitslag invoeren of test opnieuw</button></div>`;
-  speak(`Jouw MBTI-type is ${type.split('').join(' ')}${T16?', '+T16[0]:''}. Je start als ${LV[start].n.toLowerCase()}. ${TYPE_WHY[start]}`);
 }
 function chooseStyle(s,bron){const p={kunstenaar:.2,ontwerper:.2,ambachtsman:.2};p[s]=.6;S.route.start=s;S.route.bron=bron||'zelf gekozen';S.route.profile=p;
   pf('start','Startpositie gekozen',`Je koos zelf om te starten als ${LV[s].n.toLowerCase()} (${LV[s].k.toLowerCase()}).`,{style:s});save();refreshAll();renderRun()}
@@ -2600,13 +2510,13 @@ function renderRun(){
     ${veldOf(c)?`<p class="muted" style="margin-top:12px;line-height:1.6"><b style="color:var(--text)">In het veld:</b> ${esc(veldOf(c))}</p>`:''}
     <p style="line-height:1.65;margin-top:14px">${intro}</p><p style="line-height:1.65;margin-top:8px">${kern}</p>${extra}
     <div class="row" style="margin-top:14px"><button class="btn sm" data-ll="go">Naar de opdracht</button>${STY.filter(s=>s!==LP.style).map(s=>`<button class="act" data-ll="sw:${s}">Liever als ${LV[s].n.toLowerCase()}</button>`).join('')}</div>`;
-    speak(intro.replace(/<[^>]+>/g,''));return;
+    return;
   }
   if(LP.phase==='analog'){const A=analogFor(c,LP.style,LP.level),L=LV[LP.style];LP.mins=A.m;LP.task=A.t;
     R.innerHTML=`${head}<div class="analog"><div class="muted" style="font-size:calc(12px*var(--fs));margin-bottom:6px">${L.i} ${L.n} · ${BLn(LP.level)} · analoge opdracht</div>${esc(A.t)}
       <div class="meta2"><span class="pill ac">Nodig: ${A.n}</span><span class="pill pu">± ${A.m} minuten</span>${S.pref.sociaal?`<span class="pill ok">${S.pref.sociaal==='samen'?'Tip: doe het samen met een maat':'Tip: begin eerst even alleen'}</span>`:''}<span class="pill" style="background:var(--bg2)" id="lpT"></span></div>${S.route.type?`<p style="font-size:calc(13px*var(--fs));line-height:1.6;margin-top:10px">${beslisTip(A.m)}${S.pref.sociaal==='samen'?` <span class="muted">Werk je met een maat? ${mateFor(S.route.type).afspraak}</span>`:''}</p>`:''}</div>
       <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-ll="tm">Start ${A.m} min</button><button class="btn sm" data-ll="klaar">Klaar ✓</button><button class="act" data-ll="skip">Lukt nu niet</button></div>`;
-    speak(A.t);return;
+    return;
   }
   if(LP.phase==='rate'){R.innerHTML=`${head}<div class="tq">Nabespreking (AAR)${IB('Naar het model van de after action review: kort terugkijken verbetert de volgende uitvoering. Invullen is optioneel.')}</div>
     <div class="aar"><label>Wat ging anders dan gepland, en waarom?<div class="box"><textarea id="aar1" rows="1" placeholder="Typ of dicteer…"></textarea><button class="icobtn" id="aarM1" title="Dicteren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button></div></label>
@@ -2890,7 +2800,7 @@ $('#v-ll').addEventListener('click',e=>{
   if(a==='g'){const o=LP.ag?LP.ag.o:overlap(LP.ans||'',LP.card.a);return gradeGate(v,LP.ag?LP.ag.s:suggest(o.score),o,!!(LP.ans||'').trim(),g=>v2(g))}
   if(a==='sw'){LP.style=v;LP.why='Zelf gekozen: je wilde deze opdracht anders aanpakken.';S.route.log.push({t:now(),topic:LP.card.topic,style:v,why:LP.why,steun:LP.steun});S.beh.push({topic:LP.card.topic,v:.6,t:now(),src:'keuze',style:v});save();renderLL();return renderRun()}
   if(a==='go'){LP.phase='analog';return renderRun()}
-  if(a==='tm'){clearInterval(LP.iv);let s=LP.mins*60;const tick=()=>{const el=$('#lpT');if(!el||!LP){clearInterval(LP&&LP.iv);return}el.textContent=`${Math.floor(s/60)}:${z(s%60)}`;const mt=mateFor(S.route.type);if(mt&&s===Math.floor(LP.mins*60/2)&&s>0)speak(mt.p?'Beslismoment. Stop met verkennen, kies één aanpak en maak die af.':'Halverwege. Heb je een andere aanpak overwogen? Leg nu je keuze vast.');if(s--<=0){clearInterval(LP.iv);el.textContent='tijd';speak('De tijd is om. Hoe ging het?')}};tick();LP.iv=setInterval(tick,1000);b.disabled=true;return}
+  if(a==='tm'){clearInterval(LP.iv);let s=LP.mins*60;const tick=()=>{const el=$('#lpT');if(!el||!LP){clearInterval(LP&&LP.iv);return}el.textContent=`${Math.floor(s/60)}:${z(s%60)}`;const mt=mateFor(S.route.type);if(mt&&s===Math.floor(LP.mins*60/2)&&s>0)agToast(mt.p?'Beslismoment. Stop met verkennen, kies één aanpak en maak die af.':'Halverwege. Heb je een andere aanpak overwogen? Leg nu je keuze vast.');if(s--<=0){clearInterval(LP.iv);el.textContent='tijd';agToast('De tijd is om. Hoe ging het?')}};tick();LP.iv=setInterval(tick,1000);b.disabled=true;return}
   if(a==='klaar'){clearInterval(LP.iv);LP.phase='rate';return renderRun()}
   if(a==='skip'){clearInterval(LP.iv);S.beh.push({topic:LP.card.topic,v:.1,t:now(),src:'opdracht',style:LP.style,skip:true});save();LP=null;refreshAll();renderRun();
     $('#llRun').insertAdjacentHTML('afterbegin','<div class="rbanner" style="--c:var(--warn);margin-bottom:12px">Geen probleem. Ik noteer dat deze aanpak nu niet lukte en kies volgende keer misschien een andere.</div>');return}
@@ -3001,7 +2911,7 @@ $('#wpDesk').addEventListener('click',e=>{
     if(w&&w.open&&!w.min&&el&&el.classList.contains('wtop')){w.min=true;placeWin(k)}else openApp(k);renderDock();updHint();saveDeskSoon();return}
   const mx=e.target.closest('[data-wmax]');if(mx){toggleMax(mx.dataset.wmax);return}
   const m=e.target.closest('[data-wmin]');if(m){S.desk.win[m.dataset.wmin].min=true;placeWin(m.dataset.wmin);renderDock();updHint();saveDeskSoon();return}
-  const c=e.target.closest('[data-wclose]');if(c){const k=c.dataset.wclose;S.desk.win[k].open=false;placeWin(k);if(k==='luisteren')stilte();renderDock();updHint();saveDeskSoon()}
+  const c=e.target.closest('[data-wclose]');if(c){const k=c.dataset.wclose;S.desk.win[k].open=false;placeWin(k);if(k==='luisteren')renderDock();updHint();saveDeskSoon()}
 });
 function fitDesk(){
   const d=$('#wpDesk');if(!d||!d.offsetParent||STACK())return;const{W,H}=deskRect();if(W<200)return;
@@ -3021,12 +2931,11 @@ function deskInit(){
 let rdSize=13;
 function rLezen(c,b){
   const txt=rdText(c);
-  b.innerHTML=`<div class="wtool"><button class="act" data-rd="-">A−</button><button class="act" data-rd="+">A+</button><button class="act" data-rd="say">Lees voor</button><button class="act" data-rd="sel" title="Selecteer eerst tekst">✎ Selectie naar notities</button></div>
+  b.innerHTML=`<div class="wtool"><button class="act" data-rd="-">A−</button><button class="act" data-rd="+">A+</button><button class="act" data-rd="sel" title="Selecteer eerst tekst">✎ Selectie naar notities</button></div>
   <div class="rd" style="font-size:${rdSize}px"><h5>${esc(c.topic)}</h5>${esc(txt)}${veldOf(c)?`\n\nIn het veld: ${esc(veldOf(c))}`:''}</div>
   <div class="wfoot"><span>${esc(srcName(c.src))}</span><span class="blchip">${BLn('onthouden')}</span><span class="blchip">${BLn('begrijpen')}</span></div>`;
   b.onclick=e=>{const d=e.target.dataset.rd;if(!d)return;
     if(d==='-'||d==='+'){rdSize=Math.max(12,Math.min(22,rdSize+(d==='+'?1:-1)));b.querySelector('.rd').style.fontSize=rdSize+'px'}
-    if(d==='say')speak(c.topic+'. '+txt,true);
     if(d==='sel'){const s=String(getSelection()).trim();if(!s){e.target.textContent='Selecteer eerst tekst';setTimeout(()=>e.target.textContent='✎ Selectie naar notities',1500);return}addToNote(c,`> ${s}\n`)}};
 }
 function addToNote(c,txt){S.notes[c.topic]=(S.notes[c.topic]||'')+(S.notes[c.topic]&&!S.notes[c.topic].endsWith('\n')?'\n':'')+txt;save();openApp('schrijven');const t=$('#wb-schrijven .note');if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length}}
@@ -3049,25 +2958,21 @@ function rSchrijven(c,b){
 }
 
 /* Luisteren */
-let lsnRate=1,lsnRec=null;
+let lsnRec=null;
 function rLuisteren(c,b){
   const items=(S.media[c.topic]||[]).filter(m=>m.type==='audio');
-  b.innerHTML=`<div><b style="font-size:calc(13px*var(--fs))">Uitleg beluisteren</b><div class="wtool" style="margin-top:8px"><button class="act" data-ls="play">▶ Afspelen</button><button class="act" data-ls="pause">Pauze</button><button class="act" data-ls="stop">Stop</button><select class="in" data-ls="rate" style="padding:4px 8px;font-size:calc(12px*var(--fs))" aria-label="Voorleestempo">${[.8,.9,1,1.15,1.3].map(r=>`<option value="${r}" ${r===lsnRate?'selected':''}>${r}×</option>`).join('')}</select></div></div>
+  b.innerHTML=`
   <div><b style="font-size:calc(13px*var(--fs))">Jezelf horen</b><p class="muted" style="font-size:calc(12px*var(--fs));margin:4px 0 8px">Leg het onderwerp hardop uit en luister het terug. ${BN()} controleert of de kernbegrippen erin zitten.</p><div class="wtool"><button class="act" data-ls="rec">${lsnRec?'Stop opname':'Neem jezelf op'}</button><button class="act" data-ls="add">+ Audiobestand</button></div><div class="muted" style="font-size:calc(12px*var(--fs));margin-top:6px" id="lsnLive"></div></div>
   <div class="mlist">${items.map(m=>`<div class="mitem" style="cursor:default;flex-direction:column;align-items:stretch"><span>${esc(m.name)}</span><audio controls data-mid="${m.id}" style="width:100%;height:32px"></audio>${m.tr?`<span class="muted">“${esc(m.tr)}”</span>`:''}</div>`).join('')||'<span class="muted" style="font-size:calc(12px*var(--fs))">Nog geen eigen audio bij dit onderwerp.</span>'}</div>
   <div class="wfoot"><span class="blchip">${BLn('onthouden')}</span><span class="blchip">${BLn('begrijpen')}</span><span>horen en hardop uitleggen</span></div>`;
   b.querySelectorAll('audio[data-mid]').forEach(async a=>{try{const bl2=await IDB.get(a.dataset.mid);if(bl2)a.src=URL.createObjectURL(bl2)}catch(e){}});
-  b.onchange=e=>{if(e.target.dataset.ls==='rate')lsnRate=+e.target.value};
-  b.onclick=async e=>{const d=e.target.dataset.ls;if(!d||d==='rate')return;
-    if(d==='play'){if(srvNL()&&AU.src&&AU.paused&&AUklaar){AU.play();return}if(TTS&&speechSynthesis.paused)return speechSynthesis.resume();const sv=srvNL();if(sv){stilte();speakSrv(c.topic+'. '+rdText(c),sv,lsnRate,{start:()=>setTalk(true),eind:()=>setTalk(false)});return}if(!TTS)return;stilte();const u=new SpeechSynthesisUtterance(c.topic+'. '+rdText(c));u.lang='nl-NL';if(voice)u.voice=voice;u.rate=lsnRate;u.onstart=()=>setTalk(true);u.onend=u.onerror=()=>setTalk(false);speechSynthesis.speak(u)}
-    if(d==='pause'){if(!AU.paused)AU.pause();else if(TTS)speechSynthesis.pause()}
-    if(d==='stop')stilte();
+  b.onclick=async e=>{const d=e.target.dataset.ls;if(!d)return;
     if(d==='add')pickMedia(c,'audio');
     if(d==='rec'){
       if(lsnRec){if(lsnRec.sr)lsnRec.sr.stop();setTimeout(()=>lsnRec&&lsnRec.mr.state!=='inactive'&&lsnRec.mr.stop(),350);return}
       if(!navigator.mediaDevices||!window.MediaRecorder){$('#lsnLive').textContent='Opnemen wordt niet ondersteund in deze browser.';return}
       let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('#lsnLive').textContent='Geen toegang tot de microfoon.';return}
-      stilte();
+      
       const mr=new MediaRecorder(st),ch=[];lsnRec={mr,text:''};
       mr.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
       mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'}),tr=lsnRec.text;lsnRec=null;
@@ -3193,7 +3098,7 @@ $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();srvStemCheck();go("vk");setTimeout(agentSessieStart,1500);
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());

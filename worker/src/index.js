@@ -11,7 +11,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",
-  "Access-Control-Expose-Headers": "X-Model, X-Stem",
+  "Access-Control-Expose-Headers": "X-Model",
 };
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
@@ -172,80 +172,6 @@ async function beeld(env, vraag) {
   }
 }
 
-/* ---------- Stem: natuurlijke stemmen ----------
-   STEMMEN (var) = {"nl-kore":{"dienst":"gemini","stem":"Kore","naam":"Kore"},"nl-vrouw":{"dienst":"eleven","id":"…","naam":"Sarah"},…}
-   Geheimen: GEMINI_API_KEY (Google AI Studio, gratis laag: 3 verzoeken per minuut per model) en ELEVENLABS_API_KEY.
-   Terugval bij drukte of storing: Gemini Flash → Gemini Flash-Lite (eigen limiet) → ElevenLabs (STEM_TERUGVAL) → browserstem in de app.
-   Eerder gemaakte audio staat 30 dagen in KV, zodat herhaalde zinnen geen verzoek kosten. */
-const stemConfig = (env) => { try { return JSON.parse(env.STEMMEN || "{}"); } catch { return {}; } };
-const dienstAan = (env, d) => (d === "gemini" ? !!env.GEMINI_API_KEY : d === "eleven" ? !!env.ELEVENLABS_API_KEY : false);
-const bruikbaar = (env) => Object.fromEntries(Object.entries(stemConfig(env)).filter(([, v]) => dienstAan(env, v.dienst)));
-const stemAan = (env) => Object.keys(bruikbaar(env)).length > 0;
-async function sha(t) { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
-const audio = (buf, type, naam) => new Response(buf, { headers: { ...CORS, "Content-Type": type, "Cache-Control": "no-store", "X-Stem": naam || "" } });
-function zoekData(o) {
-  if (o && typeof o === "object") {
-    if (typeof o.data === "string" && o.data.length > 1000) return o.data;
-    for (const v of Object.values(o)) { const r = zoekData(v); if (r) return r; }
-  }
-  return null;
-}
-async function viaGemini(env, model, stem, tekst) {
-  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 25_000);
-  try {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-      method: "POST", signal: ctrl.signal,
-      headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model, input: [{ type: "user_input", content: [{ type: "text", text: tekst }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice: stem }] } }),
-    });
-    if (!r.ok) throw Object.assign(new Error("gemini " + r.status), { status: r.status });
-    const b64 = zoekData(await r.json());
-    if (!b64) throw new Error("gemini: geen audio");
-    return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer;
-  } finally { clearTimeout(to); }
-}
-async function viaEleven(env, id, tekst, taal, tempo) {
-  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15_000);
-  try {
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${id}?output_format=mp3_44100_64`, {
-      method: "POST", signal: ctrl.signal,
-      headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text: tekst, model_id: env.ELEVEN_MODEL || "eleven_flash_v2_5", language_code: taal, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: tempo } }),
-    });
-    if (!r.ok) throw Object.assign(new Error("eleven " + r.status), { status: r.status });
-    return await r.arrayBuffer();
-  } finally { clearTimeout(to); }
-}
-async function stem(env, body) {
-  const S = bruikbaar(env);
-  if (!Object.keys(S).length) return json({ fout: "Er is nog geen serverstem ingesteld." }, 503);
-  const keuze = S[body.stem] ? body.stem : Object.keys(S).find((k) => k.startsWith("nl")) || Object.keys(S)[0];
-  const tekst = String(body.tekst || "").replace(/\s+/g, " ").trim().slice(0, 1200);
-  if (!tekst) return json({ fout: "Geen tekst ontvangen." }, 400);
-  const tempo = Math.round(Math.max(0.7, Math.min(1.2, +body.tempo || 1)) * 100) / 100, taal = keuze.slice(0, 2);
-  // pogingen in volgorde: gekozen stem, dan terugval
-  const pogingen = [];
-  const voeg = (k) => { const v = S[k]; if (!v) return;
-    if (v.dienst === "gemini") for (const m of [env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts", env.GEMINI_TTS_LITE || "gemini-3.8-flash-lite-tts"]) pogingen.push({ naam: v.naam, sleutel: ["g", m, v.stem, tekst].join("|"), type: "audio/wav", maak: () => viaGemini(env, m, v.stem, tekst) });
-    else pogingen.push({ naam: v.naam, sleutel: ["e", v.id, tempo, tekst].join("|"), type: "audio/mpeg", maak: () => viaEleven(env, v.id, tekst, taal, tempo) }); };
-  voeg(keuze);
-  if (S[keuze].dienst === "gemini" && env.STEM_TERUGVAL && env.STEM_TERUGVAL !== keuze) voeg(env.STEM_TERUGVAL);
-  let laatste = null;
-  for (const p of pogingen) {
-    const kv = "s:" + (await sha(p.sleutel));
-    const bewaard = await env.GEHEUGEN.get(kv, { type: "arrayBuffer" });
-    if (bewaard) return audio(bewaard, p.type, p.naam);
-  }
-  for (const p of pogingen) {
-    try {
-      const buf = await p.maak();
-      await env.GEHEUGEN.put("s:" + (await sha(p.sleutel)), buf, { expirationTtl: 2_592_000 });
-      return audio(buf, p.type, p.naam);
-    } catch (e) { laatste = e; }
-  }
-  return json({ fout: laatste && laatste.status === 429 ? "De stemdienst is even druk." : "De stemdienst gaf geen geluid." }, laatste && laatste.status === 429 ? 429 : 502);
-}
-
 /* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
 function volgorde(env, gevraagd) {
   const p = gevraagd || env.AI_PROVIDER || (env.ANTHROPIC_API_KEY ? "claude" : env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
@@ -268,7 +194,7 @@ export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
 
-  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie, stem: stemAan(env), stemmen: Object.entries(bruikbaar(env)).map(([id, v]) => ({ id, naam: v.naam, taal: id.slice(0, 2) })) }); }
+  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie }); }
 
   let body = {};
   if (req.method === "POST" || req.method === "DELETE") {
@@ -303,11 +229,6 @@ export async function handle(req, env, client) {
     const naam = typeof body.naam === "string" && body.naam.trim() ? body.naam.trim().slice(0, 40) : "Nikita";
     if (client) return new Response(`test: ${berichten[berichten.length - 1].content}`, { headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
     return chat(env, [{ role: "system", content: chatSysteem(naam) }, ...berichten]);
-  }
-
-  if (url.pathname === "/v1/stem" && req.method === "POST") {
-    if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
-    return stem(env, body);
   }
 
   if (url.pathname === "/v1/beeld" && req.method === "POST") {

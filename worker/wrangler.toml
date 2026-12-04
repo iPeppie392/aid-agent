@@ -27,15 +27,6 @@ OPEN_ORIGINS = "*"
 DAGLIMIET = "0"
 DAGLIMIET_LEERLING = "0"
 
-# Stem: Nederlands via de beste stem op het toestel; Engels (radio, spelalfabet) via ElevenLabs Daniel.
-# Gemini gratis = 10 opnames per dag per model (te weinig); ElevenLabs gratis Nederlands klinkt Amerikaans. Geheimen: GEMINI_API_KEY, ELEVENLABS_API_KEY.
-# Gratis ElevenLabs: alleen standaardstemmen; bibliotheekstemmen (Roos, Ido) vragen een betaald abonnement.
-ELEVEN_MODEL = "eleven_flash_v2_5"
-GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
-GEMINI_TTS_LITE = "gemini-3.8-flash-lite-tts"
-STEM_TERUGVAL = ""
-STEMMEN = '{"en":{"dienst":"eleven","id":"onwK4e9ZLuTAKqWW03F9","naam":"Daniel"}}'
-
 # Optioneel: met een Anthropic-sleutel gebruikt de agent Claude in plaats van Workers AI.
 # Geheimen (nooit in deze file):
 #   npx wrangler secret put DEEPSEEK_API_KEY      (DeepSeek, eerste keus)
