@@ -1344,7 +1344,7 @@ function setAgState(st,msg){AGSTATE={st,msg:msg||''};const c=$('#agChip');if(!c)
   c.textContent=m==='lokaal'?'Leeragent: lokaal':st==='bezig'?'Leeragent beoordeelt…':st==='fout'?'Leeragent: niet bereikbaar':'Leeragent: actief';
   c.className='act agchip '+(m==='lokaal'?'':st==='fout'?'bad':'ok');c.title=msg||(m==='server'?'Verbonden met de leeragent-server':m==='sleutel'?'Leeragent via eigen API-sleutel':'Geen leeragent ingesteld: de ingebouwde regels sturen bij')}
 async function agentCall(taak,gegevens){const m=agMode();if(m==='lokaal')return null;
-  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),30000);setAgState('bezig');
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),55000);setAgState('bezig');
   try{let res;
     if(m==='server'){const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,taak,gegevens}),signal:ctrl.signal});
       const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.fout||('HTTP '+r.status)),{status:r.status});res=d.resultaat}

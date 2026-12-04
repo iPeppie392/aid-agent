@@ -81,7 +81,7 @@ async function viaDeepSeek(env, verzoek, schema, model) {
     { role: "system", content: `${verzoek.system}\n\nAntwoord uitsluitend met één JSON-object (json) dat aan dit schema voldoet, zonder tekst ervoor of erna:\n${JSON.stringify(schema)}` },
     ...verzoek.messages,
   ];
-  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 40_000);
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 22_000);
   try {
     const r = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST", signal: ctrl.signal,
