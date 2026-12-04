@@ -10,6 +10,15 @@ account_id = "d04a557951d9fa2d14cb99995b129fe3"
 binding = "GEHEUGEN"
 id = "3f0ceac24fdd46958d39cf1cbaf5fac4"
 
+# Workers AI: het standaard AI-model van de leeragent (gratis dagtegoed).
+# Ander model kiezen: zet AI_MODEL, bijv. "@cf/meta/llama-3.3-70b-instruct-fp8-fast".
+[ai]
+binding = "AI"
+
+[vars]
+AI_MODEL = "@cf/openai/gpt-oss-120b"
+
+# Optioneel: met een Anthropic-sleutel gebruikt de agent Claude in plaats van Workers AI.
 # Geheimen (nooit in deze file):
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put TOEGANGSCODES   (komma-gescheiden, bijv. groep1-x7k2,instructeur-9qp4)

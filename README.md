@@ -28,11 +28,11 @@ Een digitale theorie-instructeur voor **militaire communicatie**, gemaakt voor v
 
 ## Leeragent
 
-Achter de app werkt een leeragent (Claude). Na elke leerstap beoordeelt de agent wat er gebeurde: een open antwoord, een opdracht met nabespreking, een radio-oefening, spelalfabet, een toets-uit of een reflectie. Daarna past de agent het leren aan op de lerende: aanpak, denkniveau, mate van steun en de volgende stap. Per lerende houdt hij bij wat werkt. Met de knop *Leeragent* rechtsboven zie je wat de agent besloot en wat hij bijhoudt.
+Achter de app werkt een leeragent: een AI-model (standaard gpt-oss-120b via Cloudflare Workers AI, optioneel Claude). Na elke leerstap beoordeelt de agent wat er gebeurde: een open antwoord, een opdracht met nabespreking, een radio-oefening, spelalfabet, een toets-uit of een reflectie. Daarna past de agent het leren aan op de lerende: aanpak, denkniveau, mate van steun en de volgende stap. Per lerende houdt hij bij wat werkt. Met de knop *Leeragent* rechtsboven zie je wat de agent besloot en wat hij bijhoudt.
 
 De agent werkt op drie manieren, van voorkeur naar terugval:
 
-1. **Server** (aanbevolen): de altijd-aan [leeragent-server](worker/README.md) op Cloudflare. Daar staan de API-sleutel en het geheugen veilig. De lerende vult alleen het adres en een toegangscode in.
+1. **Server** (standaard): de altijd-aan [leeragent-server](worker/README.md) op Cloudflare, gratis binnen het dagtegoed. Het geheugen staat daar veilig. De lerende opent alleen een uitnodigingslink met toegangscode.
 2. **Eigen API-sleutel** in de browser, voor testen.
 3. **Lokaal**: zonder verbinding sturen de ingebouwde regels bij.
 

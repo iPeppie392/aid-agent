@@ -27,11 +27,58 @@ function teVaak(id) {
   return r.n > 30;
 }
 
+/* ---------- Cloudflare Workers AI: gratis dagtegoed, gegevens blijven bij Cloudflare ---------- */
+const aiModel = (env) => env.AI_MODEL || "@cf/openai/gpt-oss-120b";
+
+// Haalt het eerste JSON-object uit een tekst (voor het geval het model er tekst omheen zet).
+function parseLos(t) {
+  if (t && typeof t === "object") return t;
+  const s = String(t || ""), a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("geen JSON");
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+// Maakt het antwoord passend op het schema: ontbrekende velden aanvullen, ongeldige keuzes leegmaken.
+export function normaliseer(waarde, schema) {
+  if (schema.type === "object") {
+    const o = waarde && typeof waarde === "object" && !Array.isArray(waarde) ? waarde : {};
+    const uit = {};
+    for (const [k, sub] of Object.entries(schema.properties || {})) uit[k] = normaliseer(o[k], sub);
+    return uit;
+  }
+  if (schema.type === "array") return (Array.isArray(waarde) ? waarde : []).slice(0, 10).map((x) => normaliseer(x, schema.items));
+  if (schema.type === "integer") return Number.isFinite(+waarde) ? Math.round(+waarde) : 0;
+  if (schema.type === "number") return Number.isFinite(+waarde) ? Math.max(0, Math.min(1, +waarde)) : 0;
+  const s = typeof waarde === "string" ? waarde.trim() : waarde == null ? "" : String(waarde);
+  if (schema.enum) { const k = s.toLowerCase(); return schema.enum.includes(k) ? k : schema.enum.includes("") ? "" : schema.enum[0]; }
+  return s.replace(/!/g, ".").slice(0, 1500);
+}
+
+// Haalt de tekst uit het antwoord; modellen geven die in verschillende vormen terug.
+function aiTekst(r) {
+  if (!r) return "";
+  if (r.response !== undefined) return r.response;
+  if (r.choices && r.choices[0]) return r.choices[0].message?.content ?? r.choices[0].text ?? "";
+  if (Array.isArray(r.output)) {
+    for (const o of r.output) for (const c of o.content || []) if (c.type === "output_text" && c.text) return c.text;
+  }
+  return r;
+}
+async function viaWorkersAI(env, verzoek, schema, model) {
+  const messages = [
+    { role: "system", content: `${verzoek.system}\n\nAntwoord uitsluitend met één JSON-object dat aan dit schema voldoet, zonder tekst ervoor of erna:\n${JSON.stringify(schema)}` },
+    ...verzoek.messages,
+  ];
+  const r = await env.AI.run(model || aiModel(env), { messages, response_format: { type: "json_schema", json_schema: schema }, max_tokens: 1500, temperature: 0.3 });
+  if (env.AI_DEBUG && r) console.log(JSON.stringify(r).slice(0, 800));
+  return normaliseer(parseLos(aiTekst(r)), schema);
+}
+
 export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
 
-  if (url.pathname === "/v1/status") return json({ ok: true, model: cfg.model, versie: cfg.versie });
+  if (url.pathname === "/v1/status") return json({ ok: true, model: env.ANTHROPIC_API_KEY ? cfg.model : aiModel(env), versie: cfg.versie });
 
   let body = {};
   if (req.method === "POST" || req.method === "DELETE") {
@@ -54,14 +101,23 @@ export async function handle(req, env, client) {
 
   if (url.pathname === "/v1/agent" && req.method === "POST") {
     if (!cfg.taken[body.taak]) return json({ fout: "Onbekende taak." }, 400);
-    if (!client && !env.ANTHROPIC_API_KEY) return json({ fout: "De server heeft nog geen API-sleutel." }, 503);
     if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
     const gegevens = JSON.stringify(body.gegevens || {});
     if (gegevens.length > 20_000) return json({ fout: "Gegevens te groot." }, 413);
     const geheugen = (await env.GEHEUGEN.get(sleutel)) || "";
+    const verzoek = bouwVerzoek(cfg, body.taak, JSON.parse(gegevens), geheugen);
     try {
-      const anthropic = client || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-      const resultaat = leesAntwoord(await anthropic.beta.messages.create(bouwVerzoek(cfg, body.taak, JSON.parse(gegevens), geheugen)));
+      let resultaat;
+      if (client || env.ANTHROPIC_API_KEY) {
+        const anthropic = client || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+        resultaat = leesAntwoord(await anthropic.beta.messages.create(verzoek));
+      } else if (env.AI) {
+        // instructeurs (code team-…) kunnen een ander Cloudflare-model uitproberen
+        const proef = typeof body.model === "string" && body.model.startsWith("@cf/") && body.code.startsWith("team-") ? body.model : undefined;
+        resultaat = await viaWorkersAI(env, verzoek, cfg.taken[body.taak].schema, proef);
+      } else {
+        return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
+      }
       if (typeof resultaat.geheugen === "string" && resultaat.geheugen.trim()) {
         await env.GEHEUGEN.put(sleutel, resultaat.geheugen.slice(0, 1200));
       }
@@ -70,7 +126,7 @@ export async function handle(req, env, client) {
       if (e instanceof Anthropic.RateLimitError) return json({ fout: "De AI-dienst is druk; probeer het zo opnieuw." }, 429);
       if (e instanceof Anthropic.AuthenticationError) return json({ fout: "De API-sleutel van de server is ongeldig." }, 502);
       if (e instanceof Anthropic.APIError) return json({ fout: "De AI-dienst gaf een fout." }, 502);
-      return json({ fout: e.message === "weigering" ? "De agent heeft dit niet beoordeeld." : "Verwerking mislukt." }, 502);
+      return json({ fout: e.message === "weigering" ? "De agent heeft dit niet beoordeeld." : "Verwerking mislukt.", ...(String(body.code).startsWith("team-") ? { detail: String(e && e.message).slice(0, 300) } : {}) }, 502);
     }
   }
   return json({ fout: "Niet gevonden." }, 404);
