@@ -37,7 +37,7 @@ Feedback op reflecties kan van Claude komen. Stel daarvoor een eigen API-sleutel
 
 ## Starten
 
-Open https://ipeppie392.github.io/aid-agent/ in een browser (Chrome, Edge, Safari of Firefox). Er hoeft niets gedownload, geïnstalleerd of lokaal gestart te worden. Op macOS opent `start-aid.applescript` dezelfde link met één klik.
+Open https://ipeppie392.github.io/aid-agent/ in een browser (Chrome, Edge, Safari of Firefox). Er hoeft niets gedownload, geïnstalleerd of lokaal gestart te worden. Bij het eerste bezoek start een rondleiding langs alle onderdelen; die is op elk moment af te sluiten en opnieuw te openen met de knop *Rondleiding* rechtsboven. Op macOS opent `start-aid.applescript` dezelfde link met één klik.
 
 ## Bronnen
 

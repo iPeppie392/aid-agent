@@ -153,6 +153,14 @@ input[type=range]{accent-color:var(--accent);width:160px}
 .vkst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.vkst div{background:var(--bg2);border-radius:8px;padding:6px 8px;font-size:calc(11px*var(--fs));color:var(--muted)}.vkst b{display:block;font-size:calc(16px*var(--fs));color:var(--text)}
 .vkact{display:flex;flex-wrap:wrap;gap:6px}
 .rfq{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.rfq label{font-weight:600;font-size:calc(13px*var(--fs))}
+#tourSpot{position:fixed;z-index:10040;border-radius:10px;box-shadow:0 0 0 9999px rgba(5,7,12,.62);border:2px solid #8fb0e6;pointer-events:none;transition:all .25s ease}
+#tourCard{position:fixed;z-index:10045;width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid #3a4559;border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.55);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+#tourCard .th{display:flex;align-items:center;gap:8px}#tourCard .th b{font-size:calc(15px*var(--fs));flex:1}
+#tourCard .tc{color:var(--muted);font-size:calc(11px*var(--fs));text-transform:uppercase;letter-spacing:.6px}
+#tourCard p{font-size:calc(13.5px*var(--fs));line-height:1.6;color:#d5dae6}
+#tourCard .tf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tourCard select{max-width:180px}
+@media (prefers-reduced-motion:reduce){#tourSpot{transition:none}}
 .seg .act.sel{border-color:var(--accent);background:rgba(91,127,184,.18)}
 .meter{font-size:calc(12px*var(--fs));color:var(--muted)}
 /* Agenda */
@@ -458,6 +466,7 @@ body.norp .right{display:none}
       <div class="status"><i class="dot" id="dot"></i><span id="stat"><span class="bn">A.I.D</span> luistert</span></div>
       <div class="sp"></div>
       <button class="botchip" data-rename title="Naam van je instructeur wijzigen"><i></i><span class="bn">Nikita</span></button>
+      <button class="act" id="tourBtn" title="Rondleiding door de app">Rondleiding</button>
       <button class="icobtn" id="rpBtn" title="Zijpaneel tonen/verbergen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
       <button class="icobtn on" id="ttsBtn" title="Voorlezen aan/uit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
     </header>
@@ -1318,6 +1327,66 @@ function saveRefl(){RQ.forEach((q,i)=>RF.ans[i]=$('#rf'+i).value.trim());if(!RF.
   pf('reflectie',`Reflectie${topic?': '+topic:''}`,RQ.map((q,i)=>`${q}\n${RF.ans[i]||'–'}`).join('\n\n')+(RF.src?`\n\n(Feedback gevraagd aan ${RF.src==='ai'?'de AI-assistent':'de ingebouwde coach'}; de tekst is van de lerende.)`:''),{topic},'lerende');
   addMinutes(3);RF={ans:['','',''],fb:null,src:null,busy:false};save();refreshAll();renderRefl();$('#rfFb').textContent='Opgeslagen in je portfolio.'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');if(!b)return;const i=+b.dataset.rfuse,x=RF.fb&&RF.fb.perVraag.find(y=>y.vraag===i+1);if(!x)return;RF.ans[i]=x.voorstel;const t=$('#rf'+i);if(t){t.value=x.voorstel;t.focus()}});
+
+/* ---------- rondleiding ---------- */
+const TOUR=[
+ {h:'Welkom',t:'Welkom bij A.I.D, Agent',x:'Deze rondleiding laat in ongeveer tien minuten alle onderdelen zien. Klik op Volgende of gebruik de pijltjestoetsen. Met Afsluiten of Esc stop je op elk moment; je kunt de rondleiding later opnieuw starten met de knop Rondleiding rechtsboven.'},
+ {h:'Basis',t:'Navigatie',sel:'#nav',v:'vk',x:'Links staan de hoofdonderdelen: Vakken, Werkplaats, Leren, Planning, Voortgang, Lesstof en Leergesprek. Onderaan staat Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
+ {h:'Basis',t:'Je instructeur',sel:'.botchip',v:'vk',x:'Je instructeur heet standaard Nikita. Klik op de naam om hem te veranderen. Die naam zie en hoor je overal in de app.'},
+ {h:'Basis',t:'Uitleg op aanvraag',sel:'#v-vk .vk',v:'vk',x:'Uitleg staat niet in beeld maar achter de knopjes met een i. Klik erop voor een korte toelichting; klik nogmaals of druk Esc om te sluiten. Met het paneel-icoon rechtsboven klap je het zijpaneel met timer en aandachtspunt open.'},
+ {h:'Vakken',t:'Vakken',sel:'#vkList',v:'vk',x:'Hier staan al je vakken met onderwerpen, beheerste onderwerpen, kaarten om te herhalen en de score op de kernwaarden. Per vak kies je direct wat je wilt doen: Leerlijn, Les, Oefenen, Werkplaats, Reflecteren of Lesstof toevoegen.'},
+ {h:'Vakken',t:'Nieuw vak',sel:'#vkNew',v:'vk',x:'Maak een nieuw vak aan door een naam in te vullen. Daarna voeg je er lesstof aan toe; daar maakt de instructeur onderwerpen, vragen en opdrachten van.'},
+ {h:'Lesstof',t:'Lesstof toevoegen',sel:'#v-ls .grid',v:'ls',x:'Sleep bestanden (TXT, PDF, Word) in het vak of spreek de stof in. Kies bovenaan aan welk vak de lesstof wordt toegevoegd. Koppen in je tekst worden onderwerpen, regels als “Begrip: uitleg” worden vraagkaarten.'},
+ {h:'Leergesprek',t:'Leergesprek',sel:'#v-ig .igchat',v:'ig',x:'In het leergesprek stemt de instructeur af hoe je wilt werken: ervaring, doel, uitlegvorm, planning en feedbackstijl. Je kunt typen, dicteren of inspreken. Doe dit bij de start; de antwoorden sturen de uitleg en opdrachten.'},
+ {h:'Leren',t:'Startpositie bepalen',sel:'#llRoutes',v:'ll',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test van twaalf vragen of voer je eigen MBTI-uitslag in. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
+ {h:'Leren',t:'Voortgang in één beeld',sel:'#jrLL',v:'ll',x:'De grafiek toont per opdracht op welk denkniveau je werkte en in welke stijl. Het gearceerde vlak bovenin zijn de kernwaarden: toepassen, analyseren, evalueren en creëren.'},
+ {h:'Leren',t:'Rode draad',sel:'#rdLL',v:'ll',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
+ {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
+ {h:'Leren',t:'Les',sel:'#v-les .composer',v:'les',x:'In de les geeft de instructeur uitleg en stelt vragen. Antwoord door te typen, te dicteren of in te spreken. Typ bijvoorbeeld “start les”, “overhoor me” of “hoe sta ik ervoor?”.'},
+ {h:'Leren',t:'Oefenen en herhalen',sel:'#boxes',v:'oef',x:'Herhalen wordt gepland met FSRS: elke kaart komt terug op het moment dat je hem anders zou vergeten. De automatische score is leidend; kies je hoger, dan vraagt de app om een korte bevestiging.'},
+ {h:'Leren',t:'NAVO-spelalfabet',sel:'#spBody',v:'spel',x:'Oefen het spelalfabet in vier vormen: naslag met uitspraak, flitsen, spellen en luisteren. Kies bovenaan tussen Engels (NAVO) en een Nederlandstalig net; die verschillen in cijferuitspraak en aankondiging (I spell / ik spel).'},
+ {h:'Leren',t:'Radioverkeer',sel:'#rdList',v:'radio',x:'Oefen radioprocedure in scenario’s met een netleider: radio check, opdracht bevestigen, SAY AGAIN, positie en tijd doorgeven. Na elke uitzending zie je per onderdeel wat goed ging.'},
+ {h:'Werkplaats',t:'Werkplaats',sel:'#wpDesk',v:'wp',x:'De werkplaats is een bureaublad met vensters om te lezen, schrijven, luisteren, video te kijken en meerkeuzevragen te maken. Versleep vensters aan de titelbalk, trek aan een rand om te vergroten, en kies bovenaan een indeling.'},
+ {h:'Werkplaats',t:'Openstaande acties',sel:'#wpMode',v:'wp',x:'Met Overzicht zie je wat er nog moet gebeuren: herhalen, opdrachten, deadlines en een herinnering om een back-up te maken.'},
+ {h:'Planning',t:'Agenda',sel:'#week',v:'ag',x:'De agenda toont je leermomenten, toetsen en deadlines. Met Week inplannen zet de instructeur sessies klaar rond je voorkeurstijd en examendatum.'},
+ {h:'Planning',t:'Doelen en instellingen',sel:'#v-dl .grid',v:'dl',x:'Hier stel je leerdoelen (SMART), lettergrootte, spraak en feedbackstijl in. Spraak-naar-tekst gebeurt bij voorkeur op je eigen apparaat; via een server alleen na toestemming.'},
+ {h:'Planning',t:'Back-up, profielen en AI',sel:'#bkBtn',v:'dl',x:'Alles staat alleen in deze browser. Maak daarom regelmatig een back-up; daarmee stap je ook over naar een andere computer. Hier maak je ook profielen voor meerdere lerenden en stel je optioneel de AI-assistent in.'},
+ {h:'Voortgang',t:'Voortgang',sel:'#kpis',v:'vg',x:'Cijfers over ophalen, beheersing per onderwerp, zelfinschatting tegenover resultaat en je leerdagen.'},
+ {h:'Voortgang',t:'Verzegeld portfolio',sel:'#v-pf .card',v:'pf',x:'Het portfolio vult zich automatisch met opdrachten, mijlpalen en reflecties; eigen bewijs voeg je toe als PDF. Alles is verzegeld met een hashketen: niets kan worden gewijzigd, alleen spelfouten via een voorstel dat je zelf kiest.'},
+ {h:'Voortgang',t:'Reflecteren met feedback',sel:'#rfForm',v:'refl',x:'Beantwoord drie korte vragen en vraag daarna feedback: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in het portfolio komt jouw eigen tekst.'},
+ {h:'Instructeur',t:'Instructeursoverzicht',sel:'#nav [data-g="ins"]',v:'vk',x:'De instructeur ziet per lerende de voortgang en controleert portfolio’s en back-ups. Met Vastleggen wordt de vingerafdruk van een portfolio bewaard, zodat latere wijzigingen opvallen. Het overzicht kan met een pincode worden afgeschermd.'},
+ {h:'Afsluiting',t:'Klaar',x:'Dat was de rondleiding. Begin bij Vakken: kies een vak en start de Leerlijn, of doe eerst het Leergesprek. De rondleiding start je altijd opnieuw met de knop Rondleiding rechtsboven.'}
+];
+const TOUR_KEY='aid-tour';let TI=-1;
+function tourEl(st){if(!st.sel)return null;const el=document.querySelector(st.sel);if(!el)return null;const r=el.getBoundingClientRect();return r.width>0&&r.height>0?el:null}
+function tourShow(i){TI=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[TI];if(st.v&&groupOf(st.v)){const cur=document.querySelector('.view.show');if(!cur||cur.id!=='v-'+st.v)go(st.v)}
+  let spot=$('#tourSpot'),card=$('#tourCard');if(!spot){spot=document.createElement('div');spot.id='tourSpot';document.body.append(spot)}
+  if(!card){card=document.createElement('div');card.id='tourCard';card.setAttribute('role','dialog');card.setAttribute('aria-modal','false');card.setAttribute('aria-labelledby','tourT');document.body.append(card)}
+  const chs=[...new Set(TOUR.map(x=>x.h))];
+  card.innerHTML=`<div class="th"><span class="tc">${esc(st.h)} · ${TI+1} / ${TOUR.length}</span><span class="sp"></span><button class="wbtn" data-tour="close" aria-label="Rondleiding afsluiten" title="Afsluiten (Esc)">✕</button></div>
+    <b id="tourT" style="font-size:calc(16px*var(--fs))">${esc(st.t)}</b><p>${esc(st.x)}</p>
+    <div class="bar"><i style="width:${(TI+1)/TOUR.length*100}%"></i></div>
+    <div class="tf"><select class="in" id="tourCh" aria-label="Spring naar onderdeel">${chs.map(c=>`<option ${c===st.h?'selected':''}>${esc(c)}</option>`).join('')}</select><span class="sp"></span>
+    <button class="act" data-tour="prev" ${TI===0?'disabled':''}>Vorige</button>${TI<TOUR.length-1?'<button class="btn sm" data-tour="next">Volgende</button>':'<button class="btn sm" data-tour="close">Afronden</button>'}</div>`;
+  $('#tourCh').onchange=e=>tourShow(TOUR.findIndex(x=>x.h===e.target.value));
+  requestAnimationFrame(()=>tourPlace());const nb=card.querySelector('[data-tour="next"],[data-tour="close"]:last-child');nb&&nb.focus({preventScroll:true});
+  try{localStorage.setItem(TOUR_KEY,JSON.stringify({step:TI,done:false}))}catch(e){}}
+function tourPlace(){if(TI<0)return;const st=TOUR[TI],spot=$('#tourSpot'),card=$('#tourCard');if(!spot||!card)return;let el=tourEl(st);
+  if(el){el.scrollIntoView({block:'nearest',inline:'nearest'});const r=el.getBoundingClientRect(),pad=6,vh=innerHeight,vw=innerWidth;
+    const top=Math.max(4,r.top-pad),left=Math.max(4,r.left-pad),w=Math.min(vw-8,r.width+pad*2),h=Math.min(vh-8,r.bottom+pad-top);
+    Object.assign(spot.style,{display:'block',top:top+'px',left:left+'px',width:w+'px',height:h+'px'});
+    const cw=card.offsetWidth,ch=card.offsetHeight;let x,y;
+    if(left+w+16+cw<vw){x=left+w+16;y=Math.min(Math.max(8,top),vh-ch-8)}else if(left-16-cw>0){x=left-16-cw;y=Math.min(Math.max(8,top),vh-ch-8)}
+    else if(top+h+12+ch<vh){y=top+h+12;x=Math.min(Math.max(8,left),vw-cw-8)}else if(top-12-ch>0){y=top-12-ch;x=Math.min(Math.max(8,left),vw-cw-8)}else{x=vw-cw-16;y=vh-ch-16}
+    Object.assign(card.style,{left:x+'px',top:y+'px',transform:'none'})}
+  else{Object.assign(spot.style,{display:'block',top:'50%',left:'50%',width:'0px',height:'0px'});Object.assign(card.style,{left:'50%',top:'50%',transform:'translate(-50%,-50%)'})}}
+function tourClose(){TI=-1;['#tourSpot','#tourCard'].forEach(sl=>{const e=$(sl);e&&e.remove()});try{localStorage.setItem(TOUR_KEY,JSON.stringify({done:true}))}catch(e){}}
+function tourStart(i){tourShow(i||0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;if(a==='next')tourShow(TI+1);else if(a==='prev')tourShow(TI-1);else tourClose()});
+addEventListener('keydown',e=>{if(TI<0)return;if(e.target.closest&&e.target.closest('input,textarea,select')&&e.key!=='Escape')return;
+  if(e.key==='Escape'){e.preventDefault();tourClose()}else if(e.key==='ArrowRight'){e.preventDefault();tourShow(TI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();tourShow(TI-1)}});
+addEventListener('resize',()=>{if(TI>=0)tourPlace()});addEventListener('scroll',()=>{if(TI>=0)tourPlace()},true);
+$('#tourBtn').onclick=()=>tourStart(0);
 
 /* ---------- vakkenoverzicht ---------- */
 function setVak(id){if(!S.vakken.some(v=>v.id===id))return;S.vak=id;S.profile.vak=vakNaam(id);S.desk.topic='';LP=null;TOUT=null;save();refreshAll()}
@@ -2806,6 +2875,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(
 
 /* ---------- boot ---------- */
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");
+(function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
   const ev=S.agenda.filter(e=>e.date===t&&!e.done),ex=examDays();
