@@ -84,7 +84,7 @@ button{font:inherit;color:inherit}
 
 .logo span{position:relative;z-index:1;font-weight:700;font-size:calc(18px*var(--fs));color:#fff}
 .brand h1{font-size:calc(17px*var(--fs));font-weight:700;letter-spacing:.6px;line-height:1.15}
-.botname{all:unset;cursor:pointer;display:inline;color:var(--text);font-weight:600}.botname:hover,.botname:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.botname{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:24px;padding:0 2px;color:var(--text);font-weight:600;vertical-align:middle}.botname:hover,.botname:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .botchip{display:flex;align-items:center;gap:8px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:calc(15px*var(--fs));font-weight:600;cursor:pointer;margin-right:2px}
 .botchip i{width:9px;height:9px;border-radius:50%;background:var(--ok)}.botchip:hover{border-color:var(--accent)}
 .brand small{display:block;color:var(--muted);font-size:calc(12px*var(--fs));margin-top:3px}
@@ -538,7 +538,7 @@ body.norp .right{display:none}
   .top{flex-wrap:wrap;padding:8px 14px 0;gap:4px 8px}
   .top h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
   .top .status,#rpBtn,#agChip,.top .sp{display:none}
-  .botchip{padding:2px 10px;font-size:14px}
+  .botchip{padding:2px 12px;font-size:14px;min-height:32px}
   #subnav{order:10;width:calc(100% + 28px);margin:0 -14px;padding:0 10px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;gap:0;border:0}
   #subnav .act{white-space:nowrap;flex:none;border:0;background:none;border-radius:0;padding:10px 8px 9px;min-height:40px;color:var(--muted);box-shadow:none;border-bottom:2px solid transparent}
   #subnav .act.sel{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
