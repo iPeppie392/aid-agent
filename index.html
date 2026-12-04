@@ -1066,7 +1066,8 @@ function haalAudio(t,stem,tempo){const k=stem+'|'+tempo+'|'+t;if(AUC.has(k))retu
   AUC.set(k,p);p.catch(()=>AUC.delete(k));if(AUC.size>80){const[o,v]=AUC.entries().next().value;AUC.delete(o);v.then(u=>URL.revokeObjectURL(u)).catch(()=>{})}return p}
 const stukken=(t,max)=>{const D=[];let c='';for(const z of t.match(/[^.!?;]+[.!?;]*/g)||[t]){if(c&&(c+z).length>max){D.push(c.trim());c=z}else c+=z}if(c.trim())D.push(c.trim());return D};
 /* speel tekst met de serverstem; per zin opgehaald, de volgende alvast klaargezet. Geeft false als het niet lukte. */
-async function speakSrv(t,stem,tempo,bij){const my=++SPQ;const D=stukken(t,1100);// één verzoek per bericht: de gratis stemdienst staat beperkt aantal verzoeken per minuut toebij&&bij.start&&bij.start();
+/* één verzoek per bericht: de gratis stemdienst staat een beperkt aantal verzoeken per minuut toe */
+async function speakSrv(t,stem,tempo,bij){const my=++SPQ;const D=stukken(t,1100);bij&&bij.start&&bij.start();
   let volgende=haalAudio(D[0],stem,tempo);
   for(let i=0;i<D.length;i++){let url;try{url=await volgende}catch(e){if(my===SPQ){bij&&bij.eind&&bij.eind();return false}return true}
     if(my!==SPQ)return true;if(i+1<D.length)volgende=haalAudio(D[i+1],stem,tempo);
