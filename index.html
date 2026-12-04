@@ -443,6 +443,28 @@ body.norp .right{display:none}
 .src,.sk{padding:6px 0}
 @media (max-width:1150px){.app{grid-template-columns:56px 1fr}body.norp .app{grid-template-columns:56px 1fr}.right{display:none}.brand div:last-child,.nav button span,.nav .badge,.side .foot{display:none}.grid{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.app{grid-template-columns:1fr}body.norp .app{grid-template-columns:1fr}.side{display:none}.top{padding:12px 16px}.msgs,.pad{padding:16px}.steps{padding:12px 16px 0}.composer{padding:10px 16px 14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.week{grid-template-columns:repeat(2,1fr)}.boxes{grid-template-columns:repeat(5,1fr);gap:4px}.status span{display:none}}
+
+/* telefoon: menu als balk onderin, kopbalk op twee regels, brede delen scrollen binnen hun vak */
+@media (max-width:640px){
+  .side{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));z-index:9000;border-right:0;border-top:1px solid var(--line);background:var(--bg2)}
+  .side .brand,.side .foot,.navsep{display:none!important}
+  .nav{flex-direction:row;overflow-x:auto;gap:2px;width:100%;scrollbar-width:none}
+  .nav button{flex-direction:column;gap:2px;padding:5px 6px;min-width:62px;align-items:center;flex:none}
+  .nav button span{display:block!important;font-size:11px;white-space:nowrap}
+  .nav .badge{display:none!important}
+  .main{padding-bottom:66px;min-width:0}
+  .top{flex-wrap:wrap;padding:8px 12px;gap:6px}
+  .top .status,#rpBtn{display:none}
+  .botchip{padding:3px 8px}
+  #subnav{order:10;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  #subnav .act{white-space:nowrap;flex:none}
+  .grid>*,.wpgrid>*,.card{min-width:0}
+  #heat,#llTrack{overflow-x:auto;max-width:100%}
+  .dock{bottom:74px;max-width:calc(100vw - 16px);overflow-x:auto}
+  .dk{min-width:52px}
+  .vkst{grid-template-columns:repeat(2,1fr)}
+  .row{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
