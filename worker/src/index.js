@@ -172,6 +172,28 @@ async function beeld(env, vraag) {
   }
 }
 
+/* ---------- Stem: natuurlijke neurale stemmen van Microsoft Azure ---------- */
+const STEMMEN = { "nl-NL-FennaNeural": "nl-NL", "nl-NL-ColetteNeural": "nl-NL", "nl-NL-MaartenNeural": "nl-NL", "en-GB-RyanNeural": "en-GB", "en-GB-SoniaNeural": "en-GB" };
+const xml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+async function stem(env, body) {
+  if (!env.AZURE_SPEECH_KEY) return json({ fout: "Er is nog geen serverstem ingesteld." }, 503);
+  const naam = STEMMEN[body.stem] ? body.stem : "nl-NL-FennaNeural";
+  const tekst = String(body.tekst || "").replace(/\s+/g, " ").trim().slice(0, 1500);
+  if (!tekst) return json({ fout: "Geen tekst ontvangen." }, 400);
+  const pct = Math.round((Math.max(0.7, Math.min(1.3, +body.tempo || 1)) - 1) * 100);
+  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${STEMMEN[naam]}"><voice name="${naam}"><prosody rate="${pct >= 0 ? "+" : ""}${pct}%">${xml(tekst)}</prosody></voice></speak>`;
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15_000);
+  try {
+    const r = await fetch(`https://${env.AZURE_SPEECH_REGION || "westeurope"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: "POST", signal: ctrl.signal,
+      headers: { "Ocp-Apim-Subscription-Key": env.AZURE_SPEECH_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "aid-agent" },
+      body: ssml,
+    });
+    if (!r.ok) return json({ fout: `De stemdienst gaf een fout (${r.status}).` }, 502);
+    return new Response(r.body, { headers: { ...CORS, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+  } catch { return json({ fout: "De stemdienst reageerde niet op tijd." }, 504); } finally { clearTimeout(to); }
+}
+
 /* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
 function volgorde(env, gevraagd) {
   const p = gevraagd || env.AI_PROVIDER || (env.ANTHROPIC_API_KEY ? "claude" : env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
@@ -194,7 +216,7 @@ export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
 
-  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie }); }
+  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie, stem: !!env.AZURE_SPEECH_KEY }); }
 
   let body = {};
   if (req.method === "POST" || req.method === "DELETE") {
@@ -229,6 +251,11 @@ export async function handle(req, env, client) {
     const naam = typeof body.naam === "string" && body.naam.trim() ? body.naam.trim().slice(0, 40) : "Nikita";
     if (client) return new Response(`test: ${berichten[berichten.length - 1].content}`, { headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
     return chat(env, [{ role: "system", content: chatSysteem(naam) }, ...berichten]);
+  }
+
+  if (url.pathname === "/v1/stem" && req.method === "POST") {
+    if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
+    return stem(env, body);
   }
 
   if (url.pathname === "/v1/beeld" && req.method === "POST") {

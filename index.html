@@ -1054,22 +1054,44 @@ function stemScore(v,taal){const n=v.name||'',l=(v.lang||'').replace('_','-');le
   if(/Compact|eSpeak/i.test(n)||(/^Microsoft /.test(n)&&!/Online|Natural/.test(n)))s-=6;return s}
 const stemmen=taal=>(TTS?speechSynthesis.getVoices():[]).filter(v=>stemScore(v,taal)>-99).sort((a,b)=>stemScore(b,taal)-stemScore(a,taal));
 const stemNaam=v=>v.name.replace(/^Microsoft /,'').replace(/ - .*$/,'').replace(/\s*\((Natural|Online)\)/g,' (natuurlijk)').trim();
+/* Serverstem: natuurlijke neurale stemmen (Microsoft Azure) via de leeragent-server. Valt terug op de browserstem. */
+const SRV_NL=[['nl-NL-FennaNeural','Fenna'],['nl-NL-ColetteNeural','Colette'],['nl-NL-MaartenNeural','Maarten']],SRV_EN='en-GB-RyanNeural';
+let SRV_STEM=false;const AU=new Audio(),AUC=new Map();let SPQ=0,AUklaar=null;
+const srvNL=()=>{if(!SRV_STEM)return null;const k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';return k&&k.startsWith('srv:')?k.slice(4):!k||!stemmen('nl-NL').some(v=>v.name===k)?SRV_NL[0][0]:null};
+async function srvStemCheck(){try{const c=agCfg();if(!c.url)return;const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();SRV_STEM=!!d.stem}catch(e){SRV_STEM=false}renderStemKeuze()}
+function stilte(){SPQ++;AU.pause();if(AUklaar){AUklaar();AUklaar=null}if(TTS)speechSynthesis.cancel();setTalk(false)}
+function haalAudio(t,stem,tempo){const k=stem+'|'+tempo+'|'+t;if(AUC.has(k))return AUC.get(k);const c=agCfg();
+  const p=fetch(c.url.replace(/\/$/,'')+'/v1/stem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,tekst:t,stem,tempo})}).then(async r=>{if(!r.ok)throw new Error('stem '+r.status);return URL.createObjectURL(await r.blob())});
+  AUC.set(k,p);p.catch(()=>AUC.delete(k));if(AUC.size>80){const[o,v]=AUC.entries().next().value;AUC.delete(o);v.then(u=>URL.revokeObjectURL(u)).catch(()=>{})}return p}
+const stukken=(t,max)=>{const D=[];let c='';for(const z of t.match(/[^.!?;]+[.!?;]*/g)||[t]){if(c&&(c+z).length>max){D.push(c.trim());c=z}else c+=z}if(c.trim())D.push(c.trim());return D};
+/* speel tekst met de serverstem; per zin opgehaald, de volgende alvast klaargezet. Geeft false als het niet lukte. */
+async function speakSrv(t,stem,tempo,bij){const my=++SPQ;const D=stukken(t,300);bij&&bij.start&&bij.start();
+  let volgende=haalAudio(D[0],stem,tempo);
+  for(let i=0;i<D.length;i++){let url;try{url=await volgende}catch(e){if(my===SPQ){bij&&bij.eind&&bij.eind();return false}return true}
+    if(my!==SPQ)return true;if(i+1<D.length)volgende=haalAudio(D[i+1],stem,tempo);
+    AU.src=url;try{await AU.play()}catch(e){if(my===SPQ){bij&&bij.eind&&bij.eind();return false}return true}
+    await new Promise(r=>{AUklaar=r;AU.onended=()=>r();AU.onerror=()=>r()});if(my!==SPQ)return true}
+  bij&&bij.eind&&bij.eind();bij&&bij.klaar&&bij.klaar();return true}
 function loadVoice(){if(!TTS)return;const L=stemmen('nl-NL'),k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';voice=L.find(v=>v.name===k)||L[0]||null;renderStemKeuze()}
-function renderStemKeuze(){const el=document.getElementById('pStem');if(!el)return;const L=stemmen('nl-NL');
-  el.innerHTML=L.length?L.map((v,i)=>`<option value="${esc(v.name)}" ${voice&&v.name===voice.name?'selected':''}>${esc(stemNaam(v))}${i===0?' (aanbevolen)':''}</option>`).join(''):'<option value="">Geen Nederlandse stem op dit apparaat</option>'}
+function renderStemKeuze(){const el=document.getElementById('pStem');if(!el)return;const L=stemmen('nl-NL'),sv=srvNL();
+  el.innerHTML=(SRV_STEM?`<optgroup label="Natuurlijke stemmen">${SRV_NL.map(([id,n],i)=>`<option value="srv:${id}" ${sv===id?'selected':''}>${n}${i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')+
+   (L.length?`<optgroup label="Stemmen van dit apparaat">${L.map((v,i)=>`<option value="${esc(v.name)}" ${!sv&&voice&&v.name===voice.name?'selected':''}>${esc(stemNaam(v))}${!SRV_STEM&&i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')||'<option value="">Geen stem beschikbaar</option>'}
 if(TTS){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
 function speak(text,force){
-  if(!TTS||(!S.profile.spraak&&!force))return;
-  speechSynthesis.cancel();
+  if(!S.profile.spraak&&!force)return;
+  stilte();
   const t=String(text).replace(/<[^>]+>/g,' ').replace(/[“”*#]/g,'').replace(/\s+/g,' ').trim();if(!t)return;
+  const sv=srvNL();if(sv){speakSrv(t,sv,+S.profile.rate||1,{start:()=>setTalk(true),eind:()=>setTalk(false)}).then(ok=>{if(!ok&&TTS)spreekBrowser(t)});return}
+  spreekBrowser(t)}
+function spreekBrowser(t){if(!TTS)return;
   // korte stukken per zin: lange teksten breken in Chrome halverwege af en klinken vloeiender met natuurlijke pauzes
-  const D=[];let c='';for(const z of t.match(/[^.!?;]+[.!?;]*/g)||[t]){if(c&&(c+z).length>180){D.push(c);c=z}else c+=z}if(c.trim())D.push(c);
+  const D=stukken(t,180);
   D.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang=voice?voice.lang:'nl-NL';if(voice)u.voice=voice;u.rate=+S.profile.rate||1;
     if(!i)u.onstart=()=>setTalk(true);if(i===D.length-1)u.onend=()=>setTalk(false);u.onerror=()=>setTalk(false);speechSynthesis.speak(u)});
 }
 function setTalk(on){$$('.orb').forEach(o=>o.classList.toggle('talk',on));setStatus(on?'talk':'',on?''+BN()+' spreekt…':''+BN()+' luistert')}
 function setStatus(cls,txt){$('#dot').className='dot '+cls;$('#stat').textContent=txt}
-$('#ttsBtn').onclick=()=>{S.profile.spraak=!S.profile.spraak;save();if(!S.profile.spraak&&TTS)speechSynthesis.cancel();syncProfile()};
+$('#ttsBtn').onclick=()=>{S.profile.spraak=!S.profile.spraak;save();if(!S.profile.spraak)stilte();syncProfile()};
 if(!TTS){$('#ttsBtn').disabled=true;$('#ttsBtn').title='Voorlezen wordt niet ondersteund in deze browser'}
 
 /* ---------- speech: speech-to-text ---------- */
@@ -1108,7 +1130,7 @@ function dictate(btn,target){
   let r=null;
   btn.onclick=()=>{
     if(r){r.stop();return}
-    if(TTS)speechSynthesis.cancel();
+    stilte();
     const base=target.value?target.value.trim()+' ':'';
     btn.classList.add('live');setStatus('rec','Dicteren…');
     r=listen(t=>{target.value=base+t;target.dispatchEvent(new Event('input'))},()=>{r=null;btn.classList.remove('live');setStatus('',''+BN()+' luistert')});
@@ -1123,7 +1145,7 @@ async function startRec(){
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
   catch(e){teacher('Ik krijg geen toegang tot je microfoon. Sta de microfoon toe en probeer het opnieuw.');return}
-  if(TTS)speechSynthesis.cancel();
+  stilte();
   const mr=new MediaRecorder(stream),chunks=[],t0=now();
   rec={mr,stream,text:'',t0};
   mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
@@ -1558,7 +1580,8 @@ const NUM_NL=['nul','één (kort)','twee','de-rie','vier','vijf','zes','zeuven',
 const SP_WORDS=['BD59','KAZERNE','RADIO','H21','GRID','NETLEIDER','ZULU','CP3','MEDEVAC','QRV','WILCO','RV7','FX20','JULIETT'];
 let SP={lang:'en',mode:'tab',q:null,stat:{}};
 const natoOf=ch=>NATO.find(x=>x[0]===ch);
-function spSay(t,lang){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==='nl'?'nl-NL':'en-GB';const v=lang==='nl'?voice:stemmen('en-GB')[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.9;speechSynthesis.speak(u)}
+function spSay(t,lang){stilte();const sv=lang==='nl'?srvNL():SRV_STEM?SRV_EN:null;if(sv){speakSrv(t,sv,.9).then(ok=>{if(!ok)spSayB(t,lang)});return}spSayB(t,lang)}
+function spSayB(t,lang){if(!TTS)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='nl'?'nl-NL':'en-GB';const v=lang==='nl'?voice:stemmen('en-GB')[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.9;speechSynthesis.speak(u)}
 function spellOf(w,lang){const parts=[];let mode=null;for(const ch of w){const isD=/\d/.test(ch);if(isD&&mode!=='d'){parts.push(lang==='nl'?'cijfers':'figures');mode='d'}else if(!isD&&mode!=='l'){parts.push(lang==='nl'?'ik spel':'I spell');mode='l'}parts.push(isD?(lang==='nl'?NUM_NL_W:NUM_EN_W)[+ch]:natoOf(ch)[1])}return parts.join(' ')}
 const spNorm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/alpha/g,'alfa').replace(/juliet\b/g,'juliett').replace(/x ray|xray/g,'x-ray').replace(/whisky/g,'whiskey').replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();
 function spWeak(){const e=Object.entries(SP.stat).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n);return e.slice(0,5).map(x=>x[0])}
@@ -1677,7 +1700,8 @@ function rdVoice(){return stemmen('en-GB')[0]}
 function rdStatic(on){try{if(on){if(!$('#rdNoise').checked)return;const ac=rdNoise&&rdNoise.ac||new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
     const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.8;const g=ac.createGain();g.gain.value=.035;src.connect(bp).connect(g).connect(ac.destination);src.start();rdNoise={ac,src}}
   else if(rdNoise&&rdNoise.src){rdNoise.src.stop();rdNoise.src=null}}catch(e){}}
-function rdSay(text,done){if(!TTS){done&&done();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/…|ksshh/g,' '));const v=rdVoice();u.lang='en-GB';if(v)u.voice=v;u.rate=.95;
+function rdSay(text,done){stilte();if(SRV_STEM){const t=text.replace(/…|ksshh/g,' ');speakSrv(t,SRV_EN,.95,{start:()=>rdStatic(true),eind:()=>rdStatic(false),klaar:done}).then(ok=>{if(!ok)rdSayB(text,done)});return}rdSayB(text,done)}
+function rdSayB(text,done){if(!TTS){done&&done();return}const u=new SpeechSynthesisUtterance(text.replace(/…|ksshh/g,' '));const v=rdVoice();u.lang='en-GB';if(v)u.voice=v;u.rate=.95;
   u.onstart=()=>rdStatic(true);u.onend=u.onerror=()=>{rdStatic(false);done&&done()};speechSynthesis.speak(u)}
 function rdLine(who,text,checks){const el=document.createElement('div');el.className='rdl'+(who===ME_CS?' me':'');el.innerHTML=`<b>${esc(who===ME_CS?ME_CS+' (jij)':who)}</b><span>${esc(text)}</span>${checks?`<div class="rdchk">${checks.map(c=>`<span class="${c.ok?'y':'n'}">${c.ok?'✓':'✗'} ${esc(c.l)}</span>`).join('')}</div>`:''}`;$('#rdLog').append(el);$('#rdLog').scrollTop=1e6}
 function renderRadio(){const done=S.radio||{};$('#rdList').innerHTML=RSC.map(x=>`<button class="rdsc ${RD&&RD.sc.id===x.id?'on':''}" data-rsc="${x.id}">${esc(x.t)}<small>${esc(x.topic)}${done[x.id]!==undefined?` · laatste score ${Math.round(done[x.id]*100)}%`:''}</small></button>`).join('')}
@@ -1776,7 +1800,7 @@ function syncProfile(){
 $$('.tog').forEach(t=>t.onclick=()=>{const k=t.dataset.k;S.profile[k]=!S.profile[k];save();syncProfile()});
 $('#pRate').oninput=e=>{S.profile.rate=+e.target.value};
 $('#pRate').onchange=()=>{save();speak('Zo klink ik nu.',true)};
-$('#pStem').onchange=e=>{S.profile.stem=e.target.value;save();loadVoice();speak(`Hallo, ik ben ${BN()}.`,true)};
+$('#pStem').onchange=e=>{S.profile.stem=e.target.value;save();loadVoice();renderStemKeuze();speak(`Hallo, ik ben ${BN()}.`,true)};
 $('#pStemTest').onclick=()=>speak(`Hallo, ik ben ${BN()}, je theorie-instructeur. Zo klink ik als ik je een vraag stel: wat betekent WILCO?`,true);
 $('#pSpraakSrv').onchange=e=>{S.profile.cloudSpraak=e.target.value==='server';save();renderSpeechSetting()};renderSpeechSetting();
 $('#bkBtn').onclick=backupDialog;$('#rsBtn').onclick=importDialog;$('#npBtn').onclick=newProfile;
@@ -1913,7 +1937,7 @@ $('#lsRec').onclick=async()=>{
   if(lsRec){if(lsRec.sr)lsRec.sr.stop();setTimeout(()=>lsRec&&lsRec.mr.state!=='inactive'&&lsRec.mr.stop(),350);return}
   if(!navigator.mediaDevices||!window.MediaRecorder){$('#lsSpeechInfo').textContent='Opnemen wordt niet ondersteund in deze browser';return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('#lsSpeechInfo').textContent='Geen toegang tot de microfoon: sta hem toe in je browser';return}
-  if(TTS)speechSynthesis.cancel();
+  stilte();
   lsSpoken=true;
   const mr=new MediaRecorder(stream),chunks=[],t0=now(),base=$('#lsText').value.trim();
   lsRec={mr};
@@ -2203,7 +2227,7 @@ dictate($('#igMic'),$('#iinp'));
     if(r)return stop();
     if(!navigator.mediaDevices||!window.MediaRecorder){iteacher('Opnemen wordt niet ondersteund in deze browser. Typ of dicteer je antwoord.');return}
     let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){iteacher('Ik krijg geen toegang tot je microfoon. Sta hem toe in je browser en probeer het opnieuw.');return}
-    if(TTS)speechSynthesis.cancel();
+    stilte();
     const mr=new MediaRecorder(stream),ch=[],t0=now();r={mr,text:''};
     mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
     mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(r.iv);
@@ -2973,7 +2997,7 @@ $('#wpDesk').addEventListener('click',e=>{
     if(w&&w.open&&!w.min&&el&&el.classList.contains('wtop')){w.min=true;placeWin(k)}else openApp(k);renderDock();updHint();saveDeskSoon();return}
   const mx=e.target.closest('[data-wmax]');if(mx){toggleMax(mx.dataset.wmax);return}
   const m=e.target.closest('[data-wmin]');if(m){S.desk.win[m.dataset.wmin].min=true;placeWin(m.dataset.wmin);renderDock();updHint();saveDeskSoon();return}
-  const c=e.target.closest('[data-wclose]');if(c){const k=c.dataset.wclose;S.desk.win[k].open=false;placeWin(k);if(k==='luisteren'&&TTS)speechSynthesis.cancel();renderDock();updHint();saveDeskSoon()}
+  const c=e.target.closest('[data-wclose]');if(c){const k=c.dataset.wclose;S.desk.win[k].open=false;placeWin(k);if(k==='luisteren')stilte();renderDock();updHint();saveDeskSoon()}
 });
 function fitDesk(){
   const d=$('#wpDesk');if(!d||!d.offsetParent||STACK())return;const{W,H}=deskRect();if(W<200)return;
@@ -3031,15 +3055,15 @@ function rLuisteren(c,b){
   b.querySelectorAll('audio[data-mid]').forEach(async a=>{try{const bl2=await IDB.get(a.dataset.mid);if(bl2)a.src=URL.createObjectURL(bl2)}catch(e){}});
   b.onchange=e=>{if(e.target.dataset.ls==='rate')lsnRate=+e.target.value};
   b.onclick=async e=>{const d=e.target.dataset.ls;if(!d||d==='rate')return;
-    if(d==='play'){if(TTS&&speechSynthesis.paused)return speechSynthesis.resume();if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.topic+'. '+rdText(c));u.lang='nl-NL';if(voice)u.voice=voice;u.rate=lsnRate;u.onstart=()=>setTalk(true);u.onend=u.onerror=()=>setTalk(false);speechSynthesis.speak(u)}
-    if(d==='pause'&&TTS)speechSynthesis.pause();
-    if(d==='stop'&&TTS)speechSynthesis.cancel();
+    if(d==='play'){if(srvNL()&&AU.src&&AU.paused&&AUklaar){AU.play();return}if(TTS&&speechSynthesis.paused)return speechSynthesis.resume();const sv=srvNL();if(sv){stilte();speakSrv(c.topic+'. '+rdText(c),sv,lsnRate,{start:()=>setTalk(true),eind:()=>setTalk(false)});return}if(!TTS)return;stilte();const u=new SpeechSynthesisUtterance(c.topic+'. '+rdText(c));u.lang='nl-NL';if(voice)u.voice=voice;u.rate=lsnRate;u.onstart=()=>setTalk(true);u.onend=u.onerror=()=>setTalk(false);speechSynthesis.speak(u)}
+    if(d==='pause'){if(!AU.paused)AU.pause();else if(TTS)speechSynthesis.pause()}
+    if(d==='stop')stilte();
     if(d==='add')pickMedia(c,'audio');
     if(d==='rec'){
       if(lsnRec){if(lsnRec.sr)lsnRec.sr.stop();setTimeout(()=>lsnRec&&lsnRec.mr.state!=='inactive'&&lsnRec.mr.stop(),350);return}
       if(!navigator.mediaDevices||!window.MediaRecorder){$('#lsnLive').textContent='Opnemen wordt niet ondersteund in deze browser.';return}
       let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){$('#lsnLive').textContent='Geen toegang tot de microfoon.';return}
-      if(TTS)speechSynthesis.cancel();
+      stilte();
       const mr=new MediaRecorder(st),ch=[];lsnRec={mr,text:''};
       mr.ondataavailable=ev=>ev.data.size&&ch.push(ev.data);
       mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(ch,{type:mr.mimeType||'audio/webm'}),tr=lsnRec.text;lsnRec=null;
@@ -3165,7 +3189,7 @@ $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");setTimeout(agentSessieStart,1500);
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();srvStemCheck();go("vk");setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());

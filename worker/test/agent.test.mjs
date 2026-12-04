@@ -55,4 +55,7 @@ const bReq = (b) => handle(new Request("https://agent.test/v1/beeld", { method: 
 const b1 = await bReq({ code: "test-123", leerling, vraag: "een zonsondergang boven zee" });
 check("afbeelding aangevraagd", b1.status === 200 && (await b1.json()).beeld === "dGVzdA==");
 check("afbeelding zonder beschrijving geweigerd", (await bReq({ code: "test-123", leerling, vraag: " " })).status === 400);
+const sReq = (b) => handle(new Request("https://agent.test/v1/stem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env, nep);
+check("stem zonder Azure-sleutel: nette melding", (await sReq({ code: "test-123", leerling, tekst: "Hallo" })).status === 503);
+check("status meldt of er een serverstem is", (await (await handle(new Request("https://agent.test/v1/status"), env)).json()).stem === false);
 process.exit(fouten ? 1 : 0);
