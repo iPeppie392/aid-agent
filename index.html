@@ -1296,7 +1296,9 @@ $('#aiDel').onclick=()=>{localStorage.removeItem(AI_KEY);AIC=null;$('#aiMsg').te
    1. server: de altijd-aan Worker (sleutel en geheugen veilig op de server)
    2. sleutel: eigen API-sleutel in deze browser (zelfde verzoek, zie agent/verzoek.js)
    3. lokaal: de ingebouwde regels (geen internet nodig) */
-const AGENT_URL_STD='',AG_KEY='aid-agent';
+const AGENT_URL_STD='https://aid-agent.aid-agent-worker.workers.dev',AG_KEY='aid-agent';
+/* uitnodigingslink: ?toegang=CODE koppelt deze browser meteen aan de leeragent */
+(function(){try{const u=new URL(location.href),t=u.searchParams.get('toegang');if(t&&/^[a-z0-9-]{6,40}$/i.test(t)){let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}c.code=t;localStorage.setItem(AG_KEY,JSON.stringify(c));u.searchParams.delete('toegang');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}})();
 const agCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}return{url:(c.url||AGENT_URL_STD||'').trim(),code:(c.code||'').trim()}};
 function agMode(){const c=agCfg();if(c.url&&c.code)return'server';if(aiOn())return'sleutel';return'lokaal'}
 if(!S.agentId)S.agentId=Array.from(crypto.getRandomValues(new Uint8Array(14)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
