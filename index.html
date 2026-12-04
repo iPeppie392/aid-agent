@@ -20,9 +20,7 @@
 :root{--tq:#40e0d0;--tqbg:rgba(64,224,208,.12)}
 .nav button[data-g="chat"]{color:var(--tq);font-weight:600}
 .nav button[data-g="chat"]:hover,.nav button[data-g="chat"].active{background:rgba(64,224,208,.24);color:#e9fffc;box-shadow:inset 0 0 0 1px var(--tq)}
-#v-chat{flex-direction:column;background:linear-gradient(rgba(8,12,18,.4),rgba(8,12,18,.72)),url(assets/chat-achtergrond.jpg) center 30%/cover no-repeat #0a0d14}
-.cbar{display:flex;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid rgba(64,224,208,.4);background:rgba(8,12,18,.82)}
-.cbar b{color:var(--tq);font-size:calc(15px*var(--fs))}.cbar .muted{font-size:calc(12px*var(--fs))}.cbar .act{margin-left:auto}
+.cwin{position:fixed;z-index:9500;display:flex;flex-direction:column;width:420px;height:600px;min-width:300px;min-height:340px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border:1px solid var(--tq);border-radius:12px;overflow:hidden;resize:both;box-shadow:0 14px 44px rgba(0,0,0,.6);background:linear-gradient(rgba(8,12,18,.4),rgba(8,12,18,.72)),url(assets/chat-achtergrond.jpg) center 30%/cover no-repeat #0a0d14}
 #cMsgs .msg.bot .av{background:var(--tq);color:#06201d}
 #cMsgs .bubble{background:rgba(12,18,28,.93);overflow-wrap:anywhere}
 #cMsgs .msg.bot .bubble{border-color:rgba(64,224,208,.6)}
@@ -37,8 +35,22 @@
 .cgreet{font-weight:600;color:var(--tq);font-size:calc(15px*var(--fs))}
 .typing{display:inline-flex;gap:4px;padding:6px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--tq);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,80%,100%{opacity:.25}40%{opacity:1}}
-#v-chat .composer{background:rgba(8,12,18,.85)}
-#v-chat .box{border-color:rgba(64,224,208,.55)}#v-chat .box:focus-within{border-color:var(--tq);box-shadow:0 0 0 1px var(--tq)}
+.cwin[hidden]{display:none}
+.cwtop{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:rgba(8,12,18,.92);border-bottom:1px solid rgba(64,224,208,.4);cursor:move;user-select:none;touch-action:none}
+.cwtop b{color:var(--tq);font-size:calc(15px*var(--fs))}.cwtop .muted{font-size:calc(12px*var(--fs))}
+.ctabs{display:flex;gap:4px;padding:6px 8px;background:rgba(8,12,18,.88);overflow-x:auto;scrollbar-width:none;flex:none}
+.ctab{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel2);flex:none;max-width:150px}
+.ctab button{all:unset;cursor:pointer;min-height:24px;padding:0 6px;font-size:calc(12px*var(--fs));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctab button+button{padding:0 6px 0 2px;overflow:visible}
+.ctab.on{border-color:var(--tq);background:rgba(64,224,208,.16)}.ctab.on button{color:#e9fffc}
+.ctab.plus{color:var(--tq);border-style:dashed}
+.ctab button:focus-visible{outline:2px solid var(--tq);outline-offset:-2px}
+#chatWin .msgs{flex:1;min-height:0}
+.nav button[data-g="chat"].open{background:rgba(64,224,208,.22);box-shadow:inset 0 0 0 1px var(--tq)}
+@media (max-width:640px){.cwin{left:0!important;top:0!important;width:100vw!important;height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px))!important;max-width:none;max-height:none;border-radius:0;border-width:0 0 1px;resize:none}.cwtop{cursor:default}}
+@media (pointer:coarse){.ctab button{min-height:36px;padding:0 10px}}
+#chatWin .composer{background:rgba(8,12,18,.85)}
+#chatWin .box{border-color:rgba(64,224,208,.55)}#chatWin .box:focus-within{border-color:var(--tq);box-shadow:0 0 0 1px var(--tq)}
 .cimg{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid rgba(64,224,208,.5);background:#05080d}
 .cimgph{display:flex;align-items:center;justify-content:center;gap:8px;width:min(420px,62vw);aspect-ratio:1;border:1px dashed rgba(64,224,208,.55);border-radius:8px;color:var(--muted)}
 #cImg.on{background:var(--tq);color:#06201d;border-color:var(--tq)}
@@ -684,11 +696,12 @@ body.norp .right{display:none}
     </section>
 
     <!-- CHAT -->
-    <section class="view chat" id="v-chat">
-      <div class="cbar"><b id="cName">Chat</b><span class="muted" id="cModel">DeepSeek</span><button class="act" id="cNew">Nieuwe chat</button></div>
+    <div class="cwin" id="chatWin" role="dialog" aria-label="Chat" hidden>
+      <div class="cwtop" id="cwTop"><b id="cName">Chat</b><span class="muted" id="cModel">DeepSeek</span><div class="sp"></div><button class="wbtn" id="cwClose" aria-label="Chat sluiten" title="Sluiten">✕</button></div>
+      <div class="ctabs" id="cTabs" role="tablist" aria-label="Gesprekken"></div>
       <div class="msgs" id="cMsgs" role="log" aria-live="polite" aria-label="Chatgesprek"></div>
       <div class="composer"><div class="box"><textarea id="cInp" rows="1" aria-label="Bericht aan de chatbot" placeholder="Typ een vraag of beeldverzoek …"></textarea><button class="icobtn" id="cImg" type="button" aria-pressed="false" title="Afbeelding maken: je volgende bericht wordt een afbeelding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><button class="send" id="cSend" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div></div>
-    </section>
+    </div>
 
     <!-- VAKKEN -->
     <section class="view" id="v-vk">
@@ -1436,7 +1449,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');i
 const TOUR=[
  {h:'Welkom',t:'Welkom bij A.I.D, Agent',x:'Deze rondleiding laat in ongeveer tien minuten alle onderdelen zien. Klik op Volgende of gebruik de pijltjestoetsen. Met Afsluiten of Esc stop je op elk moment; je kunt de rondleiding later opnieuw starten met de knop Rondleiding rechtsboven.'},
  {h:'Basis',t:'Navigatie',sel:'#nav',v:'vk',x:'Links staan de hoofdonderdelen: Chat, Vakken, Werkplaats, Leren, Planning, Voortgang, Lesstof en Leergesprek. Onderaan staat Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
- {h:'Basis',t:'Chat',sel:'#nav [data-g="chat"]',v:'chat',x:'In Chat (turquoise) praat je vrij met de chatbot, aangedreven door DeepSeek. Je kunt over elk onderwerp vragen stellen, ook buiten de lesstof. Begin je bericht met “Maak een afbeelding van …” of zet de beeldknop aan, dan maakt de chat een afbeelding die je kunt downloaden. Elk nieuw gesprek begint met “Hello, from Russia with love.” Het antwoord verschijnt woord voor woord; met de rode knop stop je het.'},
+ {h:'Basis',t:'Chat',sel:'#nav [data-g="chat"]',v:'vk',x:'Chat (turquoise) opent een los venster dat boven alles blijft. Versleep het aan de titelbalk, maak het groter aan de hoek rechtsonder en sluit het met het kruisje. Je kunt maximaal vijf gesprekken bewaren als tabbladen; bij een zesde verdwijnt het oudste. Je praat er vrij met de chatbot, aangedreven door DeepSeek. Je kunt over elk onderwerp vragen stellen, ook buiten de lesstof. Begin je bericht met “Maak een afbeelding van …” of zet de beeldknop aan, dan maakt de chat een afbeelding die je kunt downloaden. Elk nieuw gesprek begint met “Hello, from Russia with love.” Het antwoord verschijnt woord voor woord; met de rode knop stop je het.'},
  {h:'Basis',t:'Je instructeur',sel:'.botchip',v:'vk',x:'Je instructeur heet standaard Nikita. Klik op de naam om hem te veranderen. Die naam zie en hoor je overal in de app.'},
  {h:'Basis',t:'Uitleg op aanvraag',sel:'#v-vk .vk',v:'vk',x:'Uitleg staat niet in beeld maar achter de knopjes met een i. Klik erop voor een korte toelichting; klik nogmaals of druk Esc om te sluiten. Met het paneel-icoon rechtsboven klap je het zijpaneel met timer en aandachtspunt open.'},
  {h:'Basis',t:'Leeragent',sel:'#agChip',v:'vk',x:'Achter de app werkt een leeragent: een AI-model beoordeelt elke leerstap en past aanpak, denkniveau en steun aan op jou. Klik hier om te zien wat de agent besloot en wat hij over je leerproces bijhoudt. Zonder verbinding sturen de ingebouwde regels bij.'},
@@ -3033,8 +3046,8 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={chat:'Chat',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
-const GROUPS={chat:['chat'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf','refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
+const GROUPS={vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf','refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 
 /* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
 const CHAT_GROET='Hello, from Russia with love.';let CH=null,CIMG=false;const CIMGS=new Map(),imgKey=id=>PROF.active+':img:'+id;
@@ -3043,7 +3056,7 @@ const isBeeld=t=>!/^\s*(hoe|waarom|wat|welke|how|why|what)\b/i.test(t)&&(/^\s*\/
 function chatImgDel(ms){ms.forEach(m=>{if(m.img){CIMGS.delete(m.img);IDB.del(imgKey(m.img)).catch(()=>{})}})}
 async function chatImgFill(){const box=$('#cMsgs');for(const el of box.querySelectorAll('img[data-cimg]')){const id=el.dataset.cimg;let u=CIMGS.get(id);if(!u){try{u=await IDB.get(imgKey(id))}catch(e){}if(u)CIMGS.set(id,u)}
   const dl=box.querySelector(`[data-cdl="${id}"]`);if(u){el.src=u;if(dl)dl.href=u;el.onload=()=>{if(box.scrollHeight-box.scrollTop-box.clientHeight<500)box.scrollTop=box.scrollHeight}}else{el.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:'Deze afbeelding is niet meer beschikbaar in deze browser.'}));dl&&dl.remove()}}}
-async function chatBeeld(u){const M=S.chat.msgs,bot={role:'assistant',content:'',t:now()};M.push(bot);chatRender();
+async function chatBeeld(u){const M=CC().msgs,bot={role:'assistant',content:'',t:now()};M.push(bot);chatRender();
   const box=$('#cMsgs'),bub=box.lastElementChild.querySelector('.bubble');bub.innerHTML='<div class="cimgph" role="status"><span class="typing"><i></i><i></i><i></i></span>Afbeelding wordt gemaakt</div>';box.scrollTop=box.scrollHeight;box.setAttribute('aria-busy','true');
   const ctrl=new AbortController();CH=ctrl;chatBtn();const to=setTimeout(()=>ctrl.abort(),70000);
   try{const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/beeld',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,vraag:u.content.replace(/^\s*\/beeld\s*/i,'')}),signal:ctrl.signal});
@@ -3053,7 +3066,17 @@ async function chatBeeld(u){const M=S.chat.msgs,bot={role:'assistant',content:''
   catch(e){bot.fout=1;bot.content=ctrl.gestopt?'Gestopt.':e.name==='AbortError'?'Het maken van de afbeelding duurde te lang. Probeer het opnieuw.':e.message||'Geen verbinding met de server.'}
   finally{clearTimeout(to);CH=null;box.removeAttribute('aria-busy');save();chatRender();chatBtn()}}
 const SEND_IC='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',STOP_IC='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
-function chatNew(){if(S.chat&&S.chat.msgs)chatImgDel(S.chat.msgs);S.chat={msgs:[{role:'assistant',content:CHAT_GROET,t:now()}]};save()}
+/* Gesprekken: maximaal 5 bewaard als tabbladen; elk nieuw gesprek begint met de begroeting. */
+const CHAT_MAX=5;
+function chatState(){if(!Array.isArray(S.chats)){S.chats=[];if(S.chat&&S.chat.msgs&&S.chat.msgs.length)S.chats.push({id:'c'+now().toString(36),msgs:S.chat.msgs,t:now()})}delete S.chat;
+  if(!S.chats.length)chatNew();if(!S.chats.some(c=>c.id===S.chatId))S.chatId=S.chats[S.chats.length-1].id}
+const CC=()=>{chatState();return S.chats.find(c=>c.id===S.chatId)};
+function chatNew(){S.chats=S.chats||[];let weg=null;if(S.chats.length>=CHAT_MAX){weg=S.chats.shift();chatImgDel(weg.msgs)}
+  const c={id:'c'+now().toString(36)+Math.random().toString(36).slice(2,5),msgs:[{role:'assistant',content:CHAT_GROET,t:now()}],t:now()};S.chats.push(c);S.chatId=c.id;save();
+  if(weg)agToast(`Het oudste gesprek (“${chatTitel(weg)}”) is verwijderd: er worden maximaal ${CHAT_MAX} gesprekken bewaard.`)}
+const chatTitel=c=>{const u=(c.msgs||[]).find(m=>m.role==='user');return u?u.content.replace(/\s+/g,' ').slice(0,28)+(u.content.length>28?'…':''):'Nieuw gesprek'};
+function chatTabs(){const el=$('#cTabs');if(!el)return;el.innerHTML=S.chats.map(c=>`<div class="ctab ${c.id===S.chatId?'on':''}"><button role="tab" aria-selected="${c.id===S.chatId}" data-ctab="${c.id}" title="${esc(chatTitel(c))}">${esc(chatTitel(c))}</button><button data-cdel="${c.id}" aria-label="Gesprek verwijderen" title="Gesprek verwijderen">×</button></div>`).join('')+
+  `<div class="ctab plus"><button id="cNew" title="Nieuw gesprek (maximaal ${CHAT_MAX} worden bewaard)">+ Nieuw</button></div>`}
 function mdChat(t){const code=[];t=String(t||'').replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g,(m,c)=>{code.push(c.replace(/\n$/,''));return'\n\u0000'+(code.length-1)+'\u0000\n'});
   const inl=x=>x.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,:;]|$)/g,'$1<i>$2</i>').replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
   const out=[];let L=null;
@@ -3063,11 +3086,11 @@ function mdChat(t){const code=[];t=String(t||'').replace(/```[\w-]*\n?([\s\S]*?)
     if(!line.trim())continue;L=null;out.push(hd?`<h3>${inl(hd[1])}</h3>`:`<p>${inl(line)}</p>`)}
   return out.map(x=>typeof x==='string'?x:`<${x.tg}>${x.it.map(i=>`<li>${i}</li>`).join('')}</${x.tg}>`).join('')}
 const chatMsg=(m,i)=>`<div class="msg ${m.role==='user'?'user':'bot'}"><div class="av">${m.role==='user'?'Jij':esc(BN().slice(0,2).toUpperCase())}</div><div class="bubble">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):i===0&&m.content===CHAT_GROET?`<span class="cgreet">${CHAT_GROET}</span>`:m.img?`<img class="cimg" data-cimg="${m.img}" alt="${esc(m.prompt||'Gemaakte afbeelding')}" title="${esc(m.prompt||'')}"><div class="meta"><a class="act" data-cdl="${m.img}" download="${esc(BN())}-afbeelding.jpg">Downloaden</a><button class="act" data-cagain="${i}">Nieuwe versie</button></div>`:m.fout?`<span class="muted">${esc(m.content)}</span><div class="meta"><button class="act" data-cretry>Opnieuw proberen</button></div>`:mdChat(m.content)}</div></div>`;
-function chatRender(){const box=$('#cMsgs');$('#cName').textContent=BN();box.innerHTML=S.chat.msgs.map(chatMsg).join('');box.scrollTop=box.scrollHeight;chatImgFill()}
+function chatRender(){const box=$('#cMsgs');$('#cName').textContent=BN();chatTabs();box.innerHTML=CC().msgs.map(chatMsg).join('');box.scrollTop=box.scrollHeight;chatImgFill()}
 function chatBtn(){const b=$('#cSend');b.classList.toggle('stop',!!CH);b.innerHTML=CH?STOP_IC:SEND_IC;b.setAttribute('aria-label',CH?'Antwoord stoppen':'Versturen')}
-function chatOpen(){if(!S.chat||!S.chat.msgs||!S.chat.msgs.length)chatNew();chatRender();chatBtn();if(!matchMedia('(pointer:coarse)').matches)$('#cInp').focus()}
+function chatOpen(){chatState();chatRender();chatBtn();if(!matchMedia('(pointer:coarse)').matches)$('#cInp').focus()}
 async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
-  const inp=$('#cInp'),M=S.chat.msgs;
+  const inp=$('#cInp'),M=CC().msgs;
   if(opnieuw){if(M[M.length-1]&&M[M.length-1].fout)M.pop()}else{const t=inp.value.trim();if(!t)return;M.push({role:'user',content:t.slice(0,6000),t:now(),...(CIMG||isBeeld(t)?{beeld:1}:{})});inp.value='';inp.style.height='';CIMG=false;chatImgBtn()}
   if(M.length>80)chatImgDel(M.splice(1,M.length-80));
   const vr=M.filter(m=>m.role==='user').pop();if(vr&&vr.beeld)return chatBeeld(vr);
@@ -3087,18 +3110,38 @@ async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
 $('#cSend').onclick=()=>chatSend();
 $('#cInp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chatSend()}};
 $('#cInp').oninput=e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'};
-$('#cNew').onclick=()=>{if(CH){CH.gestopt=1;CH.abort()}chatNew();chatRender()};
-$('#cMsgs').onclick=e=>{if(CH)return;if(e.target.closest('[data-cretry]'))return chatSend(true);const g=e.target.closest('[data-cagain]');if(g){const u=S.chat.msgs.slice(0,+g.dataset.cagain).filter(m=>m.role==='user').pop();if(u)chatBeeld(u)}};
+$('#cTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cNew'){if(CH){CH.gestopt=1;CH.abort()}if(CC().msgs.length>1)chatNew();chatRender();return $('#cInp').focus()}
+  if(CH)return agToast('Wacht tot het antwoord klaar is, of stop het eerst.');
+  if(b.dataset.ctab){S.chatId=b.dataset.ctab;save();chatRender();return}
+  if(b.dataset.cdel){const c=S.chats.find(x=>x.id===b.dataset.cdel);if(!c||!confirm(`Gesprek “${chatTitel(c)}” verwijderen?`))return;
+    chatImgDel(c.msgs);S.chats=S.chats.filter(x=>x!==c);save();chatState();chatRender()}};
+/* Venster: blijft bovenop, verplaatsen aan de titelbalk, groter maken aan de hoek, sluiten met het kruisje. */
+const CW=()=>S.chatWin||(S.chatWin={open:false,x:null,y:null,w:420,h:600});
+function chatPlaats(){const el=$('#chatWin'),w=CW();if(innerWidth<=640)return;
+  const W=Math.min(w.w||420,innerWidth-16),H=Math.min(w.h||600,innerHeight-16);el.style.width=W+'px';el.style.height=H+'px';
+  const x=w.x==null?innerWidth-W-24:w.x,y=w.y==null?64:w.y;el.style.left=Math.max(8,Math.min(x,innerWidth-W-8))+'px';el.style.top=Math.max(8,Math.min(y,innerHeight-48))+'px'}
+function chatToggle(open){const el=$('#chatWin'),o=open===undefined?el.hidden:open;el.hidden=!o;CW().open=o;save();
+  const nb=$('#nav [data-g="chat"]');nb&&nb.classList.toggle('open',o);nb&&nb.setAttribute('aria-expanded',String(o));if(o){chatPlaats();chatOpen()}}
+$('#cwClose').onclick=()=>chatToggle(false);
+(function(){const top=$('#cwTop'),el=$('#chatWin');let d=null;
+  top.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<=640)return;const r=el.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};top.setPointerCapture(e.pointerId)});
+  top.addEventListener('pointermove',e=>{if(!d)return;const x=Math.max(8-el.offsetWidth+80,Math.min(e.clientX-d.dx,innerWidth-80)),y=Math.max(8,Math.min(e.clientY-d.dy,innerHeight-48));el.style.left=x+'px';el.style.top=y+'px'});
+  top.addEventListener('pointerup',()=>{if(!d)return;d=null;const w=CW();w.x=parseInt(el.style.left);w.y=parseInt(el.style.top);save()});
+  let t=0;new ResizeObserver(()=>{if(el.hidden||innerWidth<=640)return;clearTimeout(t);t=setTimeout(()=>{const w=CW();w.w=el.offsetWidth;w.h=el.offsetHeight;save()},300)}).observe(el);
+  addEventListener('resize',()=>{if(!el.hidden)chatPlaats()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&el.contains(document.activeElement))chatToggle(false)})})();
+$('#cMsgs').onclick=e=>{if(CH)return;if(e.target.closest('[data-cretry]'))return chatSend(true);const g=e.target.closest('[data-cagain]');if(g){const u=CC().msgs.slice(0,+g.dataset.cagain).filter(m=>m.role==='user').pop();if(u)chatBeeld(u)}};
 function chatImgBtn(){const b=$('#cImg');b.classList.toggle('on',CIMG);b.setAttribute('aria-pressed',String(CIMG));$('#cInp').placeholder=CIMG?'Beschrijf de afbeelding die je wilt …':'Typ een vraag of beeldverzoek …'}
 $('#cImg').onclick=()=>{CIMG=!CIMG;chatImgBtn();$('#cInp').focus()};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
 function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
-  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();if(v==='chat')chatOpen();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
-$('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
+  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
+$('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='chat')return chatToggle();if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");setTimeout(agentSessieStart,1500);
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vk");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
