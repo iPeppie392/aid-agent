@@ -795,8 +795,8 @@ body.norp .right{display:none}
         <div class="grid">
           <div class="card wide"><h4><span>Gegevens<button class="ib" type="button" aria-label="Uitleg" data-tip="Alles staat alleen in deze browser op deze computer. Worden de browsergegevens gewist, dan is alles weg. Maak daarom regelmatig een back-up; daarmee kun je ook overstappen naar een andere computer.">i</button></span><span class="muted" id="bkLast"></span></h4>
             <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button></div></div>
-          <div class="card wide"><h4><span>Leeragent<button class="ib" type="button" aria-label="Uitleg" data-tip="De leeragent (een AI-model) beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. Via de server van je opleiding: open de uitnodigingslink of vul het adres en je toegangscode in. Alternatief: een eigen API-sleutel van Anthropic (Claude). De sleutel blijft alleen in deze browser en komt niet in back-ups. Kosten gaan per gebruik via het Anthropic-account van de sleutel. Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen. Typ nooit vertrouwelijke of gerubriceerde informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
-            <div class="row" style="margin-bottom:6px"><input class="in" id="agUrl" placeholder="Server, bijv. https://aid-agent.….workers.dev" aria-label="Adres van de leeragent-server" style="flex:2;min-width:200px"><input class="in" id="agCode" placeholder="Toegangscode" aria-label="Toegangscode leeragent" style="flex:1;min-width:120px" autocomplete="off"><button class="btn sm" id="agSave">Verbinden</button></div>
+          <div class="card wide"><h4><span>Leeragent<button class="ib" type="button" aria-label="Uitleg" data-tip="De leeragent (een AI-model) beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. De leeragent is standaard actief via de server; een toegangscode is niet nodig. Alternatief: een eigen API-sleutel van Anthropic (Claude). De sleutel blijft alleen in deze browser en komt niet in back-ups. Kosten gaan per gebruik via het Anthropic-account van de sleutel. Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen. Typ nooit vertrouwelijke of gerubriceerde informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
+            <div class="row" style="margin-bottom:6px"><input class="in" id="agUrl" placeholder="Server, bijv. https://aid-agent.….workers.dev" aria-label="Adres van de leeragent-server" style="flex:2;min-width:200px"><input class="in" id="agCode" placeholder="Toegangscode (optioneel)" aria-label="Toegangscode leeragent (optioneel)" style="flex:1;min-width:120px" autocomplete="off"><button class="btn sm" id="agSave">Verbinden</button></div>
             <div class="row"><input class="in" type="password" id="aiKey" placeholder="API-sleutel (sk-ant-…)" aria-label="API-sleutel Anthropic" style="flex:1;min-width:200px" autocomplete="off"><button class="btn sm" id="aiSave">Opslaan en testen</button><button class="act" id="aiDel">Verwijderen</button></div>
             <p class="muted" id="aiMsg" style="font-size:calc(12px*var(--fs));margin-top:6px"></p></div>
           <div class="card wide"><h4><span>Profielen<button class="ib" type="button" aria-label="Uitleg" data-tip="Gebruiken meerdere lerenden deze computer, maak dan per lerende een profiel. Elk profiel heeft een eigen voortgang, portfolio en lesstof.">i</button></span><button class="act" id="npBtn">Nieuw profiel</button></h4><div id="profList"></div></div>
@@ -1327,7 +1327,7 @@ const AGENT_URL_STD='https://aid-agent.aid-agent-worker.workers.dev',AG_KEY='aid
 /* uitnodigingslink: ?toegang=CODE koppelt deze browser meteen aan de leeragent */
 (function(){try{const u=new URL(location.href),t=u.searchParams.get('toegang');if(t&&/^[a-z0-9-]{6,40}$/i.test(t)){let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}c.code=t;localStorage.setItem(AG_KEY,JSON.stringify(c));u.searchParams.delete('toegang');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}})();
 const agCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(AG_KEY))||{}}catch(e){}return{url:(c.url||AGENT_URL_STD||'').trim(),code:(c.code||'').trim()}};
-function agMode(){const c=agCfg();if(c.url&&c.code)return'server';if(aiOn())return'sleutel';return'lokaal'}
+function agMode(){const c=agCfg();if(c.url)return'server';if(aiOn())return'sleutel';return'lokaal'}
 if(!S.agentId)S.agentId=Array.from(crypto.getRandomValues(new Uint8Array(14)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 if(!S.agent)S.agent={log:[],mem:'',next:null,cnt:{}};
 let AGCFG=null,AGSTATE={st:'',msg:''};
@@ -1360,10 +1360,15 @@ function agentTick(soort,topic,n){S.agent.cnt=S.agent.cnt||{};S.agent.cnt[soort]
   const ev=S.beh.filter(e=>e.src===soort||(soort==='vraag'&&e.src==='vraag-eigen')).slice(-n);
   agentStep(soort==='vraag'?'herhalen':soort,{onderwerp:topic,laatste:ev.map(e=>({onderwerp:e.topic,score:Math.round(e.v*100)/100})),zwakke_letters:soort==='spel'?spWeak():undefined})}
 const an_hoger=k=>BL.findIndex(x=>x.k===k)>1;/* bij een foute peiling geen hoger niveau dan begrijpen van de agent overnemen */
+/* bij het openen van de app: de agent maakt een start voor deze sessie (hooguit eens per 3 uur) */
+function agentSessieStart(){if(agMode()==='lokaal')return;if(now()-(S.agent.start||0)<3*3600*1000)return;S.agent.start=now();save();
+  const ts=S.beh.map(e=>e.t),laatste=ts.length?Math.max(...ts):0;
+  agentStep('sessiestart',{onderwerp:(curStep()||{}).topic||'',dagen_sinds_laatste_activiteit:laatste?Math.round((now()-laatste)/DAY):null,te_herhalen:dueCards().length,
+    leergesprek_gedaan:!!S.intake.done,startpositie_bepaald:!!S.route.start,open_doelen:S.goals.filter(g=>g.p<100).map(g=>g.t).slice(0,3),examen_over_dagen:examDays()})}
 const agentNext=()=>{const n=S.agent&&S.agent.next;return n&&now()-n.t<3*DAY?n:null};
 function agToast(t){if(!t)return;let el=$('#agToast');if(!el){el=document.createElement('div');el.id='agToast';el.setAttribute('role','status');document.body.append(el)}
   el.innerHTML=`<b>${esc(BN())}</b><span>${esc(t)}</span><button class="wbtn" aria-label="Sluiten">✕</button>`;el.classList.add('show');el.querySelector('button').onclick=()=>el.classList.remove('show');clearTimeout(agToast.t);agToast.t=setTimeout(()=>el.classList.remove('show'),12000)}
-const AG_ACT={leerlijn:['Leerlijn','ll'],herhalen:['Herhalen','oef'],spelalfabet:['Spelalfabet','spel'],radio:['Radioverkeer','radio'],reflectie:['Reflecteren','refl'],les:['Les','les'],pauze:['Pauze','']};
+const AG_ACT={leergesprek:['Leergesprek','ig'],leerlijn:['Leerlijn','ll'],herhalen:['Herhalen','oef'],spelalfabet:['Spelalfabet','spel'],radio:['Radioverkeer','radio'],reflectie:['Reflecteren','refl'],les:['Les','les'],pauze:['Pauze','']};
 function agentAdviesHtml(){const n=agentNext();if(!n||!n.actie)return'';const a=AG_ACT[n.actie]||['',''];
   return`<div class="rbanner" style="--c:var(--accent);margin-bottom:12px"><b>Advies van ${esc(BN())}:</b> ${esc(a[0])}${n.onderwerp?' · '+esc(n.onderwerp):''}. <span class="muted">${esc(n.reden)}</span>${a[1]?`<div class="row" style="margin-top:8px"><button class="btn sm" data-agdo="1">${n.actie==='leerlijn'?'Start deze opdracht':'Ga naar '+esc(a[0].toLowerCase())}</button></div>`:''}</div>`}
 function renderAgentAdvies(){const el=$('#agAdvVk');if(el)el.innerHTML=agentAdviesHtml();setAgState(AGSTATE.st)}
@@ -2978,7 +2983,7 @@ $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();go("vk");setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());

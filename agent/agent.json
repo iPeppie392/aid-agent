@@ -44,7 +44,7 @@
       }
     },
     "stap": {
-      "instructie": "Beoordeel de afgeronde leerstap en beslis hoe het leren voor deze lerende verder gaat: aanpak, denkniveau, mate van steun en de volgende stap. Kies voor volgende.onderwerp exact één naam uit context.onderwerpen_leerlijn (of laat leeg); verzin geen nieuwe onderwerpnamen.",
+      "instructie": "Beoordeel de afgeronde leerstap en beslis hoe het leren voor deze lerende verder gaat: aanpak, denkniveau, mate van steun en de volgende stap. Kies voor volgende.onderwerp exact één naam uit context.onderwerpen_leerlijn (of laat leeg); verzin geen nieuwe onderwerpnamen. Bij soort sessiestart opent de lerende de app: geef in feedback een korte, persoonlijke start (hooguit twee zinnen) op basis van het geheugen en de gegevens, en kies als volgende de nuttigste eerste stap. Is het leergesprek nog niet gedaan, kies dan leergesprek; is de startpositie nog niet bepaald, kies leerlijn.",
       "schema": {
         "type": "object",
         "additionalProperties": false,
@@ -125,6 +125,7 @@
                   "radio",
                   "reflectie",
                   "les",
+                  "leergesprek",
                   "pauze"
                 ]
               },

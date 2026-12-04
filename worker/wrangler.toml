@@ -20,6 +20,12 @@ AI_MODEL = "@cf/openai/gpt-oss-120b"
 # Eerste keus; bij een fout volgt de terugval (deepseek → workers-ai).
 AI_PROVIDER = "deepseek"
 DEEPSEEK_MODEL = "deepseek-flash"
+# Open toegang voor het testpanel: werkt zonder code, vanaf elke website, zonder daglimiet.
+# Beperken kan later: OPEN_ORIGINS = "https://ipeppie392.github.io", DAGLIMIET = "3000", DAGLIMIET_LEERLING = "300".
+OPEN_TOEGANG = "1"
+OPEN_ORIGINS = "*"
+DAGLIMIET = "0"
+DAGLIMIET_LEERLING = "0"
 
 # Optioneel: met een Anthropic-sleutel gebruikt de agent Claude in plaats van Workers AI.
 # Geheimen (nooit in deze file):

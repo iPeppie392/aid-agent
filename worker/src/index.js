@@ -1,7 +1,7 @@
 // Cloudflare Worker: de altijd-aan leeragent achter A.I.D, Agent.
 // - bewaart de Anthropic API-sleutel als geheim (nooit in de browser)
 // - houdt per lerende (pseudoniem) een geheugen bij in KV
-// - laat alleen verzoeken met een geldige toegangscode toe
+// - toegang: met een toegangscode, of open vanaf de eigen website (met daglimieten)
 import Anthropic from "@anthropic-ai/sdk";
 import cfg from "../../agent/agent.json" with { type: "json" };
 import { bouwVerzoek, leesAntwoord } from "../../agent/verzoek.js";
@@ -18,13 +18,13 @@ const json = (data, status = 200) =>
 const geldigeId = (id) => typeof id === "string" && /^[a-z0-9]{8,40}$/.test(id);
 const codes = (env) => (env.TOEGANGSCODES || "").split(",").map((c) => c.trim()).filter(Boolean);
 
-// eenvoudige rem per lerende (per Worker-instantie): max. 30 verzoeken per minuut
+// technische rem tegen een vastgelopen lus (per Worker-instantie): max. 120 verzoeken per minuut per lerende
 const teller = new Map();
 function teVaak(id) {
   const nu = Date.now(), r = teller.get(id) || { t: nu, n: 0 };
   if (nu - r.t > 60_000) { r.t = nu; r.n = 0; }
   r.n++; teller.set(id, r);
-  return r.n > 30;
+  return r.n > 120;
 }
 
 /* ---------- Cloudflare Workers AI: gratis dagtegoed, gegevens blijven bij Cloudflare ---------- */
@@ -99,6 +99,17 @@ function volgorde(env, gevraagd) {
 }
 const modelNaam = (env, p) => (p === "deepseek" ? dsModel(env) : p === "claude" ? cfg.model : aiModel(env));
 
+/* daglimieten voor open toegang (bij benadering, KV-tellers per dag) */
+async function overDaglimiet(env, leerling) {
+  if (!(+env.DAGLIMIET) && !(+env.DAGLIMIET_LEERLING)) return false; // testpanel: geen daglimiet
+  const dag = new Date().toISOString().slice(0, 10), tot = `d:${dag}`, per = `d:${dag}:${leerling}`;
+  const [a, b] = await Promise.all([env.GEHEUGEN.get(tot), env.GEHEUGEN.get(per)]);
+  const n = +a || 0, m = +b || 0;
+  if ((+env.DAGLIMIET && n >= +env.DAGLIMIET) || (+env.DAGLIMIET_LEERLING && m >= +env.DAGLIMIET_LEERLING)) return true;
+  await Promise.all([env.GEHEUGEN.put(tot, String(n + 1), { expirationTtl: 172800 }), env.GEHEUGEN.put(per, String(m + 1), { expirationTtl: 172800 })]);
+  return false;
+}
+
 export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
@@ -111,7 +122,12 @@ export async function handle(req, env, client) {
   } else {
     body = Object.fromEntries(url.searchParams);
   }
-  if (!codes(env).includes(body.code)) return json({ fout: "Ongeldige toegangscode." }, 401);
+  // Toegang: geldige code, of open toegang vanaf een toegestane website (Origin-header van de browser)
+  const metCode = codes(env).includes(body.code);
+  const origin = req.headers.get("Origin") || "";
+  const toegestaan = (env.OPEN_ORIGINS || "*").split(",").map((o) => o.trim());
+  const open = !metCode && env.OPEN_TOEGANG === "1" && (toegestaan.includes("*") || toegestaan.includes(origin));
+  if (!metCode && !open) return json({ fout: body.code ? "Ongeldige toegangscode." : "Geen toegang." }, 401);
   if (!geldigeId(body.leerling)) return json({ fout: "Ongeldige leerling-id." }, 400);
   const sleutel = `m:${body.leerling}`;
 
@@ -127,6 +143,7 @@ export async function handle(req, env, client) {
   if (url.pathname === "/v1/agent" && req.method === "POST") {
     if (!cfg.taken[body.taak]) return json({ fout: "Onbekende taak." }, 400);
     if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
+    if (open && (await overDaglimiet(env, body.leerling))) return json({ fout: "De dagelijkse limiet van de leeragent is bereikt; morgen weer beschikbaar." }, 429);
     const gegevens = JSON.stringify(body.gegevens || {});
     if (gegevens.length > 20_000) return json({ fout: "Gegevens te groot." }, 413);
     const geheugen = (await env.GEHEUGEN.get(sleutel)) || "";
