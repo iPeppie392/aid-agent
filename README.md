@@ -12,7 +12,7 @@ Een digitale theorie-instructeur voor **militaire communicatie**, gemaakt voor v
 | Werkplaats | Bureaublad met vensters voor lezen, schrijven, luisteren, video en meerkeuze |
 | Leren › Leerlijn | Opdrachten langs zes denkniveaus (onthouden → creëren), met peiling, aanpak en nabespreking (AAR) |
 | Leren › Les / Oefenen | Uitleg en ophaaloefeningen; herhalen gepland met FSRS |
-| Leren › Spelalfabet | NAVO-spelalfabet en cijferuitspraak in het Engels en voor Nederlandstalige netten: naslag, flitsen, spellen, luisteren |
+| Leren › Spelalfabet | NATO-spelalfabet en cijferuitspraak in het Engels en voor Nederlandstalige netten: naslag, flitsen, spellen, luisteren |
 | Leren › Radioverkeer | Scenario's met een netleider: radio check, WILCO, SAY AGAIN, grid, Zulu-tijd |
 | Startpositie | MBTI-test of eigen MBTI-uitslag → startstijl (kunstenaar, ontwerper, ambachtsman); daarna stuurt de app bij op resultaten |
 | Portfolio | Automatisch gevuld en verzegeld met een SHA-256-hashketen; alleen spelfouten zijn te verbeteren, door de lerende zelf |
