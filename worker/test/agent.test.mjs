@@ -56,6 +56,20 @@ const b1 = await bReq({ code: "test-123", leerling, vraag: "een zonsondergang bo
 check("afbeelding aangevraagd", b1.status === 200 && (await b1.json()).beeld === "dGVzdA==");
 check("afbeelding zonder beschrijving geweigerd", (await bReq({ code: "test-123", leerling, vraag: " " })).status === 400);
 const sReq = (b) => handle(new Request("https://agent.test/v1/stem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env, nep);
-check("stem zonder Azure-sleutel: nette melding", (await sReq({ code: "test-123", leerling, tekst: "Hallo" })).status === 503);
+check("stem zonder sleutel: nette melding", (await sReq({ code: "test-123", leerling, tekst: "Hallo" })).status === 503);
 check("status meldt of er een serverstem is", (await (await handle(new Request("https://agent.test/v1/status"), env)).json()).stem === false);
+// ElevenLabs nagebootst: eerste keer ophalen, tweede keer uit de opslag
+const echteFetch = globalThis.fetch; let aanroepen = 0, laatsteBody = null;
+globalThis.fetch = async (u, o) => { if (String(u).includes("api.elevenlabs.io")) { aanroepen++; laatsteBody = JSON.parse(o.body); return new Response(new Uint8Array([1, 2, 3]), { status: 200 }); } return echteFetch(u, o); };
+const envS = { ...env, ELEVENLABS_API_KEY: "x", ELEVEN_STEMMEN: JSON.stringify({ "nl-vrouw": { id: "abc", naam: "Test" }, en: { id: "def", naam: "Engels" } }) };
+const st = (b) => handle(new Request("https://agent.test/v1/stem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), envS, nep);
+const s1 = await st({ code: "test-123", leerling, tekst: "Goedemiddag.", stem: "nl-vrouw" });
+const s2 = await st({ code: "test-123", leerling, tekst: "Goedemiddag.", stem: "nl-vrouw" });
+check("stem: audio terug", s1.status === 200 && s1.headers.get("content-type") === "audio/mpeg" && laatsteBody.language_code === "nl");
+check("stem: herhaalde zin uit opslag (geen tegoed)", s2.status === 200 && aanroepen === 1, aanroepen + " aanroep(en)");
+await st({ code: "test-123", leerling, tekst: "Roger, out.", stem: "en" });
+check("stem: Engelse stem voor radio", laatsteBody.language_code === "en" && aanroepen === 2);
+const stat = await (await handle(new Request("https://agent.test/v1/status"), envS)).json();
+check("status geeft de stemmen door", stat.stem === true && stat.stemmen.length === 2, JSON.stringify(stat.stemmen));
+globalThis.fetch = echteFetch;
 process.exit(fouten ? 1 : 0);

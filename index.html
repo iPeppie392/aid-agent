@@ -1054,11 +1054,11 @@ function stemScore(v,taal){const n=v.name||'',l=(v.lang||'').replace('_','-');le
   if(/Compact|eSpeak/i.test(n)||(/^Microsoft /.test(n)&&!/Online|Natural/.test(n)))s-=6;return s}
 const stemmen=taal=>(TTS?speechSynthesis.getVoices():[]).filter(v=>stemScore(v,taal)>-99).sort((a,b)=>stemScore(b,taal)-stemScore(a,taal));
 const stemNaam=v=>v.name.replace(/^Microsoft /,'').replace(/ - .*$/,'').replace(/\s*\((Natural|Online)\)/g,' (natuurlijk)').trim();
-/* Serverstem: natuurlijke neurale stemmen (Microsoft Azure) via de leeragent-server. Valt terug op de browserstem. */
-const SRV_NL=[['nl-NL-FennaNeural','Fenna'],['nl-NL-ColetteNeural','Colette'],['nl-NL-MaartenNeural','Maarten']],SRV_EN='en-GB-RyanNeural';
+/* Serverstem: natuurlijke stemmen (ElevenLabs) via de leeragent-server; welke stemmen er zijn, meldt de server. Valt terug op de browserstem. */
+let SRV_NL=[],SRV_EN=null;
 let SRV_STEM=false,SRV_KLAAR=false,SRVP=null;const AU=new Audio(),AUC=new Map();let SPQ=0,AUklaar=null;
 const srvNL=()=>{if(!SRV_STEM)return null;const k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';return k&&k.startsWith('srv:')?k.slice(4):!k||!stemmen('nl-NL').some(v=>v.name===k)?SRV_NL[0][0]:null};
-function srvStemCheck(){return SRVP=(async()=>{try{const c=agCfg();if(c.url){const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();SRV_STEM=!!d.stem}}catch(e){SRV_STEM=false}SRV_KLAAR=true;renderStemKeuze()})()}
+function srvStemCheck(){return SRVP=(async()=>{try{const c=agCfg();if(c.url){const d=await(await fetch(c.url.replace(/\/$/,'')+'/v1/status')).json();const L=d.stemmen||[];SRV_NL=L.filter(x=>x.taal==='nl').map(x=>[x.id,x.naam]);SRV_EN=(L.find(x=>x.taal==='en')||{}).id||null;SRV_STEM=!!d.stem&&SRV_NL.length>0}}catch(e){SRV_STEM=false}SRV_KLAAR=true;renderStemKeuze()})()}
 function stilte(){SPQ++;AU.pause();if(AUklaar){AUklaar();AUklaar=null}if(TTS)speechSynthesis.cancel();setTalk(false)}
 function haalAudio(t,stem,tempo){const k=stem+'|'+tempo+'|'+t;if(AUC.has(k))return AUC.get(k);const c=agCfg();
   const p=fetch(c.url.replace(/\/$/,'')+'/v1/stem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,tekst:t,stem,tempo})}).then(async r=>{if(!r.ok)throw new Error('stem '+r.status);return URL.createObjectURL(await r.blob())});
@@ -1074,7 +1074,7 @@ async function speakSrv(t,stem,tempo,bij){const my=++SPQ;const D=stukken(t,300);
   bij&&bij.eind&&bij.eind();bij&&bij.klaar&&bij.klaar();return true}
 function loadVoice(){if(!TTS)return;const L=stemmen('nl-NL'),k=typeof S!=='undefined'&&S&&S.profile?S.profile.stem:'';voice=L.find(v=>v.name===k)||L[0]||null;renderStemKeuze()}
 function renderStemKeuze(){const el=document.getElementById('pStem');if(!el)return;const L=stemmen('nl-NL'),sv=srvNL();
-  el.innerHTML=(SRV_STEM?`<optgroup label="Natuurlijke stemmen">${SRV_NL.map(([id,n],i)=>`<option value="srv:${id}" ${sv===id?'selected':''}>${n}${i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')+
+  el.innerHTML=(SRV_STEM?`<optgroup label="Natuurlijke stemmen (ElevenLabs)">${SRV_NL.map(([id,n],i)=>`<option value="srv:${id}" ${sv===id?'selected':''}>${n}${i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')+
    (L.length?`<optgroup label="Stemmen van dit apparaat">${L.map((v,i)=>`<option value="${esc(v.name)}" ${!sv&&voice&&v.name===voice.name?'selected':''}>${esc(stemNaam(v))}${!SRV_STEM&&i===0?' (aanbevolen)':''}</option>`).join('')}</optgroup>`:'')||'<option value="">Geen stem beschikbaar</option>'}
 if(TTS){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
 function speak(text,force){
@@ -1581,7 +1581,7 @@ const NUM_NL=['nul','één (kort)','twee','de-rie','vier','vijf','zes','zeuven',
 const SP_WORDS=['BD59','KAZERNE','RADIO','H21','GRID','NETLEIDER','ZULU','CP3','MEDEVAC','QRV','WILCO','RV7','FX20','JULIETT'];
 let SP={lang:'en',mode:'tab',q:null,stat:{}};
 const natoOf=ch=>NATO.find(x=>x[0]===ch);
-function spSay(t,lang){stilte();const sv=lang==='nl'?srvNL():SRV_STEM?SRV_EN:null;if(sv){speakSrv(t,sv,.9).then(ok=>{if(!ok)spSayB(t,lang)});return}spSayB(t,lang)}
+function spSay(t,lang){stilte();const sv=lang==='nl'?srvNL():SRV_EN;if(sv){speakSrv(t,sv,.9).then(ok=>{if(!ok)spSayB(t,lang)});return}spSayB(t,lang)}
 function spSayB(t,lang){if(!TTS)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='nl'?'nl-NL':'en-GB';const v=lang==='nl'?voice:stemmen('en-GB')[0];if(v){u.voice=v;u.lang=v.lang}u.rate=.9;speechSynthesis.speak(u)}
 function spellOf(w,lang){const parts=[];let mode=null;for(const ch of w){const isD=/\d/.test(ch);if(isD&&mode!=='d'){parts.push(lang==='nl'?'cijfers':'figures');mode='d'}else if(!isD&&mode!=='l'){parts.push(lang==='nl'?'ik spel':'I spell');mode='l'}parts.push(isD?(lang==='nl'?NUM_NL_W:NUM_EN_W)[+ch]:natoOf(ch)[1])}return parts.join(' ')}
 const spNorm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/alpha/g,'alfa').replace(/juliet\b/g,'juliett').replace(/x ray|xray/g,'x-ray').replace(/whisky/g,'whiskey').replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();
@@ -1701,7 +1701,7 @@ function rdVoice(){return stemmen('en-GB')[0]}
 function rdStatic(on){try{if(on){if(!$('#rdNoise').checked)return;const ac=rdNoise&&rdNoise.ac||new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
     const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.8;const g=ac.createGain();g.gain.value=.035;src.connect(bp).connect(g).connect(ac.destination);src.start();rdNoise={ac,src}}
   else if(rdNoise&&rdNoise.src){rdNoise.src.stop();rdNoise.src=null}}catch(e){}}
-function rdSay(text,done){stilte();if(SRV_STEM){const t=text.replace(/…|ksshh/g,' ');speakSrv(t,SRV_EN,.95,{start:()=>rdStatic(true),eind:()=>rdStatic(false),klaar:done}).then(ok=>{if(!ok)rdSayB(text,done)});return}rdSayB(text,done)}
+function rdSay(text,done){stilte();if(SRV_EN){const t=text.replace(/…|ksshh/g,' ');speakSrv(t,SRV_EN,.95,{start:()=>rdStatic(true),eind:()=>rdStatic(false),klaar:done}).then(ok=>{if(!ok)rdSayB(text,done)});return}rdSayB(text,done)}
 function rdSayB(text,done){if(!TTS){done&&done();return}const u=new SpeechSynthesisUtterance(text.replace(/…|ksshh/g,' '));const v=rdVoice();u.lang='en-GB';if(v)u.voice=v;u.rate=.95;
   u.onstart=()=>rdStatic(true);u.onend=u.onerror=()=>{rdStatic(false);done&&done()};speechSynthesis.speak(u)}
 function rdLine(who,text,checks){const el=document.createElement('div');el.className='rdl'+(who===ME_CS?' me':'');el.innerHTML=`<b>${esc(who===ME_CS?ME_CS+' (jij)':who)}</b><span>${esc(text)}</span>${checks?`<div class="rdchk">${checks.map(c=>`<span class="${c.ok?'y':'n'}">${c.ok?'✓':'✗'} ${esc(c.l)}</span>`).join('')}</div>`:''}`;$('#rdLog').append(el);$('#rdLog').scrollTop=1e6}

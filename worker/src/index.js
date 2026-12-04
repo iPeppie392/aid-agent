@@ -172,25 +172,37 @@ async function beeld(env, vraag) {
   }
 }
 
-/* ---------- Stem: natuurlijke neurale stemmen van Microsoft Azure ---------- */
-const STEMMEN = { "nl-NL-FennaNeural": "nl-NL", "nl-NL-ColetteNeural": "nl-NL", "nl-NL-MaartenNeural": "nl-NL", "en-GB-RyanNeural": "en-GB", "en-GB-SoniaNeural": "en-GB" };
-const xml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+/* ---------- Stem: natuurlijke stemmen van ElevenLabs ----------
+   ELEVEN_STEMMEN (var) = {"nl-vrouw":{"id":"…","naam":"…"},"nl-man":{…},"en":{…}}; geheim ELEVENLABS_API_KEY.
+   Eerder gemaakte audio staat 30 dagen in KV, zodat herhaalde zinnen geen tegoed kosten. */
+const elevenStemmen = (env) => { try { return JSON.parse(env.ELEVEN_STEMMEN || "{}"); } catch { return {}; } };
+const stemAan = (env) => !!env.ELEVENLABS_API_KEY && Object.keys(elevenStemmen(env)).length > 0;
+async function sha(t) { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+const audio = (buf) => new Response(buf, { headers: { ...CORS, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
 async function stem(env, body) {
-  if (!env.AZURE_SPEECH_KEY) return json({ fout: "Er is nog geen serverstem ingesteld." }, 503);
-  const naam = STEMMEN[body.stem] ? body.stem : "nl-NL-FennaNeural";
-  const tekst = String(body.tekst || "").replace(/\s+/g, " ").trim().slice(0, 1500);
+  if (!stemAan(env)) return json({ fout: "Er is nog geen serverstem ingesteld." }, 503);
+  const S = elevenStemmen(env), keuze = S[body.stem] ? body.stem : Object.keys(S).find((k) => k.startsWith("nl")) || Object.keys(S)[0];
+  const tekst = String(body.tekst || "").replace(/\s+/g, " ").trim().slice(0, 1000);
   if (!tekst) return json({ fout: "Geen tekst ontvangen." }, 400);
-  const pct = Math.round((Math.max(0.7, Math.min(1.3, +body.tempo || 1)) - 1) * 100);
-  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${STEMMEN[naam]}"><voice name="${naam}"><prosody rate="${pct >= 0 ? "+" : ""}${pct}%">${xml(tekst)}</prosody></voice></speak>`;
+  const tempo = Math.round(Math.max(0.7, Math.min(1.2, +body.tempo || 1)) * 100) / 100;
+  const model = env.ELEVEN_MODEL || "eleven_flash_v2_5";
+  const sleutel = "s:" + (await sha([S[keuze].id, model, tempo, tekst].join("|")));
+  const bewaard = await env.GEHEUGEN.get(sleutel, { type: "arrayBuffer" });
+  if (bewaard) return audio(bewaard);
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15_000);
   try {
-    const r = await fetch(`https://${env.AZURE_SPEECH_REGION || "westeurope"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${S[keuze].id}?output_format=mp3_44100_64`, {
       method: "POST", signal: ctrl.signal,
-      headers: { "Ocp-Apim-Subscription-Key": env.AZURE_SPEECH_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "aid-agent" },
-      body: ssml,
+      headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({ text: tekst, model_id: model, language_code: keuze.startsWith("nl") ? "nl" : "en", voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: tempo } }),
     });
-    if (!r.ok) return json({ fout: `De stemdienst gaf een fout (${r.status}).` }, 502);
-    return new Response(r.body, { headers: { ...CORS, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+    if (!r.ok) {
+      const d = (await r.text()).slice(0, 300);
+      return json({ fout: r.status === 401 ? "De stemsleutel is ongeldig." : /quota|credit/i.test(d) ? "Het stemtegoed van deze maand is op." : `De stemdienst gaf een fout (${r.status}).`, detail: d }, 502);
+    }
+    const buf = await r.arrayBuffer();
+    await env.GEHEUGEN.put(sleutel, buf, { expirationTtl: 2_592_000 });
+    return audio(buf);
   } catch { return json({ fout: "De stemdienst reageerde niet op tijd." }, 504); } finally { clearTimeout(to); }
 }
 
@@ -216,7 +228,7 @@ export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
 
-  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie, stem: !!env.AZURE_SPEECH_KEY }); }
+  if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie, stem: stemAan(env), stemmen: stemAan(env) ? Object.entries(elevenStemmen(env)).map(([id, v]) => ({ id, naam: v.naam, taal: id.slice(0, 2) })) : [] }); }
 
   let body = {};
   if (req.method === "POST" || req.method === "DELETE") {
