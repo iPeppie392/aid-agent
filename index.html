@@ -4,7 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A.I.D, Agent</title>
-<style>/* Inter lokaal meegeleverd: werkt ook zonder internet */@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2')}</style>
+<style>/* Inter lokaal meegeleverd: werkt ook zonder internet */@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2')}
+/* MBTI-test */
+.mpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mst{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.5;text-align:left;font:inherit;color:var(--text)}
+.mst b{display:block;color:var(--accent);font-size:calc(11px*var(--fs));margin-bottom:2px}
+.mfit{cursor:pointer}.mfit:hover,.mfit:focus-visible{border-color:var(--accent)}
+.mscale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mscale .act{padding:8px 6px;white-space:normal;text-align:center}
+.mfac summary{cursor:pointer;font-weight:600}.mfrow{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.mfgrid{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:calc(12px*var(--fs));margin-top:4px}
+.warnp{color:var(--warn);margin:6px 0}
+@media (max-width:640px){.mpair{grid-template-columns:1fr}.mscale{grid-template-columns:1fr 1fr}}
+/* Chat met DeepSeek: turquoise, valt op in het geheel */
+:root{--tq:#40e0d0;--tqbg:rgba(64,224,208,.12)}
+.nav button[data-g="chat"]{color:var(--tq);background:var(--tqbg);box-shadow:inset 0 0 0 1px rgba(64,224,208,.45)}
+.nav button[data-g="chat"]:hover,.nav button[data-g="chat"].active{background:rgba(64,224,208,.24);color:#e9fffc;box-shadow:inset 0 0 0 1px var(--tq)}
+#v-chat{flex-direction:column;background:linear-gradient(rgba(8,12,18,.4),rgba(8,12,18,.72)),url(assets/chat-achtergrond.jpg) center 30%/cover no-repeat #0a0d14}
+.cbar{display:flex;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid rgba(64,224,208,.4);background:rgba(8,12,18,.82)}
+.cbar b{color:var(--tq);font-size:calc(15px*var(--fs))}.cbar .muted{font-size:calc(12px*var(--fs))}.cbar .act{margin-left:auto}
+#cMsgs .msg.bot .av{background:var(--tq);color:#06201d}
+#cMsgs .bubble{background:rgba(12,18,28,.93);overflow-wrap:anywhere}
+#cMsgs .msg.bot .bubble{border-color:rgba(64,224,208,.6)}
+#cMsgs .msg.user .bubble{background:rgba(36,48,74,.95)}
+#cMsgs .bubble p{margin:0 0 8px}#cMsgs .bubble p:last-child{margin:0}
+#cMsgs .bubble pre{background:#05080d;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:calc(12.5px*var(--fs));margin:6px 0}
+#cMsgs .bubble code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(64,224,208,.1);padding:1px 4px;border-radius:4px}
+#cMsgs .bubble pre code{background:none;padding:0}
+#cMsgs .bubble ul,#cMsgs .bubble ol{margin:4px 0 8px;padding-left:20px}
+#cMsgs .bubble h3{font-size:1em;margin:8px 0 4px;color:var(--tq)}
+#cMsgs .bubble b{color:#effffd}#cMsgs .bubble a{color:var(--tq)}
+.cgreet{font-weight:600;color:var(--tq);font-size:calc(15px*var(--fs))}
+.typing{display:inline-flex;gap:4px;padding:6px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--tq);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#v-chat .composer{background:rgba(8,12,18,.85)}
+#v-chat .box{border-color:rgba(64,224,208,.55)}#v-chat .box:focus-within{border-color:var(--tq);box-shadow:0 0 0 1px var(--tq)}
+#cSend{background:var(--tq)}#cSend svg{stroke:#06201d}#cSend.stop{background:var(--bad)}#cSend.stop svg{stroke:#fff}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+</style>
 <style>
 :root{--fs:1;--bg:#0a0d14;--bg2:#0f1320;--panel:#131828;--panel2:#181f33;--line:#232b45;--text:#e6e9f2;--muted:#8b93ad;--accent:#86a5db; --btn:#476a9f;--accent2:#a39bd6;--ok:#5e9e7e;--warn:#c79a4b;--bad:#cf6b6b;--glow:0 0 0 1px rgba(91,127,184,.45);--r:10px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -493,6 +529,7 @@ body.norp .right{display:none}
     </div>
     <nav class="nav" id="nav">
       <button data-g="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg><span>Vakken</span></button>
+      <button data-g="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Chat</span></button>
       <button class="active" data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
@@ -642,6 +679,13 @@ body.norp .right{display:none}
         </div>
         <div class="hint">Opdrachten<button class="ib" type="button" aria-label="Uitleg" data-tip="Voorbeelden: “start les”, “overhoor me”, “wat staat er in mijn agenda?”, “doel: …”, “hoe sta ik ervoor?”">i</button></div>
       </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view chat" id="v-chat">
+      <div class="cbar"><b id="cName">Chat</b><span class="muted" id="cModel">DeepSeek</span><button class="act" id="cNew">Nieuwe chat</button></div>
+      <div class="msgs" id="cMsgs" role="log" aria-live="polite" aria-label="Chatgesprek"></div>
+      <div class="composer"><div class="box"><textarea id="cInp" rows="1" aria-label="Bericht aan de chatbot" placeholder="Stel een vraag over elk onderwerp…"></textarea><button class="send" id="cSend" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div></div>
     </section>
 
     <!-- VAKKEN -->
@@ -1431,7 +1475,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');i
 /* ---------- rondleiding ---------- */
 const TOUR=[
  {h:'Welkom',t:'Welkom bij A.I.D, Agent',x:'Deze rondleiding laat in ongeveer tien minuten alle onderdelen zien. Klik op Volgende of gebruik de pijltjestoetsen. Met Afsluiten of Esc stop je op elk moment; je kunt de rondleiding later opnieuw starten met de knop Rondleiding rechtsboven.'},
- {h:'Basis',t:'Navigatie',sel:'#nav',v:'vk',x:'Links staan de hoofdonderdelen: Vakken, Werkplaats, Leren, Planning, Voortgang, Lesstof en Leergesprek. Onderaan staat Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
+ {h:'Basis',t:'Navigatie',sel:'#nav',v:'vk',x:'Links staan de hoofdonderdelen: Chat, Vakken, Werkplaats, Leren, Planning, Voortgang, Lesstof en Leergesprek. Onderaan staat Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
+ {h:'Basis',t:'Chat',sel:'#nav [data-g="chat"]',v:'chat',x:'In Chat (turquoise) praat je vrij met de chatbot, aangedreven door DeepSeek. Je kunt over elk onderwerp vragen stellen, ook buiten de lesstof. Elk nieuw gesprek begint met “Hello, from Russia with love.” Het antwoord verschijnt woord voor woord; met de rode knop stop je het.'},
  {h:'Basis',t:'Je instructeur',sel:'.botchip',v:'vk',x:'Je instructeur heet standaard Nikita. Klik op de naam om hem te veranderen. Die naam zie en hoor je overal in de app.'},
  {h:'Basis',t:'Uitleg op aanvraag',sel:'#v-vk .vk',v:'vk',x:'Uitleg staat niet in beeld maar achter de knopjes met een i. Klik erop voor een korte toelichting; klik nogmaals of druk Esc om te sluiten. Met het paneel-icoon rechtsboven klap je het zijpaneel met timer en aandachtspunt open.'},
  {h:'Basis',t:'Leeragent',sel:'#agChip',v:'vk',x:'Achter de app werkt een leeragent: een AI-model beoordeelt elke leerstap en past aanpak, denkniveau en steun aan op jou. Klik hier om te zien wat de agent besloot en wat hij over je leerproces bijhoudt. Zonder verbinding sturen de ingebouwde regels bij.'},
@@ -1439,7 +1484,7 @@ const TOUR=[
  {h:'Vakken',t:'Nieuw vak',sel:'#vkNew',v:'vk',x:'Maak een nieuw vak aan door een naam in te vullen. Daarna voeg je er lesstof aan toe; daar maakt de instructeur onderwerpen, vragen en opdrachten van.'},
  {h:'Lesstof',t:'Lesstof toevoegen',sel:'#v-ls .grid',v:'ls',x:'Sleep bestanden (TXT, PDF, Word) in het vak of spreek de stof in. Kies bovenaan aan welk vak de lesstof wordt toegevoegd. Koppen in je tekst worden onderwerpen, regels als “Begrip: uitleg” worden vraagkaarten.'},
  {h:'Leergesprek',t:'Leergesprek',sel:'#v-ig .igchat',v:'ig',x:'In het leergesprek stemt de instructeur af hoe je wilt werken: ervaring, doel, uitlegvorm, planning en feedbackstijl. Je kunt typen, dicteren of inspreken. Doe dit bij de start; de antwoorden sturen de uitleg en opdrachten.'},
- {h:'Leren',t:'Startpositie bepalen',sel:'#llRoutes',v:'ll',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test van twaalf vragen of voer je eigen MBTI-uitslag in. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
+ {h:'Leren',t:'Startpositie bepalen',sel:'#llRoutes',v:'ll',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
  {h:'Leren',t:'Voortgang in één beeld',sel:'#jrLL',v:'ll',x:'De grafiek toont per opdracht op welk denkniveau je werkte en in welke stijl. Het gearceerde vlak bovenin zijn de kernwaarden: toepassen, analyseren, evalueren en creëren.'},
  {h:'Leren',t:'Rode draad',sel:'#rdLL',v:'ll',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
@@ -2200,19 +2245,89 @@ const LV={
   ontwerper:{n:'De ontwerper',k:'Vanuit een opdracht of probleem',c:'#5b7fb8',i:'<span class="sd" style="background:#5b7fb8"></span>',d:'Je start met een probleem uit de praktijk en ontwerpt daar een oplossing voor.'},
   ambachtsman:{n:'De ambachtsman',k:'Vanuit iets heel concreets',c:'#c79a4b',i:'<span class="sd" style="background:#c79a4b"></span>',d:'Je start met iets concreets: precies zien hoe het moet en oefenen tot het goed gaat.'}};
 /* MBTI-test: vier voorkeursschalen (MBTI-model). Eigen vragen, geen officiële MBTI-afname. */
-const MQ=[
-  ['EI','Na een lange oefening laad je het best op door…',['samen met je maten na te praten','E'],['even tijd voor jezelf te nemen','I']],
-  ['SN','Bij nieuwe stof wil je eerst…',['de feiten en de details','S'],['het grote plaatje en het idee erachter','N']],
-  ['TF','Bij een beslissing weegt voor jou zwaarder…',['wat logisch en eerlijk is','T'],['wat het met de mensen doet','F']],
-  ['JP','Je werkt het liefst…',['volgens een vast plan','J'],['flexibel: je ziet onderweg wel','P']],
-  ['EI','In een nieuwe groep…',['begin je zelf gesprekken','E'],['kijk je eerst rustig de kat uit de boom','I']],
-  ['SN','Je vertrouwt meer op…',['wat je zelf gezien en gedaan hebt','S'],['je ingeving en je gevoel voor wat kan','N']],
-  ['TF','Feedback geef je het liefst…',['direct en zakelijk','T'],['vriendelijk en voorzichtig','F']],
-  ['JP','Een deadline…',['haal je ruim op tijd','J'],['werkt voor jou als startschot','P']],
-  ['EI','Als je over een probleem nadenkt…',['praat je het het liefst hardop door met anderen','E'],['denk je het eerst in je eentje uit','I']],
-  ['SN','Een instructie is voor jou goed als…',['precies staat wat je moet doen','S'],['er ruimte is om het zelf in te vullen','N']],
-  ['TF','Je raakt eerder overtuigd door…',['argumenten en bewijs','T'],['een persoonlijk verhaal','F']],
-  ['JP','Bij een nieuwe taak…',['maak je eerst een lijstje','J'],['begin je meteen en kijk je wat er gebeurt','P']]];
+/* MBTI-test: 48 stellingparen, 12 per schaal, verdeeld over de vijf facetten per schaal (indeling van MBTI Step II).
+   Vier antwoordopties zonder midden (een type-indicator vraagt om een voorkeur); beide stellingen zijn even positief
+   geformuleerd en de helft van de paren staat in omgekeerde volgorde, tegen een voorkeur voor links of rechts.
+   Per item: [facet, letter van de linkerstelling, linkerstelling, rechterstelling]. Eigen formuleringen. */
+const MF={EI:['Contact leggen','Zich uiten','Kring','Leren','Energie'],SN:['Waarnemen','Blik','Nut','Begrijpen','Werkwijze'],TF:['Beslissen','Overtuigen','Meningsverschil','Feedback','Toon'],JP:['Ordening','Plannen','Deadlines','Dagindeling','Aanpak']};
+const MI={
+EI:[[0,'E','Ik stap in een nieuwe groep zelf op mensen af','Ik wacht in een nieuwe groep tot iemand mij aanspreekt'],
+ [0,'I','Op een bijeenkomst laat ik anderen meestal het gesprek beginnen','Op een bijeenkomst begin ik vaak zelf het gesprek'],
+ [0,'E','Ik leg makkelijk contact met mensen die ik niet ken','Ik maak liever contact via mensen die ik al ken'],
+ [1,'I','Ik houd gedachten en gevoelens voor mezelf tot ik ze heb geordend','Ik deel gedachten en gevoelens meestal direct'],
+ [1,'E','Anderen weten snel wat ik ergens van vind','Anderen moeten mij eerst beter kennen voor ze weten wat ik vind'],
+ [1,'I','Ik vertel pas over mezelf als ik iemand goed ken','Ik vertel ook aan nieuwe bekenden vrij open over mezelf'],
+ [2,'E','Ik heb graag veel verschillende contacten','Ik heb liever een paar contacten die ik goed ken'],
+ [2,'I','Een avond met een goede vriend spreekt mij meer aan dan een groot feest','Een groot feest spreekt mij meer aan dan een avond met een goede vriend'],
+ [3,'E','Ik leer het best door mee te doen en erover te praten','Ik leer het best door eerst te kijken, te lezen en na te denken'],
+ [3,'I','In een overleg denk ik eerst na voordat ik iets zeg','In een overleg denk ik hardop mee terwijl ik praat'],
+ [4,'E','Ik krijg energie van drukte en contact met mensen','Ik krijg energie van rust en tijd voor mezelf'],
+ [4,'I','Na een dag met veel mensen heb ik tijd alleen nodig om op te laden','Na een dag met veel mensen wil ik nog verder met anderen']],
+SN:[[0,'S','Ik let vooral op feiten en details die ik zie en hoor','Ik let vooral op verbanden en wat erachter zit'],
+ [0,'N','Als ik iets uitleg, begin ik bij het grote geheel','Als ik iets uitleg, begin ik bij de concrete stappen'],
+ [0,'S','Ik vertrouw op wat ik zelf heb ervaren','Ik vertrouw op mijn ingeving, ook als ik die nog niet kan onderbouwen'],
+ [1,'N','Ik denk vaak na over hoe dingen anders of beter kunnen','Ik richt me liever op hoe dingen nu werken'],
+ [1,'S','Een nuchtere, beproefde oplossing spreekt mij het meest aan','Een verrassende, creatieve oplossing spreekt mij het meest aan'],
+ [1,'N','Ik praat graag over mogelijkheden voor de toekomst','Ik praat liever over wat er nu concreet speelt'],
+ [2,'S','Een idee is voor mij pas interessant als het in de praktijk bruikbaar is','Een idee kan mij boeien, ook als het nog niet bruikbaar is'],
+ [2,'N','Ik houd van theorieën en modellen die iets verklaren','Ik houd van aanwijzingen die je direct kunt toepassen'],
+ [3,'S','Ik leer een apparaat het best kennen door ermee te werken','Ik leer een apparaat het best kennen door het principe te begrijpen'],
+ [3,'N','Ik wil eerst snappen waarom iets zo is','Ik wil eerst weten hoe ik het moet doen'],
+ [4,'S','Ik werk graag met een methode die zich al heeft bewezen','Ik probeer graag een nieuwe methode uit'],
+ [4,'N','Ik raak snel verveeld als iets steeds op dezelfde manier moet','Ik vind het prettig als iets steeds op dezelfde, vertrouwde manier gaat']],
+TF:[[0,'T','Bij een beslissing kijk ik vooral naar de logische gevolgen','Bij een beslissing kijk ik vooral naar wat het voor de betrokkenen betekent'],
+ [0,'F','Bij een probleem vraag ik me eerst af hoe de mensen zich erbij voelen','Bij een probleem vraag ik me eerst af wat de oorzaak is'],
+ [0,'T','Ik vind het belangrijker dat een besluit klopt dan dat iedereen er blij mee is','Ik vind het belangrijker dat iedereen achter een besluit staat dan dat het perfect klopt'],
+ [1,'F','Ik maak graag een uitzondering als iemand in een lastige situatie zit','Ik vind dat een regel voor iedereen hetzelfde moet gelden'],
+ [1,'T','Ik word overtuigd door goede argumenten','Ik word overtuigd door wat iemand persoonlijk heeft meegemaakt'],
+ [1,'F','Ik beoordeel een situatie vanuit de persoon','Ik beoordeel een situatie vanuit de principes'],
+ [2,'T','Ik stel kritische vragen, ook als dat de sfeer even ongemakkelijk maakt','Ik houd vragen soms in om de sfeer goed te houden'],
+ [2,'F','Bij een meningsverschil zoek ik vooral waar we het over eens zijn','Bij een meningsverschil zoek ik vooral uit wat juist is'],
+ [3,'T','Als ik feedback geef, benoem ik vooral wat beter kan','Als ik feedback geef, benoem ik eerst wat goed ging'],
+ [3,'F','Ik ga ervan uit dat mensen het goed bedoelen','Ik beoordeel mensen op wat ze laten zien'],
+ [4,'T','Ik blijf zakelijk, ook als een gesprek emotioneel wordt','Ik laat merken wat een emotioneel gesprek met mij doet'],
+ [4,'F','Een compliment over hoe ik met mensen omga, raakt mij het meest','Een compliment over mijn vakkennis en prestaties, raakt mij het meest']],
+JP:[[0,'J','Ik houd mijn spullen en bestanden graag op een vaste plek','Ik vind mijn spullen en bestanden ook zonder vaste ordening terug'],
+ [0,'P','Ik werk prima in een omgeving die er wat rommelig uitziet','Ik werk het best in een opgeruimde omgeving'],
+ [0,'J','Ik maak graag lijstjes en vink af wat klaar is','Ik houd taken liever in mijn hoofd en pak op wat nodig is'],
+ [1,'P','Ik houd mijn opties graag zo lang mogelijk open','Ik neem graag snel een besluit, zodat het vastligt'],
+ [1,'J','Voor een reis maak ik vooraf een duidelijk plan','Op reis bepaal ik ter plekke wat ik ga doen'],
+ [1,'P','Een plan is voor mij een beginpunt dat mag veranderen','Een plan is voor mij een afspraak waar ik me aan houd'],
+ [2,'J','Ik begin ruim op tijd aan een opdracht met een deadline','Ik werk het best als de deadline dichtbij komt'],
+ [2,'P','Tijdsdruk geeft mij energie en focus','Tijdsdruk geeft mij stress; ik ben liever vroeg klaar'],
+ [3,'J','Ik vind een vaste dagindeling prettig','Ik vind een dag zonder vaste indeling prettig'],
+ [3,'P','Ik vind het prima als mijn planning onverwacht verandert','Ik vind het vervelend als mijn planning onverwacht verandert'],
+ [4,'J','Ik werk een taak af in een vaste volgorde, stap voor stap','Ik werk aan een taak in de volgorde die op dat moment logisch voelt'],
+ [4,'P','Ik begin vaak aan iets en zie onderweg hoe het verder moet','Ik begin pas als ik weet hoe ik het ga aanpakken']]};
+const MQ=[];[0,3,6,8,10,1,4,7,9,11,2,5].forEach(i=>['EI','SN','TF','JP'].forEach(k=>{const[f,l,a,b]=MI[k][i];MQ.push({s:k,f,l,a,b})}));
+/* Beschrijvingen voor de best-fit-stap bij een onduidelijke voorkeur (eigen teksten). */
+const BF={E:'Je krijgt energie van contact en actie. Je denkt het liefst hardop en samen, legt makkelijk contact en richt je op wat er om je heen gebeurt.',
+ I:'Je krijgt energie van rust en je eigen gedachten. Je denkt eerst na voordat je iets zegt, hebt liever een kleine kring en verdiept je graag in een onderwerp.',
+ S:'Je richt je op wat er concreet is: feiten, details en ervaring. Je werkt graag stap voor stap met methodes die zich hebben bewezen.',
+ N:'Je richt je op verbanden, betekenis en mogelijkheden. Je ziet eerst het grote geheel en probeert graag nieuwe manieren uit.',
+ T:'Je beslist op basis van logica en principes. Je weegt oorzaken en gevolgen zakelijk af en vindt het belangrijk dat een besluit klopt.',
+ F:'Je beslist op basis van waarden en wat het voor mensen betekent. Je zoekt instemming en houdt rekening met de omstandigheden van de ander.',
+ J:'Je houdt van structuur en duidelijkheid. Je plant vooruit, beslist graag en rondt taken op tijd af.',
+ P:'Je houdt van flexibiliteit en ruimte. Je houdt opties open, past je plan onderweg aan en werkt goed onder tijdsdruk.'};
+/* Voorkeursduidelijkheid zoals in de MBTI-handleiding (licht, matig, duidelijk, zeer duidelijk), als deel van de maximale score. */
+const helderLabel=h=>h<=1/6?'lichte voorkeur':h<=.5?'matige voorkeur':h<=5/6?'duidelijke voorkeur':'zeer duidelijke voorkeur';
+function mbtiScore(ans,dt){const R={};['EI','SN','TF','JP'].forEach(k=>R[k]={sum:0,n:0,f:[0,0,0,0,0],fn:[0,0,0,0,0],fv:[[],[],[],[],[]]});let links=0,n=0;
+  MQ.forEach((q,i)=>{const v=ans[i];if(v==null)return;const p=q.l===q.s[0]?v:-v,r=R[q.s];r.sum+=p;r.n++;r.f[q.f]+=p;r.fn[q.f]++;r.fv[q.f].push(p);n++;if(v>0)links++});
+  const out={schalen:{},waarschuwingen:[]};let tegen=0,fac=0;
+  for(const k in R){const r=R[k],max=2*r.n||1,h=Math.abs(r.sum)/max;
+    out.schalen[k]={som:r.sum,max,pct:(r.sum+max)/(2*max),helderheid:h,facetten:MF[k].map((nm,j)=>({naam:nm,score:r.fn[j]?r.f[j]/(2*r.fn[j]):0}))};
+    r.fv.forEach(a=>{if(a.length<2)return;fac++;if(Math.max(...a)>0&&Math.min(...a)<0&&Math.max(...a)-Math.min(...a)>=3)tegen++})}
+  if(n&&(links/n>=.85||links/n<=.15))out.waarschuwingen.push('Je koos bijna steeds dezelfde kant. De helft van de paren staat bewust in omgekeerde volgorde; lees de stellingen bij een nieuwe afname rustig door.');
+  if(fac&&tegen/fac>=.35)out.waarschuwingen.push(`Bij ${tegen} van de ${fac} onderdelen gaven je antwoorden tegengestelde signalen. Je type kan dan bij een nieuwe afname anders uitvallen.`);
+  if(dt&&dt.length>=10){const m=dt.slice().sort((x,y)=>x-y)[dt.length>>1];if(m<1500)out.waarschuwingen.push('Je hebt de stellingen erg snel beantwoord (gemiddeld minder dan anderhalve seconde). Neem bij twijfel de test nog eens rustig af.')}
+  return out}
+function mbtiKlaar(){const res=mbtiScore(TEST.ans,TEST.dt),open=MBTI_PAIRS.map(([a,b])=>a+b).filter(k=>res.schalen[k].helderheid<=1/6);
+  if(open.length){TEST={mode:'fit',res,open,keuze:{}};return renderRun()}
+  return mbtiType(res,{})}
+function mbtiType(res,keuze){const c={};
+  MBTI_PAIRS.forEach(([a,b])=>{const k=a+b;let ca=3*res.schalen[k].pct,cb=3-ca;const g=keuze[k];
+    if(g){if((g===a&&ca<cb)||(g===b&&cb<ca))[ca,cb]=[cb,ca];if(ca===cb){if(g===a)ca+=.01;else cb+=.01}}c[a]=ca;c[b]=cb});
+  TEST=null;return showTypeResult(c,'test',null,{res,keuze,items:MQ.length})}
 const LETTER={E:'Extravert: energie uit contact met anderen',I:'Introvert: energie uit rust en eigen denken',S:'Sensing: concreet, feiten en ervaring',N:'iNtuïtie: het grote plaatje en mogelijkheden',T:'Thinking: beslist op logica',F:'Feeling: beslist op waarden en mensen',J:'Judging: plant en rondt af',P:'Perceiving: flexibel en open'};
 // Samenwerken: P-typen verkennen en openen, J-typen structureren en ronden af. Samen sterk, mits je afspreekt wanneer verkennen stopt.
 function mateFor(type){if(!type||type.length<4)return null;const p=type[3]==='P',m=type.slice(0,3)+(p?'J':'P');
@@ -2349,21 +2464,27 @@ const TYPE16={ISTJ:['Plichtsgetrouwe planner','Betrouwbaar en nauwkeurig; werkt 
  ESFJ:['Betrokken verbinder','Zorgt voor een goede sfeer en samenwerking; helpt de groep vooruit.'],
  ENFJ:['Bezielende leider','Motiveert anderen en haalt het beste uit de groep.'],
  ENTJ:['Doortastende aanvoerder','Stelt doelen, plant en beslist; zet ideeën om in uitvoering.']};
-function showTypeResult(c,bron,pct){
+function showTypeResult(c,bron,pct,det){
   const R=$('#llRun'),sc={E:c.E/3,N:c.N/3,T:c.T/3,P:c.P/3};
   const type=(c.E>c.I?'E':'I')+(c.S>c.N?'S':'N')+(c.T>c.F?'T':'F')+(c.J>c.P?'J':'P');
   const p=typeToStyles(sc),start=STY.slice().sort((a,b)=>p[b]-p[a])[0],zelf=bron==='zelf',T16=TYPE16[type];
-  S.route.start=start;S.route.bron=(zelf?'eigen MBTI-uitslag · ':'MBTI-test · ')+type;S.route.profile=p;S.route.type=type;S.route.typeScores=c;S.route.typeBron=bron;S.pref.sociaal=c.E>c.I?'samen':'alleen';
+  S.route.start=start;S.route.bron=(zelf?'eigen MBTI-uitslag · ':'MBTI-test · ')+type;S.route.profile=p;S.route.type=type;S.route.typeScores=c;S.route.typeBron=bron;S.route.typeDetail=det?{helderheid:Object.fromEntries(Object.entries(det.res.schalen).map(([k,r])=>[k,Math.round(r.helderheid*100)/100])),bestFit:det.keuze,waarschuwingen:det.res.waarschuwingen}:null;S.pref.sociaal=c.E>c.I?'samen':'alleen';
   const mt=mateFor(type);
-  const sterkte=(a,b)=>{if(zelf){const v=pct&&pct[a+b];if(!v)return'sterkte niet opgegeven';return v>=85?'sterke voorkeur':v>=65?'duidelijke voorkeur':'lichte voorkeur'}const d=Math.abs(c[a]-c[b])/3;return d>=.66?'duidelijke voorkeur':'lichte voorkeur'};
+  const sterkte=(a,b)=>{if(det){const k=a+b;return det.keuze[k]?'best-fit, zelf gekozen':helderLabel(det.res.schalen[k].helderheid)}if(zelf){const v=pct&&pct[a+b];if(!v)return'sterkte niet opgegeven';return v>=85?'sterke voorkeur':v>=65?'duidelijke voorkeur':'lichte voorkeur'}const d=Math.abs(c[a]-c[b])/3;return d>=.66?'duidelijke voorkeur':'lichte voorkeur'};
   const pctTxt=(a,b)=>{const v=Math.round(Math.max(c[a],c[b])/3*100);return zelf&&!(pct&&pct[a+b])?'':` (${v}%)`};
-  pf('start','Startpositie bepaald',`MBTI-type: ${type}${T16?' · '+T16[0]:''} (${zelf?'zelf doorgegeven uitslag':'MBTI-test in '+BN()}).\n${MBTI_PAIRS.map(([a,b])=>{const l=c[a]>c[b]?a:b;return LETTER[l]+' · '+sterkte(a,b)+pctTxt(a,b)}).join('\n')}\nDaarmee start je als ${LV[start].n.toLowerCase()} (${LV[start].k.toLowerCase()}). ${TYPE_WHY[start]}\nProfiel: ${STY.map(k=>`${LV[k].n} ${Math.round(p[k]*100)}%`).join(', ')}.\nSamenwerken: ${mt.jij} ${mt.zwak} ${mt.maat} ${mt.afspraak}`,{style:start});
+  pf('start','Startpositie bepaald',`MBTI-type: ${type}${T16?' · '+T16[0]:''} (${zelf?'zelf doorgegeven uitslag':'MBTI-test in '+BN()}).\n${MBTI_PAIRS.map(([a,b])=>{const l=c[a]>c[b]?a:b;return LETTER[l]+' · '+sterkte(a,b)+pctTxt(a,b)}).join('\n')}\n${det&&det.res.waarschuwingen.length?'Let op: '+det.res.waarschuwingen.join(' ')+'\n':''}Daarmee start je als ${LV[start].n.toLowerCase()} (${LV[start].k.toLowerCase()}). ${TYPE_WHY[start]}\nProfiel: ${STY.map(k=>`${LV[k].n} ${Math.round(p[k]*100)}%`).join(', ')}.\nSamenwerken: ${mt.jij} ${mt.zwak} ${mt.maat} ${mt.afspraak}`,{style:start});
   save();refreshAll();
   const pair=(a,b)=>{const pa=c[a]/3;return`<div class="topic"><div class="row" style="justify-content:space-between"><span class="${c[a]>c[b]?'':'muted'}">${a} · ${LETTER[a].split(':')[0]}${c[a]>c[b]?pctTxt(a,b):''}</span><span class="muted" style="font-size:calc(11px*var(--fs))">${sterkte(a,b)}</span><span class="${c[b]>c[a]?'':'muted'}">${c[b]>c[a]?pctTxt(a,b).trim()+' ':''}${LETTER[b].split(':')[0]} · ${b}</span></div><div class="bar" style="display:flex"><i style="width:${pa*100}%"></i></div></div>`};
   R.innerHTML=`<h4><span>Jouw MBTI-uitslag${IB(`${zelf?'Je hebt je eigen uitslag doorgegeven.':'De MBTI-test in '+BN()+' gebruikt de vier voorkeursschalen van het MBTI-model met eigen vragen; het is geen officiële MBTI-afname.'} Je type is je beginpunt, geen etiket. Onderzoek laat zien dat zo'n type vooral iets zegt over hoe je graag werkt, niet over hoe je het best leert. Daarom weegt de uitslag alleen mee bij de eerste opdrachten; daarna kijkt ${BN()} vooral naar wat bij jou écht werkt. Bij een lichte voorkeur kan je type bij een nieuwe test anders uitvallen; dat is normaal.${c.E>c.I?' Omdat je energie haalt uit anderen, krijg je vaker de tip om samen met een maat te werken.':' Omdat je energie haalt uit rust, krijg je de ruimte om eerst alleen te werken.'}`)}</span><span class="muted">${zelf?'zelf doorgegeven':'uit de MBTI-test'}</span></h4>
     <div class="row" style="align-items:baseline;gap:14px;margin-bottom:4px"><span style="font-size:calc(32px*var(--fs));font-weight:700;letter-spacing:3px">${type}</span><span style="font-weight:600">${T16?T16[0]:''}</span></div>
     <p class="muted" style="margin:0 0 10px;line-height:1.5">${T16?T16[1]:''}</p>
     ${MBTI_PAIRS.map(([a,b])=>pair(a,b)).join('')}
+    ${det?`<details class="analog mfac" style="margin-top:12px"><summary>Facetten en betrouwbaarheid</summary>
+      ${det.res.waarschuwingen.length?det.res.waarschuwingen.map(w=>`<p class="warnp">${esc(w)}</p>`).join(''):'<p class="muted">Je antwoorden zijn consistent: geen eenzijdig of tegenstrijdig antwoordpatroon gevonden.</p>'}
+      ${MBTI_PAIRS.map(([a,b])=>{const r=det.res.schalen[a+b];return`<div class="mfrow"><b>${a} of ${b}</b><span class="muted">${helderLabel(r.helderheid)} · ${Math.round(r.helderheid*100)}% duidelijkheid</span></div>
+        <div class="mfgrid">${r.facetten.map(f=>`<span>${f.naam}</span><span class="muted">${f.score>.2?a:f.score<-.2?b:'gemengd'}</span>`).join('')}</div>`}).join('')}
+      <p class="muted" style="margin-top:8px">Duidelijkheid: hoe ver je antwoorden naar één kant gaan (0% is precies in het midden). Facetten laten zien hoe je voorkeur per onderdeel uitvalt; gemengde facetten zijn normaal.</p></details>`:''}
+    
     <div class="rbanner" style="--c:${LV[start].c};margin-top:12px">Je start als <b>${LV[start].i} ${LV[start].n.toLowerCase()}</b>: ${LV[start].k.toLowerCase()}.<br>${TYPE_WHY[start]}</div>
     <div class="analog" style="margin-top:12px;line-height:1.6"><div class="muted" style="font-size:calc(12px*var(--fs));margin-bottom:6px">Samenwerken · ${mt.p?'verkennen':'structureren'}</div>${mt.jij}<br><span class="muted">${mt.zwak}</span><br>${mt.maat}<br><b>Afspraak:</b> ${mt.afspraak}</div>
     <div style="margin-top:14px">${STY.map(s=>`<div class="topic"><div class="row" style="justify-content:space-between"><span>${LV[s].i} ${LV[s].n}</span><span class="muted">${Math.round(p[s]*100)}%</span></div><div class="bar"><i style="width:${p[s]*100}%;background:${LV[s].c}"></i></div></div>`).join('')}</div>
@@ -2392,8 +2513,8 @@ function renderLL(){
 function renderRun(){
   const R=$('#llRun');
   if(TEST){
-    if(TEST.mode==='kies'){R.innerHTML=`<h4><span>MBTI-test${IB('Je MBTI-type bepaalt je startstijl: kunstenaar, ontwerper of ambachtsman. Daarna wordt de aanpak per opdracht bijgestuurd op je resultaten.')}</span></h4>
-      <div class="routes" style="margin-top:12px"><div class="rc"><b>MBTI-test doen</b><p class="muted" style="font-size:calc(12px*var(--fs));margin:6px 0 10px;line-height:1.5">12 vragen · ca. 2 minuten</p><button class="btn sm" data-ll="tq">Start de test</button></div>
+    if(TEST.mode==='kies'){R.innerHTML=`<h4><span>MBTI-test${IB('Je MBTI-type bepaalt je startstijl: kunstenaar, ontwerper of ambachtsman. Daarna wordt de aanpak per opdracht bijgestuurd op je resultaten. De test volgt de opbouw van het MBTI-model: vier voorkeursschalen met elk vijf facetten, 48 stellingparen met eigen formuleringen, een voorkeursduidelijkheid per schaal en een best-fit-stap als een voorkeur onduidelijk is. Het is geen officiële MBTI-afname.')}</span></h4>
+      <div class="routes" style="margin-top:12px"><div class="rc"><b>MBTI-test doen</b><p class="muted" style="font-size:calc(12px*var(--fs));margin:6px 0 10px;line-height:1.5">48 stellingparen · ca. 8 minuten</p><button class="btn sm" data-ll="tq">Start de test</button></div>
       <div class="rc"><b>Eigen uitslag invoeren</b><p class="muted" style="font-size:calc(12px*var(--fs));margin:6px 0 10px;line-height:1.5">Type en eventueel percentages</p><button class="btn ghost sm" data-ll="tz">Uitslag doorgeven</button></div></div>`;return}
     if(TEST.mode==='zelf'){const Z=TEST.z,ok=MBTI_PAIRS.every(([a,b])=>Z[a+b]);
       R.innerHTML=`<h4>Je MBTI-uitslag doorgeven</h4>
@@ -2405,11 +2526,15 @@ function renderRun(){
       <div class="row"><button class="btn sm" data-ll="tzok" ${ok?'':'disabled style="opacity:.45;cursor:not-allowed"'}>Bekijk mijn uitslag</button><button class="act" data-ll="test">Terug</button></div>`;
       const ci=$('#tzCode');ci.oninput=()=>{const t=ci.value.toUpperCase().replace(/[^EISNTFJP]/g,'');TEST.code=ci.value;if(t.length>=4){const T=t.slice(0,4);if(/^[EI][SN][TF][JP]$/.test(T)){MBTI_PAIRS.forEach(([a,b],i)=>TEST.z[a+b]=T[i]);renderRun();const n=$('#tzCode');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}};
       MBTI_PAIRS.forEach(([a,b])=>{const el=$('#tzp-'+a+b);el.oninput=el.onchange=()=>{const n=+el.value;TEST.pct[a+b]=el.value&&n>=50&&n<=100?n:null}});return}
-    if(TEST.i<MQ.length){const q=MQ[TEST.i];
-      R.innerHTML=`<h4><span>MBTI-test${IB('Kies wat het meest op je lijkt, ook als beide deels kloppen. Er zijn geen foute antwoorden.')}</span><span class="muted">vraag ${TEST.i+1} van ${MQ.length}</span></h4><div class="bar"><i style="width:${TEST.i/MQ.length*100}%"></i></div>
-      <div class="tq">${q[1]}</div><div class="topt">${[q[2],q[3]].map(o=>`<button class="act" data-ll="ans:${o[1]}">${o[0]}</button>`).join('')}</div>
-`;return}
-    const c=TEST.c;TEST=null;return showTypeResult(c,'test',null);
+    if(TEST.mode==='fit'){const k=TEST.open.find(x=>!TEST.keuze[x]);if(!k)return mbtiType(TEST.res,TEST.keuze);const[a,b]=[k[0],k[1]],r=TEST.res.schalen[k],pa=Math.round(r.pct*100);
+      R.innerHTML=`<h4><span>Best-fit: ${LETTER[a].split(':')[0]} of ${LETTER[b].split(':')[0]}${IB('Bij een lichte voorkeur is de testuitslag op deze schaal onzeker. Daarom kies je, net als bij een officiële MBTI-terugkoppeling, zelf welke beschrijving het best bij je past (best-fit). Denk aan hoe je je voelt als je jezelf kunt zijn, niet aan wat je werk van je vraagt.')}</span><span class="muted">${TEST.open.indexOf(k)+1} van ${TEST.open.length}</span></h4>
+      <p class="muted" style="margin:6px 0 12px">Je antwoorden verdelen zich bijna gelijk: ${pa}% ${a} tegen ${100-pa}% ${b}. Welke beschrijving past het best bij je?</p>
+      <div class="mpair">${[a,b].map(l=>`<button class="mst mfit" data-ll="fit:${k}${l}"><b>${l} · ${LETTER[l].split(':')[0]}</b>${BF[l]}</button>`).join('')}</div>`;return}
+    if(TEST.mode==='q'){const q=MQ[TEST.i],v=TEST.ans[TEST.i];
+      R.innerHTML=`<h4><span>MBTI-test${IB('Kies per paar welke stelling het best bij je past, en hoe sterk. Denk aan hoe je meestal bent als je jezelf kunt zijn, niet aan hoe je zou willen zijn of wat je werk vraagt. Er zijn geen goede of foute antwoorden. Met de toetsen 1 tot en met 4 kies je ook; met de pijl naar links ga je terug.')}</span><span class="muted">${TEST.i+1} van ${MQ.length}</span></h4><div class="bar"><i style="width:${TEST.i/MQ.length*100}%"></i></div>
+      <div class="mpair"><div class="mst"><b>A</b>${esc(q.a)}</div><div class="mst"><b>B</b>${esc(q.b)}</div></div>
+      <div class="mscale" role="group" aria-label="Welke stelling past het best bij je?">${[[2,'A past sterk'],[1,'A past iets beter'],[-1,'B past iets beter'],[-2,'B past sterk']].map(([w,t],j)=>`<button class="act ${v===w?'sel':''}" data-ll="ans:${w}" aria-keyshortcuts="${j+1}">${t}</button>`).join('')}</div>
+      <div class="row" style="margin-top:12px">${TEST.i?'<button class="act" data-ll="tprev">Vorige</button>':''}<button class="act" data-ll="test">Stoppen</button></div>`;return}
   }
   if(!S.route.start&&!LP){R.innerHTML=`<h4><span>Startpositie bepalen${IB('Iedereen leert dezelfde stof, maar niet iedereen begint op dezelfde manier. Doe de MBTI-test, voer je eigen uitslag in, of kies hierboven zelf een stijl.')}</span></h4><div class="row" style="margin-top:12px"><button class="btn sm" data-ll="tq">MBTI-test doen</button><button class="btn ghost sm" data-ll="tz">Eigen uitslag invoeren</button></div>`;return}
   if(TOUT){const c=TOUT.card;
@@ -2702,13 +2827,17 @@ function renderJourney(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jr]');if(!b)return;if(b.dataset.jr==='test')return openTest();LP=null;startStep()});
 
+addEventListener('keydown',e=>{if(!TEST||TEST.mode!=='q'||!$('#v-ll').classList.contains('show')||e.target.closest('input,textarea,select'))return;const k='1234'.indexOf(e.key);
+  if(k>=0){e.preventDefault();$$('#llRun .mscale .act')[k]?.click()}else if(e.key==='ArrowLeft'&&TEST.i){e.preventDefault();$('#llRun [data-ll="tprev"]').click()}});
 $('#v-ll').addEventListener('click',e=>{
   const st=e.target.closest('[data-step]');if(st){startStep(pathTopics()[+st.dataset.step]);return}
   const b=e.target.closest('[data-ll]');if(!b)return;const[a,v]=b.dataset.ll.split(':');
   if(a==='test')return openTest();
   if(a==='pick')return chooseStyle(v);
-  if(a==='ans'){TEST.c[v]++;TEST.i++;return renderRun()}
-  if(a==='tq'){TEST={mode:'q',i:0,c:{E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0}};return renderRun()}
+  if(a==='ans'){const t=Date.now();TEST.dt[TEST.i]=t-TEST.ts;TEST.ts=t;TEST.ans[TEST.i]=+v;TEST.i++;if(TEST.i>=MQ.length)return mbtiKlaar();renderRun();return $('#llRun .mscale .act')?.focus({preventScroll:true})}
+  if(a==='tprev'){TEST.i=Math.max(0,TEST.i-1);TEST.ts=Date.now();return renderRun()}
+  if(a==='fit'){TEST.keuze[v.slice(0,2)]=v[2];return renderRun()}
+  if(a==='tq'){TEST={mode:'q',i:0,ans:Array(MQ.length).fill(null),dt:[],ts:Date.now()};return renderRun()}
   if(a==='tz'){TEST={mode:'zelf',z:{},pct:{},code:''};return renderRun()}
   if(a==='tzl'){TEST.z[v.slice(0,2)]=v[2];TEST.code='';return renderRun()}
   if(a==='tzok'){if(!MBTI_PAIRS.every(([x,y])=>TEST.z[x+y]))return;const c={},pct={};
@@ -2969,11 +3098,50 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
-const GROUPS={vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf','refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={chat:'Chat',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen en instellingen'};
+const GROUPS={chat:['chat'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg','pf','refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+
+/* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
+const CHAT_GROET='Hello, from Russia with love.';let CH=null;
+const SEND_IC='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',STOP_IC='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+function chatNew(){S.chat={msgs:[{role:'assistant',content:CHAT_GROET,t:now()}]};save()}
+function mdChat(t){const code=[];t=String(t||'').replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g,(m,c)=>{code.push(c.replace(/\n$/,''));return'\n\u0000'+(code.length-1)+'\u0000\n'});
+  const inl=x=>x.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,:;]|$)/g,'$1<i>$2</i>').replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  const out=[];let L=null;
+  for(const raw of esc(t).split('\n')){const line=raw.trimEnd(),c=line.match(/^\u0000(\d+)\u0000$/),ul=line.match(/^\s*[-*•]\s+(.*)/),ol=line.match(/^\s*\d+[.)]\s+(.*)/),hd=line.match(/^#{1,4}\s+(.*)/);
+    if(c){L=null;out.push(`<pre><code>${esc(code[+c[1]])}</code></pre>`);continue}
+    if(ul||ol){const tg=ul?'ul':'ol';if(!L||L.tg!==tg){L={tg,it:[]};out.push(L)}L.it.push(inl((ul||ol)[1]));continue}
+    if(!line.trim())continue;L=null;out.push(hd?`<h3>${inl(hd[1])}</h3>`:`<p>${inl(line)}</p>`)}
+  return out.map(x=>typeof x==='string'?x:`<${x.tg}>${x.it.map(i=>`<li>${i}</li>`).join('')}</${x.tg}>`).join('')}
+const chatMsg=(m,i)=>`<div class="msg ${m.role==='user'?'user':'bot'}"><div class="av">${m.role==='user'?'Jij':esc(BN().slice(0,2).toUpperCase())}</div><div class="bubble">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):i===0&&m.content===CHAT_GROET?`<span class="cgreet">${CHAT_GROET}</span>`:m.fout?`<span class="muted">${esc(m.content)}</span><div class="meta"><button class="act" data-cretry>Opnieuw proberen</button></div>`:mdChat(m.content)}</div></div>`;
+function chatRender(){const box=$('#cMsgs');$('#cName').textContent=BN();box.innerHTML=S.chat.msgs.map(chatMsg).join('');box.scrollTop=box.scrollHeight}
+function chatBtn(){const b=$('#cSend');b.classList.toggle('stop',!!CH);b.innerHTML=CH?STOP_IC:SEND_IC;b.setAttribute('aria-label',CH?'Antwoord stoppen':'Versturen')}
+function chatOpen(){if(!S.chat||!S.chat.msgs||!S.chat.msgs.length)chatNew();chatRender();chatBtn();if(!matchMedia('(pointer:coarse)').matches)$('#cInp').focus()}
+async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
+  const inp=$('#cInp'),M=S.chat.msgs;
+  if(opnieuw){if(M[M.length-1]&&M[M.length-1].fout)M.pop()}else{const t=inp.value.trim();if(!t)return;M.push({role:'user',content:t.slice(0,6000),t:now()});inp.value='';inp.style.height=''}
+  if(M.length>80)M.splice(1,M.length-80);
+  const hist=M.filter(m=>!m.fout).slice(-20).map(m=>({role:m.role,content:m.content}));
+  const bot={role:'assistant',content:'',t:now()};M.push(bot);chatRender();
+  const box=$('#cMsgs'),bub=box.lastElementChild.querySelector('.bubble');bub.innerHTML='<span class="typing" role="status" aria-label="Aan het typen"><i></i><i></i><i></i></span>';box.setAttribute('aria-busy','true');
+  const ctrl=new AbortController();CH=ctrl;chatBtn();let to=setTimeout(()=>ctrl.abort(),60000),raf=0;
+  try{const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,naam:BN(),berichten:hist}),signal:ctrl.signal});
+    if(!r.ok){let f='';try{f=(await r.json()).fout}catch(e){}throw new Error(f||'serverfout '+r.status)}
+    const md=r.headers.get('X-Model');if(md)$('#cModel').textContent=md.startsWith('@cf/')?'reservemodel (DeepSeek niet bereikbaar)':'DeepSeek';
+    const rd=r.body.getReader(),dec=new TextDecoder();
+    for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(to);to=setTimeout(()=>ctrl.abort(),60000);bot.content+=dec.decode(value,{stream:true});
+      if(!raf)raf=requestAnimationFrame(()=>{raf=0;const bij=box.scrollHeight-box.scrollTop-box.clientHeight<90;bub.innerHTML=mdChat(bot.content);if(bij)box.scrollTop=box.scrollHeight})}
+    if(!bot.content.trim())throw new Error('leeg antwoord')}
+  catch(e){if(bot.content.trim())bot.content+=ctrl.gestopt?' …':'\n\n[Verbinding onderbroken.]';else{bot.fout=1;bot.content=ctrl.gestopt?'Gestopt.':'Geen antwoord ontvangen ('+(e.name==='AbortError'?'te lang geen reactie':e.message||'geen verbinding')+').'}}
+  finally{clearTimeout(to);cancelAnimationFrame(raf);CH=null;box.removeAttribute('aria-busy');save();chatRender();chatBtn()}}
+$('#cSend').onclick=()=>chatSend();
+$('#cInp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chatSend()}};
+$('#cInp').oninput=e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'};
+$('#cNew').onclick=()=>{if(CH){CH.gestopt=1;CH.abort()}chatNew();chatRender()};
+$('#cMsgs').onclick=e=>{if(e.target.closest('[data-cretry]'))chatSend(true)};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
 function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
-  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
+  const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();if(v==='chat')chatOpen();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 

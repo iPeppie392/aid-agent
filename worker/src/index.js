@@ -11,6 +11,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",
+  "Access-Control-Expose-Headers": "X-Model",
 };
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
@@ -92,6 +93,54 @@ async function viaDeepSeek(env, verzoek, schema, model) {
     return normaliseer(parseLos(aiTekst(await r.json())), schema);
   } finally { clearTimeout(to); }
 }
+
+/* ---------- Chat: vrije chatbot, antwoord stroomt woord voor woord binnen ---------- */
+const chatSysteem = (naam) => `Je bent ${naam}, een behulpzame chatbot in de leeromgeving A.I.D, Agent. Je beantwoordt vragen over elk onderwerp. Antwoord in de taal van de gebruiker, helder en to the point, in korte alinea's; gebruik Markdown voor opsommingen, vetgedrukte kernwoorden en codeblokken waar dat helpt. Het gesprek is al geopend met de begroeting "Hello, from Russia with love."; herhaal die niet.`;
+
+// Zet de SSE-stroom van DeepSeek om in platte tekst (alleen de inhoud, geen denkstappen).
+async function pomp(bron, doel) {
+  const w = doel.getWriter(), enc = new TextEncoder(), dec = new TextDecoder(), lezer = bron.getReader();
+  let buf = "";
+  try {
+    for (;;) {
+      const { done, value } = await lezer.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const regel = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!regel.startsWith("data:")) continue;
+        const d = regel.slice(5).trim();
+        if (d === "[DONE]") continue;
+        try { const t = JSON.parse(d).choices?.[0]?.delta?.content; if (t) await w.write(enc.encode(t)); } catch {}
+      }
+    }
+  } catch { await w.write(enc.encode("\n\n[De verbinding werd onderbroken.]")).catch(() => {}); }
+  finally { await w.close().catch(() => {}); }
+}
+
+async function chat(env, messages) {
+  const kop = { ...CORS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
+  if (env.DEEPSEEK_API_KEY) {
+    const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 22_000);
+    try {
+      const r = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST", signal: ctrl.signal,
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.DEEPSEEK_API_KEY}` },
+        body: JSON.stringify({ model: dsModel(env), messages, stream: true, max_tokens: 4000, temperature: 0.7 }),
+      });
+      if (r.ok && r.body) {
+        const { readable, writable } = new TransformStream();
+        pomp(r.body, writable);
+        return new Response(readable, { headers: { ...kop, "X-Model": dsModel(env) } });
+      }
+    } catch {} finally { clearTimeout(to); }
+  }
+  if (!env.AI) return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
+  const r = await env.AI.run(aiModel(env), { messages, max_tokens: 2000, temperature: 0.7 });
+  return new Response(String(aiTekst(r) || ""), { headers: { ...kop, "X-Model": aiModel(env) } });
+}
+
 /* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
 function volgorde(env, gevraagd) {
   const p = gevraagd || env.AI_PROVIDER || (env.ANTHROPIC_API_KEY ? "claude" : env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
@@ -138,6 +187,17 @@ export async function handle(req, env, client) {
   if (url.pathname === "/v1/geheugen" && req.method === "DELETE") {
     await env.GEHEUGEN.delete(sleutel);
     return json({ ok: true });
+  }
+
+  if (url.pathname === "/v1/chat" && req.method === "POST") {
+    if (teVaak(body.leerling)) return json({ fout: "Te veel verzoeken; probeer het zo opnieuw." }, 429);
+    const berichten = (Array.isArray(body.berichten) ? body.berichten : [])
+      .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+      .slice(-20).map((m) => ({ role: m.role, content: m.content.slice(0, 6000) }));
+    if (!berichten.length || berichten[berichten.length - 1].role !== "user") return json({ fout: "Geen vraag ontvangen." }, 400);
+    const naam = typeof body.naam === "string" && body.naam.trim() ? body.naam.trim().slice(0, 40) : "Nikita";
+    if (client) return new Response(`test: ${berichten[berichten.length - 1].content}`, { headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8" } });
+    return chat(env, [{ role: "system", content: chatSysteem(naam) }, ...berichten]);
   }
 
   if (url.pathname === "/v1/agent" && req.method === "POST") {

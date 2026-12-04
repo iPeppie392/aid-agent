@@ -47,4 +47,8 @@ check("geheugen bewaard", (kv.get("m:" + leerling) || "").length > 0, (kv.get("m
 
 const g = await call("/v1/geheugen", { code: "test-123", leerling }, "DELETE");
 check("geheugen verwijderd", g.status === 200 && !kv.has("m:" + leerling));
+const chatReq = (b) => handle(new Request("https://agent.test/v1/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env, nep);
+const c1 = await chatReq({ code: "test-123", leerling, berichten: [{ role: "assistant", content: "Hello" }, { role: "user", content: "Hoi" }] });
+check("chat geeft tekst terug", c1.status === 200 && (await c1.text()).includes("Hoi"));
+check("chat zonder vraag geweigerd", (await chatReq({ code: "test-123", leerling, berichten: [] })).status === 400);
 process.exit(fouten ? 1 : 0);
