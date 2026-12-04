@@ -972,9 +972,51 @@ const VELD={'Fonetisch alfabet':'Namen, roepnamen en coördinaten moeten bij sto
  'Netleider':'De netleider houdt het net werkbaar; weten wat die van je verwacht, maakt je eigen verkeer sneller.',
  'SALUTE-rapport':'Een volledige, vaste opbouw zorgt dat waarnemingen direct bruikbaar zijn voor de commandant.',
  '9-liner MEDEVAC':'Bij een gewonde telt elke minuut; een vaste volgorde voorkomt vergeten gegevens en vertraging.'};
+/* Lesmodule Antennetechniek: eigen vak naast Militaire communicatie */
+const SEED_ANT=[
+ ["Frequentie en golflengte", "Hoe bereken je de golflengte bij een bepaalde frequentie, en wat betekent dat voor de antenne?", "Golflengte (m) = 300 / frequentie (MHz). De 300 komt van de lichtsnelheid (300.000 km per seconde). Hoe hoger de frequentie, hoe korter de golflengte en hoe korter de antenne die je nodig hebt.", "Bij 50 MHz is de golflengte 300 / 50 = 6 meter; bij 7 MHz ongeveer 43 meter. Daarom is een HF-antenne veel langer dan een VHF-zweep."],
+ ["Frequentiebanden HF, VHF en UHF", "Welke frequentiebanden onderscheid je, en waarvoor worden ze militair vooral gebruikt?", "HF loopt van 3 tot 30 MHz, VHF van 30 tot 300 MHz en UHF van 300 tot 3000 MHz. HF (militaire sets vaak 1,5 of 2 tot 30 MHz) gebruik je voor grote afstanden via grondgolf en ionosfeer. VHF (gevechtsnetten 30 tot 88 MHz) is voor korte afstand en werkt vooral via zichtlijn. UHF gebruik je onder meer voor lucht-grondverbindingen en satellietverbindingen.", "Een peloton praat over VHF met zijn compagnie; de compagnie houdt over HF contact met een post op 200 kilometer afstand."],
+ ["Lengte van een dipool", "Hoe bereken je de lengte van een halvegolfdipool en van een kwartgolfantenne?", "Een halvegolfdipool is in totaal ongeveer 143 / f (MHz) meter lang: iets korter dan een halve golflengte, omdat de golf in een draad iets trager gaat. Elk been is de helft daarvan. Een kwartgolfantenne is ongeveer 71,5 / f (MHz) meter.", "Voor 7 MHz: 143 / 7 = 20,4 meter totaal, dus twee benen van 10,2 meter. Voor 60 MHz is een kwartgolfzweep 71,5 / 60 = ongeveer 1,2 meter."],
+ ["Grondgolf", "Wat is een grondgolf, en waar hangt het bereik ervan van af?", "Een grondgolf volgt het aardoppervlak. Het bereik hangt af van de frequentie (lager gaat verder), het zendvermogen en de bodem: over zee en natte grond komt een grondgolf veel verder dan over droog zand of rots. Bij HF is dat meestal tientallen tot ongeveer honderd kilometer over land.", "Langs de kust of over open water haal je met dezelfde set een merkbaar grotere afstand dan in droog, rotsachtig terrein."],
+ ["Ruimtegolf en dode zone", "Hoe werkt een ruimtegolf, en wat is de dode zone?", "Een ruimtegolf gaat schuin omhoog en wordt door de ionosfeer teruggebogen naar de aarde, zodat je honderden tot duizenden kilometers overbrugt. Tussen het einde van de grondgolf en de plek waar de ruimtegolf terugkomt, ligt een dode zone (skip zone) waar je niets ontvangt. De ionosfeer verandert over de dag: overdag werken hogere frequenties, ’s nachts lagere.", "Een station op 80 kilometer hoort je niet, terwijl een station op 600 kilometer je goed ontvangt: het eerste station ligt in de dode zone."],
+ ["NVIS", "Wat is NVIS, en wanneer gebruik je het?", "NVIS (Near Vertical Incidence Skywave) straalt bijna recht omhoog; de ionosfeer kaatst het signaal terug in een cirkel van 0 tot ongeveer 300 à 400 kilometer, zonder dode zone. Je gebruikt lage HF-frequenties (ongeveer 2 tot 10 MHz) en een horizontale antenne laag boven de grond (ongeveer 0,15 tot 0,2 golflengte; in het veld vaak een paar meter). NVIS werkt ook achter heuvels en in dalen, waar geen zichtlijn is.", "Een eenheid in een dal haalt over VHF geen verbinding met de post achter de heuvelrug, maar wel met een HF-dipool laag tussen twee palen."],
+ ["Zichtlijn en radiohorizon", "Hoe ver reikt een VHF- of UHF-verbinding ongeveer, en wat beperkt dat?", "VHF en UHF gaan vooral in een rechte lijn: je hebt (bijna) zichtlijn nodig. De radiohorizon is ongeveer 4,1 × (√h1 + √h2) kilometer, met de antennehoogtes in meters. Heuvels, gebouwen en bossen blokkeren of verzwakken het signaal. Hoogte is daarom de belangrijkste factor.", "Twee antennes op 2 meter hoogte: 4,1 × (1,4 + 1,4) = ongeveer 11,6 km. Staat één antenne op een heuvel van 100 meter: 4,1 × (10 + 1,4) = ongeveer 47 km."],
+ ["Polarisatie", "Wat is polarisatie, en waarom moeten zender en ontvanger dezelfde polarisatie gebruiken?", "Polarisatie is de richting van het elektrische veld van de golf: verticaal bij een rechtopstaande zweepantenne, horizontaal bij een liggende dipool. Bij zichtlijnverbindingen moeten zender en ontvanger dezelfde polarisatie hebben; anders verlies je vaak 20 dB of meer (minder dan een honderdste van het vermogen). Bij ruimtegolf is het minder kritisch, omdat de ionosfeer de polarisatie verdraait.", "Een voertuig met een plat vastgebonden zweep heeft ineens een veel kleiner bereik naar de verticale manpack-antennes."],
+ ["Zweepantenne", "Hoe werkt een zweepantenne, en wat zijn de beperkingen?", "Een zweep is een verticale antenne die rondom gelijk uitstraalt. Hij werkt als kwartgolfantenne, waarbij de set, de drager of het voertuig de tegenhelft vormt. Op lage frequenties is een zweep te kort, dus het rendement is laag. Op HF straalt een zweep vooral laag naar de horizon en is hij slecht geschikt voor NVIS.", "Een manpack-zweep van ongeveer een meter werkt prima op VHF, maar haalt op HF maar een beperkt bereik."],
+ ["Dipool en inverted V", "Hoe is een dipool opgebouwd, en wat is het verschil met een inverted V?", "Een dipool bestaat uit twee even lange benen met de voeding (coax) in het midden. Horizontaal opgehangen straalt hij het sterkst haaks op de draad, in een achtvorm. Bij een inverted V hangt het midden hoog en lopen de uiteinden schuin naar beneden: je hebt maar één hoge steun nodig en de straling is bijna rondom.", "Met één mast in het midden en twee haringen maak je in een paar minuten een inverted V voor HF."],
+ ["Richtantennes en winst", "Wat doen richtantennes zoals een Yagi, en wat betekent antennewinst?", "Een richtantenne bundelt het vermogen in één richting. De winst druk je uit in dBi (ten opzichte van een theoretische bolstraler) of dBd (ten opzichte van een dipool; een dipool is 2,15 dBi). Elke 3 dB extra winst staat gelijk aan een verdubbeling van het vermogen in die richting. Een richtantenne geeft meer bereik en straalt minder uit naar andere richtingen.", "Een Yagi met 6 dBd gericht op het tegenstation geeft hetzelfde effect als ongeveer vier keer zoveel zendvermogen met een dipool."],
+ ["Impedantie en SWR", "Wat is SWR, en welke waarde is acceptabel?", "Set, kabel en antenne zijn gemaakt voor 50 ohm. Past de antenne daar niet bij, dan kaatst een deel van het vermogen terug; dat meet je als staandegolfverhouding (SWR). 1:1 is ideaal, tot ongeveer 1,5:1 is goed, boven 2:1 ontstaat een probleem: er wordt minder uitgestraald, de set regelt zijn vermogen terug en de eindtrap kan beschadigen.", "Na het verlengen van de dipoolbenen daalt de SWR van 3:1 naar 1,3:1 en is de verbinding ineens stabiel."],
+ ["Antennetuner", "Wat doet een antennetuner, en wat doet hij niet?", "Een antennetuner (ATU) past de impedantie aan, zodat de set 50 ohm ziet en zijn volle vermogen kan leveren zonder schade. Hij maakt de antenne niet beter: verliezen in een te korte of slecht geplaatste antenne blijven bestaan. Veel HF-sets tunen automatisch bij elke frequentiewissel.", "Na een frequentiewissel tunet de HF-set eerst een paar seconden; zend pas daarna."],
+ ["Coaxkabel en connectoren", "Waar let je op bij coaxkabel en connectoren?", "Het verlies in coaxkabel neemt toe met de frequentie en de lengte: houd de kabel zo kort mogelijk. Dunne kabel (zoals RG-58) heeft meer verlies dan dikke (zoals RG-213). Connectoren (BNC, N, TNC) moeten schoon, droog en goed vast zijn; buiten maak je ze waterdicht. Voorkom scherpe knikken en platgereden kabel.", "Een natte, half losse connector geeft dezelfde klachten als een kapotte set: ruis, wegvallen en een slechte SWR."],
+ ["Tegencapaciteit en aarding", "Waarom heeft een kwartgolfantenne een tegencapaciteit nodig?", "Een kwartgolfantenne of eindgevoede draad is maar de helft van een antenne: de andere helft vormt een tegencapaciteit (counterpoise), zoals radialen, een draad over de grond of het metalen voertuigdak. Zonder goede tegencapaciteit krijg je een slechte SWR, veel verlies en hoogfrequente stroom op de behuizing en de bediener.", "Een long wire met een kwartgolfdraad over de grond als tegencapaciteit werkt veel beter dan alleen de draad."],
+ ["Opstellen en terrein", "Waar let je op bij het opstellen van een antenne in het terrein?", "Zet de antenne zo hoog en vrij mogelijk, niet tegen metaal, voertuigen of dichte begroeiing, en met afstand tot andere antennes. Gebruik bij voorkeur de militaire kam (net onder de top) om geen silhouet te vormen. Gebruik terreinmaskering richting de tegenstander. Houd bij straalverbindingen de zichtlijn vrij, met ruimte rond de directe lijn (Fresnelzone).", "Een antenne iets lager op de helling, met de heuvel tussen jou en de tegenstander, geeft verbinding met de eigen post en verkleint de kans om gepeild te worden."],
+ ["Veiligheid bij antennes", "Welke veiligheidsregels gelden bij het opstellen en gebruiken van antennes?", "Raak een antenne nooit aan tijdens het zenden: dat geeft brandwonden door hoogfrequente stroom. Houd afstand tot hoogspanningsleidingen: de antenne mag er nooit op kunnen vallen; houd minstens twee keer de antennehoogte (inclusief mast) aan, of de afstand uit het voorschrift van jouw set. Tuig een mast goed af en zet bij onweer geen antenne op. Let met voertuigantennes op bruggen en leidingen.", "Voor het opzetten van een mast kijk je eerst omhoog en rond: geen leidingen binnen twee keer de masthoogte."],
+ ["Antennes en EMCON", "Hoe beperk je met je antennekeuze de kans dat de tegenstander je peilt?", "Elk uitgezonden signaal kan worden gepeild. Gebruik het laagste vermogen waarmee de verbinding werkt, zend kort en richt een richtantenne van de tegenstander af. Gebruik terreinmaskering. NVIS straalt omhoog en heeft een kleinere grondgolf, waardoor het op afstand lastiger te peilen is. Plaats antennes op afstand van de commandopost (remote antenna), zodat een peiling niet direct de post verraadt.", "De antenne staat 300 meter van de commandopost, achter een heuvelrug, met de bundel van de tegenstander af."],
+ ["Storingen zoeken", "In welke volgorde zoek je een storing in een radioverbinding?", "Werk vast van eenvoudig naar ingewikkeld: 1. juiste frequentie, kanaal, modus en sleutels in de set; 2. voeding of accu; 3. antenne en connectoren vast, schoon en droog; 4. SWR of tune-melding; 5. polarisatie gelijk aan het tegenstation; 6. positie: hoger of een andere plek; 7. radio check met een station dichtbij; 8. pas daarna een andere antenne of set.", "Na stap 3 blijkt de antennevoet half los te zitten; vastdraaien lost het probleem op."]];
+Object.assign(VELD,{"Frequentie en golflengte":"Met deze ene formule kun je in het veld antennelengtes, hoogtes en afstanden zelf uitrekenen als er geen kant-en-klare antenne is.",
+ "Frequentiebanden HF, VHF en UHF":"De band bepaalt welke antenne, welke opstelling en welk bereik je kunt verwachten; wie de band kent, kiest sneller de juiste middelen.",
+ "Lengte van een dipool":"Een veldantenne van draad moet op lengte zijn; een te lange of te korte draad geeft een slechte SWR en een kleiner bereik.",
+ "Grondgolf":"Weten wanneer de grondgolf ophoudt, voorkomt dat je verbinding verwacht waar die er niet is.",
+ "Ruimtegolf en dode zone":"Wie de dode zone kent, kiest een andere frequentie of NVIS in plaats van eindeloos opnieuw op te roepen.",
+ "NVIS":"NVIS is de standaardoplossing voor verbindingen op middellange afstand in heuvelachtig terrein en bij bebouwing.",
+ "Zichtlijn en radiohorizon":"Een paar meter hoger of een andere plek op de helling maakt vaak meer verschil dan meer vermogen.",
+ "Polarisatie":"Een verkeerd geplaatste antenne kost meer bereik dan je met extra vermogen kunt terugwinnen.",
+ "Zweepantenne":"De zweep is snel en altijd bij de hand, maar weet wanneer je moet overstappen op een draadantenne of dipool.",
+ "Dipool en inverted V":"De dipool is de werkpaardantenne voor HF in het veld: goedkoop, licht en met de formule zelf op maat te maken.",
+ "Richtantennes en winst":"Meer bereik zonder meer vermogen, en minder signaal richting de tegenstander.",
+ "Impedantie en SWR":"Een slechte SWR is in het veld een van de meest voorkomende oorzaken van een zwakke of wegvallende verbinding.",
+ "Antennetuner":"De tuner beschermt de set en maakt één antenne bruikbaar op meerdere frequenties, maar vervangt geen goede opstelling.",
+ "Coaxkabel en connectoren":"De meeste verbindingsproblemen zitten niet in de set, maar in de kabel en de connectoren.",
+ "Tegencapaciteit en aarding":"Een goede tegencapaciteit kost weinig tijd en levert direct meer bereik en een rustiger set op.",
+ "Opstellen en terrein":"Een goede plek kiezen is de goedkoopste manier om bereik te winnen en minder op te vallen.",
+ "Veiligheid bij antennes":"Antenneongevallen met hoogspanning zijn vaak dodelijk; deze regels zijn niet onderhandelbaar.",
+ "Antennes en EMCON":"Een gepeilde zender is een doelwit; verstandig antennegebruik beschermt de hele eenheid.",
+ "Storingen zoeken":"Een vaste volgorde voorkomt dat je onder druk een goede set vervangt terwijl een losse connector de oorzaak was."});
 const veldOf=c=>c&&(c.veld||VELD[c.topic])||'';
 const PHASES=['Activeren','Uitleg','Begeleid oefenen','Zelfstandig','Reflectie'];
 const SEEDSRC={id:'seed',name:'Militaire communicatie – basis (voorbeeldmodule)',type:'INFO',added:ymd(new Date()),chars:0};
+const SEEDSRC_ANT={id:'seed-ant',name:'Antennetechniek (lesmodule)',type:'INFO',added:ymd(new Date()),chars:0,vak:'ant'};
+const isSeed=c=>/^seed/.test(c.src||'seed');
 
 /* ---------- state ---------- */
 /* Profielen: meerdere lerenden op één computer, elk met eigen opslag */
@@ -1036,6 +1078,9 @@ S.sources.forEach(x=>{if(!x.vak)x.vak=x.id==='seed'?'mc':S.vakken[0].id});
 /* nieuwe basisonderwerpen ook toevoegen aan bestaande profielen */
 SEED.forEach((sd,i)=>{if(!S.cards.some(c=>c.src==='seed'&&c.topic===sd[0]))S.cards.push({id:'cs'+i+'_'+now().toString(36),src:'seed',topic:sd[0],q:sd[1],a:sd[2],ex:sd[3],box:1,due:0,seen:0});else{const c=S.cards.find(c=>c.src==='seed'&&c.topic===sd[0]);if(c.a!==sd[2]&&c.topic==='Cijfers uitspreken'){c.q=sd[1];c.a=sd[2];c.ex=sd[3]}}});
 S.cards.forEach(c=>{c.src=c.src||'seed'});
+if(!S.vakken.some(v=>v.id==='ant'))S.vakken.push({id:'ant',naam:'Antennetechniek'});
+if(!S.sources.some(x=>x.id==='seed-ant'))S.sources.push({...SEEDSRC_ANT});
+SEED_ANT.forEach((sd,i)=>{const c=S.cards.find(c=>c.src==='seed-ant'&&c.topic===sd[0]);if(!c)S.cards.push({id:'ca'+i+'_'+now().toString(36),src:'seed-ant',vak:'ant',topic:sd[0],q:sd[1],a:sd[2],ex:sd[3],box:1,due:0,seen:0});else Object.assign(c,{q:sd[1],a:sd[2],ex:sd[3]})});
 let saveWarned=false;
 const save=()=>{try{const o={...S,sources:S.sources.map(({text,...r})=>r)};localStorage.setItem(LS,JSON.stringify(o));const me=PROF.list.find(x=>x.id===PROF.active);if(me&&me.naam!==(S.profile.naam||'')){me.naam=S.profile.naam||'';saveProf()}}catch(e){if(e&&e.name==='QuotaExceededError'&&!saveWarned){saveWarned=true;alert('De opslag in je browser is vol. Maak een back-up (Planning › Doelen en instellingen › Gegevens) en verwijder oude gegevens, anders wordt nieuwe voortgang niet bewaard.')}}};
 
@@ -1045,7 +1090,7 @@ const vakOfCard=c=>{if(c.vak)return c.vak;const s=S.sources.find(x=>x.id===c.src
 const vakCards=id=>S.cards.filter(c=>vakOfCard(c)===(id||S.vak));
 const vakNaam=id=>((S.vakken||[]).find(v=>v.id===(id||S.vak))||{}).naam||'';
 const dueCards=()=>vakCards().filter(c=>c.due<=now());
-const ownCards=()=>{const vc=vakCards();return vc.filter(c=>c.src!=='seed').concat(vc.filter(c=>c.src==='seed'))};
+const ownCards=()=>{const vc=vakCards();return vc.filter(c=>!isSeed(c)).concat(vc.filter(isSeed))};
 const mins=d=>S.log[ymd(d)]||0;
 function streak(){let d=new Date(),n=0;if(!mins(d))d=addDays(d,-1);while(mins(d)>0){n++;d=addDays(d,-1)}return n}
 function weekMins(){const d=new Date(),dow=(d.getDay()+6)%7;let s=0;for(let i=0;i<=dow;i++)s+=mins(addDays(d,-i));return s}
@@ -1931,7 +1976,7 @@ function renderSources(){
 }
 function openSource(id){
   const s=S.sources.find(x=>x.id===id);if(!s)return;const cs=S.cards.filter(c=>c.src===id);
-  const txt=(id==='seed'?'Algemene basis volgens NAVO-radioprocedures. Bij verschillen gaan de voorschriften en de lesstof van jouw opleiding altijd voor.\n\n':'')+(s.text||cs.map(c=>`${c.topic}\n${c.a}${c.ex?'\nVoorbeeld: '+c.ex:''}`).join('\n\n'));
+  const txt=(id==='seed'?'Algemene basis volgens NAVO-radioprocedures. Bij verschillen gaan de voorschriften en de lesstof van jouw opleiding altijd voor.\n\n':id==='seed-ant'?'Algemene basis antennetechniek voor tactische radioverbindingen. Waarden en formules zijn vuistregels; bij verschillen gaan het voorschrift van jouw set en de lesstof van jouw opleiding altijd voor.\n\n':'')+(s.text||cs.map(c=>`${c.topic}\n${c.a}${c.ex?'\nVoorbeeld: '+c.ex:''}`).join('\n\n'));
   modal(s.name,`<div class="row"><span class="pill ac">${esc(s.type)}</span><span class="muted" style="font-size:calc(12px*var(--fs))">${cs.length} onderwerpen · toegevoegd ${fmtDay(s.added)}</span><div class="sp"></div>${cs.length?'<button class="btn sm" id="srcLes">Les uit deze bron</button>':''}<button class="btn ghost sm" id="srcDel">Verwijderen</button></div>
    <div>${cs.slice(0,24).map(c=>`<span class="pill pu" style="display:inline-block;margin:0 4px 4px 0">${esc(c.topic)}</span>`).join('')}</div><pre>${esc(txt.slice(0,20000))}${txt.length>20000?'\n…':''}</pre>`);
   if($('#srcLes'))$('#srcLes').onclick=()=>{closeModal();go('les');startLesson(cs.slice().sort((a,b)=>a.box-b.box)[0])};
@@ -2022,14 +2067,14 @@ function renderLearned(){
 /* ---------- A.I.D: wat moet nog gebeuren ---------- */
 let TODO=[];
 function todos(){
-  const T=[],t=ymd(new Date()),d=dueCards().length,own=S.sources.some(s=>s.id!=='seed');
+  const T=[],t=ymd(new Date()),d=dueCards().length,own=S.sources.some(s=>!/^seed/.test(s.id));
   if(!S.route.start)T.push({ic:'',t:'Bepaal je MBTI-type',s:'Doe de MBTI-test of geef je uitslag door: start je als kunstenaar, ontwerper of ambachtsman?',b:['Start',()=>openTest()]});
   else{const c=curStep();if(c){const f={s:styleBest()};T.push({ic:LV[f.s].i,t:`Leerlijn: ${c.topic}`,s:`Volgende analoge opdracht · aanpak nu: ${LV[f.s].n.toLowerCase()}`,b:['Start',()=>startStep()]})}
     else{const d=deepenStep();if(d)T.push({ic:'',t:`Verdiepen: ${d.card.topic}`,s:`Rode draad · kernwaarde ${BLn(d.level)}`,b:['Start',()=>startStep(d.card,d.level)]})}}
   if(!own)T.push({ic:'',t:'Lever je eigen lesstof aan',s:'Bestanden of inspreken: dan maak ik lessen uit jouw vak',b:['Lesstof',()=>go('ls')]});
   S.tasks.filter(x=>x.status!=='done'&&x.due&&x.due<=t).forEach(x=>T.push({ic:'',t:x.title,s:x.due<t?'Deadline verlopen: pak hem nu op':'Deadline vandaag',b:['Start',()=>startTask(x)]}));
   if(d)T.push({ic:'↻',t:`Herhaal ${d} kaart${d>1?'en':''}`,s:'Gespreid herhalen: precies op tijd voordat je het vergeet',b:['Start',()=>go('oef')]});
-  S.sources.forEach(s=>{if(s.id==='seed'&&own)return;const u=S.cards.filter(c=>c.src===s.id&&!c.seen);if(u.length)T.push({ic:'',t:`Nieuwe stof: ${s.name}`,s:`${u.length} onderwerp${u.length>1?'en':''} nog niet behandeld`,b:['Start les',()=>{go('les');startLesson(u[0])}]})});
+  S.sources.forEach(s=>{if(/^seed/.test(s.id)&&own)return;const u=S.cards.filter(c=>c.src===s.id&&!c.seen);if(u.length)T.push({ic:'',t:`Nieuwe stof: ${s.name}`,s:`${u.length} onderwerp${u.length>1?'en':''} nog niet behandeld`,b:['Start les',()=>{go('les');startLesson(u[0])}]})});
   S.agenda.filter(e=>e.date===t&&!e.done&&!e.task).forEach(e=>T.push({ic:'',t:e.title,s:`Vandaag om ${e.time} · ${e.kind}`,b:['Afvinken',()=>{e.done=true;save();refreshAll()}]}));
   S.tasks.filter(x=>x.status!=='done'&&(!x.due||x.due>t)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,3).forEach(x=>T.push({ic:'',t:x.title,s:x.due?'Deadline '+fmtDay(x.due).toLowerCase():'Opdracht zonder deadline',b:['Start',()=>startTask(x)]}));
   S.goals.filter(g=>g.p<100&&g.d&&(parse(g.d)-parse(t))/DAY<=7).forEach(g=>T.push({ic:'',t:g.t,s:`Doel op ${g.p}% · deadline ${fmtDay(g.d).toLowerCase()}`,b:['Bekijk',()=>go('dl')]}));
@@ -2636,7 +2681,7 @@ const IDB={db:null,
 /* lesstoftekst staat per profiel in IndexedDB; in het geheugen hangt hij aan s.text */
 const srcKey=id=>PROF.active+':src:'+id;
 async function loadSourceTexts(){let changed=false;
-  for(const s of S.sources){if(s.id==='seed')continue;
+  for(const s of S.sources){if(/^seed/.test(s.id))continue;
     if(s.text){try{await IDB.put(srcKey(s.id),s.text)}catch(e){}changed=true}
     else{try{const t=await IDB.get(srcKey(s.id));if(t)s.text=t}catch(e){}}}
   if(changed)save();refreshAll()}
