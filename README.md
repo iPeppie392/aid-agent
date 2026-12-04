@@ -26,14 +26,17 @@ Een digitale theorie-instructeur voor **militaire communicatie**, gemaakt voor v
 - Spraak-naar-tekst wordt bij voorkeur op het apparaat zelf verwerkt. Kan dat niet, dan vraagt de app eerst toestemming, omdat de browser de stem dan naar de server van Google of Apple stuurt.
 - Spreek of typ nooit vertrouwelijke of gerubriceerde informatie in.
 
-## AI-assistent (optioneel)
+## Leeragent
 
-Feedback op reflecties kan van Claude komen. Stel daarvoor een eigen API-sleutel van Anthropic in bij *Planning › Doelen en instellingen › AI-assistent*.
+Achter de app werkt een leeragent (Claude). Na elke leerstap beoordeelt de agent wat er gebeurde: een open antwoord, een opdracht met nabespreking, een radio-oefening, spelalfabet, een toets-uit of een reflectie. Daarna past de agent het leren aan op de lerende: aanpak, denkniveau, mate van steun en de volgende stap. Per lerende houdt hij bij wat werkt. Met de knop *Leeragent* rechtsboven zie je wat de agent besloot en wat hij bijhoudt.
 
-- De sleutel blijft alleen in die browser en komt niet in back-ups.
-- De kosten gaan per gebruik via het Anthropic-account van de sleutel.
-- Alleen de reflectietekst, het onderwerp en recente scores worden verstuurd, geen namen.
-- Zonder sleutel geeft een ingebouwde coach eenvoudige feedback, zonder internet.
+De agent werkt op drie manieren, van voorkeur naar terugval:
+
+1. **Server** (aanbevolen): de altijd-aan [leeragent-server](worker/README.md) op Cloudflare. Daar staan de API-sleutel en het geheugen veilig. De lerende vult alleen het adres en een toegangscode in.
+2. **Eigen API-sleutel** in de browser, voor testen.
+3. **Lokaal**: zonder verbinding sturen de ingebouwde regels bij.
+
+Verstuurd worden alleen leergegevens (antwoorden, scores, onderwerpen) onder een willekeurige code, zonder namen. Typ nooit vertrouwelijke of gerubriceerde informatie.
 
 ## Starten
 

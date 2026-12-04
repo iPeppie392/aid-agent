@@ -1,0 +1,50 @@
+// Test van de leeragent: roept de Worker-logica aan met een nep-KV en een echte API-sleutel uit de omgeving.
+// Kost een paar cent per run.  Gebruik: ANTHROPIC_API_KEY=... npm test
+import { handle } from "../src/index.js";
+
+const kv = new Map();
+const env = {
+  ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+  TOEGANGSCODES: "test-123",
+  GEHEUGEN: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v), delete: async (k) => kv.delete(k) },
+};
+// MOCK=1: nagebootst Claude-antwoord, om de werking zonder API-sleutel te testen
+const nep = process.env.MOCK ? { beta: { messages: { create: async (p) => {
+  const taak = p.output_config.format.schema.required.includes("oordeel") ? "antwoord" : "stap";
+  const r = taak === "antwoord"
+    ? { oordeel: "deels", score: 0.5, ontbreekt: ["roger zit erin"], feedback: "Uitvoeren klopt; noem ook dat ROGER er al in zit.", geheugen: "Kent betekenis WILCO deels." }
+    : { beoordeling: "Oproepvolgorde nog onzeker.", feedback: "Noem eerst de ontvanger, dan je eigen roepnaam.", aanpassing: { stijl: "ambachtsman", denkniveau: "onthouden", steun: "meer", reden: "Peiling fout en opdracht lastig." }, volgende: { actie: "leerlijn", onderwerp: "Oproepvolgorde", reden: "Eerst de volgorde automatiseren." }, geheugen: "Haalt volgorde roepnamen om; concreet werkt beter." };
+  return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(r) }] };
+} } } } : undefined;
+const call = async (path, body, method = "POST") => {
+  const res = await handle(new Request("https://agent.test" + path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), env, nep);
+  return { status: res.status, data: await res.json() };
+};
+const leerling = "testleerling01";
+let fouten = 0;
+const check = (naam, ok, extra = "") => { console.log(`${ok ? "OK  " : "FOUT"} ${naam}${extra ? " · " + extra : ""}`); if (!ok) fouten++; };
+
+check("status", (await handle(new Request("https://agent.test/v1/status"), env)).status === 200);
+check("verkeerde code geweigerd", (await call("/v1/agent", { code: "fout", leerling, taak: "stap", gegevens: {} })).status === 401);
+
+let t = Date.now();
+const a = await call("/v1/agent", { code: "test-123", leerling, taak: "antwoord", gegevens: {
+  vraag: "Wat betekent WILCO, en waarom zeg je nooit “roger, wilco”?",
+  modelantwoord: "WILCO betekent: ontvangen, begrepen en ik zal het uitvoeren. ROGER zit daar al in, dus “roger, wilco” is dubbelop.",
+  antwoord: "Dat je de opdracht gaat uitvoeren.",
+} });
+check("antwoord beoordeeld", a.status === 200 && ["fout", "deels", "goed"].includes(a.data.resultaat?.oordeel), `${a.data.resultaat?.oordeel} in ${Date.now() - t} ms · ${a.data.resultaat?.feedback}`);
+
+t = Date.now();
+const s = await call("/v1/agent", { code: "test-123", leerling, taak: "stap", gegevens: {
+  soort: "opdracht", onderwerp: "Oproepvolgorde", aanpak: "kunstenaar", denkniveau: "begrijpen", peiling: "fout", beoordeling: "Lastig",
+  nabespreking: ["Ik noemde mijn eigen roepnaam eerst", "Eerst de ontvanger noemen"], recent: { succes: 0.45, laatste: ["fout", "deels", "fout"] },
+} });
+const r = s.data.resultaat;
+check("stap beoordeeld en aangepast", s.status === 200 && r && typeof r.aanpassing === "object", `${Date.now() - t} ms · stijl=${r?.aanpassing?.stijl} niveau=${r?.aanpassing?.denkniveau} steun=${r?.aanpassing?.steun} · volgende=${r?.volgende?.actie}:${r?.volgende?.onderwerp}`);
+check("feedback zonder uitroepteken", r && !/!/.test(r.feedback), r?.feedback);
+check("geheugen bewaard", (kv.get("m:" + leerling) || "").length > 0, (kv.get("m:" + leerling) || "").slice(0, 160));
+
+const g = await call("/v1/geheugen", { code: "test-123", leerling }, "DELETE");
+check("geheugen verwijderd", g.status === 200 && !kv.has("m:" + leerling));
+process.exit(fouten ? 1 : 0);

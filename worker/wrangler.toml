@@ -1,0 +1,14 @@
+name = "aid-agent"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Geheugen per lerende (pseudoniem). Maak aan met:
+#   npx wrangler kv namespace create GEHEUGEN
+# en zet het getoonde id hieronder.
+[[kv_namespaces]]
+binding = "GEHEUGEN"
+id = "VUL_IN_NA_AANMAKEN"
+
+# Geheimen (nooit in deze file):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put TOEGANGSCODES   (komma-gescheiden, bijv. groep1-x7k2,instructeur-9qp4)
