@@ -1320,7 +1320,7 @@ function handle(t){
     teacher(pick([`Goede vraag${naam()}. Wat weet je er zelf al over? Als je eerst zelf nadenkt, onthoud je het antwoord beter.`,'Interessant. Waarom denk je dat het zo werkt? Probeer het eens in je eigen woorden.','Laten we het samen uitzoeken. Wat zou de eerste stap zijn?'])+' Of kies hieronder.',{buttons:[['Start les',()=>startLesson()],['Overhoor me',()=>quiz()],['Mijn agenda',()=>agendaTalk()]]});
   });
 }
-function matchCard(l){return S.cards.find(c=>l.includes(c.topic.toLowerCase())||words(c.topic).some(w=>w.length>4&&l.includes(w.slice(0,6))))}
+function matchCard(l){return [...vakCards(),...S.cards].find(c=>l.includes(c.topic.toLowerCase())||words(c.topic).some(w=>w.length>4&&l.includes(w.slice(0,6))))}
 function resolve(p,t){
   const c=lessonCard;
   if(p.type==='conf')return checkAnswer(p.card,t,null);
@@ -1347,9 +1347,9 @@ function agendaTalk(){
   teacher(h,{buttons:[['Plan mijn week',()=>{planWeek();teacher('Klaar. Ik heb je week ingepland met korte sessies, verspreid over de dagen. Dat werkt beter dan alles in één keer.')}],['Open agenda',()=>go('ag')]]});
 }
 function progressTalk(){
-  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,m=S.cards.filter(c=>c.box>=4).length,st=streak();
+  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,st=streak();
   const weak=S.cards.slice().sort((a,b)=>a.box-b.box)[0];
-  teacher(`<b>Hoe sta je ervoor (feed back):</b><br>• ${S.stats.answers} vragen beantwoord, ${acc}% goed<br>• ${m} van ${S.cards.length} kaarten beheerst (bak 4+)<br>• ${st} dagen op rij, ${weekMins()} minuten deze week<br><br><b>Volgende stap (feed forward):</b> ${S.stats.answers?`oefen <b>${esc(weak.topic)}</b>; daar valt nu het meeste te winnen.`:'begin met een eerste les, dan kan ik je voortgang gaan volgen.'}`,{buttons:[['Oefen dat',()=>quiz(weak)],['Bekijk voortgang',()=>go('vg')]]});
+  teacher(`<b>Hoe sta je ervoor (feed back):</b><br>• ${S.stats.answers} vragen beantwoord, ${acc}% goed<br>• ${m} van ${VC.length} kaarten beheerst (bak 4+)<br>• ${st} dagen op rij, ${weekMins()} minuten deze week<br><br><b>Volgende stap (feed forward):</b> ${S.stats.answers?`oefen <b>${esc(weak.topic)}</b>; daar valt nu het meeste te winnen.`:'begin met een eerste les, dan kan ik je voortgang gaan volgen.'}`,{buttons:[['Oefen dat',()=>quiz(weak)],['Bekijk voortgang',()=>go('vg')]]});
 }
 function motivate(){
   teacher(`Dat is heel normaal${naam()}. Iets lastig vinden betekent dat je hersenen aan het werk zijn: die moeite zorgt juist voor leren. Je kunt het <b>nog</b> niet.<br><br>Zullen we het klein maken? Tien minuten, één onderwerp, en daarna stoppen.`,{buttons:[['10 minuten focus',()=>{setTimer(10);toggleTimer();quiz()}],['Liever later',()=>teacher('Prima. Ik zet een korte herhaling voor morgen in je agenda.')]]});
@@ -1359,7 +1359,7 @@ function motivate(){
 let deckMode='due',cur=null,conf=0;
 $('#deckMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;deckMode=b.dataset.m;$$('#deckMode .act').forEach(x=>x.classList.toggle('sel',x===b));nextCard()};
 function nextCard(){
-  let pool=deckMode==='due'?dueCards():S.cards.slice();
+  let pool=deckMode==='due'?dueCards():vakCards().slice();
   if(deckMode==='weak')pool.sort((a,b)=>a.box-b.box||a.seen-b.seen);
   else if(deckMode==='mix'){pool=pool.filter(c=>!cur||c.topic!==cur.topic);pool.sort(()=>Math.random()-.5)}
   else pool.sort((a,b)=>a.box-b.box);
@@ -1723,7 +1723,7 @@ function renderWeek(){
   $('#wkLbl').textContent=`${m.getDate()} ${MAAND[m.getMonth()]} – ${end.getDate()} ${MAAND[end.getMonth()]}`;
   let h='';
   for(let i=0;i<7;i++){const d=addDays(m,i),k=ymd(d),ev=S.agenda.filter(e=>e.date===k).sort((a,b)=>a.time.localeCompare(b.time));
-    const dayEnd=addDays(d,1).getTime(),due=S.cards.filter(c=>c.due<dayEnd&&(k===t?true:c.due>=d.getTime())).length;
+    const dayEnd=addDays(d,1).getTime(),due=vakCards().filter(c=>c.due<dayEnd&&(k===t?true:c.due>=d.getTime())).length;
     const ex=S.profile.exam===k;
     h+=`<div class="day ${k===t?'today':''}"><header><span>${DAGEN[d.getDay()]}</span><b>${d.getDate()}</b></header>
     ${ex?`<div class="ev" style="border-color:var(--bad)"><small>examen</small>${esc(S.profile.vak)}</div>`:''}
@@ -1746,12 +1746,12 @@ $('#planBtn').onclick=()=>{planWeek();go('ag')};
 
 /* ---------- voortgang ---------- */
 function renderProgress(){
-  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,m=S.cards.filter(c=>c.box>=4).length,ex=examDays();
+  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,ex=examDays();
   $('#kpis').innerHTML=[
     ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
-    ['Ophalen goed',acc+'%',S.stats.answers+' vragen'],['Beheerst',m,`/ ${S.cards.length} kaarten`+(ex!==null?` · toets over ${ex} d`:'')]
+    ['Ophalen goed',acc+'%',S.stats.answers+' vragen'],['Beheerst',m,`/ ${VC.length} kaarten`+(ex!==null?` · toets over ${ex} d`:'')]
   ].map(k=>`<div class="card"><h4>${k[0]}</h4><div class="kpi">${k[1]}<small>${k[2]}</small></div></div>`).join('');
-  const tp={};S.cards.forEach(c=>{(tp[c.topic]=tp[c.topic]||[]).push(c.box)});
+  const tp={};vakCards().forEach(c=>{(tp[c.topic]=tp[c.topic]||[]).push(c.box)});
   $('#topics').innerHTML=Object.entries(tp).map(([t,b])=>{const v=Math.round((b.reduce((a,x)=>a+x,0)/b.length-1)/4*100);return`<div class="topic"><div class="row"><span>${esc(t)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${Math.max(2,v)}%"></i></div></div>`}).join('');
   const cal=S.stats.cal,lbl=['Gok','Redelijk','Heel zeker'];
   $('#cal').innerHTML=[1,2,3].map(i=>{const[c,n]=cal[i],p=n?Math.round(c/n*100):0;return`<div><b style="color:var(--text)">${n?p+'%':'–'}</b><span style="height:${n?Math.max(3,p):3}%"></span>${lbl[i-1]}<small>${n}×</small></div>`}).join('');
@@ -1825,7 +1825,7 @@ function refreshSide(){
   const st=streak(),wm=weekMins();$('#streakSide').textContent=st+' ';$('#weekBar').style.width=Math.min(100,wm/S.profile.week*100)+'%';$('#weekTxt').textContent=`${wm} / ${S.profile.week} min deze week`;
   const d=dueCards().length;$('#dueBadge').textContent=d||'';$('#dueBadge').style.display=d?'':'none';
 }
-function renderBoxes(){$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=S.cards.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
+function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
 function refreshAll(){renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
@@ -2055,9 +2055,9 @@ function renderAgentSkills(){
   const n=rows.filter(r=>r[3]).length;$('#skCount').textContent=`${n}/${rows.length} actief`;return[n,rows.length];
 }
 function renderLearned(){
-  const rows=S.sources.map(s=>{const cs=S.cards.filter(c=>c.src===s.id);if(!cs.length)return'';const v=Math.round(cs.reduce((a,c)=>a+(c.box-1),0)/(cs.length*4)*100);
+  const VC=vakCards(),rows=S.sources.map(s=>{const cs=VC.filter(c=>c.src===s.id);if(!cs.length)return'';const v=Math.round(cs.reduce((a,c)=>a+(c.box-1),0)/(cs.length*4)*100);
     return`<div class="topic"><div class="row"><span>${esc(s.name)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${Math.max(2,v)}%"></i></div></div>`}).join('');
-  const m=S.cards.filter(c=>c.box>=4),b=S.cards.filter(c=>c.box>1&&c.box<4).length,nw=S.cards.filter(c=>!c.seen).length;
+  const m=VC.filter(c=>c.box>=4),b=VC.filter(c=>c.box>1&&c.box<4).length,nw=VC.filter(c=>!c.seen).length;
   $('#learned').innerHTML=rows+`<div class="row" style="margin:6px 0 10px;gap:6px"><span class="pill ok">${m.length} beheerst</span><span class="pill warn">${b} in opbouw</span><span class="pill ac">${nw} nieuw</span></div>`+
     (m.length?m.slice(0,14).map(c=>`<span class="pill ok" style="display:inline-block;margin:0 4px 4px 0">✓ ${esc(c.topic)}</span>`).join(''):'<div class="muted" style="font-size:calc(12px*var(--fs))">Nog niets beheerst. Onderwerpen in bak 4 of 5 verschijnen hier.</div>')+
     (S.refl[0]?`<div class="refl" style="margin-top:12px"><small>Laatste reflectie · ${fmtDay(S.refl[0].d)}</small>→ ${esc(S.refl[0].a[2])}</div>`:'');
@@ -2449,7 +2449,7 @@ function tuneLevel(level){const{n,r}=successRate(),ks=BL.map(b=>b.k),i=ks.indexO
   return{level,note:n>=4&&r<=.92?`Je zit op ${Math.round(r*100)}% goed: een goede uitdaging.`:''}}
 let TEST=null,LP=null,TOUT=null;
 function firstSentence(t){return((t||'').match(/[^.!?]+[.!?]/)||[t||''])[0].trim()}
-function startTestOut(c){const others=S.cards.filter(x=>x.topic!==c.topic&&x.a).sort(()=>Math.random()-.5).slice(0,3).map(x=>firstSentence(x.a));const right=firstSentence(c.a);const opts=[right,...others].sort(()=>Math.random()-.5);TOUT={card:c,step:0,opts,right:opts.indexOf(right)};renderRun()}
+function startTestOut(c){const others=vakCards().filter(x=>x.topic!==c.topic&&x.a).sort(()=>Math.random()-.5).slice(0,3).map(x=>firstSentence(x.a));const right=firstSentence(c.a);const opts=[right,...others].sort(()=>Math.random()-.5);TOUT={card:c,step:0,opts,right:opts.indexOf(right)};renderRun()}
 function openTest(){TEST={mode:'kies'};go('ll');renderRun();const r=$('#llRun');r&&r.scrollIntoView({block:'start',behavior:'smooth'})}
 const MBTI_PAIRS=[['E','I'],['S','N'],['T','F'],['J','P']];
 /* Eigen korte omschrijvingen per type (geen teksten van officiële MBTI-uitgevers). */
@@ -2903,7 +2903,7 @@ const LAYOUTS={
   all:{lezen:[0,0,1/3,.5],video:[1/3,0,1/3,.5],luisteren:[2/3,0,1/3,.5],schrijven:[0,.5,.5,.5],mc:[.5,.5,.5,.5]}};
 let Z=10,deskT=null;
 const saveDeskSoon=()=>{clearTimeout(deskT);deskT=setTimeout(save,400)};
-const dkCard=()=>S.cards.find(c=>c.topic===S.desk.topic)||curStep()||S.cards[0];
+const dkCard=()=>vakCards().find(c=>c.topic===S.desk.topic)||curStep()||vakCards()[0]||S.cards[0];
 const fs=c=>((c.a.match(/[^.!?]+[.!?]+/)||[c.a])[0]).trim();
 const mmss=s=>`${Math.floor(s/60)}:${z(Math.floor(s%60))}`;
 function rdText(c){const s=S.sources.find(x=>x.id===c.src);if(s&&s.text){const i=s.text.indexOf(c.topic);if(i>=0)return s.text.slice(i,i+3000).trim()}return c.a+(c.ex?'\n\nVoorbeeld: '+c.ex:'')}
@@ -3076,9 +3076,9 @@ function rVideo(c,b){
 /* Meerkeuze */
 let MC=null,mcMode='mix',mcScore={g:0,n:0};
 function newMC(c){
-  const pool=mcMode==='topic'?S.cards.filter(x=>x.topic===c.topic):S.cards;
+  const pool=mcMode==='topic'?vakCards().filter(x=>x.topic===c.topic):vakCards();
   const card=(!MC&&pool.includes(c))?c:pool[Math.floor(Math.random()*pool.length)]||c;
-  const right=fs(card),others=[...new Set(S.cards.filter(x=>x.topic!==card.topic).map(fs))].filter(x=>x!==right).sort(()=>Math.random()-.5).slice(0,3);
+  const right=fs(card),others=[...new Set(vakCards().filter(x=>x.topic!==card.topic).map(fs))].filter(x=>x!==right).sort(()=>Math.random()-.5).slice(0,3);
   MC={card,opts:[right,...others].sort(()=>Math.random()-.5),right,picked:null};
 }
 function rMC(c,b){
