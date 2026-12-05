@@ -84,7 +84,7 @@
 .st-tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .st-tegel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-height:130px}
 .st-tegel b{font-size:calc(22px*var(--fs));font-weight:700}.st-tegel span{color:var(--muted);line-height:1.5;flex:1;font-size:calc(13px*var(--fs))}.st-tegel em{font-style:normal;color:var(--accent);font-weight:600}
-.st-tegel.tq em,.st-tegel.tq b{color:var(--tq)}
+.st-tegel.vd-chat em,.st-tegel.vd-chat b{color:var(--tq)}
 .st-tegel:hover,.st-tegel:focus-visible{border-color:var(--accent)}
 @media (max-width:1000px){.st-tegels{grid-template-columns:1fr 1fr}}
 /* Leerlijn: de opdracht staat bovenaan */
@@ -3340,7 +3340,7 @@ function renderStart(){const el=$('#stBody');if(!el)return;const h=new Date().ge
     <button class="st-tegel" data-st="oef"><b>${due}</b><span>${due===1?'kaart':'kaarten'} klaar om te herhalen</span><em>Oefenen</em></button>
     <button class="st-tegel" data-st="les"><b>Les</b><span>uitleg en vragen van ${esc(BN())}</span><em>Start een les</em></button>
     <button class="st-tegel" data-st="ag"><b>${ev.length||'Geen'}</b><span>${ev.length?ev.slice(0,2).map(e=>esc(e.time+' · '+e.title)).join('<br>'):'afspraken vandaag'}</span><em>Agenda</em></button>
-    <button class="st-tegel tq" data-st="chat"><b>Chat</b><span>vraag ${esc(BN())} om hulp, of laat iets klaarzetten</span><em>Open de chat</em></button>
+    <button class="st-tegel vd-chat" data-st="chat"><b>Chat</b><span>vraag ${esc(BN())} om hulp, of laat iets klaarzetten</span><em>Open de chat</em></button>
   </div>
   <div id="agAdvSt" class="st-adv">${agentAdviesHtml()}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#stBody [data-st],#stBody [data-stvak]');if(!b)return;
