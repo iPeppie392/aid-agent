@@ -484,18 +484,6 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .opl-kop h3{font-size:calc(19px*var(--fs));margin-bottom:4px}
 .opl-sub{color:var(--muted);font-size:calc(13.5px*var(--fs));line-height:1.5}
 .opl-sub b{color:var(--text)}
-.opl-lijn{position:relative;height:58px;margin:30px 0 6px;background:var(--bg2);border:1px solid var(--line);border-radius:8px}
-.opl-blok{position:absolute;top:0;bottom:0;border-right:1px solid var(--line);background:color-mix(in srgb,var(--k) 16%,transparent);overflow:hidden}
-.opl-blok:last-of-type{border-right:0}
-.opl-blok span{position:absolute;left:8px;top:6px;font-size:calc(12px*var(--fs));font-weight:600;color:var(--text);white-space:nowrap}
-.opl-t{position:absolute;bottom:9px;width:13px;height:13px;margin-left:-7px;border-radius:50%;border:2px solid var(--warn);background:var(--panel)}
-.opl-t.summatief{background:var(--accent);border-color:var(--accent);border-radius:2px;transform:rotate(45deg)}
-.opl-nu{position:absolute;top:-24px;bottom:-4px;width:2px;margin-left:-1px;background:var(--tq)}
-.opl-nu span{position:absolute;top:0;left:6px;background:var(--panel);padding:0 3px;font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--tq);white-space:nowrap}
-.opl-nu.r span{left:auto;right:6px}
-.opl-as{display:flex;justify-content:space-between;font-size:calc(12px*var(--fs));color:var(--muted)}
-.opl-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:calc(12.5px*var(--fs));color:var(--muted)}
-.opl-leg i{position:static;display:inline-block;vertical-align:-2px;margin:0 6px 0 2px}
 .opl-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:16px}
 .opl-paar{border:1px solid var(--line);border-left:3px solid var(--k);border-radius:8px;padding:10px 14px;background:var(--bg2)}
 .opl-paar h5{font-size:calc(14px*var(--fs));display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
@@ -514,7 +502,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .opl-mxw{overflow:auto;max-height:52vh}
 .opl-gegevens{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:calc(13px*var(--fs))}
 .opl-gegevens dt{color:var(--muted)}
-@media (max-width:640px){.opl-plan{grid-template-columns:1fr}.opl-rij{grid-template-columns:78px 1fr}.opl-rij .acties{grid-column:1/-1;justify-content:flex-start}.opl-blok span{font-size:calc(11px*var(--fs))}}
+@media (max-width:640px){.opl-plan{grid-template-columns:1fr}.opl-rij{grid-template-columns:78px 1fr}.opl-rij .acties{grid-column:1/-1;justify-content:flex-start}}
 .bv{margin-bottom:10px}
 .bv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:10px}
 .bv-vak{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg2);display:flex;flex-direction:column;gap:10px}
@@ -532,6 +520,60 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .bv-tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .bv-tr .bb::after{content:"";position:absolute;top:0;bottom:0;left:80%;border-left:1px dashed rgba(230,233,242,.45)}
 @media (max-width:640px){.bv-grid{grid-template-columns:1fr}.bv-tr{grid-template-columns:96px 1fr 38px}}
+.tl-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.tl-kpi>div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl-kpi span{font-size:calc(11.5px*var(--fs));color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.tl-kpi b{font-size:calc(17px*var(--fs));color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-kpi small{font-size:calc(12px*var(--fs));color:var(--muted)}
+.tl-kpi i{display:block;height:5px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:4px}.tl-kpi i em{display:block;height:100%;background:var(--tq)}
+.tl{position:relative;margin-top:14px;padding:0 2px}
+.tl-mnd{position:relative;height:20px}
+.tl-mnd span{position:absolute;transform:translateX(-50%);font-size:calc(11.5px*var(--fs));color:var(--muted);white-space:nowrap}
+.tl-baan{position:relative;height:124px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:visible}
+.tl-blok{position:absolute;top:0;height:58px;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 26%,transparent),color-mix(in srgb,var(--k) 8%,transparent));border-left:3px solid var(--k);overflow:hidden;padding:7px 10px;display:flex;flex-direction:column;gap:1px}
+.tl-blok:first-child{border-top-left-radius:9px}
+.tl-blok span{font-size:calc(12.5px*var(--fs));font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
+.tl-blok small{font-size:calc(11px*var(--fs));color:var(--muted);white-space:nowrap}
+.tl-voorbij{position:absolute;left:0;top:0;bottom:0;border-radius:9px 0 0 9px;background:repeating-linear-gradient(135deg,rgba(64,224,208,.05) 0 6px,transparent 6px 12px);border-right:0;pointer-events:none}
+.tl-tik{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none}
+.tl-tik span{position:absolute;bottom:0;width:1px;height:8px;background:var(--line);border-radius:0}.tl-tik span.m{height:14px;background:#33405f}
+.tl-nu{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--tq);box-shadow:0 0 0 3px rgba(64,224,208,.12);z-index:2;pointer-events:none}
+.tl-nu span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--tq);white-space:nowrap;background:var(--panel);padding:0 4px;border-radius:4px}
+.tl-nu.r span{left:auto;right:-2px;transform:none}
+.tl-pnt{position:absolute;left:0;right:0;bottom:10px;height:0;z-index:3}
+.tl-p{position:absolute;bottom:calc(var(--ln)*30px);width:30px;height:30px;margin-left:-15px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .12s}
+.tl-p:hover{transform:scale(1.15)}
+.tl-p.sel{background:rgba(134,165,219,.16);box-shadow:0 0 0 2px var(--accent)}
+.tl-p:focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+.tl-i{width:22px;height:22px;flex:none;stroke-width:2;stroke:var(--muted);fill:var(--panel)}
+.tl-i.formatief{stroke:var(--warn)}.tl-i.summatief{stroke:var(--accent)}.tl-i.examen{stroke:#e8a49c}.tl-i.agenda{stroke:var(--accent2)}
+.tl-i.behaald{fill:var(--ok);stroke:var(--ok)}.tl-i.niet{fill:var(--bad);stroke:var(--bad)}.tl-i.gemaakt{fill:var(--accent);stroke:var(--accent)}.tl-i.open{fill:rgba(199,154,75,.35)}.tl-i.vandaag{fill:rgba(64,224,208,.35);stroke:var(--tq)}
+.tl-as{display:flex;justify-content:space-between;margin-top:26px;font-size:calc(11.5px*var(--fs));color:var(--muted)}
+.tl-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:calc(12px*var(--fs));color:var(--muted)}
+.tl-leg span{display:inline-flex;align-items:center;gap:5px}.tl-leg .tl-i{width:16px;height:16px}.tl-leg .sp{flex:1}
+.tl-dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid var(--muted)}
+.tl-dot.behaald{background:var(--ok);border-color:var(--ok)}.tl-dot.niet{background:var(--bad);border-color:var(--bad)}.tl-dot.gemaakt{background:var(--accent);border-color:var(--accent)}.tl-dot.open{background:rgba(199,154,75,.35);border-color:var(--warn)}
+.tl-det{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:14px 16px}
+.tl-dkop{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.tl-dkop .tl-i{width:30px;height:30px;margin-top:2px}
+.tl-dkop>div:nth-child(2){flex:1;min-width:0}
+.tl-dkop h5{font-size:calc(16px*var(--fs));margin-bottom:4px}
+.tl-nav{display:flex;align-items:center;gap:6px;font-size:calc(12px*var(--fs))}
+.tl-st{font-size:calc(12.5px*var(--fs));font-weight:600}
+.tl-st.behaald{color:var(--ok)}.tl-st.niet{color:var(--bad)}.tl-st.open{color:var(--warn)}.tl-st.gemaakt{color:var(--accent)}.tl-st.vandaag{color:var(--tq)}.tl-st.gepland{color:var(--muted)}
+.tl-dgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.tl-wat{font-size:calc(13.5px*var(--fs));line-height:1.55;margin-bottom:10px}
+.tl-uit{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--panel)}
+.tl-uit.behaald{border-left-color:var(--ok)}.tl-uit.niet{border-left-color:var(--bad)}
+.tl-uit span.muted{font-size:calc(12px*var(--fs))}
+.tl-uit b{display:block;font-size:calc(26px*var(--fs));line-height:1.1}
+.tl-uit p,.tl-uit .row{grid-column:1/-1;font-size:calc(13px*var(--fs))}
+.tl-form{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:8px;padding:12px 14px;background:var(--panel)}
+.tl-form label{display:flex;flex-direction:column;gap:3px;font-size:calc(12px*var(--fs));color:var(--muted);flex:1;min-width:120px}
+.opl-rij.sel{background:rgba(134,165,219,.07);border-radius:6px}
+.pill.bad{background:rgba(207,107,107,.15);color:var(--bad)}
+@media (max-width:900px){.tl-kpi{grid-template-columns:repeat(2,1fr)}.tl-dgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.tl-blok small{display:none}.tl-blok{padding:6px;height:40px}.tl-blok span{font-size:calc(11px*var(--fs))}.tl-baan{height:150px}.tl-leg .sp{display:none}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -1940,28 +1982,73 @@ function oplPlan(){
   return{start,eind,blokken,toetsen,vast:!!M,centraal:!!TOETSMATRIJS,bron:M&&M.naam||''}
 }
 const oplWeek=(P,d)=>Math.floor((parse(d)-parse(P.start))/DAY/7)+1;
+/* Interactieve tijdlijn: alle meetmomenten (toetsen uit het toetsplan, het examen uit het leergesprek en
+   toetsen die je zelf in de agenda zet) als klikbare punten, met een detailpaneel en uitslagen. */
+let OPL_SEL=null;
+const OPL_UITLEG={formatief:'Formatieve toets: een oefentoets om te zien waar je staat. Je krijgt feedback en weet wat je nog moet herhalen. Telt niet mee voor je eindresultaat.',
+  summatief:'Summatieve toets: de toets die meetelt. Hiermee laat je zien dat je de stof van dit vak beheerst. Komt direct na de formatieve toets in dezelfde toetsweek.',
+  examen:'Examen: het moment dat je in het leergesprek hebt opgegeven. Je herhalingen worden hier naartoe gepland.',
+  agenda:'Toets die je zelf in je agenda hebt gezet.'};
+function oplPunten(P){const t=[...P.toetsen.map(x=>({...x}))];
+  if(S.profile.exam&&isYmd(S.profile.exam))t.push({id:'examen',naam:'Examen',soort:'examen',vak:S.vak,datum:S.profile.exam,onderwerpen:[],matrijs:null});
+  (S.agenda||[]).filter(a=>a.kind==='Toets'&&!String(a.id).startsWith('eopl-')&&isYmd(a.date)).forEach(a=>t.push({id:'ag-'+a.id,naam:a.title,soort:'agenda',vak:'',datum:a.date,onderwerpen:[],matrijs:null}));
+  return t.sort((a,b)=>a.datum.localeCompare(b.datum))}
+const oplUit=id=>(S.opl.uitslag||{})[id];
+function oplStatus(x,nuK){const u=oplUit(x.id);if(u&&u.behaald===true)return['behaald','Behaald'];if(u&&u.behaald===false)return['niet','Niet behaald'];if(u)return['gemaakt','Uitslag: '+u.score];
+  if(S.opl.gedaan[x.id])return['gemaakt','Gemaakt'];if(x.datum<nuK)return['open','Uitslag ontbreekt'];if(x.datum===nuK)return['vandaag','Vandaag'];return['gepland','Gepland']}
+const OPL_VORM={formatief:'<circle cx="12" cy="12" r="7.5"/>',summatief:'<rect x="6" y="6" width="12" height="12" rx="1.5" transform="rotate(45 12 12)"/>',examen:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',agenda:'<rect x="5.5" y="5.5" width="13" height="13" rx="3"/>'};
+const oplIcoon=(x,st)=>`<svg viewBox="0 0 24 24" class="tl-i ${x.soort} ${st}" aria-hidden="true">${OPL_VORM[x.soort]}</svg>`;
+const oplSoortNaam=s=>({formatief:'Formatief',summatief:'Summatief',examen:'Examen',agenda:'Eigen toets'})[s];
+function oplDetail(P,pts,x,nuK){if(!x)return'<p class="muted">Klik op een punt in de tijdlijn.</p>';
+  const[st,stl]=oplStatus(x,nuK),u=oplUit(x.id),d=Math.round((parse(x.datum)-parse(nuK))/DAY),i=pts.findIndex(p=>p.id===x.id);
+  const wanneer=d===0?'vandaag':d>0?`over ${d} ${d===1?'dag':'dagen'}`:`${-d} ${d===-1?'dag':'dagen'} geleden`;
+  const rij=(k,v)=>v===undefined||v===''||v===null?'':`<dt>${k}</dt><dd>${v}</dd>`;
+  const uitslag=u&&!OPL_EDIT?`<div class="tl-uit ${st}"><div><span class="muted">Uitslag</span><b>${esc(u.score||'–')}</b></div><div><span class="pill ${st==='behaald'?'ok':st==='niet'?'bad':'ac'}">${u.behaald===true?'Behaald':u.behaald===false?'Niet behaald':'Ingevoerd'}</span><br><span class="muted">${u.datum?fmtD(u.datum):''}</span></div>${u.opm?`<p>${esc(u.opm)}</p>`:''}<div class="row"><button class="act" data-tl-uitedit>Wijzigen</button><button class="act" data-tl-uitweg>Verwijderen</button></div></div>`
+    :`<form class="tl-form" data-tl-form><b>Uitslag invoeren</b><div class="row"><label>Score<input class="in" name="score" placeholder="bijv. 7,5 of 82%" maxlength="20" autocomplete="off" value="${u?esc(u.score||''):''}"></label><label>Resultaat<select class="in" name="behaald"><option value="">Kies</option><option value="1" ${u&&u.behaald===true?'selected':''}>Behaald</option><option value="0" ${u&&u.behaald===false?'selected':''}>Niet behaald</option></select></label></div><label>Opmerking<input class="in" name="opm" maxlength="200" placeholder="bijv. feedback van de instructeur" autocomplete="off" value="${u?esc(u.opm||''):''}"></label><div class="row"><button class="btn sm" type="submit">Opslaan</button>${x.datum>nuK?'<span class="muted" style="font-size:calc(12px*var(--fs))">Deze toets is nog niet geweest.</span>':''}</div></form>`;
+  return`<div class="tl-dkop">${oplIcoon(x,st)}<div><h5>${esc(x.naam)}${x.vak&&x.soort!=='examen'?` · ${esc(vakNaam(x.vak))}`:''}</h5><span class="pill ${x.soort==='formatief'?'warn':x.soort==='summatief'?'ac':'pu'}">${oplSoortNaam(x.soort)}</span> <span class="tl-st ${st}">${stl}</span></div>
+      <div class="tl-nav"><button class="act" data-tl-ga="${i-1}" ${i<=0?'disabled':''} aria-label="Vorig meetmoment">‹</button><span class="muted">${i+1} / ${pts.length}</span><button class="act" data-tl-ga="${i+1}" ${i>=pts.length-1?'disabled':''} aria-label="Volgend meetmoment">›</button></div></div>
+    <div class="tl-dgrid"><div><p class="tl-wat">${OPL_UITLEG[x.soort]}</p><dl class="opl-gegevens">${rij('Datum',`${DAGEN[parse(x.datum).getDay()]} ${fmtD(x.datum)} · week ${oplWeek(P,x.datum)}`)}${rij('Wanneer',wanneer)}${x.onderwerpen.length?rij('Inhoud',`${x.onderwerpen.length} onderwerpen · ${x.matrijs?'toetsmatrijs vastgesteld':'toetsmatrijs volgt'}`):''}${rij('Vorm',x.vorm&&esc(x.vorm))}${rij('Duur',x.duur&&esc(String(x.duur)))}${rij('Weging',x.weging!==undefined&&x.weging!==''?esc(String(x.weging)):'')}${rij('Cesuur',x.cesuur&&esc(x.cesuur))}</dl>
+      <div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}</div></div>
+      <div>${uitslag}</div></div>`}
+let OPL_EDIT=false;
 function renderOpl(){const el=$('#oplVG');if(!el)return;
-  const P=oplPlan(),s=parse(P.start),e=parse(P.eind),tot=Math.max(1,(e-s)/DAY),nu=new Date(),nuK=ymd(nu),pos=d=>1+98*Math.min(1,Math.max(0,(parse(d)-s)/DAY/tot));
-  const weken=Math.max(1,Math.ceil((tot+1)/7)),wk=oplWeek(P,nuK),fase=nuK<P.start?`begint ${fmtD(P.start)}`:nuK>P.eind?'afgerond':`nu in week <b>${wk}</b> van ${weken}`;
-  const volgende=P.toetsen.find(x=>x.datum>=nuK&&!S.opl.gedaan[x.id]);
-  const dagen=x=>Math.round((parse(x.datum)-parse(nuK))/DAY);
-  const tl=P.toetsen.map(x=>`<i class="opl-t ${x.soort}" style="left:${pos(x.datum)}%" title="${esc((x.soort==='formatief'?'Formatief: ':'Summatief: ')+x.naam+' · '+vakNaam(x.vak)+' · '+fmtD(x.datum))}"></i>`).join('');
-  const nuMark=nuK>=P.start&&nuK<=P.eind?`<b class="opl-nu ${pos(nuK)>80?'r':''}" style="left:${pos(nuK)}%"><span>Vandaag</span></b>`:'';
-  const blok=b=>{const ts=P.toetsen.filter(x=>x.vak===b.vak);if(!ts.length)return'';
-    const rij=(x,aansl)=>{const g=!!S.opl.gedaan[x.id],d=dagen(x);return`<div class="opl-rij ${g?'gedaan':''}"><div class="wnr"><b>Week ${oplWeek(P,x.datum)}</b>${fmtD(x.datum)}</div>
-      <div><span class="pill ${x.soort==='formatief'?'warn':'ac'}">${x.soort==='formatief'?'Formatief':'Summatief'}</span> <span class="tnaam">${esc(x.naam)}</span><br><span class="muted" style="font-size:calc(12.5px*var(--fs))">${aansl?'Aansluitend op de oefentoets · ':''}${g?'Gemaakt':d<0?'Datum voorbij':d===0?'Vandaag':`Over ${d} ${d===1?'dag':'dagen'}`} · ${x.onderwerpen.length} onderwerpen${x.matrijs?'':' · matrijs volgt'}</span></div>
-      <div class="acties"><button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>${x.soort==='formatief'&&!g?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}<button class="btn ghost sm" data-opl-af="${esc(x.id)}" aria-pressed="${g}">${g?'Ongedaan':'Afvinken'}</button></div></div>`};
-    const h=ts.map((x,i)=>rij(x,i&&x.soort==='summatief'&&ts[i-1].soort==='formatief')).join('');
-    return`<div class="opl-paar" style="--k:${b.k}"><h5><span>${esc(b.naam)}</span><small>week ${b.wk0} t/m ${b.wk0+b.weken-1} · ${b.onderwerpen.length} onderwerpen</small></h5>${h}</div>`};
-  const los=P.toetsen.filter(x=>!P.blokken.some(b=>b.vak===x.vak));
+  const P=oplPlan(),nuK=ymd(new Date()),pts=oplPunten(P);
+  const dmin=[P.start,...pts.map(p=>p.datum)].sort()[0],dmax=[P.eind,...pts.map(p=>p.datum)].sort().at(-1);
+  const s=parse(dmin),e=parse(dmax),tot=Math.max(1,(e-s)/DAY),pos=d=>1.5+97*Math.min(1,Math.max(0,(parse(d)-s)/DAY/tot));
+  const ps=parse(P.start),pe=parse(P.eind),weken=Math.max(1,Math.ceil(((pe-ps)/DAY+1)/7)),wk=oplWeek(P,nuK);
+  const fase=nuK<P.start?`begint ${fmtD(P.start)}`:nuK>P.eind?'afgerond':`week <b>${wk}</b> van ${weken}`;
+  const verstreken=Math.round(Math.min(1,Math.max(0,(parse(nuK)-ps)/Math.max(1,pe-ps)))*100);
+  if(!OPL_SEL||!pts.some(p=>p.id===OPL_SEL))OPL_SEL=(pts.find(p=>p.datum>=nuK)||pts.at(-1)||{}).id||null;
+  const sel=pts.find(p=>p.id===OPL_SEL);
+  const T=P.toetsen,gemaakt=T.filter(x=>oplUit(x.id)||S.opl.gedaan[x.id]).length,sum=T.filter(x=>x.soort==='summatief'),beh=sum.filter(x=>(oplUit(x.id)||{}).behaald===true).length;
+  const volgende=pts.find(x=>x.datum>=nuK&&!oplUit(x.id)&&!S.opl.gedaan[x.id]),dg=x=>Math.round((parse(x.datum)-parse(nuK))/DAY);
+  // maanden en weken
+  let mnd='',tik='';for(let d=new Date(s.getFullYear(),s.getMonth()+1,1);d<=e;d=new Date(d.getFullYear(),d.getMonth()+1,1))mnd+=`<span style="left:${pos(ymd(d))}%">${MAAND[d.getMonth()]}${d.getMonth()===0?' '+d.getFullYear():''}</span>`;
+  for(let d=new Date(ps),n=1;d<=e;d=addDays(d,7),n++)if(d>=s)tik+=`<span style="left:${pos(ymd(d))}%" class="${(n-1)%4===0?'m':''}"></span>`;
+  // punten in banen zodat ze elkaar niet overlappen
+  const W=Math.max(280,(el.clientWidth||1100)-32),last=[-1e9,-1e9,-1e9];
+  const knop=pts.map(x=>{const px=pos(x.datum)/100*W;let ln=last.findIndex(l=>px-l>=30);if(ln<0)ln=2;last[ln]=px;const[st,stl]=oplStatus(x,nuK);
+    return`<button class="tl-p ${x.id===OPL_SEL?'sel':''}" style="left:${pos(x.datum)}%;--ln:${ln}" data-tl="${esc(x.id)}" aria-pressed="${x.id===OPL_SEL}" aria-label="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?', '+vakNaam(x.vak):'')+', '+fmtD(x.datum)+', '+stl)}" title="${esc(oplSoortNaam(x.soort)+' · '+(x.vak&&x.soort!=='examen'?vakNaam(x.vak)+' · ':'')+fmtD(x.datum)+' · '+stl)}">${oplIcoon(x,st)}</button>`}).join('');
+  const blokken=P.blokken.map(b=>{const l=pos(b.start),r=pos(ymd(addDays(parse(b.eind),2)));return`<div class="tl-blok" style="left:${l}%;width:${Math.max(0,r-l)}%;--k:${b.k}"><span>${esc(b.naam)}</span><small>week ${b.wk0}–${b.wk0+b.weken-1}</small></div>`}).join('');
+  const nuIn=nuK>=dmin&&nuK<=dmax;
+  const rij=(x,aansl)=>{const[st,stl]=oplStatus(x,nuK),d=dg(x),u=oplUit(x.id);return`<div class="opl-rij ${x.id===OPL_SEL?'sel':''}"><div class="wnr"><b>Week ${oplWeek(P,x.datum)}</b>${fmtD(x.datum)}</div>
+      <div><span class="pill ${x.soort==='formatief'?'warn':'ac'}">${oplSoortNaam(x.soort)}</span> <span class="tnaam">${esc(x.naam)}</span><br><span class="muted" style="font-size:calc(12.5px*var(--fs))">${aansl?'Aansluitend op de oefentoets · ':''}<span class="tl-st ${st}">${u?(u.score?esc(u.score)+' · ':'')+stl.replace(/^Uitslag: .*/,'Uitslag ingevoerd'):stl}</span>${!u&&d>0?` · over ${d} ${d===1?'dag':'dagen'}`:''}</span></div>
+      <div class="acties"><button class="btn ghost sm" data-tl="${esc(x.id)}" data-tl-scroll>${u?'Uitslag bekijken':'Details'}</button>${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}</div></div>`};
+  const blok=b=>{const ts=T.filter(x=>x.vak===b.vak);if(!ts.length)return'';return`<div class="opl-paar" style="--k:${b.k}"><h5><span>${esc(b.naam)}</span><small>week ${b.wk0} t/m ${b.wk0+b.weken-1} · ${b.onderwerpen.length} onderwerpen</small></h5>${ts.map((x,i)=>rij(x,i&&x.soort==='summatief'&&ts[i-1].soort==='formatief')).join('')}</div>`};
+  const los=T.filter(x=>!P.blokken.some(b=>b.vak===x.vak));
   el.innerHTML=`<div class="opl-kop"><div><h3>Opleiding van A tot Z</h3>
-      <p class="opl-sub"><b>${fmtD(P.start)}</b> tot en met <b>${fmtD(P.eind)}</b> · <b>${weken} weken</b> · ${fase}${volgende?` · volgende toets: <b>${volgende.soort} ${esc(vakNaam(volgende.vak))}</b> ${dagen(volgende)===0?'vandaag':`over ${dagen(volgende)} ${dagen(volgende)===1?'dag':'dagen'}`}`:''}</p>
+      <p class="opl-sub"><b>${fmtD(P.start)}</b> tot en met <b>${fmtD(P.eind)}</b> · <b>${weken} weken</b> · ${fase}</p>
       <p class="opl-sub" style="margin-top:4px">${P.vast?`<span class="pill ok">Toetsmatrijs vastgesteld</span> ${P.bron?esc(P.bron):''}`:`<span class="pill warn">Concept</span> De toetsmatrijs wordt later vastgesteld. Tot dan zijn looptijd en toetsweken een schatting op basis van de leerlijn.`}</p></div>
     <div class="row" style="gap:6px"><button class="btn ghost sm" id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button class="btn ghost sm" id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button class="btn ghost sm" id="oplAg">Toetsen in agenda</button></div></div>
-    <div class="opl-lijn" role="img" aria-label="Tijdlijn van ${fmtD(P.start)} tot ${fmtD(P.eind)} met ${P.toetsen.length} toetsmomenten">${P.blokken.map(b=>`<div class="opl-blok" style="left:${pos(b.start)}%;width:${Math.max(0,pos(addDays(parse(b.eind),3)>e?P.eind:ymd(addDays(parse(b.eind),3)))-pos(b.start))}%;--k:${b.k}"><span>${esc(b.naam)}</span></div>`).join('')}${tl}${nuMark}</div>
-    <div class="opl-as"><span>Start · week 1</span><span>Einde · week ${weken}</span></div>
-    <div class="opl-leg"><span><i class="opl-t formatief"></i>Formatieve toets: oefenen en feedback, telt niet mee</span><span><i class="opl-t summatief"></i>Summatieve toets: telt mee voor je resultaat</span></div>
-    <div class="opl-plan">${P.blokken.map(blok).join('')}${los.length?`<div class="opl-paar" style="--k:var(--muted)"><h5><span>Overige toetsen</span></h5>${los.map(x=>`<div class="opl-rij"><div class="wnr"><b>Week ${oplWeek(P,x.datum)}</b>${fmtD(x.datum)}</div><div>${esc(x.naam)}</div><div class="acties"><button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button></div></div>`).join('')}</div>`:''}</div>`;
+    <div class="tl-kpi"><div><span>Verstreken</span><b>${verstreken}%</b><i><em style="width:${verstreken}%"></em></i></div><div><span>Toetsen gemaakt</span><b>${gemaakt} / ${T.length}</b></div><div><span>Summatief behaald</span><b>${beh} / ${sum.length}</b></div><div><span>Volgende</span><b title="${volgende?esc(volgende.naam):''}">${volgende?(volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' '+esc(vakNaam(volgende.vak)):''}`):'–'}</b>${volgende?`<small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`}</small>`:''}</div></div>
+    <div class="tl" role="group" aria-label="Tijdlijn van de opleiding met ${pts.length} meetmomenten. Gebruik de pijltjestoetsen om tussen de punten te gaan.">
+      <div class="tl-mnd">${mnd}</div>
+      <div class="tl-baan">${blokken}<div class="tl-voorbij" style="width:${nuIn?pos(nuK):nuK>dmax?100:0}%"></div><div class="tl-tik">${tik}</div>${nuIn?`<b class="tl-nu ${pos(nuK)>82?'r':''}" style="left:${pos(nuK)}%"><span>Vandaag</span></b>`:''}<div class="tl-pnt">${knop}</div></div>
+      <div class="tl-as"><span>${fmtD(dmin)}</span><span>${fmtD(dmax)}</span></div>
+    </div>
+    <div class="tl-leg"><span>${oplIcoon({soort:'formatief'},'gepland')}Formatief</span><span>${oplIcoon({soort:'summatief'},'gepland')}Summatief</span><span>${oplIcoon({soort:'examen'},'gepland')}Examen</span><span>${oplIcoon({soort:'agenda'},'gepland')}Eigen toets</span><span class="sp"></span><span><i class="tl-dot behaald"></i>Behaald</span><span><i class="tl-dot niet"></i>Niet behaald</span><span><i class="tl-dot gemaakt"></i>Gemaakt</span><span><i class="tl-dot open"></i>Uitslag ontbreekt</span><span><i class="tl-dot gepland"></i>Gepland</span></div>
+    <div class="tl-det" id="tlDet" aria-live="polite">${oplDetail(P,pts,sel,nuK)}</div>
+    <div class="opl-plan">${P.blokken.map(blok).join('')}${los.length?`<div class="opl-paar" style="--k:var(--muted)"><h5><span>Overige toetsen</span></h5>${los.map(x=>rij(x,false)).join('')}</div>`:''}</div>`;
 }
 function oplToonMatrijs(id){const P=oplPlan(),x=P.toetsen.find(t=>t.id===id);if(!x)return;
   const rows=x.matrijs||x.onderwerpen.map(o=>({onderwerp:o})),som=k=>rows.reduce((a,r)=>a+(+r[k]||0),0),tot=BL.reduce((a,b)=>a+som(b.k),0);
@@ -1989,7 +2076,16 @@ function oplAanpassen(){const P=oplPlan();
   $('#oplSj').onclick=oplSjabloon;
   const w=$('#oplWeg');if(w)w.onclick=()=>{if(confirm('De geïmporteerde toetsmatrijs verwijderen? De app toont dan weer het concept.')){S.opl.matrijs=null;save();closeModal();refreshAll()}}}
 $('#oplFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)oplImporteer(f)};
+$('#oplVG').addEventListener('submit',e=>{const f=e.target.closest('[data-tl-form]');if(!f)return;e.preventDefault();const id=OPL_SEL;if(!id)return;
+  const sc=f.score.value.trim().slice(0,20),bh=f.behaald.value,op=f.opm.value.trim().slice(0,200);if(!sc&&bh===''){agToast('Vul een score in of kies een resultaat.');return f.score.focus()}
+  S.opl.uitslag=S.opl.uitslag||{};S.opl.uitslag[id]={score:sc,behaald:bh===''?null:bh==='1',opm:op,datum:ymd(new Date())};S.opl.gedaan[id]=S.opl.gedaan[id]||ymd(new Date());OPL_EDIT=false;save();renderOpl();agToast('Uitslag opgeslagen.')});
+$('#oplVG').addEventListener('keydown',e=>{const p=e.target.closest('.tl-p');if(!p||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+  const all=$$('#oplVG .tl-p'),i=all.indexOf(p),j=e.key==='Home'?0:e.key==='End'?all.length-1:Math.max(0,Math.min(all.length-1,i+(e.key==='ArrowRight'?1:-1)));OPL_SEL=all[j].dataset.tl;OPL_EDIT=false;renderOpl();$(`#oplVG .tl-p[data-tl="${CSS.escape(OPL_SEL)}"]`)?.focus()});
 $('#oplVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tl!==undefined){OPL_SEL=b.dataset.tl;OPL_EDIT=false;renderOpl();const scroll=b.hasAttribute('data-tl-scroll');const t=$(`#oplVG .tl-p[data-tl="${CSS.escape(OPL_SEL)}"]`);if(scroll){$('#oplVG .tl').scrollIntoView({behavior:'smooth',block:'start'})}t&&t.focus({preventScroll:scroll});return}
+  if(b.dataset.tlGa!==undefined){const P=oplPlan(),pts=oplPunten(P),x=pts[+b.dataset.tlGa];if(x){OPL_SEL=x.id;OPL_EDIT=false;renderOpl()}return}
+  if(b.hasAttribute('data-tl-uitedit')){OPL_EDIT=true;renderOpl();$('#oplVG [data-tl-form] input')?.focus();return}
+  if(b.hasAttribute('data-tl-uitweg')){if(confirm('Deze uitslag verwijderen?')){delete S.opl.uitslag[OPL_SEL];delete S.opl.gedaan[OPL_SEL];save();renderOpl()}return}
   if(b.id==='oplEdit')return oplAanpassen();
   if(b.id==='oplImp')return modal('Toetsmatrijs importeren',`<p class="opl-sub">De toetsmatrijs wordt aangeleverd als JSON-bestand. Download eerst het sjabloon: daarin staan alle toetsen en onderwerpen al klaar, je vult alleen de aantallen, vorm, duur, weging en cesuur in.</p><div class="row"><button class="btn sm" id="oplKies">Bestand kiezen</button><button class="btn ghost sm" id="oplSj2">Sjabloon downloaden</button></div>`),$('#oplKies').onclick=()=>{closeModal();$('#oplFile').click()},$('#oplSj2').onclick=oplSjabloon;
   if(b.id==='oplAg'){const P=oplPlan(),t=ymd(new Date());let n=0;P.toetsen.filter(x=>x.datum>=t).forEach(x=>{const id='eopl-'+x.id;if(S.agenda.some(a=>a.id===id))return;S.agenda.push({id,date:x.datum,time:'09:00',kind:'Toets',title:`${x.soort==='formatief'?'Formatieve':'Summatieve'} toets ${vakNaam(x.vak)}`,done:false});n++});save();refreshAll();return agToast(n?`${n} toetsmomenten in je agenda gezet.`:'Alle komende toetsen staan al in je agenda.')}
@@ -3419,7 +3515,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id]}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
     vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
     portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
     doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
