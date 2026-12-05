@@ -69,6 +69,10 @@ Bij het openen verschijnt minimaal 1,5 seconde een openingspagina met de echte l
 
 De software spreekt nooit: geen voorleesstem, geen audio-uitvoer. Nikita antwoordt altijd in tekst. De lerende mag wel spreken; dat wordt omgezet naar tekst.
 
+## Agenda
+
+Planning › Agenda is een volwaardige agenda: **week** (tijdraster 07:00–23:00 met huidige-tijdlijn), **4 weken** en **maand**, met ISO-weeknummers en opleidingsweken. Klik op een leeg vak voor een nieuwe afspraak (titel, datum, begintijd, duur, soort, notitie); sleep afspraken naar een andere dag of tijd (per kwartier). Toetsmomenten uit het toetsplan en het examen staan er automatisch in. **Post-its** (vijf kleuren) plak je op een dag of hang je op het **prikbord**; slepen kan tussen dagen en prikbord. Zijpaneel: minikalender, vandaag en binnenkort, prikbord en legenda. Werkt met muis en aanraken.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
