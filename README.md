@@ -21,6 +21,17 @@ Een digitale theorie-instructeur voor **militaire communicatie** en **antennetec
 | Reflectie | Reflecteren in drie vragen (naar de after action review), met feedback van de AI-assistent of de ingebouwde coach; jouw eigen tekst gaat naar het portfolio |
 | Instructeur | Overzicht per profiel, controle van portfolio's en back-ups, export naar CSV, optionele pincode |
 
+## Nikita als opleidingscoach
+
+De chatbot is gekoppeld aan de hele opleiding en werkt samen met de lerende naar het **einddoel**:
+
+- **Einddoel** van de Opleiding Verbindingsdienst, met het Bloom-niveau dat per vak beheerst moet zijn (Voortgang, coachpaneel).
+- **Coachplan** op Voortgang: waar je staat, wat nu het belangrijkst is en je volgende drie stappen, met acties om direct uit te voeren.
+- **Context**: Nikita ziet einddoel, toetsplan en uitslagen, Bloom-stand per vak, leerlijn, recente opdrachten en reflecties, doelen, agenda en portfolio.
+- **Acties** (altijd eerst door de lerende bevestigd): einddoel vastleggen, toetsuitslag invoeren, formatieve toets maken, planning/herstelplan maken, oefenkaarten toevoegen, opdracht of oefenen starten, looptijd aanpassen, plus de eerdere portfolio-, doel-, agenda-, reflectie- en navigatieacties.
+- **AI-formatieve toets**: Nikita stelt vragen op over meerdere Bloom-niveaus; de app neemt de toets af, laat hem nakijken, zet de uitslag in de tijdlijn, werkt de Bloom-stand bij en legt het resultaat vast in het portfolio.
+- **Nikita-knoppen** op elk scherm (Voortgang, meetmomenten, Bloom per vak, Leerlijn, Planning, Portfolio, Reflectie, Lesstof) openen de chat met een passende vraag.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
