@@ -58,7 +58,7 @@ Op een telefoon (aanraakscherm, kleinste schermzijde ≤ 520 px, staand en ligge
 
 ## Producten (map met alles wat je hebt gemaakt en geleerd)
 
-Tab **Producten** (onder Plannen en bewijs). Kies in Chrome of Edge één keer een map; de app maakt daarin **A.I.D, Agent – Producten** en houdt die automatisch bij (binnen ongeveer 10 seconden na elke wijziging, alleen gewijzigde bestanden):
+Tab **Producten** (onder Plannen en bewijs). Kies in Chrome of Edge één keer een map; de app maakt daarin **A.I.D, Agent – Producten** en houdt die automatisch bij (binnen ongeveer 10 seconden na elke wijziging, alleen gewijzigde bestanden; verplaatste bestanden worden opgeruimd). Indeling volgens de opleiding: `00 Opleiding` (overzicht, einddoel, planning, coachplan), per module `01 <vak> · week 1–8 (datums)` met daarin `Week 01 · 16 nov – 22 nov 2026` enz. en de producten op datum, plus oefenkaarten en toetsplan per module, en `99 Back-up`. Inhoud:
 Overzicht (einddoel, stand per vak, uitslagen, voorspellingen), Portfolio (Markdown plus de bewijsstukken zelf), Reflecties, Toetsen (uitslagen en AI-toetsen met antwoorden en feedback), Lesstof, Oefenkaarten (CSV per vak), Leerdoelen en planning, Coachplan, Chats en een volledige back-up (`Back-up/aid-backup-laatste.json`). Andere browsers: **Download als ZIP**.
 
 ## Openingspagina
