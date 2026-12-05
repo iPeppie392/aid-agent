@@ -745,7 +745,62 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .zk-praat svg{width:26px;height:26px}.zk-praat.aan{background:var(--tq);color:#06201d}
 :root[data-theme="light"] .zk-praat{color:#0a6b63;border-color:rgba(10,125,116,.6);background:rgba(10,125,116,.08)}:root[data-theme="light"] .zk-praat.aan{background:#0a7d74;color:#fff}
 :root[data-theme="light"] #zak .cgreet{color:#0a6b63}
+.zk-alleentekst{margin:-2px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .zk-typ{display:flex;gap:8px}.zk-typ textarea{flex:1;font-size:16px;resize:none;min-height:46px}.zk-typ .btn{min-width:52px;font-size:18px}
+
+/* ---------- openingspagina ---------- */
+#splash{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 35%,#13203a 0%,#0a0d14 62%);color:#e6e9f2;transition:opacity .45s ease,visibility .45s;overflow:hidden}
+:root[data-theme="light"] #splash{background:radial-gradient(90% 70% at 50% 35%,#ffffff 0%,#e3e9f3 70%);color:#141a2b}
+#splash.weg{opacity:0;visibility:hidden}
+.sp-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:spZweef 9s ease-in-out infinite alternate}
+.sp-bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#1f6f9f}
+.sp-bg i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;bottom:-12vmax;background:#17847a;animation-delay:-3s}
+.sp-bg i:nth-child(3){width:24vmax;height:24vmax;left:40%;top:55%;background:#3a4f8f;animation-delay:-6s;opacity:.25}
+:root[data-theme="light"] .sp-bg i{opacity:.18}
+@keyframes spZweef{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(380px,86vw);animation:spIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:18px}
+.sp-logo img{position:relative;width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 1px rgba(64,224,208,.25),0 12px 40px rgba(31,111,159,.55);animation:spGloei 2.4s ease-in-out infinite}
+@keyframes spGloei{50%{box-shadow:0 0 0 1px rgba(64,224,208,.45),0 12px 60px rgba(64,224,208,.45)}}
+.sp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.sp-ring circle{fill:none;stroke-width:3}.sp-r0{stroke:rgba(134,165,219,.18)}.sp-r1{stroke:#40e0d0;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352;transition:stroke-dashoffset .3s ease}
+:root[data-theme="light"] .sp-r1{stroke:#0a7d74}
+.sp-t{font:700 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.3px;margin:0}
+.sp-s{margin:6px 0 26px;font:500 13px Inter,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#86a5db}
+:root[data-theme="light"] .sp-s{color:#2f5694}
+.sp-bar{width:100%;height:6px;border-radius:99px;background:rgba(134,165,219,.18);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f6fb0,#40e0d0);box-shadow:0 0 14px rgba(64,224,208,.6)}
+:root[data-theme="light"] .sp-bar i{background:linear-gradient(90deg,#2f5694,#0a7d74)}
+.sp-pct{width:100%;display:flex;justify-content:space-between;margin-top:8px;font:500 12.5px Inter,system-ui,sans-serif;color:#8b93ad}
+:root[data-theme="light"] .sp-pct{color:#535d76}.sp-pct b{font-variant-numeric:tabular-nums;color:inherit}
+.sp-st{list-style:none;margin:20px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:7px;text-align:left;font:500 13.5px Inter,system-ui,sans-serif}
+.sp-st li{display:flex;align-items:center;gap:10px;color:#8b93ad;transition:color .25s}
+.sp-st li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid rgba(134,165,219,.35);flex:none;box-sizing:border-box;transition:.25s}
+.sp-st li.bezig{color:inherit}.sp-st li.bezig::before{border-color:#40e0d0;border-right-color:transparent;animation:spDraai .8s linear infinite}
+.sp-st li.klaar{color:inherit}.sp-st li.klaar::before{background:#40e0d0;border-color:#40e0d0;box-shadow:inset 0 0 0 3px #0a0d14}
+.sp-st li.fout::before{background:#c79a4b;border-color:#c79a4b}
+:root[data-theme="light"] .sp-st li{color:#535d76}:root[data-theme="light"] .sp-st li.bezig,:root[data-theme="light"] .sp-st li.klaar{color:#141a2b}
+:root[data-theme="light"] .sp-st li.klaar::before{background:#0a7d74;border-color:#0a7d74;box-shadow:inset 0 0 0 3px #fff}:root[data-theme="light"] .sp-st li.bezig::before{border-color:#0a7d74;border-right-color:transparent}
+@keyframes spDraai{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp-bg i,.sp-logo img,.sp-in,.sp-st li.bezig::before{animation:none}}
+.pr-kop{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;margin-bottom:10px}
+.pr-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(134,165,219,.14);color:var(--accent);flex:none}.pr-ic svg{width:28px;height:28px}
+.pr-st{flex:1;min-width:240px}.pr-st h3{font-size:calc(19px*var(--fs));margin:0 0 6px;display:flex;align-items:center}.pr-st .opl-sub{margin:6px 0 0}
+.pr-kn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr-auto{display:flex;align-items:center;gap:6px;font-size:calc(12.5px*var(--fs));color:var(--muted);cursor:pointer;min-height:28px}
+.pr-ex{display:grid;grid-template-columns:230px 1fr;gap:10px;min-height:360px}
+.pr-mappen{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.pr-mappen button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:var(--muted);font-size:calc(13.5px*var(--fs))}
+.pr-mappen button svg{width:17px;height:17px;flex:none;color:var(--warn)}.pr-mappen button span{flex:1}.pr-mappen button b{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--muted)}
+.pr-mappen button:hover,.pr-mappen button:focus-visible{background:rgba(134,165,219,.08);color:var(--text)}.pr-mappen button.on{background:rgba(134,165,219,.14);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.pr-best{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px;display:flex;flex-direction:column;min-width:0}
+.pr-pad{font-size:calc(12px*var(--fs));color:var(--muted);padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.pr-f{all:unset;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:7px;font-size:calc(13.5px*var(--fs))}
+.pr-f:hover,.pr-f:focus-visible{background:rgba(134,165,219,.08)}.pr-fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-f .muted{font-size:calc(12px*var(--fs))}
+.pr-fi{font-size:calc(10px*var(--fs));font-weight:700;text-align:center;padding:3px 0;border-radius:4px;background:rgba(134,165,219,.14);color:var(--accent)}.pr-fi.b{background:rgba(199,154,75,.15);color:var(--warn)}
+.pr-leeg{padding:16px 10px}.pr-md{overflow:auto;max-height:66vh;line-height:1.6}.pr-pre{overflow:auto;max-height:66vh;white-space:pre-wrap;font-size:12.5px}
+@media (max-width:900px){.pr-ex{grid-template-columns:1fr}.pr-mappen{flex-direction:row;flex-wrap:wrap}.pr-mappen button{flex:none}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -836,7 +891,7 @@ body.norp .right{display:none}
   .side .brand,.side .foot,.navsep{display:none!important}
   .nav{flex-direction:row;gap:2px;width:100%;justify-content:space-around}
   .nav button{flex-direction:column;gap:2px;padding:5px 2px;min-width:0;flex:1 1 0;align-items:center}
-  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
+  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="prod"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
   .nav button[data-g="vg"]{order:1}.nav button[data-g="leren"]{order:2}.nav button[data-g="chat"]{order:3}.nav button[data-g="plan"]{order:4}#navMeer{order:5;display:flex!important}
   .nav button span{display:block!important;font-size:11px;white-space:nowrap}
   .nav .badge{display:none!important}
@@ -869,6 +924,18 @@ body.norp .right{display:none}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite" aria-label="A.I.D, Agent wordt geladen">
+  <div class="sp-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sp-in">
+    <div class="sp-logo"><svg class="sp-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="sp-r0"/><circle cx="60" cy="60" r="56" class="sp-r1" id="spRing"/></svg><img src="assets/icoon-512.png" alt="" width="96" height="96"></div>
+    <h1 class="sp-t">A.I.D, Agent</h1>
+    <p class="sp-s">Opleiding Verbindingsdienst</p>
+    <div class="sp-bar" aria-hidden="true"><i id="spBar"></i></div>
+    <div class="sp-pct"><span id="spSt">Opstarten</span><b id="spPct">0%</b></div>
+    <ul class="sp-st" id="spStappen"><li data-sp="0">Profiel en voortgang</li><li data-sp="1">Lesstof en oefenkaarten</li><li data-sp="2">Nikita (AI) verbinden</li><li data-sp="3">Voorspellingen berekenen</li></ul>
+  </div>
+</div>
+<script>window.SP_T0=performance.now();(function(){try{if(localStorage.getItem('aid-thema')==='licht')document.documentElement.dataset.theme='light'}catch(e){}var b=document.getElementById('spBar'),p=document.getElementById('spPct'),v=0;window.SP_DOEL=12;window.SP_IV=setInterval(function(){v+=Math.max(.4,(window.SP_DOEL-v)*.12);if(v>window.SP_DOEL)v=window.SP_DOEL;b.style.width=v+'%';p.textContent=Math.round(v)+'%';window.SP_V=v},40)})();</script>
 <div class="app">
   <aside class="side">
     <div class="brand">
@@ -886,6 +953,7 @@ body.norp .right{display:none}
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
       <button data-g="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>Portfolio</span><em class="badge" id="pfBadge"></em></button>
       <button data-g="refl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Reflectie</span></button>
+      <button data-g="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg><span>Producten</span></button>
       <div class="navkop">Bronnen</div>
       <button data-g="ls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg><span>Lesstof</span></button>
       <button data-g="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Leergesprek</span></button>
@@ -1192,6 +1260,10 @@ body.norp .right{display:none}
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="view" id="v-prod">
+      <div class="pad" id="prBody"></div>
     </section>
 
     <section class="view" id="v-inst">
@@ -1864,6 +1936,7 @@ const TOUR=[
  {h:'Vakken',t:'Nieuw vak',sel:'#vkNew',v:'vk',x:'Maak een nieuw vak aan door een naam in te vullen. Daarna voeg je er lesstof aan toe; daar maakt de instructeur onderwerpen, vragen en opdrachten van.'},
  {h:'Lesstof',t:'Lesstof toevoegen',sel:'#v-ls .grid',v:'ls',x:'Sleep bestanden (TXT, PDF, Word) in het vak of spreek de stof in. Kies bovenaan aan welk vak de lesstof wordt toegevoegd. Koppen in je tekst worden onderwerpen, regels als “Begrip: uitleg” worden vraagkaarten.'},
  {h:'Leergesprek',t:'Leergesprek',sel:'#v-ig .igchat',v:'ig',x:'In het leergesprek stemt de instructeur af hoe je wilt werken: ervaring, doel, uitlegvorm, planning en feedbackstijl. Je kunt typen, dicteren of inspreken. Doe dit bij de start; de antwoorden sturen de uitleg en opdrachten.'},
+ {h:'Producten',t:'Producten',sel:'#prBody .pr-kop',v:'prod',x:'Alles wat je maakt en leert komt in een map: portfolio met bewijsstukken, reflecties, toetsen, lesstof, oefenkaarten, planning, gesprekken en een volledige back-up. Kies één keer een map; daarna houdt de app hem automatisch bij.'},
  {h:'Voortgang',t:'Opleiding Verbindingsdienst',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
  {h:'Voortgang',t:'Startpositie en stijlen',sel:'#llRoutes',v:'vg',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
  {h:'Voortgang',t:'Rode draad',sel:'#rdVG',v:'vg',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
@@ -2351,7 +2424,7 @@ function refreshSide(){
 }
 function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}if(typeof prAuto==='function'){prAuto();if(document.querySelector('#v-prod.show')){PR_LIJST=null;renderProducten()}}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
@@ -3184,13 +3257,15 @@ function pf(type,titel,tekst,meta={},bron='A.I.D'){
 /* ---------- back-up: alles van dit profiel in één bestand ---------- */
 const blobToData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
 const dataToBlob=d=>fetch(d).then(r=>r.blob());
-async function exportBackup(withMedia){
+async function backupBlob(withMedia){
   const files={},texts={};
   for(const s of S.sources)if(s.text)texts[s.id]=s.text;
   for(const k of profileFileKeys(S)){const isMedia=!S.portfolio.some(e=>e.id===k);if(isMedia&&!withMedia)continue;try{const b=await IDB.get(k);if(b)files[k]=await blobToData(b)}catch(e){}}
   const chain=typeof verifyChain==='function'?verifyChain():null;
   const out={app:'aid-agent',formaat:2,gemaakt:new Date().toISOString(),profiel:{naam:S.profile.naam||'',bot:BN()},keten:chain&&{ok:chain.ok,laatste:chain.head},state:{...S,sources:S.sources.map(({text,...r})=>r)},texts,files};
-  const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');
+  return new Blob([JSON.stringify(out)],{type:'application/json'})}
+async function exportBackup(withMedia){
+  const blob=await backupBlob(withMedia),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`aid-backup-${(S.profile.naam||'profiel').replace(/[^\w-]+/g,'_')}-${ymd(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   S.lastBackup=now();save();refreshAll();return blob.size}
 function backupDialog(){modal('Back-up maken',`<p style="line-height:1.6">Een back-up bevat je voortgang, portfolio (met PDF's), lesstof, agenda en instellingen. Bewaar het bestand op een veilige plek, bijvoorbeeld een USB-stick of je persoonlijke map.</p>
@@ -3656,10 +3731,10 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
-const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={prod:'Producten',inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
+const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],prod:['prod'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 /* telefoon: vier vaste knoppen onderin, de rest onder Meer */
-const MEER=['vk','wp','pf','refl','ls','ig','inst','ins'];
+const MEER=['vk','wp','pf','refl','prod','ls','ig','inst','ins'];
 
 /* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
 const CHAT_GROET='Hello, from Russia with love.';let CH=null,CIMG=false;const CIMGS=new Map(),imgKey=id=>PROF.active+':img:'+id;
@@ -3812,7 +3887,7 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
+function go(v){if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 function meerDicht(){const m=$('#meerSheet');if(m&&!m.hidden){m.hidden=true;$('#navMeer').setAttribute('aria-expanded','false')}}
 function meerOpen(){const m=$('#meerSheet');if(!m.hidden)return meerDicht();
@@ -4150,7 +4225,7 @@ const zCL=()=>{try{return JSON.parse(localStorage.getItem('aid-zak-chat')||'[]')
 let ZCH=null,ZPR=null;
 function zNikita(m){const L=zCL();m.innerHTML=`<section class="zk-chat"><div class="zk-msgs" id="zkMsgs" aria-live="polite">${L.length?'':`<div class="msg bot"><div class="bubble"><span class="cgreet">${CHAT_GROET}</span></div></div>`}${L.map(zMsg).join('')}</div>
     <div class="zk-in"><button class="zk-praat" id="zkPraat" aria-label="Ingedrukt houden om te praten">${zIc.op}<span>Houd vast en praat</span></button>
-    <div class="zk-typ"><textarea class="in" id="zkInp" rows="1" placeholder="Of typ je vraag…" aria-label="Vraag aan ${esc(BN())}"></textarea><button class="btn" id="zkSendC" aria-label="Versturen">➤</button></div></div></section>`;
+    <p class="zk-alleentekst">Jij mag praten; ${esc(BN())} antwoordt altijd in tekst.</p><div class="zk-typ"><textarea class="in" id="zkInp" rows="1" placeholder="Of typ je vraag…" aria-label="Vraag aan ${esc(BN())}"></textarea><button class="btn" id="zkSendC" aria-label="Versturen">➤</button></div></div></section>`;
   const box=$('#zkMsgs');box.scrollTop=box.scrollHeight;$('#zkSendC').onclick=()=>zVraag($('#zkInp').value);
   const p=$('#zkPraat');const start=e=>{e.preventDefault();zPraatStart()},stop=e=>{e.preventDefault();zPraatStop()};
   p.addEventListener('pointerdown',start);p.addEventListener('pointerup',stop);p.addEventListener('pointerleave',()=>ZPR&&zPraatStop());p.addEventListener('contextmenu',e=>e.preventDefault());
@@ -4266,7 +4341,96 @@ function renderKoppelInst(){const el=$('#kpInst');if(!el)return;
   const z=$('#kpZak');if(z)z.onclick=()=>{try{localStorage.removeItem('aid-volledig')}catch(e){}location.reload()};
   const q=$('#kpQr2');if(q)q.onclick=kpQR;const u=$('#kpUit');if(u)u.onclick=kpOntkoppel;const i=$('#kpIn2');if(i)i.onclick=kpInbox}
 if(!window.ISZAK){$('#kpChip')&&($('#kpChip').onclick=kpInbox);setInterval(()=>{kpHaal()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kpHaal();else if(kpGekoppeld())kpStuur(true)});setTimeout(()=>{kpHaal();kpStuur()},2500)}
+/* ================= Producten: een map met alles wat je hebt gemaakt en geleerd =================
+   Alle producten als gewone bestanden (Markdown, CSV, PDF, foto's, opnames) plus de volledige back-up.
+   In Chrome en Edge kies je één keer een map; daarna houdt de app die automatisch bij (File System Access API).
+   In andere browsers download je alles als ZIP. */
+const PR_HANDLE_KEY='prod:map:'+(typeof PROF!=='undefined'?PROF.active:'');
+let PR_MAP=null,PR_BEZIG=false,PR_T=null,PR_LIJST=null,PR_PERM='geen',PR_SEL='Overzicht';
+const prKan=()=>'showDirectoryPicker' in window;
+const prNaam=s=>String(s||'naamloos').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'naamloos';
+const prDatum=t=>ymd(new Date(t));
+const prExt=(mime,naam)=>{const m=String(naam||'').match(/\.[a-z0-9]{2,5}$/i);if(m)return m[0].toLowerCase();return/pdf/.test(mime)?'.pdf':/jpeg/.test(mime)?'.jpg':/png/.test(mime)?'.png':/webm/.test(mime)?'.webm':/mp4|m4a/.test(mime)?'.m4a':''};
+const csvC=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+/* alle producten opbouwen: pad → {tekst} of {blob} */
+async function prBouw(){const F=[],add=(pad,inh,t)=>F.push({pad,...inh,t:t||now()});const P=oplPlan(),pts=oplPunten(P);
+  // overzicht
+  const V=S.vakken.map(v=>({v,b:bloomVak(v.id),x:vsVak(v.id)}));
+  add('00 Overzicht.md',{tekst:`# A.I.D, Agent — Opleiding Verbindingsdienst\n\nLerende: ${S.profile.naam||'–'}  \nInstructeur: ${BN()}  \nBijgewerkt: ${new Date().toLocaleString('nl-NL')}\n\n## Einddoel\n${einddoelTekst()}\n\n## Looptijd\n${fmtD(P.start)} tot en met ${fmtD(P.eind)}\n\n## Stand per vak\n${V.map(({v,b,x})=>`### ${v.naam}\n- Beheerst tot: ${blNaam(b.tot)} (taxonomie van Bloom)\n- Per niveau: ${BL.map((l,i)=>`${l.n} ${Math.round(b.pct[i]*100)}%`).join(', ')}\n- Nu ${Math.round(x.dekNu*100)}% van het doelniveau\n- Kans op een voldoende voor de eindtoets: ${x.kans==null?'nog te weinig gegevens':Math.round(x.kans*100)+'% (± '+Math.round(x.marge*100)+'%)'}\n- Doelniveau verwacht: ${x.rest<=0?'bereikt':x.eta?fmtD(ymd(x.eta)):'–'}`).join('\n\n')}\n\n## Toetsen en uitslagen\n${pts.map(t=>{const u=oplUit(t.id);return`- ${t.datum} · ${oplSoortNaam(t.soort)} · ${t.naam}${t.vak?' · '+vakNaam(t.vak):''}: ${u?(u.score||'')+(u.behaald===true?' (behaald)':u.behaald===false?' (niet behaald)':''):'nog geen uitslag'}`}).join('\n')}\n`});
+  // portfolio
+  for(const e of S.portfolio){const basis=`Portfolio/${prDatum(e.t)} ${prNaam(e.titel)}`;
+    add(basis+'.md',{tekst:`# ${e.titel}\n\nSoort: ${(PFT[e.type]||['',''])[1]}  \nDatum: ${new Date(e.t).toLocaleString('nl-NL')}  \nDoor: ${e.bron==='lerende'?'de lerende':e.bron}${e.topic?`  \nOnderwerp: ${e.topic}`:''}${e.bloom?`  \nDenkniveau: ${e.bloom}`:''}\n\n${e.tekst||''}\n\n---\nVerzegeld (SHA-256): ${e.hash||e.seal||''}\n`},e.t);
+    if(e.file){try{const b=await IDB.get(e.id);if(b)add(basis+prExt(b.type,e.file.name),{blob:b},e.t)}catch(er){}}}
+  // reflecties
+  (S.refl||[]).forEach((r,i)=>add(`Reflecties/${r.d} ${prNaam(r.topic||'reflectie')}${i?'':''}.md`,{tekst:`# Reflectie${r.topic?': '+r.topic:''}\n\n${r.d}\n\n${RQ.map((q,j)=>`**${q}**\n${(r.a||[])[j]||'–'}`).join('\n\n')}\n`}));
+  // toetsen
+  add('Toetsen/Uitslagen.md',{tekst:`# Toetsen en uitslagen\n\n| Datum | Soort | Toets | Vak | Uitslag | Opmerking |\n|---|---|---|---|---|---|\n${pts.map(t=>{const u=oplUit(t.id)||{};return`| ${t.datum} | ${oplSoortNaam(t.soort)} | ${t.naam} | ${vakNaam(t.vak)||''} | ${u.score||''}${u.behaald===true?' behaald':u.behaald===false?' niet behaald':''} | ${(u.opm||'').replace(/\|/g,'/')} |`}).join('\n')}\n`});
+  Object.values(S.aiToetsen||{}).forEach(T=>add(`Toetsen/${prDatum(T.t)} ${prNaam(T.titel)}.md`,{tekst:`# ${T.titel}\n\nVak: ${vakNaam(T.vak)}  \n${T.uitslag?`Uitslag: ${T.uitslag.pct}% (${T.uitslag.goed} goed, ${T.uitslag.deels} deels, ${T.uitslag.fout} fout)`:'Nog niet gemaakt'}\n\n${T.vragen.map((v,i)=>{const r=T.uitslag&&T.uitslag.per[i]||{};return`## ${i+1}. ${v.onderwerp} (${(BL.find(b=>b.k===v.niveau)||{}).n||''})\n${v.vraag}\n\n**Jouw antwoord:** ${T.antwoorden[i]||'–'}\n\n**Modelantwoord:** ${v.antwoord}${r.s?`\n\n**Oordeel:** ${r.s}${r.fb?' — '+r.fb:''}`:''}`}).join('\n\n')}\n`},T.t));
+  // lesstof
+  for(const s of S.sources){if(/^seed/.test(s.id))continue;let t=s.text;if(!t){try{t=await IDB.get(srcKey(s.id))}catch(er){}}if(t)add(`Lesstof/${s.added||''} ${prNaam(s.name)}.txt`,{tekst:t})}
+  // oefenkaarten per vak
+  S.vakken.forEach(v=>{const C=vakCards(v.id);add(`Oefenkaarten/${prNaam(v.naam)}.csv`,{tekst:'\ufeff'+[['Onderwerp','Vraag','Antwoord','Voorbeeld','Herhaalbak','Keer gezien'].map(csvC).join(';'),...C.map(c=>[c.topic,c.q,c.a,c.ex||'',c.box,c.seen||0].map(csvC).join(';'))].join('\n')})});
+  // doelen, planning, coach, chats
+  add('Leerdoelen en planning.md',{tekst:`# Leerdoelen en planning\n\n## Leerdoelen\n${(S.goals||[]).map(g=>`- ${g.t}${g.d?' (deadline '+g.d+')':''} — ${g.p||0}%`).join('\n')||'–'}\n\n## Agenda\n${(S.agenda||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`- ${e.date} ${e.time} · ${e.kind}: ${e.title}${e.done?' (gedaan)':''}`).join('\n')||'–'}\n`});
+  if(S.coach&&S.coach.tekst)add('Coachplan.md',{tekst:`# Coachplan van ${BN()}\n\n${new Date(S.coach.t).toLocaleString('nl-NL')}\n\n${zonderActies(S.coach.tekst)}\n`},S.coach.t);
+  (S.chats||[]).forEach(c=>{const M=(c.msgs||[]).filter(m=>m.content&&!m.img);if(M.length<2)return;add(`Chats/${prDatum(c.t||now())} ${prNaam((M.find(m=>m.role==='user')||{}).content||'gesprek').slice(0,50)}.md`,{tekst:`# Gesprek met ${BN()}\n\n`+M.map(m=>`**${m.role==='user'?'Jij':BN()}:** ${zonderActies(m.content)}`).join('\n\n')+'\n'},c.t)});
+  // volledige back-up (zonder media; die staan al als losse bestanden in Portfolio)
+  add('Back-up/aid-backup-laatste.json',{blob:await backupBlob(false)});
+  add('LEESMIJ.txt',{tekst:`Deze map wordt bijgehouden door A.I.D, Agent.\n\nHier staan al je producten: portfolio (met bewijsstukken), reflecties, toetsen en uitslagen, lesstof, oefenkaarten, leerdoelen en planning, het coachplan en je gesprekken met ${BN()}.\n\nBack-up/aid-backup-laatste.json is een volledige back-up. Die zet je terug via Instellingen › Back-up terugzetten.\n\nPas bestanden hier niet aan: de app overschrijft ze bij de volgende update. Je portfolio is verzegeld; de originele, verzegelde versie staat in de app.\n`});
+  const gezien={};F.forEach(f=>{const k=f.pad.toLowerCase();if(gezien[k]){gezien[k]++;f.pad=f.pad.replace(/(\.[a-z0-9]+)$/i,` (${gezien[k]})$1`)}else gezien[k]=1});
+  return F}
+const prSig=f=>f.blob?`b${f.blob.size}:${f.blob.type}`:`t${f.tekst.length}:${[...f.tekst].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)}`;
+/* map kiezen, toestemming en schrijven */
+async function prKies(){try{const h=await showDirectoryPicker({id:'aid-producten',mode:'readwrite',startIn:'documents'});const sub=await h.getDirectoryHandle('A.I.D, Agent – Producten',{create:true});
+    PR_MAP=sub;try{await IDB.put(PR_HANDLE_KEY,sub)}catch(e){}S.prod=S.prod||{};S.prod.map=h.name;S.prod.sig={};save();PR_PERM='granted';await prSync(true)}catch(e){if(e&&e.name!=='AbortError')agToast('De map kon niet worden gekozen: '+e.message)}renderProducten()}
+async function prLaad(){if(!prKan())return;try{PR_MAP=await IDB.get(PR_HANDLE_KEY)}catch(e){}if(PR_MAP){try{PR_PERM=await PR_MAP.queryPermission({mode:'readwrite'})}catch(e){PR_PERM='prompt'}}}
+async function prToestemming(){if(!PR_MAP)return false;try{PR_PERM=await PR_MAP.requestPermission({mode:'readwrite'})}catch(e){PR_PERM='denied'}renderProducten();return PR_PERM==='granted'}
+async function prSchrijf(dir,pad,inh){const delen=pad.split('/');let d=dir;for(const p of delen.slice(0,-1))d=await d.getDirectoryHandle(p,{create:true});const fh=await d.getFileHandle(delen.at(-1),{create:true}),w=await fh.createWritable();await w.write(inh.blob||new Blob([inh.tekst],{type:'text/plain;charset=utf-8'}));await w.close()}
+async function prSync(volledig){if(PR_BEZIG||!PR_MAP||PR_PERM!=='granted')return;PR_BEZIG=true;renderProducten();let n=0,fout='';
+  try{const F=await prBouw();PR_LIJST=F;S.prod=S.prod||{};const sig=S.prod.sig||{};
+    for(const f of F){const s=prSig(f);if(!volledig&&sig[f.pad]===s)continue;try{await prSchrijf(PR_MAP,f.pad,f);sig[f.pad]=s;n++}catch(e){fout=e.message;if(e.name==='NotAllowedError'){PR_PERM='prompt';break}}}
+    S.prod.sig=sig;S.prod.laatst=now();S.prod.aantal=F.length;save()}catch(e){fout=e.message}
+  PR_BEZIG=false;renderProducten();if(volledig)agToast(fout?'Bijwerken deels mislukt: '+fout:`Map bijgewerkt: ${n} ${n===1?'bestand':'bestanden'} geschreven.`)}
+function prAuto(){clearTimeout(PR_T);if(PR_MAP&&PR_PERM==='granted'&&(S.prod||{}).auto!==false)PR_T=setTimeout(()=>prSync(false),8000)}
+async function prZip(){const b=$('#prZip');if(b){b.disabled=true;b.textContent='ZIP maken…'}
+  try{await loadLib('vendor/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip(),F=await prBouw();PR_LIJST=F;F.forEach(f=>z.file(f.pad,f.blob||f.tekst,{date:new Date(f.t)}));
+    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`A.I.D Agent producten ${prNaam(S.profile.naam||'')} ${ymd(new Date())}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  catch(e){agToast('De ZIP kon niet worden gemaakt: '+e.message)}renderProducten()}
+/* tab Producten */
+const PR_MAPPEN=[['Overzicht','Overzicht, einddoel en stand per vak'],['Portfolio','Verzegelde portfolio-items en bewijsstukken'],['Reflecties','Je reflecties'],['Toetsen','Uitslagen en formatieve toetsen'],['Lesstof','Toegevoegde lesstof'],['Oefenkaarten','Alle oefenkaarten per vak'],['Planning','Leerdoelen, agenda en coachplan'],['Chats','Gesprekken met je instructeur'],['Back-up','Volledige back-up om terug te zetten']];
+const prMapVan=p=>{const d=p.split('/')[0];return p.includes('/')?d:/Overzicht|LEESMIJ/.test(p)?'Overzicht':'Planning'};
+async function renderProducten(){const el=$('#prBody');if(!el)return;if(!PR_LIJST&&!el.dataset.laden){el.dataset.laden=1;try{PR_LIJST=await prBouw()}catch(e){PR_LIJST=[]}delete el.dataset.laden}
+  const L=PR_LIJST||[],P=S.prod||{},per={};L.forEach(f=>{(per[prMapVan(f.pad)]=per[prMapVan(f.pad)]||[]).push(f)});
+  const status=!prKan()?`<span class="pill warn">Deze browser kan geen map bijhouden</span><p class="opl-sub">Gebruik Chrome of Edge op je laptop of pc om een map automatisch bij te houden. Hier kun je alles als ZIP downloaden.</p>`
+    :!PR_MAP?`<span class="pill warn">Nog geen map gekozen</span><p class="opl-sub">Kies één keer een map, bijvoorbeeld in Documenten of in je OneDrive. De app maakt daarin de map <b>A.I.D, Agent – Producten</b> en houdt die automatisch bij.</p>`
+    :PR_PERM!=='granted'?`<span class="pill warn">Map ${esc(P.map||'')} wacht op toestemming</span><p class="opl-sub">Je browser vraagt na het opnieuw openen om toestemming. Kies bij de vraag <b>Toestaan bij elk bezoek</b>, dan hoeft dit niet meer.</p>`
+    :`<span class="pill ok">${PR_BEZIG?'Bezig met bijwerken…':'Bijgehouden'}</span><p class="opl-sub">Map <b>${esc(P.map||'')} › A.I.D, Agent – Producten</b> · ${P.aantal||L.length} bestanden${P.laatst?' · laatst bijgewerkt '+fmtDT(P.laatst):''}. Elke wijziging komt er binnen enkele seconden in.</p>`;
+  const sel=PR_SEL,F=(per[sel]||[]).slice().sort((a,b)=>b.pad.localeCompare(a.pad));
+  el.innerHTML=`<div class="card pr-kop"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div class="pr-st"><h3>Producten${IB('Een map met alles wat je hebt gemaakt en geleerd: je portfolio met bewijsstukken, reflecties, toetsen en uitslagen, lesstof, oefenkaarten, leerdoelen en planning, het coachplan, je gesprekken en een volledige back-up. De map wordt automatisch bijgehouden, zodat je altijd een actuele kopie buiten de browser hebt.')}</h3>${status}</div>
+      <div class="pr-kn">${prKan()?(!PR_MAP?`<button class="btn sm" id="prKies">Map kiezen</button>`:PR_PERM!=='granted'?`<button class="btn sm" id="prPerm">Toestemming geven</button><button class="act" id="prKies">Andere map</button>`:`<button class="btn sm" id="prNu" ${PR_BEZIG?'disabled':''}>Nu bijwerken</button><button class="act" id="prKies">Andere map</button>`):''}<button class="btn ghost sm" id="prZip">Download als ZIP</button>
+      ${PR_MAP&&prKan()?`<label class="pr-auto"><input type="checkbox" id="prAutoCb" ${P.auto!==false?'checked':''}> Automatisch bijhouden</label>`:''}</div></div>
+    <div class="pr-ex"><nav class="pr-mappen" aria-label="Mappen">${PR_MAPPEN.map(([m,u])=>`<button class="${m===sel?'on':''}" data-prm="${m}" title="${esc(u)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>${m}</span><b>${(per[m]||[]).length}</b></button>`).join('')}</nav>
+      <div class="pr-best"><div class="pr-pad">A.I.D, Agent – Producten › ${esc(sel)}</div>${F.length?F.map((f,i)=>`<button class="pr-f" data-prf="${esc(f.pad)}"><span class="pr-fi ${f.blob?'b':'t'}">${esc((f.pad.match(/\.([a-z0-9]+)$/i)||['',''])[1].toUpperCase())}</span><span class="pr-fn">${esc(f.pad.split('/').pop())}</span><span class="muted">${f.blob?Math.max(1,Math.round(f.blob.size/1024))+' kB':Math.max(1,Math.round(new Blob([f.tekst]).size/1024))+' kB'}</span></button>`).join(''):`<p class="opl-sub pr-leeg">${(PR_MAPPEN.find(x=>x[0]===sel)||[])[1]}: nog leeg.</p>`}</div></div>`;
+  const q=(id,f)=>{const b=$(id);if(b)b.onclick=f};q('#prKies',prKies);q('#prPerm',async()=>{if(await prToestemming())prSync(true)});q('#prNu',()=>prSync(true));q('#prZip',prZip);
+  const cb=$('#prAutoCb');if(cb)cb.onchange=()=>{S.prod.auto=cb.checked;save();if(cb.checked)prSync(false)}}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-prm]');if(m){PR_SEL=m.dataset.prm;renderProducten();return}
+  const f=e.target.closest('[data-prf]');if(!f)return;const x=(PR_LIJST||[]).find(y=>y.pad===f.dataset.prf);if(!x)return;
+  if(x.blob){const u=URL.createObjectURL(x.blob);if(/^image\//.test(x.blob.type))modal(x.pad.split('/').pop(),`<img class="kp-img" style="max-height:70vh" src="${u}" alt="">`);else if(/^audio\//.test(x.blob.type))modal(x.pad.split('/').pop(),`<audio controls src="${u}"></audio>`);else window.open(u,'_blank');return}
+  modal(x.pad.split('/').pop(),/\.md$/.test(x.pad)?`<div class="pr-md">${mdChat(x.tekst)}</div>`:`<pre class="pr-pre">${esc(x.tekst.slice(0,60000))}</pre>`)});
+prLaad().then(()=>{renderProducten();if(PR_MAP&&PR_PERM==='granted')prSync(false)});
+/* ---------- openingspagina: echte laadstappen, minimaal 1,5 seconde ---------- */
+const OPEN={stap(i,st,tekst){const li=document.querySelector(`#spStappen [data-sp="${i}"]`);if(li){li.className=st;if(tekst)li.textContent=tekst}const t=document.getElementById('spSt');if(t&&st==='bezig')t.textContent=li?li.textContent+'…':''},
+  doel(v){window.SP_DOEL=Math.max(window.SP_DOEL||0,v);const r=document.getElementById('spRing');if(r)r.style.strokeDashoffset=String(352*(1-v/100))},
+  async klaar(){const wacht=Math.max(0,1500-(performance.now()-(window.SP_T0||0)));await new Promise(r=>setTimeout(r,wacht));OPEN.doel(100);await new Promise(r=>setTimeout(r,260));clearInterval(window.SP_IV);
+    const b=document.getElementById('spBar'),p=document.getElementById('spPct');if(b)b.style.width='100%';if(p)p.textContent='100%';const t=document.getElementById('spSt');if(t)t.textContent='Klaar';
+    const el=document.getElementById('splash');if(!el)return;el.classList.add('weg');el.setAttribute('aria-busy','false');setTimeout(()=>el.remove(),500)}};
+OPEN.stap(0,'klaar');OPEN.stap(1,'bezig');OPEN.doel(30);
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
+OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
+(async()=>{let ai='';try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),2600);const r=await fetch(agCfg().url.replace(/\/$/,'')+'/v1/status',{signal:ctrl.signal});clearTimeout(to);const d=await r.json();ai=r.ok&&d.ok?String(d.model||''):''}catch(e){}
+  OPEN.stap(2,ai?'klaar':'fout',ai?`${BN()} (AI) verbonden · ${/deepseek/i.test(ai)?'DeepSeek':ai.replace(/^@cf\//,'')}`:`${BN()} (AI) nu niet bereikbaar · de app werkt gewoon`);OPEN.doel(80);
+  OPEN.stap(3,'bezig');try{if(typeof vsVak==='function')S.vakken.forEach(v=>vsVak(v.id))}catch(e){}OPEN.stap(3,'klaar');OPEN.doel(95);OPEN.klaar()})();
 if(window.ISZAK){tourClose();zakStart()}
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
