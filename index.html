@@ -686,7 +686,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 :root[data-theme="light"] .vs-meter em{background:rgba(20,26,43,.12)}:root[data-theme="light"] .vs-doel{fill:#0a6b63}:root[data-theme="light"] .vs-echt{stroke:#0a7d74}:root[data-theme="light"] .vs-nupt{fill:#0a7d74}:root[data-theme="light"] .vs-nu{stroke:#0a7d74}:root[data-theme="light"] .vs-waaier{fill:rgba(47,86,148,.12)}
 @media (max-width:900px){.vs-onder{grid-template-columns:1fr}}
 @media (max-width:640px){.vs-grid2{grid-template-columns:1fr}.vs-wz{grid-template-columns:minmax(0,1fr) 70px 40px auto}.vs-wat input[type=range]{min-width:120px}}
-.kpchip{display:inline-flex;align-items:center;gap:5px}.kpchip svg{width:15px;height:15px}.kpchip b{font-size:calc(12px*var(--fs))}.kpchip.nieuw{border-color:var(--tq);color:var(--tq)}
+.kpchip{display:inline-flex;align-items:center;gap:5px}.kpchip[hidden]{display:none!important}.kpchip svg{width:15px;height:15px}.kpchip b{font-size:calc(12px*var(--fs))}.kpchip.nieuw{border-color:var(--tq);color:var(--tq)}
 .kp-qr{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:left}
 .kp-qrimg{width:240px;height:240px;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center;color:#333}.kp-qrimg svg{width:100%;height:100%}
 .kp-stap{margin:0;padding-left:20px;line-height:1.6;font-size:calc(13.5px*var(--fs));align-self:stretch}
@@ -4394,7 +4394,7 @@ async function prSync(volledig){if(PR_BEZIG||!PR_MAP||PR_PERM!=='granted')return
 function prAuto(){clearTimeout(PR_T);if(PR_MAP&&PR_PERM==='granted'&&(S.prod||{}).auto!==false)PR_T=setTimeout(()=>prSync(false),8000)}
 async function prZip(){const b=$('#prZip');if(b){b.disabled=true;b.textContent='ZIP maken…'}
   try{await loadLib('vendor/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip(),F=await prBouw();PR_LIJST=F;F.forEach(f=>z.file(f.pad,f.blob||f.tekst,{date:new Date(f.t)}));
-    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`A.I.D Agent producten ${prNaam(S.profile.naam||'')} ${ymd(new Date())}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`A.I.D Agent producten${S.profile.naam?' '+prNaam(S.profile.naam):''} ${ymd(new Date())}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
   catch(e){agToast('De ZIP kon niet worden gemaakt: '+e.message)}renderProducten()}
 /* tab Producten */
 const PR_MAPPEN=[['Overzicht','Overzicht, einddoel en stand per vak'],['Portfolio','Verzegelde portfolio-items en bewijsstukken'],['Reflecties','Je reflecties'],['Toetsen','Uitslagen en formatieve toetsen'],['Lesstof','Toegevoegde lesstof'],['Oefenkaarten','Alle oefenkaarten per vak'],['Planning','Leerdoelen, agenda en coachplan'],['Chats','Gesprekken met je instructeur'],['Back-up','Volledige back-up om terug te zetten']];
