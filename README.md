@@ -44,6 +44,18 @@ De app voorspelt met eigen rekenmodellen (controleerbaar, ook zonder internet); 
 - **Wat-als-schuif**: minuten per week; kans en aankomstdatum bewegen mee.
 - **Controle achteraf**: de laatste voorspelling vóór een toets wordt bewaard en na de uitslag vergeleken; het model stelt zich geleidelijk bij.
 
+## Telefoon: Zakmodus en koppelen met QR
+
+Op een telefoon (aanraakscherm, kleinste schermzijde ≤ 520 px, staand en liggend) opent de app in de **Zakmodus**: een hulpmiddel, geen werkplek. Laptop, pc en tablet krijgen altijd de volledige app. Via het menu kan de volledige app op de telefoon nog wel worden geopend.
+
+- **Overzicht** (alleen lezen): week en voortgang, volgend meetmoment met kans, stand per vak, wat wegzakt, agenda, signalen en het coachplan.
+- **Vastleggen**: foto (camera) of bestand, met titel, toelichting en bestemming (portfolio, lesstof of later kiezen). Foto's worden verkleind.
+- **Opnemen**: opname wordt op de server omgezet naar tekst (Workers AI, Whisper) en kan worden aangepast.
+- **Nikita**: ingedrukt houden en praten (spraak naar tekst via de server) of typen; klaargezette acties gaan naar de laptop om daar te bevestigen.
+- **Koppelen**: Instellingen › Telefoon koppelen toont een QR-code met een geheime sleutel. De server bewaart alleen de SHA-256 ervan als naam.
+- **Server** (`/v1/koppel/*`): inbox (telefoon → laptop, ruwe bytes in KV, max. 10 MB per item, verloopt na 21 dagen en wordt verwijderd na verwerken), samenvatting (laptop → telefoon, max. elke 3 minuten bij wijzigingen), spraak naar tekst. Ontkoppelen verwijdert alles op de server.
+- **Zonder verbinding** blijft wat je vastlegt op de telefoon staan en wordt het later verstuurd.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
