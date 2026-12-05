@@ -56,6 +56,19 @@ Op een telefoon (aanraakscherm, kleinste schermzijde ≤ 520 px, staand en ligge
 - **Server** (`/v1/koppel/*`): inbox (telefoon → laptop, ruwe bytes in KV, max. 10 MB per item, verloopt na 21 dagen en wordt verwijderd na verwerken), samenvatting (laptop → telefoon, max. elke 3 minuten bij wijzigingen), spraak naar tekst. Ontkoppelen verwijdert alles op de server.
 - **Zonder verbinding** blijft wat je vastlegt op de telefoon staan en wordt het later verstuurd.
 
+## Producten (map met alles wat je hebt gemaakt en geleerd)
+
+Tab **Producten** (onder Plannen en bewijs). Kies in Chrome of Edge één keer een map; de app maakt daarin **A.I.D, Agent – Producten** en houdt die automatisch bij (binnen ongeveer 10 seconden na elke wijziging, alleen gewijzigde bestanden):
+Overzicht (einddoel, stand per vak, uitslagen, voorspellingen), Portfolio (Markdown plus de bewijsstukken zelf), Reflecties, Toetsen (uitslagen en AI-toetsen met antwoorden en feedback), Lesstof, Oefenkaarten (CSV per vak), Leerdoelen en planning, Coachplan, Chats en een volledige back-up (`Back-up/aid-backup-laatste.json`). Andere browsers: **Download als ZIP**.
+
+## Openingspagina
+
+Bij het openen verschijnt minimaal 1,5 seconde een openingspagina met de echte laadstappen: profiel en voortgang, lesstof en oefenkaarten, verbinding met Nikita (AI, met het gebruikte model) en voorspellingen. Is de AI niet bereikbaar, dan staat dat erbij en start de app gewoon.
+
+## Alleen tekst
+
+De software spreekt nooit: geen voorleesstem, geen audio-uitvoer. Nikita antwoordt altijd in tekst. De lerende mag wel spreken; dat wordt omgezet naar tekst.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
