@@ -375,6 +375,13 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .thread::before{content:"";position:absolute;left:calc(var(--c)/2);right:calc(var(--c)/2);top:calc(30px + 22px - 1.5px);height:3px;background:#a8453c;border-radius:2px}
 .kernbar{position:absolute;top:0;left:calc(var(--c)/2);right:calc(var(--c)/2);height:20px;border:1px solid rgba(168,69,60,.55);border-bottom:0;border-radius:8px 8px 0 0;display:flex;justify-content:center}
 .kernbar span{font-size:calc(11px*var(--fs));font-weight:600;color:#c98b84;background:var(--panel);padding:0 8px;margin-top:-8px;height:14px;line-height:14px;text-transform:uppercase;letter-spacing:.6px}
+.kernbar span{display:inline-flex;align-items:center;height:auto;margin-top:-12px;line-height:1.2}
+.kernbar .ib{margin-left:6px}
+#tipBox.rijk{max-width:min(400px,calc(100vw - 16px));padding:14px 16px}
+#tipBox.rijk b{color:var(--text)}
+#tipBox .bpir{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px}
+#tipBox.rijk p{margin:0 0 8px}
+#tipBox.rijk p:last-child{margin:0}
 .knot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;position:relative;z-index:1}
 .knot .kc{width:44px;height:44px;border-radius:50%;background:conic-gradient(#a8453c calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;margin-bottom:6px}
 .knot .kc span{width:34px;height:34px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:calc(14px*var(--fs))}
@@ -392,7 +399,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .bm td:first-child{white-space:nowrap;padding-right:10px;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 .bm .cell{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;min-width:34px;height:26px;border-radius:6px;border:1px solid var(--line);font-size:calc(12px*var(--fs));color:#fff;box-sizing:border-box}
 .bm .cell:hover{border-color:var(--text)}
-@media (max-width:900px){.thread{grid-template-columns:repeat(3,1fr);row-gap:18px}.thread::before,.kernbar{display:none}}
+@media (max-width:900px){.thread{grid-template-columns:repeat(3,1fr);row-gap:18px;padding-top:4px}.thread::before{display:none}.kernbar{position:static;grid-column:1/-1;border:0;height:auto}.kernbar span{margin:0}}
 /* Portfolio */
 .pfi{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pfi:last-child{border:0}
@@ -2171,11 +2178,21 @@ applyRp();document.getElementById('rpBtn').onclick=()=>{S.profile.rp=!S.profile.
 document.getElementById('pFs').onchange=e=>{S.profile.fs=Number(e.target.value);save();applyFs();setTimeout(fitDesk,50)};applyFs();
 document.getElementById('pBot').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=BN();return}S.profile.bot=v;save();refreshAll()};
 /* info-knop: één uitlegvenster voor de hele app */
+/* Rijke uitleg in het info-venster (data-tiphtml) */
+const TIPS_HTML={bloom:()=>{const lagen=[...BL].reverse(),n=lagen.length,W=360,H=228,top=8,lh=(H-top)/n;
+  let svg=`<svg class="bpir" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piramide van Bloom: van onder naar boven onthouden, begrijpen, toepassen, analyseren, evalueren, creëren">`;
+  lagen.forEach((b,i)=>{const y0=top+i*lh,y1=y0+lh-2,w0=W*(i)/n,w1=W*(i+1)/n,x=v=>W/2+v/2,xl=v=>W/2-v/2,a=.95-i*.1;
+    svg+=`<polygon points="${xl(w0)},${y0} ${x(w0)},${y0} ${x(w1)},${y1} ${xl(w1)},${y1}" fill="rgba(168,69,60,${a.toFixed(2)})"/>`;
+    svg+=`<text x="${W/2}" y="${(y0+y1)/2+4}" text-anchor="middle" fill="#fff" font-size="${i<1?10:12}" font-weight="600">${n-i}${i<1?'':' · '+b.n}</text>`});
+  svg+=`<text x="${W/2+W/n/2+6}" y="${top+lh/2+4}" fill="#e6e9f2" font-size="11" font-weight="600">Creëren</text></svg>`;
+  return`<p><b>Taxonomie van Bloom</b>: een indeling van denken in zes niveaus, van eenvoudig naar complex. Bedacht door Benjamin Bloom (1956) en in 2001 herzien door Anderson en Krathwohl.</p>${svg}
+  <p>De piramide laat zien dat elk niveau rust op het niveau eronder: eerst moet je iets <b>onthouden</b> en <b>begrijpen</b>, pas dan kun je het <b>toepassen</b>, <b>analyseren</b>, <b>evalueren</b> en er iets nieuws mee <b>creëren</b>.</p>
+  <p>Niveau 1 tot en met 3 heet lagere-orde-denken, 4 tot en met 6 hogere-orde-denken. Elke opdracht in de app krijgt een niveau; de rode draad laat zien hoeveel onderwerpen je per niveau al beheerst.</p>`}};
 function IB(t){return`<button class="ib" type="button" aria-label="Uitleg" data-tip="${String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">i</button>`}
 (function(){const box=document.createElement('div');box.id='tipBox';box.setAttribute('role','tooltip');document.body.append(box);let cur=null;
   const hide=()=>{box.style.display='none';if(cur)cur.classList.remove('on');cur=null};
   document.addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b){if(!e.target.closest('#tipBox'))hide();return}
-    e.preventDefault();e.stopPropagation();if(cur===b)return hide();hide();cur=b;b.classList.add('on');box.textContent=b.dataset.tip;box.style.display='block';
+    e.preventDefault();e.stopPropagation();if(cur===b)return hide();hide();cur=b;b.classList.add('on');const th=b.dataset.tiphtml&&TIPS_HTML[b.dataset.tiphtml];if(th){box.innerHTML=th();box.classList.add('rijk')}else{box.textContent=b.dataset.tip;box.classList.remove('rijk')}box.style.display='block';
     const r=b.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;let x=Math.min(innerWidth-w-8,Math.max(8,r.left-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;box.style.left=x+'px';box.style.top=y+'px'},true);
   addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,true);addEventListener('resize',hide)})();
 function modal(title,html){$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#modal').classList.add('show')}
@@ -2617,7 +2634,7 @@ function deepenStep(){
 }
 function renderThread(){
   const T=pathTopics().map(c=>c.topic),n=T.length||1;
-  const html=`<div class="thread"><div class="kernbar"><span>Kernwaarden</span></div>${BL.map((b,i)=>{const pc=Math.round(T.filter(t=>reached(t,b.k)).length/n*100),kern=KERN.includes(b.k);
+  const html=`<div class="thread"><div class="kernbar"><span>Taxonomie van Bloom<button class="ib" type="button" aria-label="Uitleg over de taxonomie van Bloom" data-tip="Taxonomie van Bloom" data-tiphtml="bloom">i</button></span></div>${BL.map((b,i)=>{const pc=Math.round(T.filter(t=>reached(t,b.k)).length/n*100),kern=KERN.includes(b.k);
     return`<div class="knot ${kern?'kern':''}"><div class="kc" style="--p:${pc}"><span>${i+1}</span></div><b>${b.n}</b><small>${b.v}</small><em>${pc}% van de onderwerpen</em></div>`}).join('')}</div>`;
   ['#rdWP','#rdLL','#rdVG'].forEach(id=>{const el=$(id);if(el)el.innerHTML=`<h4>Rode draad <span class="muted">van onthouden naar creëren</span></h4>${html}`});
   const M=$('#bmVG'),M2=$('#bmLL');
