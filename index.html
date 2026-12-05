@@ -3888,7 +3888,7 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
+function go(v){if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 function meerDicht(){const m=$('#meerSheet');if(m&&!m.hidden){m.hidden=true;$('#navMeer').setAttribute('aria-expanded','false')}}
 function meerOpen(){const m=$('#meerSheet');if(!m.hidden)return meerDicht();
@@ -4413,7 +4413,7 @@ async function prZip(){const b=$('#prZip');if(b){b.disabled=true;b.textContent='
 /* tab Producten */
 const PR_UITLEG={'00 Opleiding':'Overzicht, einddoel, stand per vak, leerdoelen, planning en coachplan','99 Back-up':'Volledige back-up om terug te zetten'};
 async function renderProducten(){const el=$('#prBody');if(!el)return;if(!PR_LIJST&&!el.dataset.laden){el.dataset.laden=1;try{PR_LIJST=await prBouw()}catch(e){PR_LIJST=[]}delete el.dataset.laden}
-  const L=PR_LIJST||[],P=S.prod||{},per={};L.forEach(f=>{const m=f.pad.split('/')[0];(per[m]=per[m]||[]).push(f)});const mappen=Object.keys(per).sort();if(!per[PR_SEL])PR_SEL=mappen.find(m=>/^0[1-9]/.test(m)&&per[m].some(f=>/\/Week /.test(f.pad)))||mappen[0]||'';
+  const L=PR_LIJST||[],P=S.prod||{},per={};L.forEach(f=>{const m=f.pad.split('/')[0];(per[m]=per[m]||[]).push(f)});const mappen=Object.keys(per).sort();if(!per[PR_SEL]){const nu=prModule(null,ymd(new Date())).map;PR_SEL=per[nu]?nu:mappen.find(m=>/^0[1-9]/.test(m))||mappen[0]||''}
   const status=!prKan()?`<span class="pill warn">Deze browser kan geen map bijhouden</span><p class="opl-sub">Gebruik Chrome of Edge op je laptop of pc om een map automatisch bij te houden. Hier kun je alles als ZIP downloaden.</p>`
     :!PR_MAP?`<span class="pill warn">Nog geen map gekozen</span><p class="opl-sub">Kies één keer een map, bijvoorbeeld in Documenten of in je OneDrive. De app maakt daarin de map <b>A.I.D, Agent – Producten</b> en houdt die automatisch bij.</p>`
     :PR_PERM!=='granted'?`<span class="pill warn">Map ${esc(P.map||'')} wacht op toestemming</span><p class="opl-sub">Je browser vraagt na het opnieuw openen om toestemming. Kies bij de vraag <b>Toestaan bij elk bezoek</b>, dan hoeft dit niet meer.</p>`
