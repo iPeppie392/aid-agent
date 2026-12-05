@@ -72,21 +72,6 @@
 .cact-t{line-height:1.5}.cact-v{margin-top:6px;padding-left:10px;border-left:2px solid var(--line);color:var(--muted);font-size:calc(13px*var(--fs));white-space:pre-wrap}
 .cact-f{margin-top:6px;color:var(--warn);font-size:calc(13px*var(--fs))}.cact-b{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 /* Vandaag */
-.vd{max-width:1100px}
-.st-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
-.st-kop h1{font-size:calc(26px*var(--fs));font-weight:700;margin-bottom:4px}
-.st-hero{padding:26px 28px;border-color:rgba(134,165,219,.55);margin-bottom:16px}
-.st-lbl{text-transform:uppercase;letter-spacing:.7px;font-size:calc(12px*var(--fs));color:var(--accent);font-weight:600}
-.st-hero h2{font-size:calc(26px*var(--fs));font-weight:700;margin:6px 0 8px}
-.st-hero p{color:var(--muted);line-height:1.6;max-width:70ch;margin:0 0 18px}
-.st-hero .btn{font-size:calc(15px*var(--fs));padding:10px 22px;min-height:40px}
-.st-hero .bar{margin-top:20px}
-.st-tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.st-tegel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-height:130px}
-.st-tegel b{font-size:calc(22px*var(--fs));font-weight:700}.st-tegel span{color:var(--muted);line-height:1.5;flex:1;font-size:calc(13px*var(--fs))}.st-tegel em{font-style:normal;color:var(--accent);font-weight:600}
-.st-tegel.vd-chat em,.st-tegel.vd-chat b{color:var(--tq)}
-.st-tegel:hover,.st-tegel:focus-visible{border-color:var(--accent)}
-@media (max-width:1000px){.st-tegels{grid-template-columns:1fr 1fr}}
 /* Leerlijn: de opdracht staat bovenaan */
 .llrun{border-color:rgba(134,165,219,.45)}
 /* leesbreedte op brede schermen */
@@ -664,8 +649,8 @@ body.norp .right{display:none}
   .side .brand,.side .foot,.navsep{display:none!important}
   .nav{flex-direction:row;gap:2px;width:100%;justify-content:space-around}
   .nav button{flex-direction:column;gap:2px;padding:5px 2px;min-width:0;flex:1 1 0;align-items:center}
-  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="vg"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
-  .nav button[data-g="st"]{order:1}.nav button[data-g="leren"]{order:2}.nav button[data-g="chat"]{order:3}.nav button[data-g="plan"]{order:4}#navMeer{order:5;display:flex!important}
+  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
+  .nav button[data-g="vg"]{order:1}.nav button[data-g="leren"]{order:2}.nav button[data-g="chat"]{order:3}.nav button[data-g="plan"]{order:4}#navMeer{order:5;display:flex!important}
   .nav button span{display:block!important;font-size:11px;white-space:nowrap}
   .nav .badge{display:none!important}
   .main{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));min-width:0}
@@ -705,14 +690,13 @@ body.norp .right{display:none}
     </div>
     <nav class="nav" id="nav">
       <div class="navkop">Leren</div>
-      <button data-g="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Vandaag</span></button>
+      <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span></button>
       <button data-g="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg><span>Vakken</span></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
       <button data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
       <button data-g="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Chat</span></button>
       <div class="navkop">Plannen en bewijs</div>
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
-      <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span></button>
       <button data-g="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>Portfolio</span><em class="badge" id="pfBadge"></em></button>
       <button data-g="refl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Reflectie</span></button>
       <div class="navkop">Bronnen</div>
@@ -868,9 +852,6 @@ body.norp .right{display:none}
     </div>
 
     <!-- VAKKEN -->
-    <section class="view" id="v-st">
-      <div class="pad vd" id="stBody"></div>
-    </section>
 
     <section class="view" id="v-vk">
       <div class="pad">
@@ -1630,7 +1611,7 @@ function agToast(t){if(!t)return;let el=$('#agToast');if(!el){el=document.create
 const AG_ACT={leergesprek:['Leergesprek','ig'],leerlijn:['Leerlijn','ll'],herhalen:['Herhalen','oef'],spelalfabet:['Spelalfabet','spel'],radio:['Radioverkeer','radio'],reflectie:['Reflecteren','refl'],les:['Les','les'],pauze:['Pauze','']};
 function agentAdviesHtml(){const n=agentNext();if(!n||!n.actie)return'';const a=AG_ACT[n.actie]||['',''];
   return`<div class="rbanner" style="--c:var(--accent);margin-bottom:12px"><b>Advies van ${esc(BN())}:</b> ${esc(a[0])}${n.onderwerp?' · '+esc(n.onderwerp):''}. <span class="muted">${esc(n.reden)}</span>${a[1]?`<div class="row" style="margin-top:8px"><button class="btn sm" data-agdo="1">${n.actie==='leerlijn'?'Start deze opdracht':'Ga naar '+esc(a[0].toLowerCase())}</button></div>`:''}</div>`}
-function renderAgentAdvies(){['#agAdvVk','#agAdvSt'].forEach(id=>{const el=$(id);if(el)el.innerHTML=agentAdviesHtml()});setAgState(AGSTATE.st)}
+function renderAgentAdvies(){['#agAdvVk'].forEach(id=>{const el=$(id);if(el)el.innerHTML=agentAdviesHtml()});setAgState(AGSTATE.st)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-agdo]')){const n=agentNext();if(!n)return;const a=AG_ACT[n.actie];if(!a||!a[1])return;
     if(n.actie==='leerlijn'){const c=vakCards().find(x=>x.topic===n.onderwerp);go('ll');LP=null;return startStep(c||undefined)}go(a[1]);return}
   if(e.target.closest('#agChip'))agentPanel()});
@@ -1682,8 +1663,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rfuse]');i
 /* ---------- rondleiding ---------- */
 const TOUR=[
  {h:'Welkom',t:'Welkom bij A.I.D, Agent',x:'Deze rondleiding laat in ongeveer tien minuten alle onderdelen zien. Klik op Volgende of gebruik de pijltjestoetsen. Met Afsluiten of Esc stop je op elk moment; je kunt de rondleiding later opnieuw starten met de knop Rondleiding rechtsboven.'},
- {h:'Basis',t:'Vandaag',sel:'#stBody .st-hero',v:'st',x:'Je begint altijd op Vandaag: hier staat je volgende stap, met daaronder wat er klaarstaat om te herhalen, je les, je afspraken van vandaag en de chat.'},
- {h:'Basis',t:'Navigatie',sel:'#nav',v:'st',x:'Links staan de onderdelen in drie groepen: Leren (Vandaag, Vakken, Leren, Werkplaats, Chat), Plannen en bewijs (Planning, Voortgang, Portfolio, Reflectie) en Bronnen (Lesstof, Leergesprek). Onderaan Instellingen en Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
+ {h:'Basis',t:'Voortgang is je startpagina',sel:'#oplVG',v:'vg',x:'Je begint altijd op Voortgang: hier zie je hoe lang de opleiding duurt, in welke week je zit en wanneer je toetsen zijn. Klik op een punt in de tijdlijn om te zien wat het is en wat je uitslag was.'},
+ {h:'Basis',t:'Navigatie',sel:'#nav',v:'vg',x:'Links staan de onderdelen in drie groepen: Leren (Voortgang, Vakken, Leren, Werkplaats, Chat), Plannen en bewijs (Planning, Portfolio, Reflectie) en Bronnen (Lesstof, Leergesprek). Onderaan Instellingen en Instructeur. Een hoofdonderdeel met meer schermen toont die bovenin als tabbladen.'},
  {h:'Basis',t:'Chat',sel:'#nav [data-g="chat"]',v:'vk',x:'Chat (turquoise) opent een los venster dat boven alles blijft. Versleep het aan de titelbalk, maak het groter aan de hoek rechtsonder en sluit het met het kruisje. Je kunt maximaal vijf gesprekken bewaren als tabbladen; bij een zesde verdwijnt het oudste. Je praat er vrij met de chatbot, aangedreven door DeepSeek. Je kunt over elk onderwerp vragen stellen, ook buiten de lesstof. Begin je bericht met “Maak een afbeelding van …” of zet de beeldknop aan, dan maakt de chat een afbeelding die je kunt downloaden. Elk nieuw gesprek begint met “Hello, from Russia with love.” Het antwoord verschijnt woord voor woord; met de rode knop stop je het.'},
  {h:'Basis',t:'Je instructeur',sel:'.botchip',v:'vk',x:'Je instructeur heet standaard Nikita. Klik op de naam om hem te veranderen. Die naam zie en hoor je overal in de app.'},
  {h:'Basis',t:'Uitleg op aanvraag',sel:'#v-vk .vk',v:'vk',x:'Uitleg staat niet in beeld maar achter de knopjes met een i. Klik erop voor een korte toelichting; klik nogmaals of druk Esc om te sluiten. Met het paneel-icoon rechtsboven klap je het zijpaneel met timer en aandachtspunt open.'},
@@ -2158,7 +2139,7 @@ function refreshSide(){
 }
 function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){renderStart();renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
@@ -3463,10 +3444,10 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={st:'Vandaag',inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
-const GROUPS={st:['st'],inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
+const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 /* telefoon: vier vaste knoppen onderin, de rest onder Meer */
-const MEER=['vk','wp','vg','pf','refl','ls','ig','inst','ins'];
+const MEER=['vk','wp','pf','refl','ls','ig','inst','ins'];
 
 /* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
 const CHAT_GROET='Hello, from Russia with love.';let CH=null,CIMG=false;const CIMGS=new Map(),imgKey=id=>PROF.active+':img:'+id;
@@ -3612,26 +3593,6 @@ $('#cMsgs').onclick=e=>{const cd=e.target.closest('[data-cdo]'),cn=e.target.clos
 function chatImgBtn(){const b=$('#cImg');b.classList.toggle('on',CIMG);b.setAttribute('aria-pressed',String(CIMG));$('#cInp').placeholder=CIMG?'Beschrijf de afbeelding die je wilt …':'Typ een vraag of beeldverzoek …'}
 $('#cImg').onclick=()=>{CIMG=!CIMG;chatImgBtn();$('#cInp').focus()};
 /* ---------- Vandaag: één duidelijke volgende stap ---------- */
-function startStap(){
-  if(!S.intake.done)return{lbl:'Eerste stap',t:'Leergesprek',s:`${esc(BN())} leert in een paar minuten hoe jij het liefst werkt, zodat de lessen bij je passen.`,knop:'Start het leergesprek',doe:()=>go('ig')};
-  if(!S.route.start)return{lbl:'Tweede stap',t:'Bepaal je startpositie',s:'Doe de MBTI-test of geef je eigen uitslag door. Daarmee kiest '+esc(BN())+' hoe je begint.',knop:'Startpositie bepalen',doe:()=>openTest()};
-  const P=pathTopics(),c=curStep();
-  if(c)return{lbl:`Volgende opdracht · ${P.indexOf(c)+1} van ${P.length}`,t:c.topic,s:esc(veldOf(c)||c.q||''),knop:'Ga verder',doe:()=>startStep(c)};
-  return{lbl:'Leerlijn afgerond',t:'Alle opdrachten gedaan',s:'Verdiep je met een opdracht op een hoger denkniveau, of herhaal wat je lastig vond.',knop:'Naar de leerlijn',doe:()=>go('ll')}}
-function renderStart(){const el=$('#stBody');if(!el)return;const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',P=pathTopics(),done=P.filter(c=>S.pathDone[c.topic]).length,due=dueCards().length,t=ymd(new Date()),ev=S.agenda.filter(e=>e.date===t&&!e.done).sort((a,b)=>a.time.localeCompare(b.time)),st=startStap();
-  el.innerHTML=`<div class="st-kop"><div><h1>${gr}${S.profile.naam?', '+esc(S.profile.naam):''}</h1><p class="muted">Je werkt aan <b>${esc(vakNaam())}</b> · ${done} van ${P.length} opdrachten af</p></div>
-    ${S.vakken.length>1?`<div class="seg st-vak" role="group" aria-label="Actief vak">${S.vakken.map(v=>`<button class="act ${v.id===S.vak?'sel':''}" data-stvak="${v.id}">${esc(v.naam)}</button>`).join('')}</div>`:''}</div>
-  <div class="card st-hero"><div class="st-lbl">${st.lbl}</div><h2>${esc(st.t)}</h2>${st.s?`<p>${st.s}</p>`:''}<button class="btn" data-st="hero">${st.knop}</button><div class="bar"><i style="width:${P.length?Math.round(done/P.length*100):0}%"></i></div></div>
-  <div class="st-tegels">
-    <button class="st-tegel" data-st="oef"><b>${due}</b><span>${due===1?'kaart':'kaarten'} klaar om te herhalen</span><em>Oefenen</em></button>
-    <button class="st-tegel" data-st="les"><b>Les</b><span>uitleg en vragen van ${esc(BN())}</span><em>Start een les</em></button>
-    <button class="st-tegel" data-st="ag"><b>${ev.length||'Geen'}</b><span>${ev.length?ev.slice(0,2).map(e=>esc(e.time+' · '+e.title)).join('<br>'):'afspraken vandaag'}</span><em>Agenda</em></button>
-    <button class="st-tegel vd-chat" data-st="chat"><b>Chat</b><span>vraag ${esc(BN())} om hulp, of laat iets klaarzetten</span><em>Open de chat</em></button>
-  </div>
-  <div id="agAdvSt" class="st-adv">${agentAdviesHtml()}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('#stBody [data-st],#stBody [data-stvak]');if(!b)return;
-  if(b.dataset.stvak){setVak(b.dataset.stvak);return}
-  const a=b.dataset.st;if(a==='hero')return startStap().doe();if(a==='chat')return chatToggle(true);if(a==='les'){go('les');return}go(a)});
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
 function go(v){const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
@@ -3649,7 +3610,7 @@ $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("st");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
+syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
