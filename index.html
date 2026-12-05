@@ -618,6 +618,34 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .cwin{--bg:#0a0d14;--bg2:#0f1320;--panel:#131828;--panel2:#181f33;--line:#232b45;--line2:#3a4559;--text:#e6e9f2;--muted:#8b93ad;--accent:#86a5db;--btn:#476a9f;--strong:#c4cbdc;--tq:#40e0d0;--ok:#5e9e7e;--warn:#c79a4b;--bad:#cf6b6b;color:var(--text);color-scheme:dark}
 .thema-btn svg{width:18px;height:18px}
 .thema-btn .zon{display:none}:root[data-theme="light"] .thema-btn .zon{display:block}:root[data-theme="light"] .thema-btn .maan{display:none}
+.nk-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;min-height:28px;border-radius:99px;border:1px solid rgba(64,224,208,.55);background:rgba(64,224,208,.08);color:var(--tq);font-weight:600;font-size:calc(12.5px*var(--fs));white-space:nowrap;transition:.15s}
+.nk-btn svg{width:15px;height:15px;flex:none}
+.nk-btn:hover,.nk-btn:focus-visible{background:rgba(64,224,208,.18);border-color:var(--tq)}
+:root[data-theme="light"] .nk-btn{color:#0a6b63;border-color:rgba(10,125,116,.5);background:rgba(10,125,116,.07)}
+.coach{margin-bottom:10px;padding:16px 18px;border-color:rgba(64,224,208,.35);background:linear-gradient(135deg,rgba(64,224,208,.06),transparent 45%),var(--panel)}
+.coach-k{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.coach-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(64,224,208,.14);color:var(--tq);flex:none}.coach-av svg{width:20px;height:20px}
+.coach-h{font-size:calc(15px*var(--fs));margin:0;text-transform:none;letter-spacing:0;color:var(--text)}
+.coach-doel{display:flex;align-items:flex-start;gap:12px;margin:14px 0 4px;padding:10px 14px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.coach-doel span{font-size:calc(11.5px*var(--fs));text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding-top:2px;flex:none}
+.coach-doel p{flex:1;margin:0;line-height:1.5;font-size:calc(13.5px*var(--fs))}
+.coach-t{margin-top:12px;line-height:1.6;font-size:calc(13.5px*var(--fs))}
+.coach-t h1,.coach-t h2,.coach-t h3,.coach-t h4{font-size:calc(14px*var(--fs));margin:10px 0 4px;text-transform:none;letter-spacing:0}
+.coach-t ol,.coach-t ul{padding-left:20px}
+.coach-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:10px}
+.coach-leeg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.coach-leeg p{flex:1;min-width:220px;margin:0}
+.coach-bezig{margin-top:12px;animation:pulse 1.4s infinite}
+:root[data-theme="light"] .coach-av{color:#0a6b63;background:rgba(10,125,116,.1)}
+.bv-tr.doel span:first-child{color:var(--tq);font-weight:600}
+:root[data-theme="light"] .bv-tr.doel span:first-child{color:#0a6b63}
+.ait-q{display:flex;flex-direction:column;gap:10px}.ait-vraag{font-size:calc(15px*var(--fs));line-height:1.55;margin:0}
+.ait-q textarea{width:100%;resize:vertical}
+.ait-vk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ait-res{display:flex;flex-direction:column;gap:12px;min-height:0}
+.ait-score{display:flex;align-items:baseline;gap:12px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--ok);background:var(--bg2)}.ait-score.niet{border-left-color:var(--bad)}
+.ait-score b{font-size:calc(30px*var(--fs))}
+.ait-lijst{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:46vh}
+.ait-v{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg2)}.ait-v p{margin:6px 0 0;line-height:1.5;font-size:calc(13px*var(--fs))}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -864,7 +892,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="grid">
           <div class="card wide">
-            <div class="row" style="margin-bottom:10px"><label class="row" style="gap:8px"><span class="muted" style="font-size:calc(12px*var(--fs))">Toevoegen aan vak</span><select class="in" id="lsVak" aria-label="Vak voor nieuwe lesstof"></select></label></div>
+            <div class="row" style="margin-bottom:10px"><label class="row" style="gap:8px"><span class="muted" style="font-size:calc(12px*var(--fs))">Toevoegen aan vak</span><select class="in" id="lsVak" aria-label="Vak voor nieuwe lesstof"></select></label><button class="nk-btn" type="button" data-nkic data-nikita="lesstof"><span>Opdrachten maken met Nikita</span></button></div>
             <h4><span>Bestanden<button class="ib" type="button" aria-label="Uitleg" data-tip="Koppen in de tekst (bijv. “## Prowords” of “3.2 Radio check”) worden onderwerpen. Regels als “Begrip: uitleg” worden vraagkaarten.">i</button></span></h4>
             <div class="drop" id="drop" style="padding:28px 16px"><b style="color:var(--text);font-size:calc(14px*var(--fs))">Sleep je lesstof hierheen</b><br>of klik om bestanden te kiezen<br><span class="muted">TXT · MD · PDF · DOCX · meerdere tegelijk</span><input type="file" id="file" aria-label="Lesstof kiezen" multiple accept=".txt,.md,.markdown,.csv,.pdf,.docx" hidden></div>
             
@@ -925,7 +953,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="grid">
           <div class="card" style="grid-column:span 3">
-            <h4><span>Reflectie<button class="ib" type="button" aria-label="Uitleg" data-tip="Kijk kort terug op wat je deed. Schrijf eerst zelf. Daarna kun je feedback vragen: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in je portfolio komt alleen jouw eigen tekst.">i</button></span><span class="row" style="gap:6px"><select class="in" id="rfTopic" aria-label="Onderwerp van de reflectie"></select></span></h4>
+            <h4><span>Reflectie<button class="ib" type="button" aria-label="Uitleg" data-tip="Kijk kort terug op wat je deed. Schrijf eerst zelf. Daarna kun je feedback vragen: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in je portfolio komt alleen jouw eigen tekst.">i</button></span><span class="row" style="gap:6px"><select class="in" id="rfTopic" aria-label="Onderwerp van de reflectie"></select></span></h4><div class="row" style="margin:-4px 0 8px"><button class="nk-btn" type="button" data-nkic data-nikita="reflectie"><span>Reflecteer met Nikita</span></button></div>
             <div id="rfForm"></div>
           </div>
           <div class="card" style="grid-column:span 1"><h4><span>Feedback</span><span class="pill" id="rfMode"></span></h4><div id="rfFb" class="muted" style="font-size:calc(13px*var(--fs));line-height:1.6">Schrijf je reflectie en vraag daarna om feedback.</div></div>
@@ -997,7 +1025,7 @@ body.norp .right{display:none}
           <button class="icobtn" id="wkPrev">‹</button><b id="wkLbl" style="min-width:180px;text-align:center"></b><button class="icobtn" id="wkNext">›</button>
           <button class="btn ghost sm" id="wkToday">Vandaag</button>
           <div class="sp"></div>
-          <button class="btn sm" id="planBtn">Week inplannen</button>
+          <button class="btn sm" id="planBtn">Week inplannen</button><button class="nk-btn" type="button" data-nkic data-nikita="week"><span>Plan met Nikita</span></button>
         </div>
         <div class="week" id="week"></div>
         <div class="card">
@@ -1017,6 +1045,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="card opl" id="oplVG"></div>
         <input type="file" id="oplFile" accept=".json,application/json" aria-label="Toetsmatrijs kiezen" hidden>
+        <div class="card coach" id="coachVG"></div>
         <div class="card bv" id="bloomVak"></div>
         <div class="grid" id="kpis"></div>
         <div class="grid">
@@ -1038,7 +1067,7 @@ body.norp .right{display:none}
           <h4><span>Mijn portfolio<button class="ib" type="button" aria-label="Uitleg" data-tip="Het portfolio wordt automatisch gevuld met afgeronde opdrachten, startpositie, reflecties, mijlpalen en behaalde doelen. Eigen bewijs voeg je toe als PDF. Alles is verzegeld: niets kan worden gewijzigd of verwijderd. Alleen spelfouten kun je verbeteren, door zelf een voorgestelde correctie te kiezen.">i</button></span><span class="row" style="gap:8px"><span class="pill" id="pfChain"></span><span class="muted" id="pfCount"></span></span></h4>
           
           <div class="row" style="margin-top:12px">
-            <button class="btn sm" id="pfAdd">PDF toevoegen</button>
+            <button class="btn sm" id="pfAdd">PDF toevoegen</button><button class="nk-btn" type="button" data-nkic data-nikita="portfolio"><span>Samenvatting met Nikita</span></button>
             <button class="btn ghost sm" id="pfPrintBtn">Portfolio opslaan als PDF</button>
             <div class="sp"></div>
             <div class="seg" id="pfFilter"><button class="act sel" data-f="all">Alles</button><button class="act" data-f="aid">Door <span class="bn">A.I.D</span></button><button class="act" data-f="ik">Door mij</button></div>
@@ -1972,7 +2001,7 @@ $('#planBtn').onclick=()=>{planWeek();go('ag')};
 
 /* ---------- voortgang ---------- */
 function renderProgress(){
-  renderOpl();renderBloomVak();
+  renderOpl();if(typeof renderCoach==='function')renderCoach();renderBloomVak();
   const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,ex=examDays();
   $('#kpis').innerHTML=[
     ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
@@ -2040,6 +2069,12 @@ function oplStatus(x,nuK){const u=oplUit(x.id);if(u&&u.behaald===true)return['be
 const OPL_VORM={formatief:'<circle cx="12" cy="12" r="7.5"/>',summatief:'<rect x="6" y="6" width="12" height="12" rx="1.5" transform="rotate(45 12 12)"/>',examen:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',agenda:'<rect x="5.5" y="5.5" width="13" height="13" rx="3"/>'};
 const oplIcoon=(x,st)=>`<svg viewBox="0 0 24 24" class="tl-i ${x.soort} ${st}" aria-hidden="true">${OPL_VORM[x.soort]}</svg>`;
 const oplSoortNaam=s=>({formatief:'Formatief',summatief:'Summatief',examen:'Examen',agenda:'Eigen toets'})[s];
+function oplNkKnoppen(x,u,nuK){const ai=Object.values(S.aiToetsen||{}).filter(t=>t.toets===x.id).sort((a,b)=>b.t-a.t)[0];let h='';
+  if(ai)h+=`<button class="btn sm" data-ait="${ai.id}">${ai.uitslag?'Toets van '+esc(BN())+' bekijken':'Toets van '+esc(BN())+' maken'}</button>`;
+  if(x.soort==='formatief'&&!u&&!ai)h+=nkBtn('toetsmaken','Laat Nikita een toets maken',x.id);
+  if(u&&u.behaald!==true||!u&&x.datum<nuK)h+=nkBtn('herstel','Herstelplan met Nikita',x.id);
+  else if(!u&&x.datum>=nuK&&x.soort!=='formatief')h+=nkBtn('voorbereiden','Voorbereiden met Nikita',x.id);
+  return h}
 function oplDetail(P,pts,x,nuK){if(!x)return'<p class="muted">Klik op een punt in de tijdlijn.</p>';
   const[st,stl]=oplStatus(x,nuK),u=oplUit(x.id),d=Math.round((parse(x.datum)-parse(nuK))/DAY),i=pts.findIndex(p=>p.id===x.id);
   const wanneer=d===0?'vandaag':d>0?`over ${d} ${d===1?'dag':'dagen'}`:`${-d} ${d===-1?'dag':'dagen'} geleden`;
@@ -2049,7 +2084,7 @@ function oplDetail(P,pts,x,nuK){if(!x)return'<p class="muted">Klik op een punt i
   return`<div class="tl-dkop">${oplIcoon(x,st)}<div><h5>${esc(x.naam)}${x.vak&&x.soort!=='examen'?` · ${esc(vakNaam(x.vak))}`:''}</h5><span class="pill ${x.soort==='formatief'?'warn':x.soort==='summatief'?'ac':'pu'}">${oplSoortNaam(x.soort)}</span> <span class="tl-st ${st}">${stl}</span></div>
       <div class="tl-nav"><button class="act" data-tl-ga="${i-1}" ${i<=0?'disabled':''} aria-label="Vorig meetmoment">‹</button><span class="muted">${i+1} / ${pts.length}</span><button class="act" data-tl-ga="${i+1}" ${i>=pts.length-1?'disabled':''} aria-label="Volgend meetmoment">›</button></div></div>
     <div class="tl-dgrid"><div><p class="tl-wat">${OPL_UITLEG[x.soort]}</p><dl class="opl-gegevens">${rij('Datum',`${DAGEN[parse(x.datum).getDay()]} ${fmtD(x.datum)} · week ${oplWeek(P,x.datum)}`)}${rij('Wanneer',wanneer)}${x.onderwerpen.length?rij('Inhoud',`${x.onderwerpen.length} onderwerpen · ${x.matrijs?'toetsmatrijs vastgesteld':'toetsmatrijs volgt'}`):''}${rij('Vorm',x.vorm&&esc(x.vorm))}${rij('Duur',x.duur&&esc(String(x.duur)))}${rij('Weging',x.weging!==undefined&&x.weging!==''?esc(String(x.weging)):'')}${rij('Cesuur',x.cesuur&&esc(x.cesuur))}</dl>
-      <div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}</div></div>
+      <div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}${oplNkKnoppen(x,u,nuK)}</div></div>
       <div>${uitslag}</div></div>`}
 let OPL_EDIT=false;
 function renderOpl(){const el=$('#oplVG');if(!el)return;
@@ -2822,8 +2857,8 @@ function renderBloomVak(){const el=$('#bloomVak');if(!el)return;
     return`<div class="bv-vak ${on?'on':''}"><h5>${esc(v.naam)}${on?'<span class="pill ok">actief</span>':''}</h5>
       <div class="bv-st"><div>Waar je nu bent<b>${x.cur?`Onderwerp ${x.cur.i+1} van ${x.n}`:x.n?'Alle onderwerpen gehad':'Nog geen lesstof'}</b>${x.cur?esc(x.cur.topic)+' · '+blNaam(x.cur.niveau):x.n?'Verdiepen op hogere niveaus':''}</div>
       <div>Beheerst tot<b>${blNaam(x.tot)}</b>hoogste niveau laten zien: ${x.hoogst<0?'nog geen':BL[x.hoogst].n.toLowerCase()}</div></div>
-      <div class="bv-trap" role="img" aria-label="${esc(v.naam)}: ${BL.map((b,i)=>b.n+' '+Math.round(x.pct[i]*100)+'%').join(', ')}">${BL.map((b,i)=>`<div class="bv-tr ${i<=x.tot?'ok':''} ${x.cur&&i===x.cur.niveau?'nu':''}"><span>${i<=x.tot?'✓ ':''}<b>${i+1}</b> ${b.n}</span><div class="bb"><i style="width:${Math.round(x.pct[i]*100)}%"></i></div><span>${Math.round(x.pct[i]*100)}%</span></div>`).join('')}</div>
-      ${on?'':`<div class="row"><button class="act" data-bv="${v.id}">Verder met dit vak</button></div>`}</div>`}).join('')}</div>`}
+      <div class="bv-trap" role="img" aria-label="${esc(v.naam)}: ${BL.map((b,i)=>b.n+' '+Math.round(x.pct[i]*100)+'%').join(', ')}">${BL.map((b,i)=>`<div class="bv-tr ${i<=x.tot?'ok':''} ${x.cur&&i===x.cur.niveau?'nu':''} ${i===S.opl.doelniveau-1?'doel':''}"><span>${i<=x.tot?'✓ ':''}<b>${i+1}</b> ${b.n}</span><div class="bb"><i style="width:${Math.round(x.pct[i]*100)}%"></i></div><span>${Math.round(x.pct[i]*100)}%</span></div>`).join('')}</div>
+      <div class="row">${x.tot+1<S.opl.doelniveau?nkBtn('bloom',`Naar niveau ${S.opl.doelniveau} met Nikita`,v.id):'<span class="pill ok">Doelniveau bereikt</span>'}${on?'':`<button class="act" data-bv="${v.id}">Verder met dit vak</button>`}</div></div>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bv]');if(!b)return;setVak(b.dataset.bv);go('ll')});
 function pathTopics(){const seen=new Set(),o=[];ownCards().forEach(c=>{if(!seen.has(c.topic)){seen.add(c.topic);o.push(c)}});return o}
 const curStep=()=>pathTopics().find(c=>!S.pathDone[c.topic]);
@@ -2960,7 +2995,7 @@ function renderRun(){
     const ok=TOUT.s1>=.45&&TOUT.ok2;
     R.innerHTML=`<h4>Voorkennis: ${esc(c.topic)}</h4><div class="rbanner" style="--c:${ok?'var(--ok)':'var(--warn)'}"><b>${ok?'Aangetoond.':'Nog niet aangetoond.'}</b> Open vraag: ${Math.round(TOUT.s1*100)}% van de kernbegrippen · meerkeuze: ${TOUT.ok2?'goed':'fout'}.<br>${ok?'Het onderwerp is vastgelegd als beheerst. Je gaat door naar de volgende stap.':'Geen probleem: met de opdracht zit het snel goed.'}</div>
       <div class="ans" style="margin-top:10px;line-height:1.6"><b>Modelantwoord:</b> ${esc(c.a)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-ll="toEnd">${ok?'Volgende stap':'Start de opdracht'}</button></div>`;return}
-  if(!LP){const c=curStep();R.innerHTML=agentAdviesHtml()+(c?`<h4><span>Volgende opdracht${IB('Eerst een peiling van één vraag. Daarna wordt de aanpak gekozen en krijg je een opdracht met pen en papier of met een collega.')}</span></h4><div class="tq">${esc(c.topic)}</div><div class="row"><button class="btn sm" data-ll="next">Start opdracht</button><button class="btn ghost sm" data-ll="tout">Ik beheers dit al</button>${IB('Ken je dit onderwerp al uit opleiding of praktijk? Laat het zien met een korte toets van twee vragen. Beide goed: het onderwerp wordt als beheerst vastgelegd in je portfolio en je gaat door naar de volgende stap.')}</div>`:(()=>{const d=deepenStep();return d?`<h4>Verdiepen langs de rode draad</h4><p style="line-height:1.6">Je hebt elke stap van de leerlijn één keer gedaan. Nu ga je dieper: <b>${esc(d.card.topic)}</b> op het niveau <b>${BLn(d.level)}</b>, een kernwaarde.</p><button class="btn sm" data-ll="next" style="margin-top:12px">▶ Start verdieping</button>`:`<h4>Alle kernwaarden bereikt</h4><p style="line-height:1.6">Je hebt bij elk onderwerp toepassen, analyseren, evalueren en creëren laten zien. Voeg nieuwe lesstof toe om verder te gaan.</p>`})());return}
+  if(!LP){const c=curStep();R.innerHTML=agentAdviesHtml()+(c?`<h4><span>Volgende opdracht${IB('Eerst een peiling van één vraag. Daarna wordt de aanpak gekozen en krijg je een opdracht met pen en papier of met een collega.')}</span></h4><div class="tq">${esc(c.topic)}</div><div class="row"><button class="btn sm" data-ll="next">Start opdracht</button><button class="btn ghost sm" data-ll="tout">Ik beheers dit al</button>${nkBtn('opdracht','Hulp van Nikita')}${IB('Ken je dit onderwerp al uit opleiding of praktijk? Laat het zien met een korte toets van twee vragen. Beide goed: het onderwerp wordt als beheerst vastgelegd in je portfolio en je gaat door naar de volgende stap.')}</div>`:(()=>{const d=deepenStep();return d?`<h4>Verdiepen langs de rode draad</h4><p style="line-height:1.6">Je hebt elke stap van de leerlijn één keer gedaan. Nu ga je dieper: <b>${esc(d.card.topic)}</b> op het niveau <b>${BLn(d.level)}</b>, een kernwaarde.</p><button class="btn sm" data-ll="next" style="margin-top:12px">▶ Start verdieping</button>`:`<h4>Alle kernwaarden bereikt</h4><p style="line-height:1.6">Je hebt bij elk onderwerp toepassen, analyseren, evalueren en creëren laten zien. Voeg nieuwe lesstof toe om verder te gaan.</p>`})());return}
   const c=LP.card,head=`<h4>Opdracht ${LP.idx+1}: ${esc(c.topic)} <span class="pill ${LP.phase==='check'||LP.phase==='checked'?'ac':'pu'}">${{check:'1 · peiling',checked:'1 · peiling',instr:'2 · aanpak',analog:'3 · opdracht',rate:'4 · nabespreking',done:'klaar'}[LP.phase]}</span>${LP.phase==='check'?IB('De peiling is geen toets: het antwoord bepaalt alleen welke aanpak en welk denkniveau nu passen.'):''}</h4>`;
   if(LP.phase==='check'){
     R.innerHTML=`${head}<div class="tq">${esc(c.q)}</div>
@@ -3563,7 +3598,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{naam:"Opleiding Verbindingsdienst",start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    toets:S.profile.exam||'',einddoel:einddoelTekst(),doelniveau:blNaam(S.opl.doelniveau-1),geselecteerd_meetmoment:OPL_SEL||'',recente_opdrachten:opdrachtEvents().slice(-8).map(e=>({onderwerp:e.topic,niveau:e.bloom,score:Math.round((e.v||0)*100)/100})),recente_reflecties:(S.refl||[]).slice(0,3).map(r=>({datum:r.d,onderwerp:r.topic,antwoorden:r.a})),ai_toetsen:Object.values(S.aiToetsen||{}).slice(-5).map(t=>({titel:t.titel,vak:vakNaam(t.vak),gemaakt:!!t.uitslag,score:t.uitslag?t.uitslag.pct+'%':null})),bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{naam:"Opleiding Verbindingsdienst",start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:oplPunten(P).map(x=>({id:x.id,naam:x.naam,soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
     vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
     portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
     doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
@@ -3682,6 +3717,122 @@ $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;co
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
 /* ---------- boot ---------- */
+/* ---- extra chatacties: de AI kan op elk onderdeel van de opleiding iets klaarzetten ---- */
+const isD=x=>/^\d{4}-\d\d-\d\d$/.test(x||'')&&!isNaN(parse(x));
+const SOORTEN=['Les','Herhalen','Toets','Deadline'];
+const actVak=a=>{const v=a.vak?vindVak(a.vak):null;return v?v.id:S.vak};
+Object.assign(CHAT_ACTIES,{
+  einddoel_vastleggen:{tekst:a=>`Einddoel van de opleiding vastleggen: <b>${esc(str(a.tekst,600))}</b>${a.niveau?` · beheersen tot niveau <b>${BLn(BLk(a.niveau))}</b>`:''}`,ok:a=>str(a.tekst,600),
+    doe:a=>{S.opl.einddoel=str(a.tekst,600);if(a.niveau)S.opl.doelniveau=BL.findIndex(b=>b.k===BLk(a.niveau))+1;return'vg'}},
+  toets_uitslag:{tekst:a=>{const x=oplPunten(oplPlan()).find(t=>t.id===a.toets);return`Uitslag invoeren voor <b>${esc(x?x.naam+(x.vak&&x.soort!=='examen'?' · '+vakNaam(x.vak):''):'')}</b>: ${esc(str(a.score,20)||'–')}${a.behaald===true?' · behaald':a.behaald===false?' · niet behaald':''}${a.opmerking?`<div class="cact-v">${esc(str(a.opmerking,200))}</div>`:''}`},
+    ok:a=>oplPunten(oplPlan()).some(t=>t.id===a.toets)&&(str(a.score,20)||typeof a.behaald==='boolean'),
+    doe:a=>{S.opl.uitslag=S.opl.uitslag||{};S.opl.uitslag[a.toets]={score:str(a.score,20),behaald:typeof a.behaald==='boolean'?a.behaald:null,opm:str(a.opmerking,200),datum:ymd(new Date())};S.opl.gedaan[a.toets]=ymd(new Date());OPL_SEL=a.toets;return'vg'}},
+  toets_maken:{tekst:a=>{const V=(a.vragen||[]).filter(v=>v&&str(v.vraag,10));return`Formatieve toets klaarzetten: <b>${esc(str(a.titel,100)||'Formatieve toets '+vakNaam(actVak(a)))}</b> · ${V.length} vragen<div class="cact-v">${V.slice(0,4).map((v,i)=>`${i+1}. ${esc(str(v.onderwerp,60))} · ${BL.find(b=>b.k===BLk(v.niveau)).n}`).join('<br>')}${V.length>4?'<br>…':''}</div>`},
+    ok:a=>Array.isArray(a.vragen)&&a.vragen.filter(v=>v&&str(v.vraag,10)&&str(v.antwoord,4)).length>=2,
+    doe:a=>{const vak=actVak(a),P=oplPlan(),nuK=ymd(new Date());const toets=P.toetsen.some(t=>t.id===a.toets)?a.toets:(P.toetsen.find(t=>t.vak===vak&&t.soort==='formatief'&&!oplUit(t.id))||{}).id||'';
+      const id='ait'+now().toString(36);S.aiToetsen[id]={id,toets,vak,titel:str(a.titel,100)||'Formatieve toets '+vakNaam(vak),t:now(),antwoorden:[],uitslag:null,
+        vragen:a.vragen.filter(v=>v&&str(v.vraag,10)&&str(v.antwoord,4)).slice(0,15).map(v=>({onderwerp:str(v.onderwerp,80)||vakNaam(vak),niveau:BLk(v.niveau),vraag:str(v.vraag,600),antwoord:str(v.antwoord,1200)}))};
+      setTimeout(()=>aiToetsOpen(id),50);return'vg'}},
+  planning_maken:{tekst:a=>{const L=(a.items||[]).filter(x=>x&&isD(x.datum)&&str(x.titel,4));return`${esc(str(a.titel,80)||'Planning')} in je agenda: <b>${L.length} ${L.length===1?'moment':'momenten'}</b><div class="cact-v">${L.slice(0,6).map(x=>`${esc(fmtDay(x.datum))} ${esc(/^\d\d:\d\d$/.test(x.tijd||'')?x.tijd:S.profile.tijd)} · ${esc(str(x.titel,80))}`).join('<br>')}${L.length>6?'<br>…':''}</div>`},
+    ok:a=>Array.isArray(a.items)&&a.items.some(x=>x&&isD(x.datum)&&str(x.titel,4)),
+    doe:a=>{a.items.filter(x=>x&&isD(x.datum)&&str(x.titel,4)).slice(0,21).forEach((x,i)=>S.agenda.push({id:'e'+now()+'_'+i,date:x.datum,time:/^\d\d:\d\d$/.test(x.tijd||'')?x.tijd:S.profile.tijd,kind:SOORTEN.includes(x.soort)?x.soort:'Les',title:str(x.titel,120),done:false}));return'ag'}},
+  kaarten_toevoegen:{tekst:a=>{const L=(a.kaarten||[]).filter(k=>k&&str(k.vraag,5)&&str(k.antwoord,2));return`${L.length} oefenkaarten in <i>${esc(vakNaam(actVak(a)))}</i><div class="cact-v">${L.slice(0,4).map(k=>esc(str(k.vraag,120))).join('<br>')}${L.length>4?'<br>…':''}</div>`},
+    ok:a=>Array.isArray(a.kaarten)&&a.kaarten.some(k=>k&&str(k.vraag,5)&&str(k.antwoord,2)),
+    doe:a=>{const vak=actVak(a);a.kaarten.filter(k=>k&&str(k.vraag,5)&&str(k.antwoord,2)).slice(0,20).forEach((k,i)=>S.cards.push({id:'c'+now()+'_'+i,topic:str(k.onderwerp,80)||str(k.vraag,60),q:str(k.vraag,300),a:str(k.antwoord,1000),ex:str(k.voorbeeld,300),box:1,due:0,seen:0,vak}));return'oef'}},
+  opdracht_starten:{tekst:a=>`Opdracht starten: <b>${esc(str(a.onderwerp,80))}</b> op niveau <b>${BLn(BLk(a.niveau))}</b>${a.vak?' · '+esc(vakNaam(actVak(a))):''}`,
+    ok:a=>!!vindKaart(a.onderwerp,a.vak?actVak(a):null),
+    weiger:'Dit onderwerp staat niet in de leerlijn.',
+    doe:a=>{const c=vindKaart(a.onderwerp,a.vak?actVak(a):null);const v=vakOfCard(c);if(v!==S.vak)setVak(v);setTimeout(()=>{go('ll');startStep(c,BLk(a.niveau))},60);return'll'}},
+  oefenen_starten:{tekst:a=>`Oefenen in <b>${esc(vakNaam(actVak(a)))}</b>: ${({herhalen:'te herhalen kaarten',mix:'alles door elkaar',zwak:'zwakste eerst'})[a.modus]||'te herhalen kaarten'}`,ok:()=>true,
+    doe:a=>{const v=actVak(a);if(v!==S.vak)setVak(v);setTimeout(()=>{go('oef');const m=$(`[data-m=${({herhalen:'due',mix:'mix',zwak:'weak'})[a.modus]||'due'}]`);if(m)m.click()},60);return'oef'}},
+  looptijd_aanpassen:{tekst:a=>`Looptijd van de opleiding: ${isD(a.start)?'start <b>'+esc(fmtD(a.start))+'</b>':''}${a.weken&&typeof a.weken==='object'?' · '+Object.entries(a.weken).map(([k,n])=>esc(vakNaam((vindVak(k)||{}).id)||k)+' '+(+n)+' weken').join(', '):''}`,
+    ok:a=>!oplPlan().centraal&&(isD(a.start)||(a.weken&&typeof a.weken==='object'&&Object.entries(a.weken).some(([k,n])=>vindVak(k)&&+n>=2&&+n<=52))),
+    weiger:'De looptijd is vastgesteld door de opleiding.',
+    doe:a=>{if(isD(a.start))S.opl.start=a.start;if(a.weken&&typeof a.weken==='object')Object.entries(a.weken).forEach(([k,n])=>{const v=vindVak(k);if(v&&+n>=2&&+n<=52)S.opl.weken[v.id]=Math.round(+n)});return'vg'}}});
+/* ================= Nikita als opleidingscoach =================
+   Eén samenhangend geheel: einddoel → toetsplan → Bloom per vak → opdrachten, oefenen, planning,
+   portfolio en reflectie. De AI ziet alles (chatContext) en kan op elk onderdeel een wijziging
+   klaarzetten; de lerende bevestigt altijd zelf. */
+if(!S.opl.einddoel)S.opl.einddoel='';
+if(!S.opl.doelniveau)S.opl.doelniveau=3;
+if(!S.aiToetsen)S.aiToetsen={};
+const BLk=v=>{if(typeof v==='number'||/^\d$/.test(String(v))){const i=Math.max(1,Math.min(6,+v))-1;return BL[i].k}const k=String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const b=BL.find(x=>x.k===k||x.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')===k);return b?b.k:'begrijpen'};
+const einddoelTekst=()=>S.opl.einddoel||`Aan het eind van de Opleiding Verbindingsdienst beheers je ${S.vakken.map(v=>v.naam).join(' en ')} tot minimaal niveau ${S.opl.doelniveau} (${BL[S.opl.doelniveau-1].n.toLowerCase()}) van de taxonomie van Bloom en haal je alle summatieve toetsen.`;
+const vindKaart=(t,vak)=>{const T=String(t||'').toLowerCase();const C=S.cards.filter(c=>!vak||vakOfCard(c)===vak);return C.find(c=>c.topic.toLowerCase()===T)||C.find(c=>T&&c.topic.toLowerCase().includes(T))};
+
+/* ---- Nikita vragen vanuit elk scherm ---- */
+function nikita(vraag){closeModal();chatToggle(true);const inp=$('#cInp');if(!inp)return;inp.value=vraag;if(CH)return;setTimeout(()=>chatSend(),60)}
+const NK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
+const nkBtn=(sleutel,label,arg='')=>`<button class="nk-btn" type="button" data-nkic data-nikita="${sleutel}"${arg?` data-nk-arg="${esc(arg)}"`:''}>${NK_IC}<span>${label}</span></button>`;
+const NK_VRAAG={
+  coach:()=>`Je bent mijn opleidingscoach. Kijk naar mijn einddoel, het toetsplan, mijn uitslagen en mijn Bloom-stand per vak. Waar sta ik, wat is het belangrijkste om nu te doen, en zet de eerste stappen voor de komende twee weken klaar in mijn planning.`,
+  einddoel:()=>`Help me een concreet einddoel voor de Opleiding Verbindingsdienst te formuleren, passend bij mijn vakken, de toetsen en mijn huidige stand. Stel het daarna voor als einddoel.`,
+  toetsmaken:id=>{const P=oplPlan(),x=P.toetsen.find(t=>t.id===id)||{};return`Maak een formatieve toets voor ${vakNaam(x.vak)||'mijn actieve vak'} (meetmoment ${id}). Gebruik de onderwerpen van het vak en de toetsmatrijs als die er is, met vragen op verschillende niveaus van Bloom en de nadruk op mijn zwakke onderwerpen. Zet de toets klaar.`},
+  herstel:id=>{const P=oplPunten(oplPlan()),x=P.find(t=>t.id===id)||{},u=oplUit(id);return`Mijn uitslag voor ${x.naam||'deze toets'}${x.vak?' ('+vakNaam(x.vak)+')':''} was ${u?(u.score||'')+(u.behaald===false?', niet behaald':u.behaald?', behaald':''):'nog niet ingevoerd'}${u&&u.opm?'. Opmerking: '+u.opm:''}. Maak een herstelplan tot de volgende toets: welke onderwerpen en niveaus, en zet de oefenmomenten in mijn planning.`},
+  voorbereiden:id=>{const P=oplPunten(oplPlan()),x=P.find(t=>t.id===id)||{};return`Bereid me voor op ${x.naam||'de toets'}${x.vak?' van '+vakNaam(x.vak):''} op ${x.datum||''}. Wat moet ik nog beheersen, en zet een voorbereidingsplan in mijn planning.`},
+  bloom:vak=>{const x=bloomVak(vak),doel=S.opl.doelniveau;return`Help me in ${vakNaam(vak)} van ${blNaam(x.tot)} naar niveau ${doel} (${BL[doel-1].n.toLowerCase()}) van Bloom. Kies de onderwerpen waar het meeste te winnen valt en zet passende opdrachten of oefenkaarten klaar.`},
+  opdracht:()=>{const c=curStep();return c?`Help me met de opdracht over "${c.topic}". Leg kort uit waar het om draait en geef me een tip om te beginnen, zonder het antwoord voor te zeggen.`:'Welke opdracht kan ik nu het best doen?'},
+  week:()=>`Plan mijn komende week rond mijn toetsen, mijn zwakke onderwerpen en mijn sessieduur. Zet het in mijn planning.`,
+  portfolio:()=>`Vat mijn portfolio samen per vak: wat heb ik laten zien en op welk niveau van Bloom? Wat ontbreekt er nog richting mijn einddoel? Zet de samenvatting klaar als notitie in mijn portfolio.`,
+  reflectie:()=>`Help me reflecteren op wat ik deze week heb gedaan. Stel me de drie reflectievragen één voor één en zet daarna de reflectie klaar om op te slaan.`,
+  lesstof:()=>`Maak van de lesstof van ${vakNaam()} opdrachten en oefenkaarten op de hogere niveaus van Bloom (toepassen, analyseren, evalueren, creëren) en zet ze klaar.`,
+  uitleg:arg=>`Leg dit uit, kort en met een voorbeeld uit het veld: ${arg}`};
+$$('[data-nkic]').forEach(b=>b.insertAdjacentHTML('afterbegin',NK_IC));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nikita]');if(!b)return;const f=NK_VRAAG[b.dataset.nikita];if(f)nikita(f(b.dataset.nkArg))});
+
+/* ---- AI-formatieve toets: maken (via de chat), afnemen, nakijken, uitslag en Bloom bijwerken ---- */
+let AIT=null;
+function aiToetsOpen(id){const T=S.aiToetsen[id];if(!T)return;if($('#chatWin')&&CW().open)chatToggle(false);AIT={id,i:T.uitslag?T.vragen.length:0,busy:false};aiToetsRender()}
+function aiToetsRender(){const T=AIT&&S.aiToetsen[AIT.id];if(!T)return;
+  if(T.uitslag){const u=T.uitslag;modal(`${T.titel}`,`<div class="ait-res"><div class="ait-score ${u.pct>=55?'ok':'niet'}"><b>${u.pct}%</b><span>${u.pct>=55?'Voldoende':'Nog niet voldoende'} · ${u.goed} goed, ${u.deels} deels, ${u.fout} fout</span></div>
+    <div class="ait-lijst">${T.vragen.map((v,i)=>{const r=u.per[i]||{};return`<div class="ait-v ${r.s||''}"><div class="ait-vk"><span class="pill ${r.s==='goed'?'ok':r.s==='deels'?'warn':'bad'}">${r.s||'–'}</span> <b>${esc(v.onderwerp)}</b> <span class="muted">· ${BLn(v.niveau)}</span></div><p>${esc(v.vraag)}</p><p class="muted">Jouw antwoord: ${esc(T.antwoorden[i]||'–')}</p>${r.fb?`<p>${esc(r.fb)}</p>`:''}${r.s!=='goed'?`<p class="muted">Modelantwoord: ${esc(v.antwoord)}</p>`:''}</div>`}).join('')}</div>
+    <div class="row">${nkBtn('herstel','Herstelplan met Nikita',T.toets||'')}<button class="btn ghost sm" id="aitTl">Bekijk in de tijdlijn</button></div></div>`);
+    const b=$('#aitTl');if(b)b.onclick=()=>{closeModal();OPL_SEL=T.toets||OPL_SEL;go('vg');renderOpl()};return}
+  if(AIT.busy){modal(T.titel,`<p class="opl-sub">${esc(BN())} kijkt je antwoorden na…</p><div class="bar"><i style="width:${Math.round(AIT.klaar/T.vragen.length*100)}%"></i></div>`);return}
+  const i=AIT.i,v=T.vragen[i];
+  modal(`${T.titel} · vraag ${i+1} van ${T.vragen.length}`,`<div class="ait-q"><div class="ait-vk"><b>${esc(v.onderwerp)}</b> <span class="pill pu">${BLn(v.niveau)}</span></div><p class="ait-vraag">${esc(v.vraag)}</p>
+    <textarea class="in" id="aitAns" rows="5" aria-label="Jouw antwoord" placeholder="Typ je antwoord in je eigen woorden…">${esc(T.antwoorden[i]||'')}</textarea>
+    <div class="row"><button class="btn ghost sm" id="aitPrev" ${i?'':'disabled'}>Vorige</button><div class="sp"></div><span class="muted">${T.antwoorden.filter(Boolean).length} van ${T.vragen.length} beantwoord</span><button class="btn sm" id="aitNext">${i<T.vragen.length-1?'Volgende':'Inleveren'}</button></div></div>`);
+  const ta=$('#aitAns');ta.focus();const bewaar=()=>{T.antwoorden[i]=ta.value.trim();save()};
+  $('#aitPrev').onclick=()=>{bewaar();AIT.i--;aiToetsRender()};
+  $('#aitNext').onclick=()=>{bewaar();if(i<T.vragen.length-1){AIT.i++;return aiToetsRender()}aiToetsNakijken()}}
+async function aiToetsNakijken(){const T=S.aiToetsen[AIT.id];AIT.busy=true;AIT.klaar=0;aiToetsRender();
+  const per=await Promise.all(T.vragen.map(async(v,i)=>{const a=T.antwoorden[i]||'',card={q:v.vraag,a:v.antwoord,topic:v.onderwerp};let r=null;
+    if(a&&agMode()!=='lokaal')r=await agentGrade(card,a).catch(()=>null);
+    if(!r){const o=a?overlap(a,v.antwoord):{score:0};r={s:a?suggest(o.score):'fout',o,fb:a?'':'Geen antwoord gegeven.'}}
+    AIT.klaar++;if($('#modal.show'))aiToetsRender();return{s:r.s,score:r.s==='goed'?1:r.s==='deels'?.5:0,fb:r.fb||''}}));
+  const pct=Math.round(per.reduce((a,x)=>a+x.score,0)/per.length*100),tel=k=>per.filter(x=>x.s===k).length;
+  T.uitslag={pct,per,goed:tel('goed'),deels:tel('deels'),fout:tel('fout'),datum:ymd(new Date())};
+  // Bloom-stand per onderwerp bijwerken met wat je in de toets liet zien
+  T.vragen.forEach((v,i)=>{if(per[i].score>0)bl(v.onderwerp,v.niveau,per[i].score===1?.8:.5)});
+  if(T.toets){S.opl.uitslag=S.opl.uitslag||{};S.opl.uitslag[T.toets]={score:pct+'%',behaald:pct>=55,opm:`Formatieve toets van ${BN()}: ${T.vragen.length} vragen, ${tel('goed')} goed, ${tel('deels')} deels, ${tel('fout')} fout.`,datum:ymd(new Date())};S.opl.gedaan[T.toets]=ymd(new Date())}
+  pf('opdracht',`${T.titel} (${pct}%)`,`Formatieve toets ${vakNaam(T.vak)}, gemaakt en nagekeken met ${BN()}.\n\n`+T.vragen.map((v,i)=>`${i+1}. ${v.onderwerp} (${BL.find(b=>b.k===v.niveau).n}): ${per[i].s}`).join('\n'),{topic:vakNaam(T.vak)},'A.I.D');
+  AIT.busy=false;save();refreshAll();aiToetsRender()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ait]');if(b)aiToetsOpen(b.dataset.ait)});
+
+/* ---- Coach-paneel op Voortgang ---- */
+async function coachMaak(){if(S.coach&&S.coach.busy)return;S.coach={busy:true,tekst:'',t:now(),acties:[]};renderCoach();
+  const vraag=`Maak mijn coachplan. Schrijf kort (max. 120 woorden) en concreet in drie delen met kopjes: **Waar je staat** (t.o.v. mijn einddoel en de toetsen), **Wat nu het belangrijkst is**, **Je volgende drie stappen** (genummerd, met datum). Zet de stappen ook klaar als acties in mijn planning of als opdrachten.`;
+  try{const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,naam:BN(),context:chatContext(),berichten:[{role:'user',content:vraag}]})});
+    if(!r.ok)throw new Error('serverfout '+r.status);const t=await r.text();S.coach={busy:false,tekst:t,t:now(),acties:chatActies(t)||[]}}
+  catch(e){S.coach={busy:false,fout:'Het coachplan kon niet worden gemaakt: '+(e.message||'geen verbinding')+'.',t:now(),acties:[]}}save();renderCoach()}
+function renderCoach(){const el=$('#coachVG');if(!el)return;const C=S.coach;
+  const acties=(C&&C.acties||[]).map((a,ai)=>{const A=CHAT_ACTIES[a.actie];if(!A)return'';const ok=A.ok(a);return`<div class="cact ${a.status||''}"><div class="cact-t">${A.tekst(a)}</div><div class="cact-b">${a.status==='gedaan'?'<span class="pill ok">Uitgevoerd</span>':a.status==='nee'?'<span class="muted">Niet uitgevoerd</span>':ok?`<button class="btn sm" data-kdo="${ai}">Uitvoeren</button><button class="act" data-kno="${ai}">Niet doen</button>`:''}</div></div>`}).join('');
+  el.innerHTML=`<div class="coach-k"><div class="coach-av">${NK_IC}</div><div><h4 class="coach-h">${esc(BN())} · je opleidingscoach</h4><p class="opl-sub">${C&&C.t&&!C.busy?'Bijgewerkt '+fmtDT(C.t):'Samen naar je einddoel'}</p></div>
+      <div class="row" style="gap:6px;margin-left:auto">${C&&C.tekst?`<button class="act" id="coachNieuw">Vernieuwen</button>`:''}${nkBtn('coach','Bespreek in de chat')}</div></div>
+    <div class="coach-doel"><span>Einddoel</span><p>${esc(einddoelTekst())}</p><button class="act" id="coachDoel">${S.opl.einddoel?'Aanpassen':'Samen vastleggen'}</button></div>
+    ${C&&C.busy?`<p class="opl-sub coach-bezig">${esc(BN())} maakt je coachplan…</p>`:C&&C.fout?`<p class="opl-sub">${esc(C.fout)}</p>`:C&&C.tekst?`<div class="coach-t">${mdChat(zonderActies(C.tekst))}</div>${acties?`<div class="coach-a">${acties}</div>`:''}`:`<div class="coach-leeg"><p class="opl-sub">${esc(BN())} kijkt naar je einddoel, toetsen, uitslagen en Bloom-stand per vak, en maakt een plan met je volgende stappen.</p><button class="btn sm" id="coachMaak">Maak mijn coachplan</button></div>`}`;
+}
+$('#coachVG')&&$('#coachVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='coachMaak'||b.id==='coachNieuw')return coachMaak();
+  if(b.id==='coachDoel')return einddoelBewerk();
+  const C=S.coach;if(b.dataset.kdo!==undefined){const a=C.acties[+b.dataset.kdo],A=CHAT_ACTIES[a.actie];if(a.status||!A.ok(a))return;try{A.doe(a);a.status='gedaan'}catch(er){a.status='nee';agToast('Dit lukte niet: '+(er.message||''))}save();refreshAll();renderCoach()}
+  if(b.dataset.kno!==undefined){C.acties[+b.dataset.kno].status='nee';save();renderCoach()}});
+function einddoelBewerk(){modal('Einddoel van de opleiding',`<p class="opl-sub">Het einddoel is waar ${esc(BN())} samen met jou naartoe werkt. Alle plannen, toetsen en opdrachten worden hierop afgestemd.</p>
+  <textarea class="in" id="edTxt" rows="4" aria-label="Einddoel">${esc(einddoelTekst())}</textarea>
+  <label class="opl-sub">Beheersen tot niveau van Bloom<br><select class="in" id="edNiv">${BL.map((b,i)=>`<option value="${i+1}" ${S.opl.doelniveau===i+1?'selected':''}>${i+1} · ${b.n}</option>`).join('')}</select></label>
+  <div class="row"><button class="btn sm" id="edOk">Opslaan</button>${nkBtn('einddoel','Samen met Nikita formuleren')}</div>`);
+  $('#edOk').onclick=()=>{const t=$('#edTxt').value.trim().slice(0,600);S.opl.einddoel=t;S.opl.doelniveau=+$('#edNiv').value||3;save();closeModal();refreshAll()}}
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
