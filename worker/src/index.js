@@ -8,8 +8,8 @@ import { bouwVerzoek, leesAntwoord } from "../../agent/verzoek.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type,X-Koppel,X-Meta",
   "Access-Control-Max-Age": "86400",
   "Access-Control-Expose-Headers": "X-Model",
 };
@@ -190,9 +190,62 @@ async function overDaglimiet(env, leerling) {
   return false;
 }
 
+
+/* ---------- Telefoon koppelen: inbox (telefoon → laptop), samenvatting (laptop → telefoon), spraak naar tekst ----------
+   De koppeling is een geheime sleutel (QR-code op de laptop). De server bewaart alleen de SHA-256 ervan als naam.
+   Bestanden gaan als ruwe bytes in KV (weinig rekentijd); een kleine index houdt bij wat er klaarstaat.
+   Items verlopen na 21 dagen en worden verwijderd zodra de laptop ze heeft opgehaald. */
+const MAX_ITEM = 10 * 1024 * 1024;
+async function hex(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 40); }
+function b64(buf) { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+async function koppel(req, env, url) {
+  const k = req.headers.get("X-Koppel") || "";
+  if (!/^[a-f0-9]{32,64}$/.test(k)) return json({ fout: "Ongeldige koppeling." }, 400);
+  const h = await hex(k), ix = `ib:${h}`, sam = `sam:${h}`, p = url.pathname, m = req.method;
+  const index = async () => { try { return JSON.parse((await env.GEHEUGEN.get(ix)) || "[]"); } catch { return []; } };
+  if (p === "/v1/koppel/samenvatting" && m === "GET") return new Response((await env.GEHEUGEN.get(sam)) || "{}", { headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  if (p === "/v1/koppel/samenvatting" && m === "PUT") {
+    const t = await req.text(); if (t.length > 65536) return json({ fout: "Samenvatting te groot." }, 413);
+    try { JSON.parse(t); } catch { return json({ fout: "Ongeldige samenvatting." }, 400); }
+    await env.GEHEUGEN.put(sam, t, { expirationTtl: 60 * 86400 }); return json({ ok: true });
+  }
+  if (p === "/v1/koppel/inbox" && m === "GET") return json({ items: await index() });
+  if (p === "/v1/koppel/inbox" && m === "POST") {
+    const len = +req.headers.get("Content-Length") || 0; if (len > MAX_ITEM) return json({ fout: "Bestand te groot (max. 10 MB)." }, 413);
+    let meta = {}; try { meta = JSON.parse(decodeURIComponent(req.headers.get("X-Meta") || "%7B%7D")); } catch {}
+    const buf = await req.arrayBuffer(); if (!buf.byteLength) return json({ fout: "Leeg bestand." }, 400); if (buf.byteLength > MAX_ITEM) return json({ fout: "Bestand te groot (max. 10 MB)." }, 413);
+    const L = await index(); if (L.length >= 50) return json({ fout: "De inbox is vol. Haal eerst de items op met je laptop." }, 409);
+    const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16), s = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+    const it = { id, soort: ["foto", "bestand", "audio", "tekst", "actie"].includes(meta.soort) ? meta.soort : "bestand", naam: s(meta.naam, 120), mime: s(req.headers.get("Content-Type") || "", 80), grootte: buf.byteLength, notitie: s(meta.notitie, 2000), bestemming: ["portfolio", "lesstof", "vragen"].includes(meta.bestemming) ? meta.bestemming : "vragen", tekst: s(meta.tekst, 20000), t: Date.now() };
+    await env.GEHEUGEN.put(`it:${h}:${id}`, buf, { expirationTtl: 21 * 86400 });
+    L.push(it); await env.GEHEUGEN.put(ix, JSON.stringify(L), { expirationTtl: 21 * 86400 });
+    return json({ ok: true, id });
+  }
+  if (p === "/v1/koppel/item") {
+    const id = url.searchParams.get("id") || ""; if (!/^[a-f0-9]{16}$/.test(id)) return json({ fout: "Ongeldig item." }, 400);
+    if (m === "GET") { const v = await env.GEHEUGEN.get(`it:${h}:${id}`, "arrayBuffer"); if (!v) return json({ fout: "Niet gevonden." }, 404); const it = (await index()).find((x) => x.id === id) || {}; return new Response(v, { headers: { ...CORS, "Content-Type": it.mime || "application/octet-stream", "Cache-Control": "no-store" } }); }
+    if (m === "DELETE") { await env.GEHEUGEN.delete(`it:${h}:${id}`); const L = (await index()).filter((x) => x.id !== id); await env.GEHEUGEN.put(ix, JSON.stringify(L), { expirationTtl: 21 * 86400 }); return json({ ok: true }); }
+  }
+  if (p === "/v1/koppel" && m === "DELETE") {
+    const L = await index(); await Promise.all([...L.map((x) => env.GEHEUGEN.delete(`it:${h}:${x.id}`)), env.GEHEUGEN.delete(ix), env.GEHEUGEN.delete(sam)]); return json({ ok: true });
+  }
+  if (p === "/v1/koppel/spraak" && m === "POST") {
+    if (!env.AI) return json({ fout: "Spraakherkenning is niet beschikbaar." }, 503);
+    const buf = await req.arrayBuffer(); if (!buf.byteLength) return json({ fout: "Geen opname ontvangen." }, 400); if (buf.byteLength > 8 * 1024 * 1024) return json({ fout: "Opname te lang (max. ongeveer 15 minuten)." }, 413);
+    try { const r = await env.AI.run(env.SPRAAK_MODEL || "@cf/openai/whisper-large-v3-turbo", { audio: b64(buf), language: "nl" }); return json({ tekst: String((r && (r.text || (r.result && r.result.text))) || "").trim() }); }
+    catch (e) { return json({ fout: "Omzetten naar tekst lukte niet: " + String(e && e.message || e).slice(0, 160) }, 502); }
+  }
+  return json({ fout: "Onbekende koppelingsaanvraag." }, 404);
+}
+
 export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
+  if (url.pathname.startsWith("/v1/koppel")) {
+    const origin = req.headers.get("Origin") || "", toegestaan = (env.OPEN_ORIGINS || "*").split(",").map((o) => o.trim());
+    if (!(env.OPEN_TOEGANG === "1" && (toegestaan.includes("*") || toegestaan.includes(origin)))) return json({ fout: "Geen toegang." }, 401);
+    return koppel(req, env, url);
+  }
 
   if (url.pathname === "/v1/status") { const v = volgorde(env); return json({ ok: true, model: v.length ? modelNaam(env, v[0]) : "geen", terugval: v.slice(1).map((p) => modelNaam(env, p)), versie: cfg.versie }); }
 

@@ -686,6 +686,65 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 :root[data-theme="light"] .vs-meter em{background:rgba(20,26,43,.12)}:root[data-theme="light"] .vs-doel{fill:#0a6b63}:root[data-theme="light"] .vs-echt{stroke:#0a7d74}:root[data-theme="light"] .vs-nupt{fill:#0a7d74}:root[data-theme="light"] .vs-nu{stroke:#0a7d74}:root[data-theme="light"] .vs-waaier{fill:rgba(47,86,148,.12)}
 @media (max-width:900px){.vs-onder{grid-template-columns:1fr}}
 @media (max-width:640px){.vs-grid2{grid-template-columns:1fr}.vs-wz{grid-template-columns:minmax(0,1fr) 70px 40px auto}.vs-wat input[type=range]{min-width:120px}}
+.kpchip{display:inline-flex;align-items:center;gap:5px}.kpchip svg{width:15px;height:15px}.kpchip b{font-size:calc(12px*var(--fs))}.kpchip.nieuw{border-color:var(--tq);color:var(--tq)}
+.kp-qr{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:left}
+.kp-qrimg{width:240px;height:240px;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center;color:#333}.kp-qrimg svg{width:100%;height:100%}
+.kp-stap{margin:0;padding-left:20px;line-height:1.6;font-size:calc(13.5px*var(--fs));align-self:stretch}
+.kp-priv{border-left:3px solid var(--warn);padding-left:10px}.kp-link{word-break:break-all;font-size:12px}
+.kp-in{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:66vh}
+.kp-it{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg2);display:flex;flex-direction:column;gap:8px}.kp-it.klaar{opacity:.7}
+.kp-it p{margin:0;font-size:calc(13px*var(--fs));line-height:1.5}
+.kp-ik{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kp-ik .muted{font-size:calc(12px*var(--fs))}
+.kp-img{max-width:100%;max-height:280px;border-radius:8px;object-fit:contain;align-self:flex-start;background:#000}
+.kp-it audio,#zak audio{width:100%}
+.kp-tekst{border-left:3px solid var(--accent);padding-left:10px}
+/* ---------- Zakmodus ---------- */
+body.zakmodus{overflow:auto}
+body.zakmodus .app{display:none!important}
+#zak{display:none}
+body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;background:var(--bg)}
+.zk-kop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--side);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.zk-kop img{border-radius:8px}.zk-kop>div{flex:1;display:flex;flex-direction:column;line-height:1.2}.zk-kop b{font-size:16px}.zk-kop small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.zk-kop .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}.zk-kop .dot.ok{background:var(--ok)}
+.zk-dd{position:absolute;right:12px;top:58px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:6px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.zk-dd[hidden]{display:none}.zk-dd button{all:unset;padding:12px 14px;border-radius:6px;font-size:15px;cursor:pointer}.zk-dd button:active{background:rgba(134,165,219,.14)}
+.zk-main{flex:1;padding:14px 14px 96px;display:flex;flex-direction:column;gap:12px}
+.zk-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
+.zk-nav button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;font-size:12px;color:var(--muted);cursor:pointer;min-height:52px;justify-content:center}
+.zk-nav svg{width:24px;height:24px}.zk-nav button.on{color:var(--tq)}:root[data-theme="light"] .zk-nav button.on{color:#0a6b63}
+.zk-kaart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.zk-kaart h2{font-size:21px;margin:2px 0 6px}.zk-kaart h3{font-size:17px;margin:4px 0}
+.zk-lbl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.zk-held{display:flex;align-items:center;justify-content:space-between;gap:12px;background:radial-gradient(120% 140% at 0% 0%,rgba(71,106,159,.28),transparent 55%),var(--panel)}
+.zk-ring{width:78px;height:78px}.zk-ring>div{width:64px;height:64px}.zk-ring b{font-size:18px}
+.zk-kans{font-size:15px;margin:6px 0 0}.zk-kans b{font-size:24px}.zk-kans.ok b{color:var(--ok)}.zk-kans.mid b{color:var(--warn)}.zk-kans.laag b{color:var(--bad)}
+.zk-vak{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.zk-vak:first-of-type{border-top:0}.zk-vak>div{display:flex;flex-direction:column;gap:2px}.zk-vak b{font-size:15.5px}
+.zk-wz,.zk-ag{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.zk-wz:first-of-type,.zk-ag:first-of-type{border-top:0}.zk-ag span{color:var(--muted);flex:none}.zk-ag b{text-align:right;font-weight:500}
+.zk-voet{text-align:center}
+.zk-koppel ol{padding-left:20px;line-height:1.8;font-size:15px}
+.zk-knoppen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.zk-groot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:110px;border-radius:14px;background:var(--btn);color:#fff;font-weight:600;font-size:15px;cursor:pointer;text-align:center;padding:10px}
+.zk-groot svg{width:32px;height:32px}.zk-groot.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.zk-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}.zk-form label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted)}
+.zk-form .in{font-size:16px;width:100%}
+.zk-best{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}.zk-best legend{font-size:13px;color:var(--muted);padding:0 4px}
+.zk-best label{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--text)!important;font-size:15px!important;min-height:40px}.zk-best input{width:20px;height:20px;accent-color:var(--tq)}
+.zk-verstuur{font-size:16px;padding:14px;border-radius:12px;width:100%;box-sizing:border-box}
+.zk-op{text-align:center;display:flex;flex-direction:column;align-items:center}
+.zk-rec{all:unset;cursor:pointer;width:108px;height:108px;border-radius:50%;border:4px solid var(--bad);display:grid;place-items:center;margin:18px 0 6px}
+.zk-rec span{width:70px;height:70px;border-radius:50%;background:var(--bad);transition:.2s}.zk-rec.aan span{width:40px;height:40px;border-radius:8px;animation:pulse 1.2s infinite}
+.zk-tijd{font-size:15px;color:var(--muted);margin:0 0 6px}.zk-op .zk-form{text-align:left;width:100%}
+.zk-bezig{animation:pulse 1.4s infinite}
+.zk-chat{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 190px)}
+.zk-msgs{flex:1;display:flex;flex-direction:column;gap:10px}
+.zk-msgs .msg{display:flex}.zk-msgs .msg.user{justify-content:flex-end}
+.zk-msgs .bubble{max-width:88%;padding:10px 13px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.5}
+.zk-msgs .msg.user .bubble{background:var(--btn);color:#fff;border-color:transparent}
+.zk-in{position:sticky;bottom:72px;display:flex;flex-direction:column;gap:8px;background:var(--bg);padding-top:6px}
+.zk-praat{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:16px;background:rgba(64,224,208,.12);border:2px solid rgba(64,224,208,.6);color:var(--tq);font-weight:700;font-size:16px;user-select:none;-webkit-user-select:none;touch-action:none}
+.zk-praat svg{width:26px;height:26px}.zk-praat.aan{background:var(--tq);color:#06201d}
+:root[data-theme="light"] .zk-praat{color:#0a6b63;border-color:rgba(10,125,116,.6);background:rgba(10,125,116,.08)}:root[data-theme="light"] .zk-praat.aan{background:#0a7d74;color:#fff}
+.zk-typ{display:flex;gap:8px}.zk-typ textarea{flex:1;font-size:16px;resize:none;min-height:46px}.zk-typ .btn{min-width:52px;font-size:18px}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -722,7 +781,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .sk:last-child{border:0}
 .sk .e{width:28px;text-align:center;flex:none}
 .sk .tx{flex:1;min-width:0}.sk small{display:block;color:var(--muted);font-size:calc(11px*var(--fs))}
-.modal{position:fixed;inset:0;background:rgba(5,7,12,.72);display:none;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(4px)}
+.modal{position:fixed;inset:0;background:rgba(5,7,12,.72);display:none;place-items:center;z-index:9450;padding:16px;backdrop-filter:blur(4px)}
 .modal.show{display:grid}
 .modal>.card{width:min(720px,100%);max-height:85vh;display:flex;flex-direction:column;gap:8px}
 .modal pre{white-space:pre-wrap;font-family:inherit;font-size:calc(13px*var(--fs));line-height:1.6;overflow:auto;background:var(--bg2);padding:14px;border-radius:10px;flex:1;min-height:60px}
@@ -845,7 +904,7 @@ body.norp .right{display:none}
       <div class="sp"></div>
       <button class="botchip" data-rename title="Naam van je instructeur wijzigen"><i></i><span class="bn">Nikita</span></button>
       <button class="act agchip" id="agChip" title="Leeragent">Leeragent</button>
-      <button class="act" id="tourBtn" title="Rondleiding door de app">Rondleiding</button>
+      <button class="act kpchip" id="kpChip" type="button" hidden title="Van je telefoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>0</b></button><button class="act" id="tourBtn" title="Rondleiding door de app">Rondleiding</button>
       <button class="icobtn thema-btn" id="themaBtn" type="button" aria-label="Licht thema" aria-pressed="false" title="Licht of donker"><svg class="maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="icobtn" id="rpBtn" title="Zijpaneel tonen/verbergen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
     </header>
@@ -1137,6 +1196,7 @@ body.norp .right{display:none}
     <section class="view" id="v-inst">
       <div class="pad">
         <div class="grid">
+          <div class="card wide" id="kpInst"></div>
           <div class="card wide">
             <h4>Over mij</h4>
             <div class="field"><div>Naam van je instructeur<button class="ib" type="button" aria-label="Uitleg" data-tip="Zo heet de bot in het hele programma">i</button></div><input class="in" id="pBot" aria-label="Naam van je instructeur" maxlength="24" placeholder="Nikita"></div>
@@ -2290,7 +2350,7 @@ function refreshSide(){
 }
 function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
@@ -4001,7 +4061,212 @@ function vsVoorNikita(){const V=S.vakken.map(v=>vsVak(v.id));return{uitleg:'Bere
   per_vak:V.map(x=>({vak:x.naam,nu:pctS(x.dekNu)+' van doelniveau',kans_eindtoets:x.kans==null?'te weinig gegevens':pctS(x.kans)+' ±'+pctS(x.marge),eindtoets:x.sum?x.D:null,verwacht_doelniveau:x.rest<=0?'bereikt':x.eta?ymd(x.eta):'niet zonder leertijd',nodig_tot_toets:uur(x.nodigMin),beschikbaar_tot_toets:uur(x.beschikbaar),factoren:Object.fromEntries(x.factoren.map(([k,v])=>[k,pctS(v)]))})),
   dreigt_weg_te_zakken:vsWegzakkers().map(w=>`${w.topic} (${vakNaam(w.vak)}): nu ${pctS(w.rN)}, op ${w.D} ${pctS(w.rD)}`),signalen:vsSignalen().map(s=>s[1]),betrouwbaarheid:vsBetrouwbaar(),wat_als_een_uur_per_week_extra:V.map(x=>{const y=vsWatAls(x.id,Math.round(x.tp.perWeek)+60);return{vak:x.naam,kans_eindtoets:y.kans==null?null:pctS(y.kans),verwacht_doelniveau:y.rest<=0?'bereikt':y.eta?ymd(y.eta):null}})}}
 function vsWatAls(id,min){const o=VS_WHATIF;VS_WHATIF=min;const x=vsVak(id);VS_WHATIF=o;return x}
+/* ================= Zakmodus (telefoon) =================
+   Op een telefoon (klein scherm + aanraken) is de app een hulpmiddel: overzicht bekijken, vastleggen,
+   opnemen en met Nikita praten. Echt werken gebeurt op laptop, pc of tablet. "Volledige app" blijft bereikbaar. */
+const ZK={get:()=>{try{return JSON.parse(localStorage.getItem('aid-zak')||'{}')}catch(e){return{}}},set:o=>{try{localStorage.setItem('aid-zak',JSON.stringify(o))}catch(e){}}};
+(function(){const m=location.hash.match(/koppel=([a-f0-9]{32,64})(?:&n=([^&]*))?/);if(m){const z=ZK.get();z.sleutel=m[1];z.naam=decodeURIComponent(m[2]||'');z.sinds=Date.now();ZK.set(z);history.replaceState(null,'',location.pathname+location.search);window.ZAK_NIEUW=1}})();
+const ISTEL=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=520&&Math.min(innerWidth,innerHeight)<=520;
+window.ISZAK=(ISTEL()||/[?&]zak=1/.test(location.search))&&!/[?&]volledig=1/.test(location.search)&&(()=>{try{return localStorage.getItem('aid-volledig')!=='1'}catch(e){return true}})();
+let ZT='overzicht',ZSAM=null,ZREC=null,ZBEZIG=false;
+const zSleutel=()=>ZK.get().sleutel||'';
+const zIc={ov:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>',
+  vast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>',
+  op:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  nk:NK_IC};
+function zakStart(){if(!window.ISZAK)return;document.body.classList.add('zakmodus');let z=$('#zak');if(!z){z=document.createElement('div');z.id='zak';document.body.append(z)}
+  z.innerHTML=`<header class="zk-kop"><img src="assets/icoon-192.png" alt="" width="34" height="34"><div><b>A.I.D, Agent</b><small id="zkStat"></small></div><button class="icobtn" id="zkMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    <div class="zk-dd" id="zkDd" hidden><button data-zk="thema">Licht of donker</button><button data-zk="volledig">Volledige app openen</button>${zSleutel()?'<button data-zk="ontkoppel">Ontkoppelen</button>':''}</div></header>
+    <main class="zk-main" id="zkMain"></main>
+    <nav class="zk-nav" aria-label="Zakmodus">${[['overzicht','Overzicht',zIc.ov],['vastleggen','Vastleggen',zIc.vast],['opnemen','Opnemen',zIc.op],['nikita',BN(),zIc.nk]].map(([k,l,i])=>`<button data-zt="${k}" class="${ZT===k?'on':''}" aria-current="${ZT===k?'page':'false'}">${i}<span>${esc(l)}</span></button>`).join('')}</nav>`;
+  zStat();zRender();zWachtrij();if(window.ZAK_NIEUW){window.ZAK_NIEUW=0;agToast('Je telefoon is gekoppeld met je laptop.')}}
+function zStat(){const s=$('#zkStat');if(s)s.innerHTML=zSleutel()?`<i class="dot ok"></i>gekoppeld${ZK.get().naam?' · '+esc(ZK.get().naam):''}`:'<i class="dot"></i>niet gekoppeld'}
+function zRender(){const m=$('#zkMain');if(!m)return;$$('.zk-nav button').forEach(b=>{b.classList.toggle('on',b.dataset.zt===ZT);b.setAttribute('aria-current',b.dataset.zt===ZT?'page':'false')});
+  if(!zSleutel()&&ZT!=='nikita'){m.innerHTML=`<section class="zk-kaart zk-koppel"><h2>Koppel met je laptop</h2><ol><li>Open A.I.D, Agent op je laptop, pc of tablet.</li><li>Ga naar <b>Instellingen › Telefoon koppelen</b>.</li><li>Scan de QR-code met de camera van deze telefoon.</li></ol><p class="opl-sub">Daarna zie je hier je overzicht, en komt alles wat je vastlegt of opneemt op je laptop binnen.</p></section>`;return}
+  ({overzicht:zOverzicht,vastleggen:zVastleggen,opnemen:zOpnemen,nikita:zNikita})[ZT](m)}
+async function zFetch(pad,opt={}){const r=await fetch(KP_URL()+pad,{...opt,headers:{'X-Koppel':zSleutel(),...(opt.headers||{})}});if(!r.ok){let f='';try{f=(await r.json()).fout}catch(e){}throw new Error(f||'serverfout '+r.status)}return r}
+/* ---- Overzicht (alleen lezen) ---- */
+async function zOverzicht(m,herlaad){if(!ZSAM){try{ZSAM=JSON.parse(localStorage.getItem('aid-zak-sam')||'null')}catch(e){}}
+  zOvRender(m);if(ZSAM&&!herlaad&&Date.now()-(ZSAM._opgehaald||0)<60000)return;
+  try{const d=await (await zFetch('/v1/koppel/samenvatting')).json();if(d&&d.v){d._opgehaald=Date.now();ZSAM=d;try{localStorage.setItem('aid-zak-sam',JSON.stringify(d))}catch(e){}}}catch(e){if(!ZSAM)m.innerHTML=`<section class="zk-kaart"><p class="opl-sub">Het overzicht kon niet worden opgehaald (${esc(e.message)}). Zonder verbinding zie je hier het laatst opgehaalde overzicht.</p></section>`;return}
+  if(ZT==='overzicht')zOvRender($('#zkMain'))}
+function zOvRender(m){const d=ZSAM;if(!d||!d.v){m.innerHTML=`<section class="zk-kaart"><p class="opl-sub">Overzicht ophalen…</p></section>`;return}
+  const dg=x=>Math.round((parse(x)-parse(ymd(new Date())))/DAY),kk=k=>k==null?'':k>=75?'ok':k>=50?'mid':'laag';
+  m.innerHTML=`<section class="zk-kaart zk-held"><div><span class="oh-eb">Opleiding</span><h2>Verbindingsdienst</h2><p class="opl-sub">Week ${d.opleiding.week} van ${d.opleiding.weken} · ${d.opleiding.verstreken}% verstreken</p></div><div class="oh-ring zk-ring" style="--p:${d.opleiding.verstreken}"><div><b>${d.opleiding.week}</b><small>van ${d.opleiding.weken}</small></div></div></section>
+    ${d.volgende?`<section class="zk-kaart"><span class="zk-lbl">Volgend meetmoment</span><h3>${esc(d.volgende.naam)}${d.volgende.vak?` · ${esc(d.volgende.vak)}`:''}</h3><p class="opl-sub">${fmtDay(d.volgende.datum)} · ${dg(d.volgende.datum)===0?'vandaag':'over '+dg(d.volgende.datum)+' dagen'}</p>${d.volgende.kans!=null?`<p class="zk-kans ${kk(d.volgende.kans)}"><b>${d.volgende.kans}%</b> kans op een voldoende</p>`:''}</section>`:''}
+    <section class="zk-kaart"><span class="zk-lbl">Per vak</span>${d.vakken.map(v=>`<div class="zk-vak"><div><b>${esc(v.naam)}</b><span class="opl-sub">Beheerst tot ${esc(v.beheerst_tot)} · ${v.nu}% van het doelniveau</span><span class="opl-sub">${v.eta==='bereikt'?'Doelniveau bereikt':v.eta?`Doelniveau verwacht ${fmtDay(v.eta).toLowerCase()}${v.laat?' <span class="vs-laat">(na de eindtoets)</span>':''}`:''}</span></div>${v.kans!=null?`<span class="zk-kans ${kk(v.kans)}"><b>${v.kans}%</b></span>`:''}</div>`).join('')}</section>
+    ${d.wegzakkers.length?`<section class="zk-kaart"><span class="zk-lbl">Dreigt weg te zakken</span>${d.wegzakkers.map(w=>`<div class="zk-wz"><span>${esc(w.topic)}</span><b>${w.toets}%</b></div>`).join('')}<p class="opl-sub">Herhaal deze onderwerpen op je laptop of vraag ${esc(d.bn)} om een plan.</p></section>`:''}
+    <section class="zk-kaart"><span class="zk-lbl">Agenda</span>${d.agenda.length?d.agenda.map(a=>`<div class="zk-ag"><span>${fmtDay(a.datum)} ${esc(a.tijd)}</span><b>${esc(a.titel)}</b></div>`).join(''):'<p class="opl-sub">Niets gepland.</p>'}</section>
+    ${d.signalen.length?`<section class="zk-kaart"><span class="zk-lbl">Signalen</span>${d.signalen.map(s=>`<p class="vs-sg ${s.k}">${esc(s.t)}</p>`).join('')}</section>`:''}
+    ${d.coach?`<section class="zk-kaart"><span class="zk-lbl">Coachplan van ${esc(d.bn)}</span><div class="coach-t">${mdChat(d.coach)}</div></section>`:''}
+    <p class="opl-sub zk-voet">Bijgewerkt ${d.t?fmtDT(d.t):'–'} vanaf je laptop. <button class="act" data-zk="ververs">Vernieuwen</button></p>`}
+/* ---- Vastleggen ---- */
+let ZFILE=null;
+function zVastleggen(m){m.innerHTML=`<section class="zk-kaart"><h2>Vastleggen</h2><p class="opl-sub">Een foto van een schema, whiteboard of aantekening, of een bestand. Het komt binnen op je laptop.</p>
+    <div class="zk-knoppen"><label class="zk-groot"><input type="file" accept="image/*" capture="environment" data-zf hidden>${zIc.vast}<span>Foto maken</span></label><label class="zk-groot ghost"><input type="file" accept="image/*,.pdf,.docx,.txt,.md" data-zf hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span>Foto of bestand kiezen</span></label></div>
+    <div id="zkF"></div></section>${zVerstuurdHtml()}`}
+function zFormulier(f){ZFILE=f;const isImg=/^image\//.test(f.type);$('#zkF').innerHTML=`<div class="zk-form">${isImg?`<img class="kp-img" alt="Voorbeeld" src="${URL.createObjectURL(f)}">`:`<p><span class="pill ac">${esc(f.name)}</span> <span class="muted">${Math.round(f.size/1024)} kB</span></p>`}
+  <label>Titel<input class="in" id="zkT" value="${esc(isImg?'Foto '+fmtDT(Date.now()):f.name.replace(/\.[^.]+$/,''))}" maxlength="120"></label>
+  <label>Toelichting (optioneel)<textarea class="in" id="zkN" rows="2" maxlength="2000" placeholder="Wat laat dit zien?"></textarea></label>
+  <fieldset class="zk-best"><legend>Waarvoor?</legend><label><input type="radio" name="zkB" value="portfolio" checked> Portfolio (bewijs)</label>${isImg?'':'<label><input type="radio" name="zkB" value="lesstof"> Lesstof</label>'}<label><input type="radio" name="zkB" value="vragen"> Later kiezen op laptop</label></fieldset>
+  <button class="btn zk-verstuur" id="zkSend">Naar je laptop sturen</button></div>`;
+  $('#zkSend').onclick=async()=>{const best=(document.querySelector('[name=zkB]:checked')||{}).value||'vragen';let blob=f,mime=f.type||'application/octet-stream',naam=$('#zkT').value.trim()||f.name;
+    if(isImg){try{blob=await zVerklein(f);mime='image/jpeg'}catch(e){}}
+    await zVerstuur({soort:isImg?'foto':'bestand',naam:isImg?naam:(/\.[a-z0-9]{2,4}$/i.test(naam)?naam:naam+(f.name.match(/\.[a-z0-9]{2,4}$/i)||[''])[0]),notitie:$('#zkN').value.trim(),bestemming:best},blob,mime);ZFILE=null;zRender()}}
+async function zVerklein(f){const img=await createImageBitmap(f),s=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+/* wachtrij: wat niet direct verstuurd kan worden blijft op de telefoon en gaat later alsnog */
+const zWL=()=>{try{return JSON.parse(localStorage.getItem('aid-zak-wacht')||'[]')}catch(e){return[]}},zWS=l=>{try{localStorage.setItem('aid-zak-wacht',JSON.stringify(l))}catch(e){}};
+const zVL=()=>{try{return JSON.parse(localStorage.getItem('aid-zak-verstuurd')||'[]')}catch(e){return[]}};
+async function zVerstuur(meta,blob,mime){const id='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await IDB.put('zak:'+id,blob)}catch(e){}const L=zWL();L.push({id,meta,mime,t:Date.now()});zWS(L);await zWachtrij(true)}
+async function zWachtrij(melden){if(ZBEZIG||!zSleutel())return;ZBEZIG=true;let ok=0,fout='';
+  for(const w of zWL()){try{const blob=await IDB.get('zak:'+w.id);if(!blob){zWS(zWL().filter(x=>x.id!==w.id));continue}
+      await zFetch('/v1/koppel/inbox',{method:'POST',headers:{'Content-Type':w.mime,'X-Meta':encodeURIComponent(JSON.stringify(w.meta))},body:blob});
+      zWS(zWL().filter(x=>x.id!==w.id));try{await IDB.del('zak:'+w.id)}catch(e){}const V=zVL();V.unshift({naam:w.meta.naam,soort:w.meta.soort,t:Date.now()});try{localStorage.setItem('aid-zak-verstuurd',JSON.stringify(V.slice(0,8)))}catch(e){}ok++}
+    catch(e){fout=e.message;break}}
+  ZBEZIG=false;if(melden)agToast(fout?`Nog niet verstuurd (${fout}). Het gaat vanzelf zodra er verbinding is.`:ok?'Verstuurd naar je laptop.':'');if(ZT==='vastleggen'||ZT==='opnemen'){const v=$('#zkV');if(v)v.outerHTML=zVerstuurdHtml()}}
+function zVerstuurdHtml(){const W=zWL(),V=zVL();if(!W.length&&!V.length)return'<div id="zkV"></div>';
+  return`<section class="zk-kaart" id="zkV"><span class="zk-lbl">Verstuurd</span>${W.map(w=>`<div class="zk-ag"><span>wacht op verbinding</span><b>${esc(w.meta.naam||'')}</b></div>`).join('')}${V.map(v=>`<div class="zk-ag"><span>${fmtDT(v.t)}</span><b>${esc(v.naam||'')}</b></div>`).join('')}</section>`}
+addEventListener('online',()=>zWachtrij(true));
+/* ---- Opnemen (spraak naar tekst via de server) ---- */
+function zOpnemen(m){const r=ZREC;m.innerHTML=`<section class="zk-kaart zk-op"><h2>Opnemen</h2><p class="opl-sub">Neem een les, uitleg of je eigen samenvatting op. De opname wordt omgezet naar tekst en komt binnen op je laptop.</p>
+    <button class="zk-rec ${r&&r.mr?'aan':''}" id="zkRec" aria-pressed="${!!(r&&r.mr)}" aria-label="${r&&r.mr?'Opname stoppen':'Opname starten'}"><span></span></button><p class="zk-tijd" id="zkTijd">${r&&r.mr?'0:00':'Tik om te beginnen'}</p><div id="zkOpRes"></div></section>${zVerstuurdHtml()}`;
+  $('#zkRec').onclick=()=>ZREC&&ZREC.mr?zStop():zRec()}
+async function zRec(){let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){agToast('Geen toegang tot de microfoon. Sta de microfoon toe in je browser.');return}
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';const mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:{}),delen=[];
+  ZREC={mr,st,delen,t0:Date.now(),mime:mr.mimeType||mt||'audio/webm'};mr.ondataavailable=e=>{if(e.data.size)delen.push(e.data)};mr.start(1000);zRender();
+  ZREC.iv=setInterval(()=>{const s=Math.round((Date.now()-ZREC.t0)/1000),el=$('#zkTijd');if(el)el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · tik om te stoppen`;if(s>=900)zStop()},500)}
+async function zStop(){const r=ZREC;if(!r||!r.mr)return;clearInterval(r.iv);await new Promise(res=>{r.mr.onstop=res;r.mr.stop()});r.st.getTracks().forEach(t=>t.stop());const blob=new Blob(r.delen,{type:r.mime.split(';')[0]});ZREC={blob};zRender();
+  const res=$('#zkOpRes');res.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio><p class="opl-sub zk-bezig">Omzetten naar tekst…</p>`;let tekst='';
+  try{const d=await (await zFetch('/v1/koppel/spraak',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).json();tekst=d.tekst||''}catch(e){agToast('Omzetten naar tekst lukte niet: '+e.message)}
+  res.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio><div class="zk-form"><label>Titel<input class="in" id="zkOT" value="Opname ${esc(fmtDT(Date.now()))}" maxlength="120"></label>
+    <label>Uitgeschreven tekst (pas aan waar nodig)<textarea class="in" id="zkOX" rows="6">${esc(tekst)}</textarea></label>
+    <fieldset class="zk-best"><legend>Waarvoor?</legend><label><input type="radio" name="zkOB" value="lesstof" checked> Lesstof</label><label><input type="radio" name="zkOB" value="portfolio"> Portfolio (bewijs)</label><label><input type="radio" name="zkOB" value="vragen"> Later kiezen op laptop</label></fieldset>
+    <div class="row"><button class="btn zk-verstuur" id="zkOS">Naar je laptop sturen</button><button class="act" id="zkOW">Weggooien</button></div></div>`;
+  $('#zkOW').onclick=()=>{ZREC=null;zRender()};
+  $('#zkOS').onclick=async()=>{await zVerstuur({soort:'audio',naam:$('#zkOT').value.trim()||'Opname',tekst:$('#zkOX').value.trim(),bestemming:(document.querySelector('[name=zkOB]:checked')||{}).value||'vragen'},blob,blob.type||'audio/webm');ZREC=null;zRender()}}
+/* ---- Nikita: praten (ingedrukt houden) of typen ---- */
+const zCL=()=>{try{return JSON.parse(localStorage.getItem('aid-zak-chat')||'[]')}catch(e){return[]}},zCS=l=>{try{localStorage.setItem('aid-zak-chat',JSON.stringify(l.slice(-30)))}catch(e){}};
+let ZCH=null,ZPR=null;
+function zNikita(m){const L=zCL();m.innerHTML=`<section class="zk-chat"><div class="zk-msgs" id="zkMsgs" aria-live="polite">${L.length?'':`<div class="msg bot"><div class="bubble"><span class="cgreet">${CHAT_GROET}</span></div></div>`}${L.map(zMsg).join('')}</div>
+    <div class="zk-in"><button class="zk-praat" id="zkPraat" aria-label="Ingedrukt houden om te praten">${zIc.op}<span>Houd vast en praat</span></button>
+    <div class="zk-typ"><textarea class="in" id="zkInp" rows="1" placeholder="Of typ je vraag…" aria-label="Vraag aan ${esc(BN())}"></textarea><button class="btn" id="zkSendC" aria-label="Versturen">➤</button></div></div></section>`;
+  const box=$('#zkMsgs');box.scrollTop=box.scrollHeight;$('#zkSendC').onclick=()=>zVraag($('#zkInp').value);
+  const p=$('#zkPraat');const start=e=>{e.preventDefault();zPraatStart()},stop=e=>{e.preventDefault();zPraatStop()};
+  p.addEventListener('pointerdown',start);p.addEventListener('pointerup',stop);p.addEventListener('pointerleave',()=>ZPR&&zPraatStop());p.addEventListener('contextmenu',e=>e.preventDefault());
+  p.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!ZPR){e.preventDefault();zPraatStart()}});p.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();zPraatStop()}})}
+function zMsg(x,i){if(x.role==='user')return`<div class="msg user"><div class="bubble">${esc(x.content)}</div></div>`;const A=chatActies(x.content)||[];
+  return`<div class="msg bot"><div class="bubble">${mdChat(zonderActies(x.content))}${A.map((a,ai)=>{const D=CHAT_ACTIES[a.actie];const st=(x.st||{})[ai];return`<div class="cact"><div class="cact-t">${D.tekst(a)}</div><div class="cact-b">${st?`<span class="pill ok">${st}</span>`:`<button class="btn sm" data-zka="${i}:${ai}">Naar laptop sturen</button>`}</div></div>`}).join('')}</div></div>`}
+async function zPraatStart(){if(ZPR||ZCH)return;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){agToast('Geen toegang tot de microfoon.');return}
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';const mr=new MediaRecorder(st,mt?{mimeType:mt}:{}),d=[];mr.ondataavailable=e=>{if(e.data.size)d.push(e.data)};mr.start(250);
+  ZPR={mr,st,d,t0:Date.now(),mime:mr.mimeType||mt||'audio/webm'};const p=$('#zkPraat');p.classList.add('aan');p.querySelector('span').textContent='Ik luister… laat los om te versturen'}
+async function zPraatStop(){const r=ZPR;if(!r)return;ZPR=null;const p=$('#zkPraat');if(p){p.classList.remove('aan');p.querySelector('span').textContent='Even omzetten…'}
+  await new Promise(res=>{r.mr.onstop=res;r.mr.stop()});r.st.getTracks().forEach(t=>t.stop());
+  if(Date.now()-r.t0<600){if(p)p.querySelector('span').textContent='Houd vast en praat';return}
+  const blob=new Blob(r.d,{type:r.mime.split(';')[0]});let tekst='';
+  try{tekst=(await (await zFetch('/v1/koppel/spraak',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).json()).tekst||''}catch(e){agToast('Ik kon je niet verstaan: '+e.message)}
+  if(p)p.querySelector('span').textContent='Houd vast en praat';if(tekst)zVraag(tekst)}
+async function zVraag(t){t=String(t||'').trim();if(!t||ZCH)return;const L=zCL();L.push({role:'user',content:t.slice(0,4000)});zCS(L);const inp=$('#zkInp');if(inp)inp.value='';zNikita($('#zkMain'));
+  const box=$('#zkMsgs');box.insertAdjacentHTML('beforeend',`<div class="msg bot"><div class="bubble" id="zkLive"><span class="typing" role="status" aria-label="Aan het typen"><i></i><i></i><i></i></span></div></div>`);box.scrollTop=box.scrollHeight;
+  const ctx=Object.assign({},(ZSAM&&ZSAM.chat)||{},{apparaat:'telefoon (Zakmodus)',let_op:'De lerende gebruikt de telefoon. Acties die je klaarzet worden naar de laptop gestuurd en daar bevestigd. Houd antwoorden kort en goed leesbaar op een klein scherm.'});
+  let out='';ZCH=new AbortController();
+  try{const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,naam:BN(),context:ctx,berichten:L.slice(-16).map(x=>({role:x.role,content:zonderActies(x.content)}))}),signal:ZCH.signal});
+    if(!r.ok){let f='';try{f=(await r.json()).fout}catch(e){}throw new Error(f||'serverfout '+r.status)}
+    const rd=r.body.getReader(),dec=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;out+=dec.decode(value,{stream:true});const el=$('#zkLive');if(el){el.innerHTML=mdChat(zonderActies(out));box.scrollTop=box.scrollHeight}}}
+  catch(e){out='Er ging iets mis: '+(e.message||'geen verbinding')+'.'}
+  ZCH=null;const L2=zCL();L2.push({role:'assistant',content:out});zCS(L2);if(ZT==='nikita')zNikita($('#zkMain'))}
+document.addEventListener('click',async e=>{if(!window.ISZAK)return;const b=e.target.closest('[data-zt],[data-zk],[data-zka],#zkMenu');if(!b)return;
+  if(b.id==='zkMenu'){const d=$('#zkDd');d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));return}
+  if(b.dataset.zt){ZT=b.dataset.zt;$('#zkDd').hidden=true;zRender();window.scrollTo(0,0);return}
+  if(b.dataset.zka){const[i,ai]=b.dataset.zka.split(':').map(Number),L=zCL(),x=L[i],a=(chatActies(x.content)||[])[ai];if(!a)return;b.disabled=true;
+    try{await zVerstuur({soort:'actie',naam:CHAT_ACTIES[a.actie].tekst(a).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,110),bestemming:'vragen'},new Blob([JSON.stringify(a)],{type:'application/json'}),'application/json');x.st=x.st||{};x.st[ai]='Naar laptop gestuurd';zCS(L);zNikita($('#zkMain'))}catch(er){b.disabled=false}return}
+  const k=b.dataset.zk;$('#zkDd')&&($('#zkDd').hidden=true);
+  if(k==='ververs')return zOverzicht($('#zkMain'),true);
+  if(k==='thema')return $('#themaBtn').click();
+  if(k==='volledig'){try{localStorage.setItem('aid-volledig','1')}catch(er){}location.reload();return}
+  if(k==='ontkoppel'){if(confirm('Deze telefoon ontkoppelen?')){ZK.set({});localStorage.removeItem('aid-zak-sam');ZSAM=null;zakStart()}}});
+document.addEventListener('change',e=>{if(window.ISZAK&&e.target.matches('[data-zf]')&&e.target.files[0]){zFormulier(e.target.files[0]);e.target.value=''}});
+/* ================= Telefoon koppelen (laptop-kant) =================
+   Laptop maakt een geheime sleutel en toont die als QR-code. De telefoon bewaart de sleutel.
+   Telefoon → laptop: vastgelegde foto's, bestanden, opnames en klaargezette acties via een inbox op de server.
+   Laptop → telefoon: een samenvatting (overzicht + context voor Nikita). */
+const KP_URL=()=>agCfg().url.replace(/\/$/,'');
+const kpHex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function kpFetch(pad,sleutel,opt={}){const r=await fetch(KP_URL()+pad,{...opt,headers:{'X-Koppel':sleutel,...(opt.headers||{})}});if(!r.ok){let f='';try{f=(await r.json()).fout}catch(e){}throw new Error(f||'serverfout '+r.status)}return r}
+let KP_ITEMS=[],KP_GEZIEN=new Set(),KP_TIMER=null,KP_STUUR=null;
+const kpGekoppeld=()=>!!(S.koppel&&S.koppel.sleutel);
+async function kpQR(){if(!kpGekoppeld()){S.koppel={sleutel:kpHex(16),sinds:now(),h:'',laatst:0};save()}
+  const link=`${location.origin}${location.pathname}#koppel=${S.koppel.sleutel}&n=${encodeURIComponent(S.profile.naam||'')}`;
+  modal('Telefoon koppelen',`<div class="kp-qr"><div id="kpQrImg" class="kp-qrimg" aria-label="QR-code om je telefoon te koppelen">QR-code laden…</div>
+    <ol class="kp-stap"><li>Open de <b>camera</b> van je telefoon en richt hem op deze code.</li><li>Tik op de link die verschijnt. A.I.D, Agent opent in de <b>Zakmodus</b>.</li><li>Tip: kies in Chrome <b>⋮ › Toevoegen aan startscherm</b>; dan staat de app met het feniks-icoon op je telefoon.</li></ol>
+    <p class="opl-sub">Op je telefoon kun je daarna je overzicht bekijken, foto's en bestanden vastleggen, opnemen en met ${esc(BN())} praten. Alles wat je vastlegt komt hier binnen onder <b>Van je telefoon</b>.</p>
+    <p class="opl-sub kp-priv">De code is een geheime sleutel: deel hem niet. Vastgelegde items staan tijdelijk op de server en worden verwijderd zodra je ze hier hebt verwerkt (uiterlijk na 21 dagen).</p></div>`);
+  kpStuur(true);
+  try{await loadLib('vendor/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');const q=qrcode(0,'M');q.addData(link);q.make();const el=$('#kpQrImg');if(el)el.innerHTML=q.createSvgTag({cellSize:5,margin:3,scalable:true})}
+  catch(e){const el=$('#kpQrImg');if(el)el.innerHTML=`<p class="opl-sub">De QR-code kon niet worden geladen. Open deze link op je telefoon:</p><code class="kp-link">${esc(link)}</code>`}
+  renderKoppelInst()}
+async function kpOntkoppel(){if(!kpGekoppeld())return;if(!confirm('Telefoon ontkoppelen? De telefoon kan daarna niets meer versturen of bekijken, en wat nog op de server staat wordt verwijderd.'))return;
+  try{await kpFetch('/v1/koppel',S.koppel.sleutel,{method:'DELETE'})}catch(e){}S.koppel=null;KP_ITEMS=[];save();renderKoppelInst();kpChip()}
+/* samenvatting voor de telefoon (alleen lezen) en context voor Nikita op de telefoon */
+function kpSamenvatting(){const P=oplPlan(),nuK=ymd(new Date()),pts=oplPunten(P),vlg=pts.find(x=>x.datum>=nuK&&!oplUit(x.id)&&!S.opl.gedaan[x.id]);
+  const ps=parse(P.start),pe=parse(P.eind),weken=Math.max(1,Math.ceil(((pe-ps)/DAY+1)/7));
+  const V=S.vakken.map(v=>{const x=vsVak(v.id),b=bloomVak(v.id);return{naam:v.naam,actief:v.id===S.vak,beheerst_tot:blNaam(b.tot),waar:b.cur?`Onderwerp ${b.cur.i+1} van ${b.n}: ${b.cur.topic}`:'',nu:Math.round(x.dekNu*100),kans:x.kans==null?null:Math.round(x.kans*100),marge:Math.round(x.marge*100),eindtoets:x.sum?x.D:null,eta:x.rest<=0?'bereikt':x.eta?ymd(x.eta):null,laat:!!(x.sum&&x.eta&&ymd(x.eta)>x.D)}});
+  let ctx={};try{ctx=chatContext()}catch(e){}
+  return{v:1,naam:S.profile.naam||'',bn:BN(),opleiding:{start:P.start,eind:P.eind,weken,week:oplWeek(P,nuK),verstreken:Math.round(Math.min(1,Math.max(0,(parse(nuK)-ps)/Math.max(1,pe-ps)))*100)},einddoel:einddoelTekst(),
+    volgende:vlg?{naam:vlg.naam,soort:vlg.soort,vak:vakNaam(vlg.vak),datum:vlg.datum,kans:vlg.soort==='summatief'?(V.find(v=>v.naam===vakNaam(vlg.vak))||{}).kans:null}:null,
+    vakken:V,wegzakkers:vsWegzakkers(5).map(w=>({topic:w.topic,vak:vakNaam(w.vak),nu:Math.round(w.rN*100),toets:Math.round(w.rD*100)})),
+    agenda:S.agenda.filter(e=>e.date>=nuK&&!e.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,8).map(e=>({datum:e.date,tijd:e.time,soort:e.kind,titel:e.title})),
+    signalen:vsSignalen().slice(0,5).map(s=>({k:s[0],t:s[1]})),uitslagen:pts.filter(x=>oplUit(x.id)).slice(-4).map(x=>({naam:x.naam,vak:vakNaam(x.vak),score:oplUit(x.id).score,behaald:oplUit(x.id).behaald})),
+    coach:S.coach&&S.coach.tekst?zonderActies(S.coach.tekst).slice(0,2500):'',chat:ctx}}
+function kpStuur(nu){if(!kpGekoppeld())return;clearTimeout(KP_STUUR);
+  const doe=async()=>{let d;try{d=kpSamenvatting()}catch(e){return}const s=JSON.stringify(d),h=String(s.length)+':'+s.split('').reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
+    if(h===S.koppel.h&&!nu)return;if(!nu&&now()-(S.koppel.laatst||0)<180000){KP_STUUR=setTimeout(doe,180000-(now()-(S.koppel.laatst||0)));return}
+    d.t=now();try{await kpFetch('/v1/koppel/samenvatting',S.koppel.sleutel,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});S.koppel.h=h;S.koppel.laatst=now();save()}catch(e){}};
+  if(nu)doe();else KP_STUUR=setTimeout(doe,4000)}
+/* inbox ophalen */
+async function kpHaal(){if(!kpGekoppeld()||document.hidden)return;try{const r=await kpFetch('/v1/koppel/inbox',S.koppel.sleutel);const d=await r.json();KP_ITEMS=d.items||[];
+  const nieuw=KP_ITEMS.filter(x=>!KP_GEZIEN.has(x.id));nieuw.forEach(x=>KP_GEZIEN.add(x.id));if(nieuw.length)agToast(`${nieuw.length} ${nieuw.length===1?'nieuw item':'nieuwe items'} van je telefoon. Klik op het telefoon-icoon bovenin.`);kpChip();const ib=$('#kpIn2');if(ib)ib.textContent=`Van je telefoon (${KP_ITEMS.length})`}catch(e){}}
+function kpChip(){const b=$('#kpChip');if(!b)return;const n=KP_ITEMS.length;b.hidden=!kpGekoppeld();b.querySelector('b').textContent=n;b.classList.toggle('nieuw',n>0);b.setAttribute('aria-label',`Van je telefoon: ${n} ${n===1?'item':'items'}`)}
+const KP_SOORT={foto:'Foto',bestand:'Bestand',audio:'Opname',tekst:'Tekst',actie:`Klaargezet door Nikita`};
+async function kpInbox(){await kpHaal();
+  modal('Van je telefoon',`<div class="kp-in" id="kpIn">${KP_ITEMS.length?'':`<p class="opl-sub">Er staat niets klaar. Leg op je telefoon iets vast in de Zakmodus; het verschijnt hier.</p>`}</div>`);
+  const box=$('#kpIn');for(const it of KP_ITEMS.slice().reverse()){const d=document.createElement('div');d.className='kp-it';d.dataset.id=it.id;box.append(d);kpItemHtml(it,d)}}
+async function kpBlob(it){const r=await kpFetch('/v1/koppel/item?id='+it.id,S.koppel.sleutel);return await r.blob()}
+async function kpItemHtml(it,d){const best=it.bestemming==='portfolio'?'Bestemd voor je portfolio':it.bestemming==='lesstof'?'Bestemd voor je lesstof':'';
+  let voorbeeld='',actie=null;
+  if(it.soort==='actie'){try{actie=JSON.parse(await (await kpBlob(it)).text())}catch(e){}}
+  else if(it.soort==='foto'){try{voorbeeld=`<img class="kp-img" alt="${esc(it.naam||'Foto van je telefoon')}" src="${URL.createObjectURL(await kpBlob(it))}">`}catch(e){voorbeeld='<p class="muted">Voorbeeld kon niet worden geladen.</p>'}}
+  else if(it.soort==='audio'){try{voorbeeld=`<audio controls src="${URL.createObjectURL(await kpBlob(it))}"></audio>`}catch(e){}}
+  const A=actie&&CHAT_ACTIES[actie.actie],ok=A&&A.ok(actie);
+  const kanLes=it.soort==='audio'||it.soort==='tekst'||(it.soort==='bestand'&&/\.(pdf|docx|txt|md)$/i.test(it.naam||''));
+  d.innerHTML=`<div class="kp-ik"><span class="pill ${it.soort==='actie'?'pu':'ac'}">${KP_SOORT[it.soort]||'Item'}</span><b>${esc(it.naam||'')}</b><span class="muted">${fmtDT(it.t)}${best?' · '+best:''}</span></div>
+    ${voorbeeld}${it.notitie?`<p>${esc(it.notitie)}</p>`:''}${it.tekst?`<div class="kp-tekst"><span class="muted">Uitgeschreven tekst</span><p>${esc(it.tekst).replace(/\n/g,'<br>')}</p></div>`:''}
+    ${A?`<div class="cact"><div class="cact-t">${A.tekst(actie)}</div>${ok?'':`<div class="cact-f">${esc(A.weiger||'Deze wijziging kan niet worden uitgevoerd.')}</div>`}</div>`:''}
+    <div class="row kp-ib">${A?(ok?`<button class="btn sm" data-kp="doe">Uitvoeren</button>`:''):`${it.soort!=='tekst'||it.tekst?`<button class="btn sm" data-kp="pf">In portfolio</button>`:''}${kanLes?`<button class="btn ghost sm" data-kp="ls">In lesstof</button>`:''}`}<button class="act" data-kp="weg">${A?'Niet doen':'Verwijderen'}</button></div>`;
+  d._it=it;d._actie=actie}
+async function kpVerwerk(d,wat){const it=d._it;d.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{if(wat==='doe'){const A=CHAT_ACTIES[d._actie.actie];if(A&&A.ok(d._actie)){A.doe(d._actie);save();refreshAll()}}
+    else if(wat==='pf'){const titel=it.naam||KP_SOORT[it.soort];let blob=null;if(it.soort!=='tekst')blob=await kpBlob(it);
+      const tekst=[it.notitie,it.tekst?'Uitgeschreven tekst:\n'+it.tekst:''].filter(Boolean).join('\n\n')+'\n\n(Vastgelegd met de telefoon.)';
+      let fh='';if(blob){try{fh=sha256(new Uint8Array(await blob.arrayBuffer()))}catch(e){}}
+      const ext=blob?(it.mime.includes('jpeg')?'.jpg':it.mime.includes('png')?'.png':it.mime.includes('pdf')?'.pdf':it.mime.includes('webm')?'.webm':it.mime.includes('mp4')||it.mime.includes('m4a')?'.m4a':''):'';
+      const naam=blob?((it.naam||'telefoon')+(/\.[a-z0-9]{2,4}$/i.test(it.naam||'')?'':ext)):'';
+      const en=pf(blob?'bewijs':'notitie',titel,tekst,blob?{file:{name:naam,size:blob.size},fileHash:fh}:{},'lerende');if(blob){try{await IDB.put(en.id,blob)}catch(e){}}refreshAll()}
+    else if(wat==='ls'){let tekst=it.tekst||'';if(!tekst&&it.soort==='bestand'){const b=await kpBlob(it);tekst=await readFile(new File([b],it.naam||'bestand',{type:it.mime}))}
+      if(!tekst&&it.soort==='tekst')tekst=await (await kpBlob(it)).text();addSource(it.naam||'Van je telefoon','telefoon',[it.notitie,tekst].filter(Boolean).join('\n\n'));save();refreshAll()}
+    await kpFetch('/v1/koppel/item?id='+it.id,S.koppel.sleutel,{method:'DELETE'});KP_ITEMS=KP_ITEMS.filter(x=>x.id!==it.id);kpChip();
+    d.innerHTML=`<p class="opl-sub">${wat==='weg'?'Verwijderd.':wat==='doe'?'Uitgevoerd.':wat==='pf'?'Toegevoegd aan je portfolio.':'Toegevoegd aan je lesstof.'}</p>`;d.classList.add('klaar')}
+  catch(e){d.querySelectorAll('button').forEach(b=>b.disabled=false);agToast('Dit lukte niet: '+(e.message||'onbekende fout'))}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(!b)return;const d=b.closest('.kp-it');if(d)kpVerwerk(d,b.dataset.kp)});
+function renderKoppelInst(){const el=$('#kpInst');if(!el)return;
+  el.innerHTML=`<h4><span>Telefoon${IB('Gebruik je telefoon als hulpmiddel: je overzicht bekijken, foto\'s en bestanden vastleggen, opnemen en met '+BN()+' praten. Echt werken doe je op laptop, pc of tablet.')}</span>${kpGekoppeld()?'<span class="pill ok">gekoppeld</span>':''}</h4>
+  ${kpGekoppeld()?`<p class="opl-sub">Gekoppeld sinds ${fmtDT(S.koppel.sinds)}. ${S.koppel.laatst?'Overzicht bijgewerkt '+fmtDT(S.koppel.laatst)+'.':''}</p><div class="row" style="margin-top:8px"><button class="btn sm" id="kpIn2">Van je telefoon (${KP_ITEMS.length})</button><button class="btn ghost sm" id="kpQr2">QR-code opnieuw tonen</button><button class="act" id="kpUit">Ontkoppelen</button></div>`
+  :`<p class="opl-sub">Koppel je telefoon met een QR-code. Daarna kun je onderweg je overzicht bekijken, vastleggen, opnemen en met ${esc(BN())} praten.</p><div class="row" style="margin-top:8px"><button class="btn sm" id="kpQr2">Telefoon koppelen</button></div>`}`;
+  if(ISTEL())el.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:8px"><button class="btn ghost sm" id="kpZak">Terug naar de Zakmodus</button></div>');
+  const z=$('#kpZak');if(z)z.onclick=()=>{try{localStorage.removeItem('aid-volledig')}catch(e){}location.reload()};
+  const q=$('#kpQr2');if(q)q.onclick=kpQR;const u=$('#kpUit');if(u)u.onclick=kpOntkoppel;const i=$('#kpIn2');if(i)i.onclick=kpInbox}
+if(!window.ISZAK){$('#kpChip')&&($('#kpChip').onclick=kpInbox);setInterval(()=>{kpHaal()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kpHaal();else if(kpGekoppeld())kpStuur(true)});setTimeout(()=>{kpHaal();kpStuur()},2500)}
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
+if(window.ISZAK){tourClose();zakStart()}
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
