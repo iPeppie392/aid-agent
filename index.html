@@ -371,8 +371,9 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 }
 /* Rode draad (denkniveaus) */
 .thread{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:30px}
-.thread::before{content:"";position:absolute;left:8%;right:8%;top:52px;height:3px;background:#a8453c;border-radius:2px}
-.kernbar{position:absolute;top:0;left:calc(100%/3 + 4px);right:0;height:20px;border:1px solid rgba(168,69,60,.55);border-bottom:0;border-radius:8px 8px 0 0;display:flex;justify-content:center}
+.thread{--c:calc((100% - 30px)/6)}
+.thread::before{content:"";position:absolute;left:calc(var(--c)/2);right:calc(var(--c)/2);top:calc(30px + 22px - 1.5px);height:3px;background:#a8453c;border-radius:2px}
+.kernbar{position:absolute;top:0;left:calc(var(--c)*2.5 + 12px);right:calc(var(--c)/2);height:20px;border:1px solid rgba(168,69,60,.55);border-bottom:0;border-radius:8px 8px 0 0;display:flex;justify-content:center}
 .kernbar span{font-size:calc(11px*var(--fs));font-weight:600;color:#c98b84;background:var(--panel);padding:0 8px;margin-top:-8px;height:14px;line-height:14px;text-transform:uppercase;letter-spacing:.6px}
 .knot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;position:relative;z-index:1}
 .knot .kc{width:44px;height:44px;border-radius:50%;background:conic-gradient(#a8453c calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;margin-bottom:6px}
