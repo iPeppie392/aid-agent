@@ -802,6 +802,102 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .pr-fi{font-size:calc(10px*var(--fs));font-weight:700;text-align:center;padding:3px 0;border-radius:4px;background:rgba(134,165,219,.14);color:var(--accent)}.pr-fi.b{background:rgba(199,154,75,.15);color:var(--warn)}
 .pr-leeg{padding:16px 10px}.pr-md{overflow:auto;max-height:66vh;line-height:1.6}.pr-pre{overflow:auto;max-height:66vh;white-space:pre-wrap;font-size:12.5px}
 @media (max-width:900px){.pr-ex{grid-template-columns:1fr}}
+
+/* ---------- agenda ---------- */
+.ag-pad{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}
+.ag-bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.ag-nav{display:flex;align-items:center;gap:6px}
+.ag-tt{display:flex;flex-direction:column;min-width:200px;flex:1}.ag-tt h2{font-size:calc(21px*var(--fs));margin:0;letter-spacing:-.2px}.ag-tt small{color:var(--muted);font-size:calc(12.5px*var(--fs))}
+.ag-acties{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ag-pibtn{display:inline-flex;align-items:center;gap:7px}.ag-pibtn i{width:12px;height:12px;background:#ffe27a;border-radius:2px;transform:rotate(-6deg);box-shadow:1px 1px 0 rgba(0,0,0,.25)}
+.ag-wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;flex:1;min-height:560px}
+.ag-main{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+/* week */
+.agw-kop,.agw-hele{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.agw-hoek{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:calc(11px*var(--fs));color:var(--muted);border-right:1px solid var(--line);padding:4px}.agw-hoek b{color:var(--tq);font-size:calc(12px*var(--fs))}
+:root[data-theme="light"] .agw-hoek b{color:#0a6b63}
+.agw-dag{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-right:1px solid var(--line)}.agw-dag:last-child{border-right:0}
+.agw-dag span{font-size:calc(11.5px*var(--fs));text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.agw-dag b{font-size:calc(20px*var(--fs));width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.agw-dag.nu b{background:var(--tq);color:#06201d}.agw-dag.nu span{color:var(--tq)}:root[data-theme="light"] .agw-dag.nu b{background:#0a7d74;color:#fff}:root[data-theme="light"] .agw-dag.nu span{color:#0a6b63}
+.agw-dag:hover b,.agw-dag:focus-visible b{box-shadow:0 0 0 2px var(--line2)}
+.agw-hc{min-height:40px;padding:4px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:copy}.agw-hc:last-child{border-right:0}
+.agw-scroll{flex:1;overflow:auto;min-height:0;max-height:calc(100dvh - 300px)}
+.agw-raster{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));position:relative}
+.agw-uren{display:flex;flex-direction:column;border-right:1px solid var(--line)}.agw-uren span{height:var(--uh);font-size:calc(11px*var(--fs));color:var(--muted);text-align:right;padding:0 8px;transform:translateY(-7px)}.agw-uren span:first-child{visibility:hidden}
+.agw-kol{position:relative;border-right:1px solid var(--line)}.agw-kol:last-child{border-right:0}.agw-kol.wkend{background:rgba(134,165,219,.03)}.agw-kol.nu{background:rgba(64,224,208,.04)}
+.agw-slot{height:var(--uh);border-top:1px solid var(--grid);cursor:cell}.agw-slot:hover{background:rgba(134,165,219,.07)}
+.agw-nu{position:absolute;left:0;right:0;height:2px;background:var(--bad);z-index:3;pointer-events:none}.agw-nu::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.ag-ev{all:unset;box-sizing:border-box;position:absolute;z-index:2;border-radius:7px;padding:4px 7px;background:color-mix(in srgb,var(--k) 22%,var(--panel));border-left:3px solid var(--k);display:flex;flex-direction:column;gap:1px;overflow:hidden;cursor:grab;font-size:calc(12px*var(--fs));line-height:1.25;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ag-ev b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ag-ev small{color:var(--muted);font-size:calc(11px*var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-ev.kort{flex-direction:row;align-items:center;gap:6px}.ag-ev.kort small{display:none}
+.ag-ev.done,.ag-chip.done{opacity:.55}.ag-ev.done b,.ag-chip.done{text-decoration:line-through}
+.ag-ev:hover,.ag-ev:focus-visible{box-shadow:0 0 0 2px var(--k);z-index:4}
+/* 4 weken en maand */
+.agr-kop{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}.agr-kop span{padding:8px;font-size:calc(11.5px*var(--fs));text-transform:uppercase;letter-spacing:.6px;color:var(--muted);text-align:center}
+.agr-grid{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));grid-auto-rows:minmax(118px,1fr);flex:1}
+.ag-4w .agr-grid{grid-auto-rows:minmax(150px,1fr)}
+.agr-wk{display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:2px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:calc(11px*var(--fs));color:var(--muted)}.agr-wk b{font-size:calc(12px*var(--fs));color:var(--text)}.agr-wk small{color:var(--tq);font-weight:600}
+:root[data-theme="light"] .agr-wk small{color:#0a6b63}
+.agr-dag{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;display:flex;flex-direction:column;gap:3px;min-width:0;cursor:cell;position:relative}.agr-dag:nth-child(8n){border-right:0}
+.agr-dag.wkend{background:rgba(134,165,219,.03)}.agr-dag.buiten{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(134,165,219,.03) 8px 16px)}.agr-dag.buiten .agr-nr{color:var(--dim)}
+.agr-dag:hover{background:rgba(134,165,219,.06)}
+.agr-dk{display:flex;justify-content:flex-end}
+.agr-nr{all:unset;cursor:pointer;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;display:grid;place-items:center;font-size:calc(12.5px*var(--fs));font-weight:600}
+.agr-dag.nu .agr-nr{background:var(--tq);color:#06201d}:root[data-theme="light"] .agr-dag.nu .agr-nr{background:#0a7d74;color:#fff}
+.agr-nr:hover,.agr-nr:focus-visible{box-shadow:0 0 0 2px var(--line2)}
+.agr-items{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ag-chip{all:unset;box-sizing:border-box;cursor:grab;display:flex;align-items:center;gap:5px;padding:2px 6px;min-height:24px;border-radius:5px;font-size:calc(11.5px*var(--fs));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--k) 14%,transparent);touch-action:none}
+.ag-chip i{width:7px;height:7px;border-radius:50%;background:var(--k);flex:none}.ag-chip span{color:var(--muted);flex:none}
+.ag-chip:hover,.ag-chip:focus-visible{background:color-mix(in srgb,var(--k) 26%,transparent)}
+.ag-mom{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:2px 7px;min-height:22px;line-height:18px;border-radius:5px;font-size:calc(11px*var(--fs));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid}
+.ag-mom.formatief{color:var(--warn);border-color:rgba(199,154,75,.55);background:rgba(199,154,75,.1)}.ag-mom.summatief{color:var(--accent);border-color:rgba(134,165,219,.6);background:rgba(134,165,219,.12)}.ag-mom.examen{color:var(--rose3);border-color:rgba(232,164,156,.6);background:rgba(232,164,156,.1)}
+.ag-meer{all:unset;cursor:pointer;font-size:calc(11px*var(--fs));color:var(--muted);padding:0 4px;min-height:22px}.ag-meer:hover{color:var(--text)}
+.ag-due{display:block;font-size:calc(11px*var(--fs));color:var(--ok);padding:1px 4px}
+/* post-its */
+.ag-pi{background:var(--pk);color:#2a2410;border-radius:2px 2px 10px 2px;box-shadow:2px 3px 8px rgba(0,0,0,.28);transform:rotate(var(--rot));font-size:calc(12px*var(--fs));line-height:1.35;cursor:grab;white-space:pre-wrap;overflow:hidden;position:relative;touch-action:none;word-break:break-word}
+.ag-pi::before{content:"";position:absolute;top:-5px;left:50%;width:34%;height:10px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.45);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.ag-pi.mini{padding:5px 7px 6px;max-height:54px;font-size:calc(11px*var(--fs));margin-top:4px}.ag-pi.mini::before{height:6px;top:-3px}
+.ag-pi.groot{padding:14px 12px;min-height:96px}
+.ag-pi:hover,.ag-pi:focus-visible{transform:rotate(0) scale(1.02);outline:none;box-shadow:3px 5px 14px rgba(0,0,0,.35)}
+.agr-pi{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+/* zijpaneel */
+.ag-zij{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ag-zk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ag-zk h5{font-size:calc(12px*var(--fs));text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 8px}.ag-zk h6{font-size:calc(11.5px*var(--fs));color:var(--muted);margin:10px 0 4px;font-weight:600}
+.agm-k{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.agm-k b{text-transform:capitalize;font-size:calc(13.5px*var(--fs))}
+.agm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.agm-h{font-size:calc(10.5px*var(--fs));color:var(--muted);padding:2px 0;text-transform:uppercase}
+.agm-d{all:unset;cursor:pointer;position:relative;height:30px;display:grid;place-items:center;font-size:calc(12px*var(--fs));border-radius:6px}
+.agm-d.buiten{color:var(--dim)}.agm-d.in{background:rgba(134,165,219,.12)}.agm-d.nu{background:var(--tq);color:#06201d;font-weight:700}:root[data-theme="light"] .agm-d.nu{background:#0a7d74;color:#fff}
+.agm-d i{position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
+.agm-d:hover,.agm-d:focus-visible{box-shadow:inset 0 0 0 1px var(--line2)}
+.ag-vl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:6px 4px;font-size:calc(13px*var(--fs));border-radius:6px;min-height:28px}.ag-vl:hover{background:rgba(134,165,219,.08)}
+.ag-vl i{width:8px;height:8px;border-radius:50%;flex:none}.ag-vl span{color:var(--muted);flex:none;font-size:calc(12px*var(--fs))}.ag-vl.done{opacity:.55;text-decoration:line-through}
+div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
+.ag-bord{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(134,165,219,.06) 27px 28px),var(--panel)}
+.ag-bk{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.ag-bk h5{margin:0}
+.ag-bord-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:6px 2px}
+.ag-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:calc(12px*var(--fs))}.ag-leg h5{width:100%}.ag-leg span{display:inline-flex;align-items:center;gap:6px}.ag-leg i{width:10px;height:10px;border-radius:3px}
+.ag-leg .mom-f{border:1.5px solid var(--warn)}.ag-leg .mom-s{border:1.5px solid var(--accent)}
+/* slepen */
+.ag-geest{position:fixed!important;z-index:20001;pointer-events:none;opacity:.9;transform:rotate(-2deg) scale(1.03)!important;box-shadow:0 12px 30px rgba(0,0,0,.45)!important}
+.ag-weg{opacity:.3}.ag-sleept,.ag-sleept *{cursor:grabbing!important;user-select:none}
+.ag-doel{outline:2px dashed var(--tq);outline-offset:-3px;background:rgba(64,224,208,.08)!important}
+/* popover */
+.agp-bg{position:fixed;inset:0;z-index:9460;background:rgba(5,7,12,.35)}
+.agp{position:fixed;z-index:9470;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+:root[data-theme="light"] .agp{box-shadow:0 20px 50px rgba(20,26,43,.25)}
+.agp-k{display:flex;align-items:center;justify-content:space-between}.agp-k b{font-size:calc(15px*var(--fs))}
+.agp-titel{font-size:calc(16px*var(--fs));font-weight:600;width:100%}
+.agp-rij{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}.agp-l{display:flex;flex-direction:column;gap:4px;font-size:calc(12px*var(--fs));color:var(--muted)}.agp-l .in{width:100%}
+.agp-soort{display:flex;gap:6px;flex-wrap:wrap}.agp-soort button{all:unset;cursor:pointer;padding:6px 12px;min-height:28px;box-sizing:border-box;border-radius:99px;border:1px solid var(--line2);font-size:calc(12.5px*var(--fs));display:inline-flex;align-items:center;gap:6px}
+.agp-soort button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}.agp-soort button.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 18%,transparent)}
+.agp-pi{background:var(--pk);border-radius:3px 3px 12px 3px;padding:12px;box-shadow:2px 4px 12px rgba(0,0,0,.3);transform:rotate(-1deg)}
+.agp-pi textarea{all:unset;width:100%;box-sizing:border-box;color:#2a2410;font-size:16px;line-height:1.45;min-height:110px;white-space:pre-wrap}
+.agp-kleur{display:flex;gap:8px}.agp-kleur button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.agp-kleur button.on{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--tq)}
+@media (max-width:1150px){.ag-wrap{grid-template-columns:1fr}.ag-zij{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media (max-width:760px){.ag-main{overflow-x:auto}.agw-kop,.agw-hele,.agw-raster{min-width:640px}.agr-kop,.agr-grid{min-width:640px}.agp-rij{grid-template-columns:1fr 1fr}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -1189,23 +1285,14 @@ body.norp .right{display:none}
 
     <!-- AGENDA -->
     <section class="view" id="v-ag">
-      <div class="pad">
-        <div class="row">
-          <button class="icobtn" id="wkPrev">‹</button><b id="wkLbl" style="min-width:180px;text-align:center"></b><button class="icobtn" id="wkNext">›</button>
-          <button class="btn ghost sm" id="wkToday">Vandaag</button>
-          <div class="sp"></div>
-          <button class="btn sm" id="planBtn">Week inplannen</button><button class="nk-btn" type="button" data-nkic data-nikita="week"><span>Plan met Nikita</span></button>
+      <div class="pad ag-pad">
+        <div class="ag-bar">
+          <div class="ag-nav"><button class="icobtn" id="agPrev" aria-label="Vorige">‹</button><button class="btn ghost sm" id="agVandaag">Vandaag</button><button class="icobtn" id="agNext" aria-label="Volgende">›</button></div>
+          <div class="ag-tt"><h2 id="agTitel"></h2><small id="agSub"></small></div>
+          <div class="seg ag-views" id="agViews" role="group" aria-label="Weergave"><button class="act" data-agv="week">Week</button><button class="act" data-agv="4w">4 weken</button><button class="act" data-agv="maand">Maand</button></div>
+          <div class="ag-acties"><button class="btn sm" id="agNieuw">+ Afspraak</button><button class="btn ghost sm ag-pibtn" id="agPiNieuw"><i></i>Post-it</button><button class="btn ghost sm" id="planBtn">Week inplannen</button><button class="nk-btn" type="button" data-nkic data-nikita="week"><span>Plan met Nikita</span></button></div>
         </div>
-        <div class="week" id="week"></div>
-        <div class="card">
-          <h4>Afspraak toevoegen</h4>
-          <div class="row">
-            <input class="in" type="date" id="evD" aria-label="Datum"><input class="in" type="time" id="evT" aria-label="Tijd" value="19:00">
-            <select class="in" id="evK" aria-label="Soort afspraak"><option>Les</option><option>Herhalen</option><option>Toets</option><option>Deadline</option></select>
-            <input class="in" id="evN" aria-label="Omschrijving" placeholder="Omschrijving" style="flex:1;min-width:160px">
-            <button class="btn sm" id="evAdd">Toevoegen</button>
-          </div>
-        </div>
+        <div class="ag-wrap"><div class="ag-main" id="agMain"></div><aside class="ag-zij" id="agZij" aria-label="Agenda-overzicht"></aside></div>
       </div>
     </section>
 
@@ -1948,7 +2035,7 @@ const TOUR=[
  {h:'Leren',t:'Radioverkeer',sel:'#rdList',v:'radio',x:'Oefen radioprocedure in scenario’s met een netleider: radio check, opdracht bevestigen, SAY AGAIN, positie en tijd doorgeven. Na elke uitzending zie je per onderdeel wat goed ging.'},
  {h:'Werkplaats',t:'Werkplaats',sel:'#wpDesk',v:'wp',x:'De werkplaats is een bureaublad met vensters om te lezen, schrijven, luisteren, video te kijken en meerkeuzevragen te maken. Versleep vensters aan de titelbalk, trek aan een rand om te vergroten, en kies bovenaan een indeling.'},
  {h:'Werkplaats',t:'Openstaande acties',sel:'#wpMode',v:'wp',x:'Met Overzicht zie je wat er nog moet gebeuren: herhalen, opdrachten, deadlines en een herinnering om een back-up te maken.'},
- {h:'Planning',t:'Agenda',sel:'#week',v:'ag',x:'De agenda toont je leermomenten, toetsen en deadlines. Met Week inplannen zet de instructeur sessies klaar rond je voorkeurstijd en examendatum.'},
+ {h:'Planning',t:'Agenda',sel:'#agMain',v:'ag',x:'Je agenda met week-, 4-weken- en maandweergave. Klik op een leeg vak om een afspraak te maken, sleep afspraken naar een andere dag of tijd, en plak post-its op een dag of op het prikbord. De agenda toont je leermomenten, toetsen en deadlines. Met Week inplannen zet de instructeur sessies klaar rond je voorkeurstijd en examendatum.'},
  {h:'Planning',t:'Doelen',sel:'#v-dl .grid',v:'dl',x:'Hier stel je leerdoelen op; de instructeur toetst ze op SMART (specifiek, meetbaar, tijdgebonden).'},
  {h:'Instellingen',t:'Instellingen',sel:'#v-inst .grid',v:'inst',x:'Hier stel je je naam, de naam van je instructeur, lettergrootte, spraak naar tekst en feedbackstijl in. Spraak-naar-tekst gebeurt bij voorkeur op je eigen apparaat; via een server alleen na toestemming.'},
  {h:'Instellingen',t:'Back-up en profielen',sel:'#bkBtn',v:'inst',x:'Alles staat alleen in deze browser. Maak daarom regelmatig een back-up; daarmee stap je ook over naar een andere computer. Hier maak je ook profielen voor meerdere lerenden en stel je optioneel de AI-assistent in.'},
@@ -2149,24 +2236,6 @@ const KC={Les:'var(--accent)',Herhalen:'var(--ok)',Toets:'var(--warn)',Deadline:
 function monday(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d}
 function fmtDay(s){const d=parse(s),t=ymd(new Date());if(s===t)return'Vandaag';if(s===ymd(addDays(new Date(),1)))return'Morgen';return DAGEN[d.getDay()]+' '+d.getDate()+' '+MAAND[d.getMonth()]}
 function fmtWhen(ts){const d=Math.ceil((ts-now())/DAY);return d<=0?'vandaag nog':d===1?'morgen':`over ${d} dagen`}
-function renderWeek(){
-  const m=monday(wkOff),t=ymd(new Date()),end=addDays(m,6);
-  $('#wkLbl').textContent=`${m.getDate()} ${MAAND[m.getMonth()]} – ${end.getDate()} ${MAAND[end.getMonth()]}`;
-  let h='';
-  for(let i=0;i<7;i++){const d=addDays(m,i),k=ymd(d),ev=S.agenda.filter(e=>e.date===k).sort((a,b)=>a.time.localeCompare(b.time));
-    const dayEnd=addDays(d,1).getTime(),due=vakCards().filter(c=>c.due<dayEnd&&(k===t?true:c.due>=d.getTime())).length;
-    const ex=S.profile.exam===k;
-    h+=`<div class="day ${k===t?'today':''}"><header><span>${DAGEN[d.getDay()]}</span><b>${d.getDate()}</b></header>
-    ${ex?`<div class="ev" style="border-color:var(--bad)"><small>examen</small>${esc(S.profile.vak)}</div>`:''}
-    ${ev.map(e=>`<div class="ev ${e.done?'done':''}" data-id="${e.id}" style="border-color:${KC[e.kind]}"><small>${e.time} · ${e.kind}</small>${esc(e.title)}<span class="x" data-del="${e.id}">✕</span></div>`).join('')}
-    ${k>=t&&due?`<div class="due">↻ ${due} kaart${due>1?'en':''} herhalen</div>`:''}</div>`}
-  $('#week').innerHTML=h;
-}
-$('#week').onclick=e=>{const del=e.target.dataset.del;if(del){S.agenda=S.agenda.filter(x=>x.id!==del);save();refreshAll();return}
-  const ev=e.target.closest('.ev[data-id]');if(!ev)return;const x=S.agenda.find(a=>a.id===ev.dataset.id);x.done=!x.done;save();refreshAll()};
-$('#wkPrev').onclick=()=>{wkOff--;renderWeek()};$('#wkNext').onclick=()=>{wkOff++;renderWeek()};$('#wkToday').onclick=()=>{wkOff=0;renderWeek()};
-$('#evD').value=ymd(new Date());
-$('#evAdd').onclick=()=>{const n=$('#evN').value.trim();if(!n||!$('#evD').value)return;S.agenda.push({id:'e'+now(),date:$('#evD').value,time:$('#evT').value||'19:00',kind:$('#evK').value,title:n,done:false});$('#evN').value='';save();refreshAll()};
 function planWeek(){
   const weak=S.cards.slice().sort((a,b)=>a.box-b.box);let j=0;
   for(let i=0;i<7;i++){const k=ymd(addDays(new Date(),i));if(S.agenda.some(e=>e.date===k))continue;
@@ -4442,6 +4511,138 @@ const OPEN={stap(i,st,tekst){const li=document.querySelector(`#spStappen [data-s
     const b=document.getElementById('spBar'),p=document.getElementById('spPct');if(b)b.style.width='100%';if(p)p.textContent='100%';const t=document.getElementById('spSt');if(t)t.textContent='Klaar';
     const el=document.getElementById('splash');if(!el)return;el.classList.add('weg');el.setAttribute('aria-busy','false');setTimeout(()=>el.remove(),500)}};
 OPEN.stap(0,'klaar');OPEN.stap(1,'bezig');OPEN.doel(30);
+/* ================= Agenda =================
+   Weergaven: week (tijdraster), 4 weken en maand. Afspraken maken door op een vak te klikken, verslepen naar een
+   andere dag of tijd, details bewerken. Post-its op een dag plakken of op het prikbord hangen. Toetsmomenten uit het
+   toetsplan en het examen staan er automatisch in. */
+if(!Array.isArray(S.postits))S.postits=[];
+const AGV={view:(S.profile&&S.profile.agView)||'week',anker:new Date()};AGV.anker.setHours(0,0,0,0);
+const AG_U0=7,AG_U1=23,AG_PX=46;
+const AG_KL={Les:'var(--accent)',Herhalen:'var(--ok)',Toets:'var(--warn)',Deadline:'var(--bad)'};
+const PI_KL={geel:'#ffe27a',roze:'#ffb8cc',groen:'#bdf0b4',blauw:'#b9ddff',oranje:'#ffd09e'};
+const agDuur=e=>+e.duur||(e.kind==='Les'?(+S.profile.sessie||25):e.kind==='Herhalen'?15:e.kind==='Toets'?60:30);
+const agMin=t=>{const[h,m]=String(t||'19:00').split(':').map(Number);return h*60+(m||0)};
+const agTijd=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const isoWeek=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);const j=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-j)/DAY+1)/7)};
+const MAANDV=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const DAGV=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const piDraai=id=>((String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)%7)-3)*.6;
+function agMomenten(k){const out=[];try{oplPunten(oplPlan()).forEach(x=>{if(x.datum===k&&x.soort!=='agenda')out.push(x)})}catch(e){}return out}
+function agBereik(){const v=AGV.view,a=AGV.anker;if(v==='week'){const m=maandagVan(a);return{start:m,dagen:7}}
+  if(v==='4w'){const m=maandagVan(a);return{start:m,dagen:28}}
+  const eerste=new Date(a.getFullYear(),a.getMonth(),1),m=maandagVan(eerste),laatste=new Date(a.getFullYear(),a.getMonth()+1,0),eind=addDays(maandagVan(laatste),6);return{start:m,dagen:Math.round((eind-m)/DAY)+1}}
+function agTitel(){const{start,dagen}=agBereik(),eind=addDays(start,dagen-1),P=oplPlan();
+  if(AGV.view==='maand')return[`${MAANDV[AGV.anker.getMonth()].replace(/^./,c=>c.toUpperCase())} ${AGV.anker.getFullYear()}`,`week ${isoWeek(start)}–${isoWeek(eind)}`];
+  const tt=start.getMonth()===eind.getMonth()?`${start.getDate()} – ${eind.getDate()} ${MAANDV[eind.getMonth()]} ${eind.getFullYear()}`:`${start.getDate()} ${MAAND[start.getMonth()]} – ${eind.getDate()} ${MAAND[eind.getMonth()]} ${eind.getFullYear()}`;
+  const ow=oplWeek(P,ymd(start));return[tt,`week ${isoWeek(start)}${AGV.view==='4w'?'–'+isoWeek(eind):''}${ow>=1?` · opleidingsweek ${ow}${AGV.view==='4w'?'–'+(ow+3):''}`:''}`]}
+function renderWeek(){renderAgenda()}
+function renderAgenda(){const el=$('#agMain');if(!el)return;const[t1,t2]=agTitel();$('#agTitel').textContent=t1;$('#agSub').textContent=t2;
+  $$('#agViews button').forEach(b=>{const on=b.dataset.agv===AGV.view;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  el.className='ag-main ag-'+AGV.view;el.innerHTML=AGV.view==='week'?agWeekHtml():agRasterHtml();if(AGV.view==='week')agScrollNu();
+  agZij()}
+/* ---- week met tijdraster ---- */
+function agWeekHtml(){const{start}=agBereik(),nuK=ymd(new Date()),P=oplPlan(),uren=[];for(let u=AG_U0;u<AG_U1;u++)uren.push(u);
+  const dagen=[...Array(7)].map((_,i)=>addDays(start,i));
+  let h=`<div class="agw-kop"><div class="agw-hoek">${oplWeek(P,ymd(start))>=1?`<b>Wk ${oplWeek(P,ymd(start))}</b><small>opleiding</small>`:''}</div>${dagen.map(d=>{const k=ymd(d);return`<button class="agw-dag ${k===nuK?'nu':''}" data-agdag="${k}" aria-label="${DAGV[d.getDay()]} ${d.getDate()} ${MAANDV[d.getMonth()]}"><span>${DAGEN[d.getDay()]}</span><b>${d.getDate()}</b></button>`}).join('')}</div>`;
+  h+=`<div class="agw-hele"><div class="agw-hoek"><small>hele dag</small></div>${dagen.map(d=>{const k=ymd(d),M=agMomenten(k),Pi=S.postits.filter(p=>p.date===k),due=k>=nuK?agDue(d,k===nuK):0;
+    return`<div class="agw-hc" data-drop="${k}">${M.map(x=>agMomentChip(x)).join('')}${due?`<span class="ag-due" title="Oefenkaarten om te herhalen">↻ ${due} herhalen</span>`:''}${Pi.map(p=>agPiHtml(p,'mini')).join('')}</div>`}).join('')}</div>`;
+  h+=`<div class="agw-scroll" id="agScroll"><div class="agw-raster" style="--uh:${AG_PX}px"><div class="agw-uren">${uren.map(u=>`<span>${String(u).padStart(2,'0')}:00</span>`).join('')}</div>`;
+  h+=dagen.map(d=>{const k=ymd(d),E=S.agenda.filter(e=>e.date===k).sort((a,b)=>agMin(a.time)-agMin(b.time));const kol=[];const pos=E.map(e=>{const s=agMin(e.time),en=s+agDuur(e);let c=kol.findIndex(x=>x<=s);if(c<0){c=kol.length;kol.push(en)}else kol[c]=en;return{e,s,en,c}});const nk=Math.max(1,kol.length);
+    const nuLijn=k===nuK?(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();return m>=AG_U0*60&&m<=AG_U1*60?`<div class="agw-nu" style="top:${(m-AG_U0*60)/60*AG_PX}px"></div>`:''})():'';
+    return`<div class="agw-kol ${k===nuK?'nu':''} ${d.getDay()%6===0?'wkend':''}" data-kol="${k}">${uren.map(u=>`<div class="agw-slot" data-slot="${k}|${u}"></div>`).join('')}${nuLijn}
+      ${pos.map(({e,s,en,c})=>{const top=Math.max(0,(s-AG_U0*60)/60*AG_PX),hg=Math.max(22,(en-s)/60*AG_PX-2);return`<button class="ag-ev ${e.done?'done':''} ${hg<40?'kort':''}" data-ev="${e.id}" style="top:${top}px;height:${hg}px;left:calc(${c/nk*100}% + 2px);width:calc(${100/nk}% - 4px);--k:${AG_KL[e.kind]||'var(--accent)'}"><b>${esc(e.title)}</b><small>${e.time}–${agTijd(en)} · ${e.kind}</small></button>`}).join('')}</div>`}).join('');
+  return h+'</div></div>'}
+function agScrollNu(){const s=$('#agScroll');if(!s)return;const n=new Date(),m=Math.max(AG_U0*60,Math.min(n.getHours()*60-90,(AG_U1-8)*60));const eerste=S.agenda.filter(e=>{const{start}=agBereik();return e.date>=ymd(start)&&e.date<=ymd(addDays(start,6))}).map(e=>agMin(e.time)).sort((a,b)=>a-b)[0];
+  s.scrollTop=((eerste!=null?Math.min(eerste-60,m):m)-AG_U0*60)/60*AG_PX}
+function agDue(d,vandaag){const eind=addDays(d,1).getTime();return vakCards().filter(c=>c.due<eind&&(vandaag||c.due>=d.getTime())).length}
+const agMomentChip=x=>`<button class="ag-mom ${x.soort}" data-mom="${esc(x.id)}" title="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?' · '+vakNaam(x.vak):''))}">${x.soort==='examen'?'★ ':''}${esc(oplSoortNaam(x.soort))}${x.vak&&x.soort!=='examen'?' · '+esc(vakNaam(x.vak)):''}</button>`;
+/* ---- 4 weken en maand ---- */
+function agRasterHtml(){const{start,dagen}=agBereik(),nuK=ymd(new Date()),P=oplPlan(),mnd=AGV.anker.getMonth(),max=AGV.view==='maand'?3:4;
+  let h=`<div class="agr-kop"><span></span>${['ma','di','wo','do','vr','za','zo'].map(d=>`<span>${d}</span>`).join('')}</div><div class="agr-grid" style="--rijen:${dagen/7}">`;
+  for(let w=0;w<dagen/7;w++){const ma=addDays(start,w*7),ow=oplWeek(P,ymd(ma));h+=`<div class="agr-wk"><b>${isoWeek(ma)}</b>${ow>=1&&ymd(ma)<=P.eind?`<small>O${ow}</small>`:''}</div>`;
+    for(let i=0;i<7;i++){const d=addDays(ma,i),k=ymd(d),E=S.agenda.filter(e=>e.date===k).sort((a,b)=>a.time.localeCompare(b.time)),M=agMomenten(k),Pi=S.postits.filter(p=>p.date===k);
+      const items=[...M.map(x=>agMomentChip(x)),...E.map(e=>`<button class="ag-chip ${e.done?'done':''}" data-ev="${e.id}" style="--k:${AG_KL[e.kind]||'var(--accent)'}"><i></i><span>${e.time}</span> ${esc(e.title)}</button>`)];
+      const zicht=items.slice(0,max),rest=items.length-zicht.length;
+      h+=`<div class="agr-dag ${k===nuK?'nu':''} ${AGV.view==='maand'&&d.getMonth()!==mnd?'buiten':''} ${i>4?'wkend':''}" data-drop="${k}" data-celdag="${k}"><div class="agr-dk"><button class="agr-nr" data-agdag="${k}" aria-label="${DAGV[d.getDay()]} ${d.getDate()} ${MAANDV[d.getMonth()]}">${d.getDate()===1?d.getDate()+' '+MAAND[d.getMonth()]:d.getDate()}</button></div>
+        <div class="agr-items">${zicht.join('')}${rest>0?`<button class="ag-meer" data-agdag="${k}">+${rest} meer</button>`:''}</div>${Pi.length?`<div class="agr-pi">${Pi.slice(0,2).map(p=>agPiHtml(p,'mini')).join('')}${Pi.length>2?`<span class="ag-meer">+${Pi.length-2}</span>`:''}</div>`:''}</div>`}}
+  return h+'</div>'}
+/* ---- post-its ---- */
+function agPiHtml(p,soort){return`<div class="ag-pi ${soort||''}" data-pi="${p.id}" role="button" tabindex="0" style="--pk:${PI_KL[p.kleur]||PI_KL.geel};--rot:${piDraai(p.id)}deg" aria-label="Post-it: ${esc(p.tekst||'leeg')}">${esc(p.tekst||'')}</div>`}
+function agPiNieuw(datum){const p={id:'pi'+now().toString(36),tekst:'',kleur:'geel',date:datum||null,t:now()};S.postits.push(p);save();renderAgenda();agPiBewerk(p.id)}
+function agPiBewerk(id){const p=S.postits.find(x=>x.id===id);if(!p)return;
+  agPop(`<div class="agp-pi" style="--pk:${PI_KL[p.kleur]}"><textarea id="piT" rows="5" maxlength="400" placeholder="Schrijf je notitie…" aria-label="Tekst van de post-it">${esc(p.tekst)}</textarea></div>
+    <div class="agp-kleur" role="radiogroup" aria-label="Kleur">${Object.entries(PI_KL).map(([k,c])=>`<button role="radio" aria-checked="${p.kleur===k}" aria-label="${k}" data-pik="${k}" style="background:${c}" class="${p.kleur===k?'on':''}"></button>`).join('')}</div>
+    <label class="agp-l">Op dag<input class="in" type="date" id="piD" value="${p.date||''}"></label><p class="opl-sub" style="margin:0">Leeg laten = op het prikbord.</p>
+    <div class="row"><button class="btn sm" id="piOk">Klaar</button><button class="act" id="piDel">Verwijderen</button></div>`,'Post-it');
+  $('#piT').focus();$$('[data-pik]').forEach(b=>b.onclick=()=>{p.kleur=b.dataset.pik;$$('[data-pik]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('.agp-pi').style.setProperty('--pk',PI_KL[p.kleur])});
+  $('#piOk').onclick=()=>{p.tekst=$('#piT').value.trim();p.date=isYmd($('#piD').value)?$('#piD').value:null;if(!p.tekst)S.postits=S.postits.filter(x=>x.id!==p.id);save();agPopDicht();renderAgenda()};
+  $('#piDel').onclick=()=>{S.postits=S.postits.filter(x=>x.id!==p.id);save();agPopDicht();renderAgenda()}}
+/* ---- afspraak maken en bewerken ---- */
+function agEvForm(e,nieuw){const soorten=['Les','Herhalen','Toets','Deadline'];
+  agPop(`<input class="in agp-titel" id="evT1" value="${esc(e.title)}" placeholder="Titel van de afspraak" maxlength="120" aria-label="Titel">
+    <div class="agp-rij"><label class="agp-l">Datum<input class="in" type="date" id="evD1" value="${e.date}"></label><label class="agp-l">Begin<input class="in" type="time" id="evS1" value="${e.time}" step="900"></label><label class="agp-l">Duur<select class="in" id="evU1">${[15,25,30,45,60,90,120].map(m=>`<option value="${m}" ${agDuur(e)===m?'selected':''}>${m<60?m+' min':m/60+' uur'}</option>`).join('')}</select></label></div>
+    <div class="agp-soort" role="radiogroup" aria-label="Soort">${soorten.map(k=>`<button role="radio" aria-checked="${e.kind===k}" class="${e.kind===k?'on':''}" data-evk="${k}" style="--k:${AG_KL[k]}">${k}</button>`).join('')}</div>
+    <textarea class="in" id="evN1" rows="2" maxlength="500" placeholder="Notitie (optioneel)" aria-label="Notitie">${esc(e.notitie||'')}</textarea>
+    <div class="row"><button class="btn sm" id="evOk">${nieuw?'Toevoegen':'Opslaan'}</button>${nieuw?'':`<button class="btn ghost sm" id="evKlaar">${e.done?'Niet gedaan':'Afvinken'}</button><button class="act" id="evDel">Verwijderen</button>`}</div>`,nieuw?'Nieuwe afspraak':'Afspraak');
+  let soort=e.kind;$$('[data-evk]').forEach(b=>b.onclick=()=>{soort=b.dataset.evk;$$('[data-evk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});$('#evT1').focus();
+  $('#evOk').onclick=()=>{const t=$('#evT1').value.trim();if(!t){$('#evT1').focus();return}const d=$('#evD1').value;if(!isYmd(d))return;
+    Object.assign(e,{title:t,date:d,time:$('#evS1').value||'19:00',duur:+$('#evU1').value,kind:soort,notitie:$('#evN1').value.trim()});if(nieuw)S.agenda.push(e);save();agPopDicht();refreshAll()};
+  const k=$('#evKlaar');if(k)k.onclick=()=>{e.done=!e.done;save();agPopDicht();refreshAll()};
+  const dl=$('#evDel');if(dl)dl.onclick=()=>{S.agenda=S.agenda.filter(x=>x.id!==e.id);save();agPopDicht();refreshAll()}}
+function agNieuw(datum,tijd){agEvForm({id:'e'+now(),date:datum||ymd(new Date()),time:tijd||S.profile.tijd||'19:00',kind:'Les',title:'',done:false},true)}
+/* popover */
+function agPop(html,titel){agPopDicht();const p=document.createElement('div');p.className='agp';p.id='agPop';p.setAttribute('role','dialog');p.setAttribute('aria-label',titel);
+  p.innerHTML=`<div class="agp-k"><b>${esc(titel)}</b><button class="icobtn" id="agPopX" aria-label="Sluiten">✕</button></div>${html}`;document.body.append(p);
+  const bg=document.createElement('div');bg.className='agp-bg';bg.id='agPopBg';document.body.append(bg);bg.onclick=agPopDicht;$('#agPopX').onclick=agPopDicht}
+function agPopDicht(){['#agPop','#agPopBg'].forEach(s=>{const e=$(s);if(e)e.remove()})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#agPop'))agPopDicht()});
+/* ---- zijpaneel ---- */
+let AG_MINI=null;
+function agZij(){const z=$('#agZij');if(!z)return;const m0=AG_MINI||new Date(AGV.anker.getFullYear(),AGV.anker.getMonth(),1);AG_MINI=m0;const nuK=ymd(new Date()),st=maandagVan(m0),{start,dagen}=agBereik(),van=ymd(start),tot=ymd(addDays(start,dagen-1));
+  let mini=`<div class="agm-k"><button class="icobtn" data-mini="-1" aria-label="Vorige maand">‹</button><b>${MAANDV[m0.getMonth()]} ${m0.getFullYear()}</b><button class="icobtn" data-mini="1" aria-label="Volgende maand">›</button></div><div class="agm-g">${['m','d','w','d','v','z','z'].map(x=>`<span class="agm-h">${x}</span>`).join('')}`;
+  for(let i=0;i<42;i++){const d=addDays(st,i),k=ymd(d),heeft=S.agenda.some(e=>e.date===k)||agMomenten(k).length;mini+=`<button class="agm-d ${d.getMonth()!==m0.getMonth()?'buiten':''} ${k===nuK?'nu':''} ${k>=van&&k<=tot?'in':''}" data-agdag="${k}" aria-label="${d.getDate()} ${MAANDV[d.getMonth()]}">${d.getDate()}${heeft?'<i></i>':''}</button>`}
+  mini+='</div>';
+  const E=S.agenda.filter(e=>e.date===nuK).sort((a,b)=>a.time.localeCompare(b.time)),M=agMomenten(nuK),due=agDue(new Date(new Date().setHours(0,0,0,0)),true);
+  const komend=S.agenda.filter(e=>e.date>nuK&&!e.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
+  const bord=S.postits.filter(p=>!p.date);
+  z.innerHTML=`<section class="ag-zk">${mini}</section>
+    <section class="ag-zk"><h5>Vandaag</h5>${M.map(x=>`<div class="ag-vl"><span class="ag-mom ${x.soort}">${esc(oplSoortNaam(x.soort))}</span>${esc(x.naam)}</div>`).join('')}${E.length?E.map(e=>`<button class="ag-vl ${e.done?'done':''}" data-ev="${e.id}"><i style="background:${AG_KL[e.kind]}"></i><span>${e.time}</span>${esc(e.title)}</button>`).join(''):M.length?'':'<p class="opl-sub">Niets gepland vandaag.</p>'}${due?`<p class="ag-due">↻ ${due} kaarten om te herhalen</p>`:''}
+      ${komend.length?`<h6>Binnenkort</h6>${komend.map(e=>`<button class="ag-vl" data-ev="${e.id}"><i style="background:${AG_KL[e.kind]}"></i><span>${fmtDay(e.date)}</span>${esc(e.title)}</button>`).join('')}`:''}</section>
+    <section class="ag-zk ag-bord" data-drop="bord"><div class="ag-bk"><h5>Prikbord</h5><button class="act" id="agPiNieuw2">+ Post-it</button></div>${bord.length?`<div class="ag-bord-g">${bord.map(p=>agPiHtml(p,'groot')).join('')}</div>`:'<p class="opl-sub">Hang hier post-its op, of sleep ze naar een dag in de agenda.</p>'}</section>
+    <section class="ag-zk ag-leg"><h5>Legenda</h5>${Object.entries(AG_KL).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}<span><i class="mom-f"></i>Formatieve toets</span><span><i class="mom-s"></i>Summatieve toets</span></section>`;
+  const b=$('#agPiNieuw2');if(b)b.onclick=()=>agPiNieuw(null)}
+/* ---- slepen (muis en aanraken): afspraken naar een andere dag of tijd, post-its naar een dag of het prikbord ---- */
+let AG_DR=null;
+document.addEventListener('pointerdown',e=>{const v=$('#v-ag');if(!v||!v.classList.contains('show'))return;const it=e.target.closest('.ag-ev,.ag-chip,.ag-pi');if(!it||e.button>0)return;
+  AG_DR={it,x:e.clientX,y:e.clientY,id:it.dataset.ev||it.dataset.pi,soort:it.dataset.pi?'pi':'ev',actief:false,pid:e.pointerId}});
+document.addEventListener('pointermove',e=>{const D=AG_DR;if(!D)return;if(!D.actief){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;D.actief=true;D.geest=D.it.cloneNode(true);D.geest.classList.add('ag-geest');const r=D.it.getBoundingClientRect();D.dx=D.x-r.left;D.dy=D.y-r.top;D.geest.style.width=r.width+'px';D.geest.style.height=r.height+'px';document.body.append(D.geest);D.it.classList.add('ag-weg');document.body.classList.add('ag-sleept')}
+  e.preventDefault();D.geest.style.left=(e.clientX-D.dx)+'px';D.geest.style.top=(e.clientY-D.dy)+'px';
+  $$('.ag-doel').forEach(x=>x.classList.remove('ag-doel'));const t=agDoel(e.clientX,e.clientY,D.dy);if(t&&t.el)t.el.classList.add('ag-doel')},{passive:false});
+document.addEventListener('pointerup',e=>{const D=AG_DR;AG_DR=null;if(!D)return;if(!D.actief){return}
+  D.geest.remove();D.it.classList.remove('ag-weg');document.body.classList.remove('ag-sleept');$$('.ag-doel').forEach(x=>x.classList.remove('ag-doel'));D.gesleept=true;AG_KLIKWEG=Date.now();
+  const t=agDoel(e.clientX,e.clientY,D.soort==='ev'&&D.it.classList.contains('ag-ev')?D.dy:0);if(!t)return;
+  if(D.soort==='pi'){const p=S.postits.find(x=>x.id===D.id);if(!p)return;p.date=t.bord?null:t.datum||p.date;save();renderAgenda();return}
+  const ev=S.agenda.find(x=>x.id===D.id);if(!ev||t.bord)return;if(t.datum)ev.date=t.datum;if(t.tijd!=null)ev.time=agTijd(t.tijd);save();refreshAll()});
+let AG_KLIKWEG=0;
+function agDoel(x,y,dy){const el=document.elementFromPoint(x,y);if(!el)return null;const bord=el.closest('[data-drop="bord"]');if(bord)return{bord:true,el:bord};
+  const kol=el.closest('[data-kol]');if(kol){const r=kol.getBoundingClientRect(),m=AG_U0*60+Math.round(((y-(dy||0)-r.top)/AG_PX*60)/15)*15;return{datum:kol.dataset.kol,tijd:Math.max(AG_U0*60,Math.min(AG_U1*60-15,m)),el:kol}}
+  const c=el.closest('[data-drop]');if(c)return{datum:c.dataset.drop,el:c};return null}
+/* ---- klikken ---- */
+document.addEventListener('click',e=>{const v=$('#v-ag');if(!v||!v.classList.contains('show'))return;if(Date.now()-AG_KLIKWEG<300){e.preventDefault();return}
+  const ev=e.target.closest('[data-ev]');if(ev){const x=S.agenda.find(a=>a.id===ev.dataset.ev);if(x)agEvForm(x,false);return}
+  const pi=e.target.closest('[data-pi]');if(pi){agPiBewerk(pi.dataset.pi);return}
+  const mom=e.target.closest('[data-mom]');if(mom){OPL_SEL=mom.dataset.mom;go('vg');setTimeout(()=>{renderOpl();const d=$('#tlDet');if(d)d.scrollIntoView({block:'center'})},50);return}
+  const dag=e.target.closest('[data-agdag]');if(dag){AGV.anker=parse(dag.dataset.agdag);if(AGV.view!=='week'&&!dag.classList.contains('agm-d')){AGV.view='week';S.profile.agView='week';save()}AG_MINI=null;renderAgenda();return}
+  const mn=e.target.closest('[data-mini]');if(mn){AG_MINI=new Date(AG_MINI.getFullYear(),AG_MINI.getMonth()+(+mn.dataset.mini),1);agZij();return}
+  const slot=e.target.closest('[data-slot]');if(slot){const[k,u]=slot.dataset.slot.split('|');const r=slot.getBoundingClientRect(),half=e.clientY-r.top>r.height/2?30:0;agNieuw(k,agTijd(+u*60+half));return}
+  const cel=e.target.closest('[data-celdag]');if(cel&&!e.target.closest('button')){agNieuw(cel.dataset.celdag);return}
+  const hc=e.target.closest('.agw-hc');if(hc&&!e.target.closest('button,.ag-pi')){agPiNieuw(hc.dataset.drop);return}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ag-pi')){e.preventDefault();agPiBewerk(e.target.dataset.pi)}});
+function agStap(r){const a=AGV.anker;AGV.anker=AGV.view==='maand'?new Date(a.getFullYear(),a.getMonth()+r,1):addDays(a,r*(AGV.view==='4w'?28:7));AG_MINI=null;renderAgenda()}
+$('#agPrev').onclick=()=>agStap(-1);$('#agNext').onclick=()=>agStap(1);$('#agVandaag').onclick=()=>{AGV.anker=new Date();AGV.anker.setHours(0,0,0,0);AG_MINI=null;renderAgenda()};
+$('#agViews').onclick=e=>{const b=e.target.closest('[data-agv]');if(!b)return;AGV.view=b.dataset.agv;S.profile.agView=AGV.view;save();renderAgenda()};
+$('#agNieuw').onclick=()=>agNieuw(AGV.view==='week'&&ymd(AGV.anker)!==ymd(new Date())?ymd(maandagVan(AGV.anker)):ymd(new Date()));
+$('#agPiNieuw').onclick=()=>agPiNieuw(null);
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
 (async()=>{let ai='';try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),2600);const r=await fetch(agCfg().url.replace(/\/$/,'')+'/v1/status',{signal:ctrl.signal});clearTimeout(to);const d=await r.json();ai=r.ok&&d.ok?String(d.model||''):''}catch(e){}
