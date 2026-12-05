@@ -840,7 +840,7 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .agr-wk{display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:2px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:calc(11px*var(--fs));color:var(--muted)}.agr-wk b{font-size:calc(12px*var(--fs));color:var(--text)}.agr-wk small{color:var(--tq);font-weight:600}
 :root[data-theme="light"] .agr-wk small{color:#0a6b63}
 .agr-dag{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;display:flex;flex-direction:column;gap:3px;min-width:0;cursor:cell;position:relative}.agr-dag:nth-child(8n){border-right:0}
-.agr-dag.wkend{background:rgba(134,165,219,.03)}.agr-dag.buiten{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(134,165,219,.03) 8px 16px)}.agr-dag.buiten .agr-nr{color:var(--dim)}
+.agr-dag.wkend{background:rgba(134,165,219,.03)}.agr-dag.buiten{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(134,165,219,.03) 8px 16px)}.agr-dag.buiten .agr-nr{color:var(--muted)}
 .agr-dag:hover{background:rgba(134,165,219,.06)}
 .agr-dk{display:flex;justify-content:flex-end}
 .agr-nr{all:unset;cursor:pointer;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;display:grid;place-items:center;font-size:calc(12.5px*var(--fs));font-weight:600}
@@ -869,7 +869,7 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .agm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
 .agm-h{font-size:calc(10.5px*var(--fs));color:var(--muted);padding:2px 0;text-transform:uppercase}
 .agm-d{all:unset;cursor:pointer;position:relative;height:30px;display:grid;place-items:center;font-size:calc(12px*var(--fs));border-radius:6px}
-.agm-d.buiten{color:var(--dim)}.agm-d.in{background:rgba(134,165,219,.12)}.agm-d.nu{background:var(--tq);color:#06201d;font-weight:700}:root[data-theme="light"] .agm-d.nu{background:#0a7d74;color:#fff}
+.agm-d.buiten{color:var(--muted);opacity:.85}.agm-d.in{background:rgba(134,165,219,.12)}.agm-d.nu{background:var(--tq);color:#06201d;font-weight:700}:root[data-theme="light"] .agm-d.nu{background:#0a7d74;color:#fff}
 .agm-d i{position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
 .agm-d:hover,.agm-d:focus-visible{box-shadow:inset 0 0 0 1px var(--line2)}
 .ag-vl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:6px 4px;font-size:calc(13px*var(--fs));border-radius:6px;min-height:28px}.ag-vl:hover{background:rgba(134,165,219,.08)}
@@ -4550,7 +4550,7 @@ function agWeekHtml(){const{start}=agBereik(),nuK=ymd(new Date()),P=oplPlan(),ur
   h+=dagen.map(d=>{const k=ymd(d),E=S.agenda.filter(e=>e.date===k).sort((a,b)=>agMin(a.time)-agMin(b.time));const kol=[];const pos=E.map(e=>{const s=agMin(e.time),en=s+agDuur(e);let c=kol.findIndex(x=>x<=s);if(c<0){c=kol.length;kol.push(en)}else kol[c]=en;return{e,s,en,c}});const nk=Math.max(1,kol.length);
     const nuLijn=k===nuK?(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();return m>=AG_U0*60&&m<=AG_U1*60?`<div class="agw-nu" style="top:${(m-AG_U0*60)/60*AG_PX}px"></div>`:''})():'';
     return`<div class="agw-kol ${k===nuK?'nu':''} ${d.getDay()%6===0?'wkend':''}" data-kol="${k}">${uren.map(u=>`<div class="agw-slot" data-slot="${k}|${u}"></div>`).join('')}${nuLijn}
-      ${pos.map(({e,s,en,c})=>{const top=Math.max(0,(s-AG_U0*60)/60*AG_PX),hg=Math.max(22,(en-s)/60*AG_PX-2);return`<button class="ag-ev ${e.done?'done':''} ${hg<40?'kort':''}" data-ev="${e.id}" style="top:${top}px;height:${hg}px;left:calc(${c/nk*100}% + 2px);width:calc(${100/nk}% - 4px);--k:${AG_KL[e.kind]||'var(--accent)'}"><b>${esc(e.title)}</b><small>${e.time}–${agTijd(en)} · ${e.kind}</small></button>`}).join('')}</div>`}).join('');
+      ${pos.map(({e,s,en,c})=>{const top=Math.max(0,(s-AG_U0*60)/60*AG_PX),hg=Math.max(24,(en-s)/60*AG_PX-2);return`<button class="ag-ev ${e.done?'done':''} ${hg<40?'kort':''}" data-ev="${e.id}" style="top:${top}px;height:${hg}px;left:calc(${c/nk*100}% + 2px);width:calc(${100/nk}% - 4px);--k:${AG_KL[e.kind]||'var(--accent)'}"><b>${esc(e.title)}</b><small>${e.time}–${agTijd(en)} · ${e.kind}</small></button>`}).join('')}</div>`}).join('');
   return h+'</div></div>'}
 function agScrollNu(){const s=$('#agScroll');if(!s)return;const n=new Date(),m=Math.max(AG_U0*60,Math.min(n.getHours()*60-90,(AG_U1-8)*60));const eerste=S.agenda.filter(e=>{const{start}=agBereik();return e.date>=ymd(start)&&e.date<=ymd(addDays(start,6))}).map(e=>agMin(e.time)).sort((a,b)=>a-b)[0];
   s.scrollTop=((eerste!=null?Math.min(eerste-60,m):m)-AG_U0*60)/60*AG_PX}
