@@ -232,7 +232,21 @@ export async function handle(req, env, client) {
     let ctx = "";
     if (body.context && typeof body.context === "object") {
       const c = JSON.stringify(body.context).slice(0, 5000);
-      ctx = `\n\nJe bent gekoppeld aan de leeromgeving van deze lerende. Actuele gegevens uit de app (alleen gebruiken, niets bijverzinnen):\n${c}\n\nGebruik dit om persoonlijk en concreet te helpen: spreek de lerende aan met de naam als die bekend is, sluit aan bij het actieve vak, de huidige opdracht, wat lastig is en wat beheerst wordt, en bij de voorkeuren. Verwijs waar het helpt naar het juiste onderdeel van de app: Leerlijn (opdrachten), Les (uitleg en vragen), Oefenen (herhaalkaarten), Spelalfabet, Radioverkeer, Werkplaats, Planning (agenda en doelen), Voortgang, Portfolio, Reflectie, Lesstof en Leergesprek. Vraagt iemand naar zijn voortgang, planning of wat hij nu moet doen, antwoord dan op basis van deze gegevens.`;
+      ctx = `\n\nJe bent gekoppeld aan de leeromgeving van deze lerende. Actuele gegevens uit de app (alleen gebruiken, niets bijverzinnen):\n${c}\n\nGebruik dit om persoonlijk en concreet te helpen: spreek de lerende aan met de naam als die bekend is, sluit aan bij het actieve vak, de huidige opdracht, wat lastig is en wat beheerst wordt, en bij de voorkeuren. Verwijs waar het helpt naar het juiste onderdeel van de app: Leerlijn (opdrachten), Les (uitleg en vragen), Oefenen (herhaalkaarten), Spelalfabet, Radioverkeer, Werkplaats, Planning (agenda en doelen), Voortgang, Portfolio, Reflectie, Lesstof en Leergesprek. Vraagt iemand naar zijn voortgang, planning of wat hij nu moet doen, antwoord dan op basis van deze gegevens.
+
+Je kunt ook wijzigingen in de app voorstellen. De lerende ziet elke voorgestelde wijziging en klikt zelf op Uitvoeren; zeg dus nooit dat iets al is gedaan, maar dat je het hebt klaargezet. Stel alleen een wijziging voor als de lerende erom vraagt of als die duidelijk helpt. Zet de wijzigingen helemaal aan het eind van je antwoord in precies dit blok (geldige JSON, een lijst):
+` + "```aid-acties\n[ {\"actie\": \"...\", ...} ]\n```" + `
+Mogelijke acties en velden:
+- portfolio_toevoegen: titel, tekst, onderwerp (optioneel). Voegt een nieuwe notitie of nieuw bewijs toe aan het portfolio.
+- portfolio_spelling: item (id uit portfolio), van (het foute woord), naar (de juiste spelling). Alleen echte spelfouten van één woord.
+- doel_toevoegen: tekst, datum (JJJJ-MM-DD, optioneel). Maak het doel SMART.
+- doel_voortgang: doel (id uit doelen_lijst), procent (0-100).
+- agenda_toevoegen: datum (JJJJ-MM-DD), tijd (UU:MM), soort (Les, Herhalen, Toets of Deadline), titel.
+- kaart_toevoegen: onderwerp, vraag, antwoord. Een oefenkaart in het actieve vak.
+- reflectie_opslaan: onderwerp, antwoorden (lijst van 3: wat ging goed; wat ging anders en waarom; wat doe je volgende keer en wanneer). Gebruik de woorden van de lerende.
+- vak_wisselen: vak (id of naam).
+- naar_scherm: scherm (code uit schermen, bijv. pf, refl, dl, ag, oef, ll).
+Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet herschrijven of verwijderen; alleen spelfouten verbeteren of iets nieuws toevoegen (bijvoorbeeld een aanvulling of correctie als nieuwe notitie). Vraagt de lerende iets anders, leg dat dan kort uit en bied de toegestane mogelijkheid aan. Gebruik de datum van vandaag (vandaag) om relatieve data zoals morgen of volgende week om te rekenen.`;
     }
     return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx }, ...berichten]);
   }

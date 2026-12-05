@@ -67,6 +67,10 @@
 .meer button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:10px;font-size:12px;color:var(--text);text-align:center;min-height:44px}
 .meer button svg{width:22px;height:22px}
 .meer button:hover,.meer button:focus-visible{background:var(--panel)}
+.cact{margin-top:10px;padding:10px 12px;border:1px solid rgba(64,224,208,.55);border-radius:10px;background:rgba(64,224,208,.07)}
+.cact.gedaan{border-color:var(--ok);background:rgba(94,158,126,.1)}.cact.nee{opacity:.7}
+.cact-t{line-height:1.5}.cact-v{margin-top:6px;padding-left:10px;border-left:2px solid var(--line);color:var(--muted);font-size:calc(13px*var(--fs));white-space:pre-wrap}
+.cact-f{margin-top:6px;color:var(--warn);font-size:calc(13px*var(--fs))}.cact-b{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 #cSend{background:var(--tq)}#cSend svg{stroke:#06201d}#cSend.stop{background:var(--bad)}#cSend.stop svg{stroke:#fff}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
 </style>
@@ -2633,7 +2637,7 @@ function motiveLine(){const m=S.pref.motivatie,done=Object.keys(S.pathDone).leng
   if(m==='uitdaging')return'<br><span class="muted">Je kunt bij de volgende opdracht een andere aanpak of een hoger denkniveau kiezen.</span>';
   if(m==='herinnering')return'<br><span class="muted">In de Agenda zie je wanneer je volgende herhaling gepland staat.</span>';return''}
 /* ---------- portfolio: gevuld door A.I.D en de lerende, verzegeld ---------- */
-const PFT={opdracht:['','Opdracht'],start:['','Startpositie'],reflectie:['','Reflectie'],profiel:['','Leerprofiel'],doel:['','Doel'],mijlpaal:['','Mijlpaal'],bewijs:['','Eigen bewijs (PDF)']};
+const PFT={opdracht:['','Opdracht'],start:['','Startpositie'],reflectie:['','Reflectie'],profiel:['','Leerprofiel'],doel:['','Doel'],mijlpaal:['','Mijlpaal'],bewijs:['','Eigen bewijs (PDF)'],notitie:['','Notitie']};
 function seal(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 /* SHA-256 (synchroon, werkt ook zonder beveiligde verbinding) */
 function sha256(msg){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -3173,7 +3177,7 @@ function mdChat(t){const code=[];t=String(t||'').replace(/```[\w-]*\n?([\s\S]*?)
     if(ul||ol){const tg=ul?'ul':'ol';if(!L||L.tg!==tg){L={tg,it:[]};out.push(L)}L.it.push(inl((ul||ol)[1]));continue}
     if(!line.trim())continue;L=null;out.push(hd?`<h3>${inl(hd[1])}</h3>`:`<p>${inl(line)}</p>`)}
   return out.map(x=>typeof x==='string'?x:`<${x.tg}>${x.it.map(i=>`<li>${i}</li>`).join('')}</${x.tg}>`).join('')}
-const chatMsg=(m,i)=>`<div class="msg ${m.role==='user'?'user':'bot'}"><div class="av">${m.role==='user'?'Jij':esc(BN().slice(0,2).toUpperCase())}</div><div class="bubble">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):i===0&&m.content===CHAT_GROET?`<span class="cgreet">${CHAT_GROET}</span>`:m.img?`<img class="cimg" data-cimg="${m.img}" alt="${esc(m.prompt||'Gemaakte afbeelding')}" title="${esc(m.prompt||'')}"><div class="meta"><a class="act" data-cdl="${m.img}" download="${esc(BN())}-afbeelding.jpg">Downloaden</a><button class="act" data-cagain="${i}">Nieuwe versie</button></div>`:m.fout?`<span class="muted">${esc(m.content)}</span><div class="meta"><button class="act" data-cretry>Opnieuw proberen</button></div>`:mdChat(m.content)}</div></div>`;
+const chatMsg=(m,i)=>`<div class="msg ${m.role==='user'?'user':'bot'}"><div class="av">${m.role==='user'?'Jij':esc(BN().slice(0,2).toUpperCase())}</div><div class="bubble">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):i===0&&m.content===CHAT_GROET?`<span class="cgreet">${CHAT_GROET}</span>`:m.img?`<img class="cimg" data-cimg="${m.img}" alt="${esc(m.prompt||'Gemaakte afbeelding')}" title="${esc(m.prompt||'')}"><div class="meta"><a class="act" data-cdl="${m.img}" download="${esc(BN())}-afbeelding.jpg">Downloaden</a><button class="act" data-cagain="${i}">Nieuwe versie</button></div>`:m.fout?`<span class="muted">${esc(m.content)}</span><div class="meta"><button class="act" data-cretry>Opnieuw proberen</button></div>`:mdChat(zonderActies(m.content))+actieHtml(m,i)}</div></div>`;
 function chatRender(){const box=$('#cMsgs');$('#cName').textContent=BN();chatTabs();box.innerHTML=CC().msgs.map(chatMsg).join('');box.scrollTop=box.scrollHeight;chatImgFill()}
 function chatBtn(){const b=$('#cSend');b.classList.toggle('stop',!!CH);b.innerHTML=CH?STOP_IC:SEND_IC;b.setAttribute('aria-label',CH?'Antwoord stoppen':'Versturen')}
 function chatOpen(){chatState();chatRender();chatBtn();if(!matchMedia('(pointer:coarse)').matches)$('#cInp').focus()}
@@ -3184,13 +3188,57 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800)}}catch(e){return{}}}
+    toets:S.profile.exam||'',geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
+    portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
+    doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
+    agenda_komend:S.agenda.filter(e=>e.date>=t&&!e.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,10).map(e=>`${e.date} ${e.time} ${e.kind}: ${e.title}`),
+    schermen:Object.entries(TITLES).map(([k,v])=>k+'='+v).join(', ')}}catch(e){return{}}}
+/* ---------- Chat-acties: de chatbot stelt wijzigingen voor, de lerende bevestigt ze ----------
+   Het portfolio blijft verzegeld: alleen iets toevoegen of een spelfout verbeteren (via dezelfde weg als de spellingcontrole). */
+const levAfst=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+const isSpelfout=(van,naar)=>typeof van==='string'&&typeof naar==='string'&&van!==naar&&van.trim().split(/\s+/).length<=2&&naar.trim().split(/\s+/).length<=2&&levAfst(van,naar)<=Math.max(2,Math.ceil(van.length/4));
+const woordIn=(t,w)=>new RegExp(`(^|[^\\p{L}])${escRe(w)}(?=$|[^\\p{L}])`,'u').test(t||'');
+const str=(x,n)=>String(x==null?'':x).trim().slice(0,n);
+const vindVak=v=>S.vakken.find(x=>x.id===v||x.naam.toLowerCase()===String(v||'').toLowerCase());
+const CHAT_ACTIES={
+  portfolio_toevoegen:{tekst:a=>`Toevoegen aan je portfolio: <b>${esc(str(a.titel,120))}</b><div class="cact-v">${esc(str(a.tekst,400))}${str(a.tekst,9999).length>400?'…':''}</div>`,ok:a=>str(a.titel,120)&&str(a.tekst,4000),
+    doe:a=>{pf('notitie',str(a.titel,120),str(a.tekst,4000)+'\n\n(Toegevoegd via de chat en bevestigd door de lerende.)',{topic:str(a.onderwerp,80)},'lerende');return'pf'}},
+  portfolio_spelling:{tekst:a=>{const e=S.portfolio.find(x=>x.id===a.item);return`Spelfout verbeteren in je portfolio (<i>${esc(e?e.titel:'')}</i>): <s>${esc(a.van)}</s> → <b>${esc(a.naar)}</b>`},
+    ok:a=>{const e=S.portfolio.find(x=>x.id===a.item);return e&&isSpelfout(a.van,a.naar)&&(woordIn(e.titel,a.van)||woordIn(e.tekst,a.van))},
+    weiger:'Dit is geen spelfout. Het portfolio is verzegeld: alleen spelfouten mogen worden verbeterd.',
+    doe:a=>{const e=S.portfolio.find(x=>x.id===a.item);applyFix(e,woordIn(e.titel,a.van)?'titel':'tekst',a.van,a.naar,[a.naar]);return'pf'}},
+  doel_toevoegen:{tekst:a=>`Nieuw leerdoel: <b>${esc(str(a.tekst,200))}</b>${/^\d{4}-\d\d-\d\d$/.test(a.datum||'')?' · deadline '+esc(fmtDay(a.datum)):''}`,ok:a=>str(a.tekst,200),
+    doe:a=>{S.goals.push({id:'g'+now(),t:str(a.tekst,200),d:/^\d{4}-\d\d-\d\d$/.test(a.datum||'')?a.datum:'',p:0});return'dl'}},
+  doel_voortgang:{tekst:a=>{const g=(S.goals||[]).find(x=>x.id===a.doel);return`Voortgang van je doel <i>${esc(g?g.t:'')}</i> op <b>${Math.max(0,Math.min(100,Math.round(+a.procent||0)))}%</b>`},
+    ok:a=>(S.goals||[]).some(x=>x.id===a.doel)&&Number.isFinite(+a.procent),doe:a=>{const g=S.goals.find(x=>x.id===a.doel);g.p=Math.max(0,Math.min(100,Math.round(+a.procent)));return'dl'}},
+  agenda_toevoegen:{tekst:a=>`In je agenda: <b>${esc(str(a.titel,120))}</b> · ${esc(fmtDay(a.datum))} om ${esc(/^\d\d:\d\d$/.test(a.tijd||'')?a.tijd:S.profile.tijd)} (${esc(['Les','Herhalen','Toets','Deadline'].includes(a.soort)?a.soort:'Les')})`,
+    ok:a=>/^\d{4}-\d\d-\d\d$/.test(a.datum||'')&&str(a.titel,120),
+    doe:a=>{S.agenda.push({id:'e'+now(),date:a.datum,time:/^\d\d:\d\d$/.test(a.tijd||'')?a.tijd:S.profile.tijd,kind:['Les','Herhalen','Toets','Deadline'].includes(a.soort)?a.soort:'Les',title:str(a.titel,120),done:false});return'ag'}},
+  kaart_toevoegen:{tekst:a=>`Oefenkaart in <i>${esc(vakNaam())}</i>: <b>${esc(str(a.vraag,200))}</b><div class="cact-v">${esc(str(a.antwoord,300))}</div>`,ok:a=>str(a.vraag,300)&&str(a.antwoord,1000),
+    doe:a=>{S.cards.push({id:'c'+now(),topic:str(a.onderwerp,80)||str(a.vraag,60),q:str(a.vraag,300),a:str(a.antwoord,1000),ex:'',box:1,due:0,seen:0,vak:S.vak});return'oef'}},
+  reflectie_opslaan:{tekst:a=>`Reflectie opslaan in je portfolio${a.onderwerp?` (${esc(str(a.onderwerp,80))})`:''}<div class="cact-v">${(a.antwoorden||[]).slice(0,3).map((x,i)=>`${i+1}. ${esc(str(x,200))}`).join('<br>')}</div>`,
+    ok:a=>Array.isArray(a.antwoorden)&&a.antwoorden.some(x=>str(x,10)),
+    doe:a=>{const an=[0,1,2].map(i=>str((a.antwoorden||[])[i],1500)),tp=str(a.onderwerp,80);S.refl.unshift({d:ymd(new Date()),topic:tp,a:an});
+      pf('reflectie',`Reflectie${tp?': '+tp:''}`,RQ.map((q,i)=>`${q}\n${an[i]||'–'}`).join('\n\n')+'\n\n(Opgesteld in de chat en bevestigd door de lerende.)',{topic:tp},'lerende');return'pf'}},
+  vak_wisselen:{tekst:a=>`Wisselen naar het vak <b>${esc((vindVak(a.vak)||{}).naam||'')}</b>`,ok:a=>!!vindVak(a.vak),doe:a=>{setVak(vindVak(a.vak).id);return'vk'}},
+  naar_scherm:{tekst:a=>`Openen: <b>${esc(TITLES[a.scherm]||'')}</b>`,ok:a=>!!TITLES[a.scherm]&&groupOf(a.scherm),doe:a=>a.scherm}};
+/* het actieblok uit het antwoord halen (en tijdens het typen verbergen) */
+const ACT_RE=/```aid-acties\s*([\s\S]*?)(```|$)/;
+function chatActies(content){const m=content.match(ACT_RE);if(!m)return null;try{const L=JSON.parse(m[1]);return(Array.isArray(L)?L:[L]).filter(a=>a&&CHAT_ACTIES[a.actie]).slice(0,6).map(a=>({...a,status:''}))}catch(e){return null}}
+const zonderActies=t=>String(t||'').replace(/```aid-acties[\s\S]*$/,'').trim();
+function actieHtml(m,mi){return(m.acties||[]).map((a,ai)=>{const A=CHAT_ACTIES[a.actie],geldig=A.ok(a);
+  return`<div class="cact ${a.status}"><div class="cact-t">${A.tekst(a)}</div>${!geldig&&!a.status?`<div class="cact-f">${esc(A.weiger||'Deze wijziging kan niet worden uitgevoerd.')}</div>`:''}
+  <div class="cact-b">${a.status==='gedaan'?`<span class="pill ok">Uitgevoerd</span>${a.scherm?`<button class="act" data-cgo="${a.scherm}">${esc(TITLES[a.scherm]||'Bekijken')}</button>`:''}`:a.status==='nee'?'<span class="muted">Niet uitgevoerd</span>':geldig?`<button class="btn sm" data-cdo="${mi}:${ai}">Uitvoeren</button><button class="act" data-cno="${mi}:${ai}">Niet doen</button>`:''}</div></div>`}).join('')}
+function chatVoerUit(mi,ai){const m=CC().msgs[mi],a=m&&m.acties&&m.acties[ai];if(!a||a.status)return;const A=CHAT_ACTIES[a.actie];if(!A.ok(a))return;
+  try{a.scherm=A.doe(a);a.status='gedaan';save();refreshAll()}catch(e){a.status='nee';agToast('Dit lukte niet: '+(e.message||'onbekende fout'))}save();chatRender()}
 async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
   const inp=$('#cInp'),M=CC().msgs;
   if(opnieuw){if(M[M.length-1]&&M[M.length-1].fout)M.pop()}else{const t=inp.value.trim();if(!t)return;M.push({role:'user',content:t.slice(0,6000),t:now(),...(CIMG||isBeeld(t)?{beeld:1}:{})});inp.value='';inp.style.height='';CIMG=false;chatImgBtn()}
   if(M.length>80)chatImgDel(M.splice(1,M.length-80));
   const vr=M.filter(m=>m.role==='user').pop();if(vr&&vr.beeld)return chatBeeld(vr);
-  const hist=M.filter(m=>!m.fout).slice(-20).map(m=>({role:m.role,content:m.content}));
+  const hist=M.filter(m=>!m.fout).slice(-20).map(m=>({role:m.role,content:zonderActies(m.content)+((m.acties||[]).length?'\n[Voorgestelde acties: '+m.acties.map(a=>a.actie+(a.status==='gedaan'?' (uitgevoerd)':a.status==='nee'?' (afgewezen)':' (nog niet bevestigd)')).join(', ')+']':'')}));
   const bot={role:'assistant',content:'',t:now()};M.push(bot);chatRender();
   const box=$('#cMsgs'),bub=box.lastElementChild.querySelector('.bubble');bub.innerHTML='<span class="typing" role="status" aria-label="Aan het typen"><i></i><i></i><i></i></span>';box.setAttribute('aria-busy','true');
   const ctrl=new AbortController();CH=ctrl;chatBtn();let to=setTimeout(()=>ctrl.abort(),60000),raf=0;
@@ -3199,8 +3247,8 @@ async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
     const md=r.headers.get('X-Model');if(md)$('#cModel').textContent=md.startsWith('@cf/')?'reservemodel (DeepSeek niet bereikbaar)':'DeepSeek';
     const rd=r.body.getReader(),dec=new TextDecoder();
     for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(to);to=setTimeout(()=>ctrl.abort(),60000);bot.content+=dec.decode(value,{stream:true});
-      if(!raf)raf=requestAnimationFrame(()=>{raf=0;const bij=box.scrollHeight-box.scrollTop-box.clientHeight<90;bub.innerHTML=mdChat(bot.content);if(bij)box.scrollTop=box.scrollHeight})}
-    if(!bot.content.trim())throw new Error('leeg antwoord')}
+      if(!raf)raf=requestAnimationFrame(()=>{raf=0;const bij=box.scrollHeight-box.scrollTop-box.clientHeight<90;bub.innerHTML=mdChat(zonderActies(bot.content));if(bij)box.scrollTop=box.scrollHeight})}
+    if(!bot.content.trim())throw new Error('leeg antwoord');const ac=chatActies(bot.content);if(ac&&ac.length)bot.acties=ac}
   catch(e){if(bot.content.trim())bot.content+=ctrl.gestopt?' …':'\n\n[Verbinding onderbroken.]';else{bot.fout=1;bot.content=ctrl.gestopt?'Gestopt.':'Geen antwoord ontvangen ('+(e.name==='AbortError'?'te lang geen reactie':e.message||'geen verbinding')+').'}}
   finally{clearTimeout(to);cancelAnimationFrame(raf);CH=null;box.removeAttribute('aria-busy');save();chatRender();chatBtn()}}
 $('#cSend').onclick=()=>chatSend();
@@ -3227,7 +3275,11 @@ $('#cwClose').onclick=()=>chatToggle(false);
   let t=0;new ResizeObserver(()=>{if(el.hidden||innerWidth<=640)return;clearTimeout(t);t=setTimeout(()=>{const w=CW();w.w=el.offsetWidth;w.h=el.offsetHeight;save()},300)}).observe(el);
   addEventListener('resize',()=>{if(!el.hidden)chatPlaats()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden&&el.contains(document.activeElement))chatToggle(false)})})();
-$('#cMsgs').onclick=e=>{if(CH)return;if(e.target.closest('[data-cretry]'))return chatSend(true);const g=e.target.closest('[data-cagain]');if(g){const u=CC().msgs.slice(0,+g.dataset.cagain).filter(m=>m.role==='user').pop();if(u)chatBeeld(u)}};
+$('#cMsgs').onclick=e=>{const cd=e.target.closest('[data-cdo]'),cn=e.target.closest('[data-cno]'),cg=e.target.closest('[data-cgo]');
+  if(cd){const[mi,ai]=cd.dataset.cdo.split(':').map(Number);return chatVoerUit(mi,ai)}
+  if(cn){const[mi,ai]=cn.dataset.cno.split(':').map(Number);const a=CC().msgs[mi].acties[ai];a.status='nee';save();return chatRender()}
+  if(cg){const v=cg.dataset.cgo;return v==='ins'?insGate(()=>go('ins')):go(v)}
+  if(CH)return;if(e.target.closest('[data-cretry]'))return chatSend(true);const g=e.target.closest('[data-cagain]');if(g){const u=CC().msgs.slice(0,+g.dataset.cagain).filter(m=>m.role==='user').pop();if(u)chatBeeld(u)}};
 function chatImgBtn(){const b=$('#cImg');b.classList.toggle('on',CIMG);b.setAttribute('aria-pressed',String(CIMG));$('#cInp').placeholder=CIMG?'Beschrijf de afbeelding die je wilt …':'Typ een vraag of beeldverzoek …'}
 $('#cImg').onclick=()=>{CIMG=!CIMG;chatImgBtn();$('#cInp').focus()};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
