@@ -3198,7 +3198,9 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
    Het portfolio blijft verzegeld: alleen iets toevoegen of een spelfout verbeteren (via dezelfde weg als de spellingcontrole). */
 const levAfst=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
-const isSpelfout=(van,naar)=>typeof van==='string'&&typeof naar==='string'&&van!==naar&&van.trim().split(/\s+/).length<=2&&naar.trim().split(/\s+/).length<=2&&levAfst(van,naar)<=Math.max(2,Math.ceil(van.length/4));
+/* een spelfout: één woord van letters (geen cijfers, geen andere betekenis), dat maar een paar letters verschilt */
+const WOORD=/^\p{L}[\p{L}'’-]*$/u;
+const isSpelfout=(van,naar)=>typeof van==='string'&&typeof naar==='string'&&(van=van.trim())!==(naar=naar.trim())&&WOORD.test(van)&&WOORD.test(naar)&&van.length>=3&&levAfst(van,naar)<=(van.length<=5?1:Math.max(2,Math.ceil(van.length/5)));
 const woordIn=(t,w)=>new RegExp(`(^|[^\\p{L}])${escRe(w)}(?=$|[^\\p{L}])`,'u').test(t||'');
 const str=(x,n)=>String(x==null?'':x).trim().slice(0,n);
 const vindVak=v=>S.vakken.find(x=>x.id===v||x.naam.toLowerCase()===String(v||'').toLowerCase());
@@ -3223,7 +3225,7 @@ const CHAT_ACTIES={
     doe:a=>{const an=[0,1,2].map(i=>str((a.antwoorden||[])[i],1500)),tp=str(a.onderwerp,80);S.refl.unshift({d:ymd(new Date()),topic:tp,a:an});
       pf('reflectie',`Reflectie${tp?': '+tp:''}`,RQ.map((q,i)=>`${q}\n${an[i]||'–'}`).join('\n\n')+'\n\n(Opgesteld in de chat en bevestigd door de lerende.)',{topic:tp},'lerende');return'pf'}},
   vak_wisselen:{tekst:a=>`Wisselen naar het vak <b>${esc((vindVak(a.vak)||{}).naam||'')}</b>`,ok:a=>!!vindVak(a.vak),doe:a=>{setVak(vindVak(a.vak).id);return'vk'}},
-  naar_scherm:{tekst:a=>`Openen: <b>${esc(TITLES[a.scherm]||'')}</b>`,ok:a=>!!TITLES[a.scherm]&&groupOf(a.scherm),doe:a=>a.scherm}};
+  naar_scherm:{tekst:a=>`Openen: <b>${esc(TITLES[a.scherm]||'')}</b>`,ok:a=>!!TITLES[a.scherm]&&!!groupOf(a.scherm),doe:a=>{setTimeout(()=>a.scherm==='ins'?insGate(()=>go('ins')):go(a.scherm),0);return a.scherm}}};
 /* het actieblok uit het antwoord halen (en tijdens het typen verbergen) */
 const ACT_RE=/```aid-acties\s*([\s\S]*?)(```|$)/;
 function chatActies(content){const m=content.match(ACT_RE);if(!m)return null;try{const L=JSON.parse(m[1]);return(Array.isArray(L)?L:[L]).filter(a=>a&&CHAT_ACTIES[a.actie]).slice(0,6).map(a=>({...a,status:''}))}catch(e){return null}}

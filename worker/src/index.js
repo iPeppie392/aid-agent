@@ -246,7 +246,7 @@ Mogelijke acties en velden:
 - reflectie_opslaan: onderwerp, antwoorden (lijst van 3: wat ging goed; wat ging anders en waarom; wat doe je volgende keer en wanneer). Gebruik de woorden van de lerende.
 - vak_wisselen: vak (id of naam).
 - naar_scherm: scherm (code uit schermen, bijv. pf, refl, dl, ag, oef, ll).
-Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet herschrijven of verwijderen; alleen spelfouten verbeteren of iets nieuws toevoegen (bijvoorbeeld een aanvulling of correctie als nieuwe notitie). Vraagt de lerende iets anders, leg dat dan kort uit en bied de toegestane mogelijkheid aan. Gebruik de datum van vandaag (vandaag) om relatieve data zoals morgen of volgende week om te rekenen.`;
+Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet herschrijven of verwijderen; alleen spelfouten verbeteren of iets nieuws toevoegen (bijvoorbeeld een aanvulling of correctie als nieuwe notitie). Vraagt de lerende iets anders, leg dat dan kort uit en bied de toegestane mogelijkheid aan. Gebruik de datum van vandaag (vandaag) om relatieve data zoals morgen of volgende week om te rekenen. Neem in een actie precies het vak, onderwerp en de woorden over die de lerende noemt; noemt de lerende een ander vak dan het actieve, gebruik dan dat vak.`;
     }
     return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx }, ...berichten]);
   }
