@@ -1673,7 +1673,7 @@ const TOUR=[
  {h:'Vakken',t:'Nieuw vak',sel:'#vkNew',v:'vk',x:'Maak een nieuw vak aan door een naam in te vullen. Daarna voeg je er lesstof aan toe; daar maakt de instructeur onderwerpen, vragen en opdrachten van.'},
  {h:'Lesstof',t:'Lesstof toevoegen',sel:'#v-ls .grid',v:'ls',x:'Sleep bestanden (TXT, PDF, Word) in het vak of spreek de stof in. Kies bovenaan aan welk vak de lesstof wordt toegevoegd. Koppen in je tekst worden onderwerpen, regels als “Begrip: uitleg” worden vraagkaarten.'},
  {h:'Leergesprek',t:'Leergesprek',sel:'#v-ig .igchat',v:'ig',x:'In het leergesprek stemt de instructeur af hoe je wilt werken: ervaring, doel, uitlegvorm, planning en feedbackstijl. Je kunt typen, dicteren of inspreken. Doe dit bij de start; de antwoorden sturen de uitleg en opdrachten.'},
- {h:'Voortgang',t:'Opleiding van A tot Z',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
+ {h:'Voortgang',t:'Opleiding Verbindingsdienst',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
  {h:'Voortgang',t:'Startpositie en stijlen',sel:'#llRoutes',v:'vg',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
  {h:'Voortgang',t:'Rode draad',sel:'#rdVG',v:'vg',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
@@ -1929,7 +1929,7 @@ function renderProgress(){
   $('#refls').innerHTML=S.refl.length?S.refl.slice(0,5).map(r=>`<div class="refl"><small>${fmtDay(r.d)} · ${esc(r.topic)}</small>✓ ${esc(r.a[0])}<br>△ ${esc(r.a[1])}<br>→ ${esc(r.a[2])}</div>`).join(''):'<div class="empty">Na elke les vraagt '+BN()+' je kort te reflecteren. Die reflecties verschijnen hier.</div>';
 }
 
-/* ---------- opleiding van A tot Z: looptijd, blokken en toetsplan ----------
+/* ---------- opleiding Verbindingsdienst: looptijd, blokken en toetsplan ----------
    De toetsmatrijs wordt later vastgesteld. Twee manieren om hem in te voeren:
    1. centraal voor iedereen: vul TOETSMATRIJS hieronder in (zelfde vorm als het sjabloon);
    2. per lerende: Voortgang › Toetsmatrijs importeren (JSON-bestand volgens het sjabloon).
@@ -2017,7 +2017,7 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
       <div class="acties"><button class="btn ghost sm" data-tl="${esc(x.id)}" data-tl-scroll>${u?'Uitslag bekijken':'Details'}</button>${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}</div></div>`};
   const blok=b=>{const ts=T.filter(x=>x.vak===b.vak);if(!ts.length)return'';return`<div class="opl-paar" style="--k:${b.k}"><h5><span>${esc(b.naam)}</span><small>week ${b.wk0} t/m ${b.wk0+b.weken-1} · ${b.onderwerpen.length} onderwerpen</small></h5>${ts.map((x,i)=>rij(x,i&&x.soort==='summatief'&&ts[i-1].soort==='formatief')).join('')}</div>`};
   const los=T.filter(x=>!P.blokken.some(b=>b.vak===x.vak));
-  el.innerHTML=`<div class="opl-kop"><div><h3>Opleiding van A tot Z</h3>
+  el.innerHTML=`<div class="opl-kop"><div><h3>Opleiding Verbindingsdienst</h3>
       <p class="opl-sub"><b>${fmtD(P.start)}</b> tot en met <b>${fmtD(P.eind)}</b> · <b>${weken} weken</b> · ${fase}</p>
       <p class="opl-sub" style="margin-top:4px">${P.vast?`<span class="pill ok">Toetsmatrijs vastgesteld</span> ${P.bron?esc(P.bron):''}`:`<span class="pill warn">Concept</span> De toetsmatrijs wordt later vastgesteld. Tot dan zijn looptijd en toetsweken een schatting op basis van de leerlijn.`}</p></div>
     <div class="row" style="gap:6px"><button class="btn ghost sm" id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button class="btn ghost sm" id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button class="btn ghost sm" id="oplAg">Toetsen in agenda</button></div></div>
@@ -3496,7 +3496,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{naam:"Opleiding Verbindingsdienst",start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
     vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
     portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
     doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
