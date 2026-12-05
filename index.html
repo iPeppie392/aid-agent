@@ -709,7 +709,7 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .zk-dd{position:absolute;right:12px;top:58px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:6px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .zk-dd[hidden]{display:none}.zk-dd button{all:unset;padding:12px 14px;border-radius:6px;font-size:15px;cursor:pointer}.zk-dd button:active{background:rgba(134,165,219,.14)}
 .zk-main{flex:1;padding:14px 14px 96px;display:flex;flex-direction:column;gap:12px}
-.zk-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
+.zk-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
 .zk-nav button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;font-size:12px;color:var(--muted);cursor:pointer;min-height:52px;justify-content:center}
 .zk-nav svg{width:24px;height:24px}.zk-nav button.on{color:var(--tq)}:root[data-theme="light"] .zk-nav button.on{color:#0a6b63}
 .zk-kaart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -896,6 +896,37 @@ div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
 .agp-pi{background:var(--pk);border-radius:3px 3px 12px 3px;padding:12px;box-shadow:2px 4px 12px rgba(0,0,0,.3);transform:rotate(-1deg)}
 .agp-pi textarea{all:unset;width:100%;box-sizing:border-box;color:#2a2410;font-size:16px;line-height:1.45;min-height:110px;white-space:pre-wrap}
 .agp-kleur{display:flex;gap:8px}.agp-kleur button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.agp-kleur button.on{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--tq)}
+
+/* ---------- groepschat ---------- */
+.gc-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;box-sizing:border-box}.gc-badge[hidden]{display:none}
+.zk-nav button{position:relative}.zk-nav .gc-badge{position:absolute;top:4px;left:calc(50% + 6px);margin:0}
+.gc-pad{height:100%;min-height:0;display:flex}
+.gc{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px;flex:1;min-height:0;height:calc(100dvh - 110px)}
+.gc.compact{grid-template-columns:1fr;height:calc(100dvh - 150px)}
+.gc-hoofd{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.gc-hk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.gc-hk h3{margin:0;font-size:calc(17px*var(--fs))}
+.gc-st{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:calc(12.5px*var(--fs))}.gc-st .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}.gc-st .dot.ok{background:var(--ok)}
+.gc-let{margin:0;padding:8px 16px;font-size:calc(12px*var(--fs));color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--line)}
+.gc-lijst{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-height:0}
+.gc-dag{text-align:center;margin:12px 0 6px}.gc-dag span{font-size:calc(11.5px*var(--fs));color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.gc-m{display:flex;align-items:flex-end;gap:8px;margin-top:8px;max-width:78%}.gc-m.reeks{margin-top:2px}.gc-m.eigen{align-self:flex-end;flex-direction:row-reverse}
+.gc-av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#0a0d14;background:var(--c)}.gc-m.reeks .gc-av{background:transparent}
+.gc-b{background:var(--panel2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 11px 5px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gc-m.eigen .gc-b{background:var(--btn);border-color:transparent;color:#fff;border-radius:14px 14px 4px 14px}
+.gc-n{font-size:calc(12px*var(--fs));font-weight:700}.gc-t{font-size:calc(14px*var(--fs));line-height:1.45;overflow-wrap:anywhere}.gc-t a{color:inherit;text-decoration:underline}
+.gc-tijd{align-self:flex-end;font-size:calc(10.5px*var(--fs));color:var(--muted);display:inline-flex;align-items:center;gap:4px}.gc-m.eigen .gc-tijd{color:rgba(255,255,255,.85)}
+.gc-weg{all:unset;cursor:pointer;opacity:0;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:11px}.gc-m:hover .gc-weg,.gc-weg:focus-visible{opacity:1}.gc-weg:hover{background:rgba(0,0,0,.2)}
+@media (pointer:coarse){.gc-weg{opacity:.8}}
+.gc-leeg{margin:auto;text-align:center;color:var(--muted);max-width:320px}.gc-leeg b{color:var(--text);font-size:calc(15px*var(--fs))}
+.gc-typt{min-height:20px;padding:0 16px;font-size:calc(12px*var(--fs));color:var(--muted);font-style:italic}
+.gc-in,.gc-naamvak{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}.gc-in[hidden],.gc-naamvak[hidden]{display:none}
+.gc-in textarea{flex:1;resize:none;min-height:42px;max-height:140px;font-size:calc(14px*var(--fs))}.gc-in .btn{min-width:48px;min-height:42px;font-size:18px}
+.gc-naamvak label{flex:1;display:flex;flex-direction:column;gap:5px;font-size:calc(13px*var(--fs));color:var(--muted)}.gc-naamvak .btn{min-height:40px}
+.gc-zij{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}.gc-zij h5{font-size:calc(12px*var(--fs));text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 8px}
+.gc-online{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:calc(13.5px*var(--fs))}.gc-online li{display:flex;align-items:center;gap:8px}.gc-online .gc-av{width:26px;height:26px;font-size:10.5px}.gc-online small{color:var(--muted)}
+.gc.compact .gc-hoofd{border-radius:14px}.gc.compact .gc-in textarea{font-size:16px}.gc.compact .gc-naamvak .in{font-size:16px}
+@media (max-width:900px){.gc{grid-template-columns:1fr}.gc-zij{display:none}}
+@media (max-width:640px){.gc-in textarea,.gc-naamvak .in{font-size:16px}}
 @media (max-width:1150px){.ag-wrap{grid-template-columns:1fr}.ag-zij{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 @media (max-width:760px){.ag-main{overflow-x:auto}.agw-kop,.agw-hele,.agw-raster{min-width:640px}.agr-kop,.agr-grid{min-width:640px}.agp-rij{grid-template-columns:1fr 1fr}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
@@ -988,7 +1019,7 @@ body.norp .right{display:none}
   .side .brand,.side .foot,.navsep{display:none!important}
   .nav{flex-direction:row;gap:2px;width:100%;justify-content:space-around}
   .nav button{flex-direction:column;gap:2px;padding:5px 2px;min-width:0;flex:1 1 0;align-items:center}
-  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="prod"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
+  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="prod"],.nav button[data-g="groep"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
   .nav button[data-g="vg"]{order:1}.nav button[data-g="leren"]{order:2}.nav button[data-g="chat"]{order:3}.nav button[data-g="plan"]{order:4}#navMeer{order:5;display:flex!important}
   .nav button span{display:block!important;font-size:11px;white-space:nowrap}
   .nav .badge{display:none!important}
@@ -1046,6 +1077,7 @@ body.norp .right{display:none}
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
       <button data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
       <button data-g="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Chat</span></button>
+      <button data-g="groep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-1a4 4 0 0 0-5-3.9"/><path d="M9 20H2v-1a5 5 0 0 1 10 0v1z"/><circle cx="7" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/></svg><span>Groepschat</span><b class="gc-badge" hidden>0</b></button>
       <div class="navkop">Plannen en bewijs</div>
       <button data-g="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Planning</span></button>
       <button data-g="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>Portfolio</span><em class="badge" id="pfBadge"></em></button>
@@ -1309,10 +1341,6 @@ body.norp .right{display:none}
           <div class="card full" id="rdVG"></div>
           <div class="card full" id="llRoutes"></div>
           <div class="card full" id="bmVG"></div>
-          <div class="card wide"><h4>Beheersing per onderwerp</h4><div id="topics"></div></div>
-          <div class="card wide"><h4><span>Zelfinschatting en resultaat<button class="ib" type="button" aria-label="Uitleg" data-tip="Vergelijkt hoe zeker je was met hoe vaak je antwoord klopte. Een groot verschil betekent dat je jezelf over- of onderschat.">i</button></span></h4><div class="cal" id="cal"></div><p class="muted" style="font-size:calc(12px*var(--fs));margin-top:10px" id="calTxt"></p></div>
-          <div class="card wide"><h4>Leerdagen <span class="muted">laatste 12 weken</span></h4><div class="heat" id="heat"></div></div>
-          <div class="card wide"><h4>Reflecties</h4><div id="refls"></div></div>
         </div>
       </div>
     </section>
@@ -1348,6 +1376,10 @@ body.norp .right{display:none}
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="view" id="v-groep">
+      <div class="pad gc-pad" id="gcBody"></div>
     </section>
 
     <section class="view" id="v-prod">
@@ -2039,7 +2071,7 @@ const TOUR=[
  {h:'Planning',t:'Doelen',sel:'#v-dl .grid',v:'dl',x:'Hier stel je leerdoelen op; de instructeur toetst ze op SMART (specifiek, meetbaar, tijdgebonden).'},
  {h:'Instellingen',t:'Instellingen',sel:'#v-inst .grid',v:'inst',x:'Hier stel je je naam, de naam van je instructeur, lettergrootte, spraak naar tekst en feedbackstijl in. Spraak-naar-tekst gebeurt bij voorkeur op je eigen apparaat; via een server alleen na toestemming.'},
  {h:'Instellingen',t:'Back-up en profielen',sel:'#bkBtn',v:'inst',x:'Alles staat alleen in deze browser. Maak daarom regelmatig een back-up; daarmee stap je ook over naar een andere computer. Hier maak je ook profielen voor meerdere lerenden en stel je optioneel de AI-assistent in.'},
- {h:'Voortgang',t:'Voortgang',sel:'#kpis',v:'vg',x:'Cijfers over ophalen, beheersing per onderwerp, zelfinschatting tegenover resultaat en je leerdagen.'},
+ {h:'Voortgang',t:'Voortgang',sel:'#kpis',v:'vg',x:'Kerncijfers: je reeks, leertijd deze week, hoeveel je goed ophaalt en hoeveel kaarten je beheerst.'},
  {h:'Voortgang',t:'Verzegeld portfolio',sel:'#v-pf .card',v:'pf',x:'Het portfolio vult zich automatisch met opdrachten, mijlpalen en reflecties; eigen bewijs voeg je toe als PDF. Alles is verzegeld met een hashketen: niets kan worden gewijzigd, alleen spelfouten via een voorstel dat je zelf kiest.'},
  {h:'Voortgang',t:'Reflecteren met feedback',sel:'#rfForm',v:'refl',x:'Beantwoord drie korte vragen en vraag daarna feedback: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in het portfolio komt jouw eigen tekst.'},
  {h:'Instructeur',t:'Instructeursoverzicht',sel:'#nav [data-g="ins"]',v:'vk',x:'De instructeur ziet per lerende de voortgang en controleert portfolio’s en back-ups. Met Vastleggen wordt de vingerafdruk van een portfolio bewaard, zodat latere wijzigingen opvallen. Het overzicht kan met een pincode worden afgeschermd.'},
@@ -2253,14 +2285,14 @@ function renderProgress(){
     ['Ophalen goed',acc+'%',S.stats.answers+' vragen'],['Beheerst',m,`/ ${VC.length} kaarten`+(ex!==null?` · toets over ${ex} d`:'')]
   ].map(k=>`<div class="card"><h4>${k[0]}</h4><div class="kpi">${k[1]}<small>${k[2]}</small></div></div>`).join('');
   const tp={};vakCards().forEach(c=>{(tp[c.topic]=tp[c.topic]||[]).push(c.box)});
-  $('#topics').innerHTML=Object.entries(tp).map(([t,b])=>{const v=Math.round((b.reduce((a,x)=>a+x,0)/b.length-1)/4*100);return`<div class="topic"><div class="row"><span>${esc(t)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${Math.max(2,v)}%"></i></div></div>`}).join('');
+  if($('#topics'))$('#topics').innerHTML=Object.entries(tp).map(([t,b])=>{const v=Math.round((b.reduce((a,x)=>a+x,0)/b.length-1)/4*100);return`<div class="topic"><div class="row"><span>${esc(t)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${Math.max(2,v)}%"></i></div></div>`}).join('');
   const cal=S.stats.cal,lbl=['Gok','Redelijk','Heel zeker'];
-  $('#cal').innerHTML=[1,2,3].map(i=>{const[c,n]=cal[i],p=n?Math.round(c/n*100):0;return`<div><b style="color:var(--text)">${n?p+'%':'–'}</b><span style="height:${n?Math.max(3,p):3}%"></span>${lbl[i-1]}<small>${n}×</small></div>`}).join('');
+  if($('#cal'))$('#cal').innerHTML=[1,2,3].map(i=>{const[c,n]=cal[i],p=n?Math.round(c/n*100):0;return`<div><b style="color:var(--text)">${n?p+'%':'–'}</b><span style="height:${n?Math.max(3,p):3}%"></span>${lbl[i-1]}<small>${n}×</small></div>`}).join('');
   const h3=cal[3][1]?cal[3][0]/cal[3][1]:null;
-  $('#calTxt').textContent=!S.stats.answers?'Geef bij elke vraag aan hoe zeker je bent; dan zie je hier of je inschatting klopt.':h3!==null&&h3<.6?'Als je “heel zeker” bent, zit je vaak toch fout: je overschat jezelf. Herhaal ook de kaarten die makkelijk voelen.':'Je zelfinschatting loopt goed gelijk met je resultaten.';
+  if($('#calTxt'))$('#calTxt').textContent=!S.stats.answers?'Geef bij elke vraag aan hoe zeker je bent; dan zie je hier of je inschatting klopt.':h3!==null&&h3<.6?'Als je “heel zeker” bent, zit je vaak toch fout: je overschat jezelf. Herhaal ook de kaarten die makkelijk voelen.':'Je zelfinschatting loopt goed gelijk met je resultaten.';
   let hh='';const start=addDays(monday(0),-77);for(let i=0;i<84;i++){const d=addDays(start,i),v=mins(d),fut=d>new Date();hh+=`<i title="${ymd(d)}: ${v} min" style="${fut?'opacity:.25':''}${v?`;background:rgba(91,127,184,${Math.min(1,.25+v/40)})`:''}"></i>`}
-  $('#heat').innerHTML=hh;
-  $('#refls').innerHTML=S.refl.length?S.refl.slice(0,5).map(r=>`<div class="refl"><small>${fmtDay(r.d)} · ${esc(r.topic)}</small>✓ ${esc(r.a[0])}<br>△ ${esc(r.a[1])}<br>→ ${esc(r.a[2])}</div>`).join(''):'<div class="empty">Na elke les vraagt '+BN()+' je kort te reflecteren. Die reflecties verschijnen hier.</div>';
+  if($('#heat'))$('#heat').innerHTML=hh;
+  if($('#refls'))$('#refls').innerHTML=S.refl.length?S.refl.slice(0,5).map(r=>`<div class="refl"><small>${fmtDay(r.d)} · ${esc(r.topic)}</small>✓ ${esc(r.a[0])}<br>△ ${esc(r.a[1])}<br>→ ${esc(r.a[2])}</div>`).join(''):'<div class="empty">Na elke les vraagt '+BN()+' je kort te reflecteren. Die reflecties verschijnen hier.</div>';
 }
 
 /* ---------- opleiding Verbindingsdienst: looptijd, blokken en toetsplan ----------
@@ -3801,10 +3833,10 @@ function rMC(c,b){
 }
 
 /* ---------- navigation ---------- */
-const TITLES={prod:'Producten',inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
-const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],prod:['prod'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const TITLES={prod:'Producten',groep:'Groepschat',inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
+const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],prod:['prod'],groep:['groep'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 /* telefoon: vier vaste knoppen onderin, de rest onder Meer */
-const MEER=['vk','wp','pf','refl','prod','ls','ig','inst','ins'];
+const MEER=['vk','wp','groep','pf','refl','prod','ls','ig','inst','ins'];
 
 /* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
 const CHAT_GROET='Hello, from Russia with love.';let CH=null,CIMG=false;const CIMGS=new Map(),imgKey=id=>PROF.active+':img:'+id;
@@ -3957,7 +3989,7 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
+function go(v){if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 function meerDicht(){const m=$('#meerSheet');if(m&&!m.hidden){m.hidden=true;$('#navMeer').setAttribute('aria-expanded','false')}}
 function meerOpen(){const m=$('#meerSheet');if(!m.hidden)return meerDicht();
@@ -4224,12 +4256,12 @@ function zakStart(){if(!window.ISZAK)return;document.body.classList.add('zakmodu
   z.innerHTML=`<header class="zk-kop"><img src="assets/icoon-192.png" alt="" width="34" height="34"><div><b>A.I.D, Agent</b><small id="zkStat"></small></div><button class="icobtn" id="zkMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
     <div class="zk-dd" id="zkDd" hidden><button data-zk="thema">Licht of donker</button><button data-zk="volledig">Volledige app openen</button>${zSleutel()?'<button data-zk="ontkoppel">Ontkoppelen</button>':''}</div></header>
     <main class="zk-main" id="zkMain"></main>
-    <nav class="zk-nav" aria-label="Zakmodus">${[['overzicht','Overzicht',zIc.ov],['vastleggen','Vastleggen',zIc.vast],['opnemen','Opnemen',zIc.op],['nikita',BN(),zIc.nk]].map(([k,l,i])=>`<button data-zt="${k}" class="${ZT===k?'on':''}" aria-current="${ZT===k?'page':'false'}">${i}<span>${esc(l)}</span></button>`).join('')}</nav>`;
+    <nav class="zk-nav" aria-label="Zakmodus">${[['overzicht','Overzicht',zIc.ov],['vastleggen','Vastleggen',zIc.vast],['opnemen','Opnemen',zIc.op],['nikita',BN(),zIc.nk],['groep','Groep','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-1a4 4 0 0 0-5-3.9"/><path d="M9 20H2v-1a5 5 0 0 1 10 0v1z"/><circle cx="7" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/></svg>']].map(([k,l,i])=>`<button data-zt="${k}" class="${ZT===k?'on':''}" aria-current="${ZT===k?'page':'false'}">${i}<span>${esc(l)}</span>${k==='groep'?'<b class="gc-badge" hidden>0</b>':''}</button>`).join('')}</nav>`;
   zStat();zRender();zWachtrij();if(window.ZAK_NIEUW){window.ZAK_NIEUW=0;agToast('Je telefoon is gekoppeld met je laptop.')}}
 function zStat(){const s=$('#zkStat');if(s)s.innerHTML=zSleutel()?`<i class="dot ok"></i>gekoppeld${ZK.get().naam?' · '+esc(ZK.get().naam):''}`:'<i class="dot"></i>niet gekoppeld'}
 function zRender(){const m=$('#zkMain');if(!m)return;$$('.zk-nav button').forEach(b=>{b.classList.toggle('on',b.dataset.zt===ZT);b.setAttribute('aria-current',b.dataset.zt===ZT?'page':'false')});
-  if(!zSleutel()&&ZT!=='nikita'){m.innerHTML=`<section class="zk-kaart zk-koppel"><h2>Koppel met je laptop</h2><ol><li>Open A.I.D, Agent op je laptop, pc of tablet.</li><li>Ga naar <b>Instellingen › Telefoon koppelen</b>.</li><li>Scan de QR-code met de camera van deze telefoon.</li></ol><p class="opl-sub">Daarna zie je hier je overzicht, en komt alles wat je vastlegt of opneemt op je laptop binnen.</p></section>`;return}
-  ({overzicht:zOverzicht,vastleggen:zVastleggen,opnemen:zOpnemen,nikita:zNikita})[ZT](m)}
+  if(!zSleutel()&&ZT!=='nikita'&&ZT!=='groep'){m.innerHTML=`<section class="zk-kaart zk-koppel"><h2>Koppel met je laptop</h2><ol><li>Open A.I.D, Agent op je laptop, pc of tablet.</li><li>Ga naar <b>Instellingen › Telefoon koppelen</b>.</li><li>Scan de QR-code met de camera van deze telefoon.</li></ol><p class="opl-sub">Daarna zie je hier je overzicht, en komt alles wat je vastlegt of opneemt op je laptop binnen.</p></section>`;return}
+  ({overzicht:zOverzicht,vastleggen:zVastleggen,opnemen:zOpnemen,nikita:zNikita,groep:m=>{m.innerHTML='';GC.ongelezen=0;gcRender(true)}})[ZT](m)}
 async function zFetch(pad,opt={}){const r=await fetch(KP_URL()+pad,{...opt,headers:{'X-Koppel':zSleutel(),...(opt.headers||{})}});if(!r.ok){let f='';try{f=(await r.json()).fout}catch(e){}throw new Error(f||'serverfout '+r.status)}return r}
 /* ---- Overzicht (alleen lezen) ---- */
 async function zOverzicht(m,herlaad){if(!ZSAM){try{ZSAM=JSON.parse(localStorage.getItem('aid-zak-sam')||'null')}catch(e){}}
@@ -4643,6 +4675,60 @@ $('#agPrev').onclick=()=>agStap(-1);$('#agNext').onclick=()=>agStap(1);$('#agVan
 $('#agViews').onclick=e=>{const b=e.target.closest('[data-agv]');if(!b)return;AGV.view=b.dataset.agv;S.profile.agView=AGV.view;save();renderAgenda()};
 $('#agNieuw').onclick=()=>agNieuw(AGV.view==='week'&&ymd(AGV.anker)!==ymd(new Date())?ymd(maandagVan(AGV.anker)):ymd(new Date()));
 $('#agPiNieuw').onclick=()=>agPiNieuw(null);
+/* ================= Groepschat: iedereen die de app opent, chat met elkaar =================
+   Realtime via een WebSocket naar de server (Cloudflare Durable Object). Alleen tekst. */
+const GC={ws:null,berichten:[],online:[],verbonden:false,poging:0,ongelezen:0,typen:{},laatstTypen:0,ping:null};
+const gcId=()=>String(S.agentId||'').replace(/[^a-z0-9]/gi,'').slice(0,24)||'anon';
+const gcNaam=()=>{let n='';try{n=localStorage.getItem('aid-groep-naam')||''}catch(e){}return n||S.profile.naam||''};
+const gcKleur=id=>{const h=[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return`hsl(${h} 55% 58%)`};
+const gcIni=n=>String(n||'?').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';
+const gcLink=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).replace(/\n/g,'<br>');
+function gcVerbind(){if(GC.ws&&GC.ws.readyState<2)return;
+  const u=agCfg().url.replace(/^http/,'ws').replace(/\/$/,'')+`/v1/groep/ws?naam=${encodeURIComponent(gcNaam()||'Meelezer')}&id=${gcId()}`;let ws;try{ws=new WebSocket(u)}catch(e){return gcOpnieuw()}GC.ws=ws;
+  ws.onopen=()=>{GC.verbonden=true;GC.poging=0;clearInterval(GC.ping);GC.ping=setInterval(()=>{try{ws.send('{"t":"ping"}')}catch(e){}},45000);gcRender()};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(er){return}
+    if(m.t==='geschiedenis'){GC.berichten=m.berichten||[];gcRender(true)}
+    else if(m.t==='bericht'){GC.berichten.push(m.bericht);if(GC.berichten.length>300)GC.berichten.shift();delete GC.typen[m.bericht.van];if(m.bericht.van!==gcId()&&!gcZichtbaar())GC.ongelezen++;gcRender(true)}
+    else if(m.t==='weg'){GC.berichten=GC.berichten.filter(b=>b.id!==m.id);gcRender()}
+    else if(m.t==='online'){GC.online=m.wie||[];gcRender()}
+    else if(m.t==='typen'&&m.id!==gcId()){GC.typen[m.id]={naam:m.naam,t:Date.now()};gcTypRender();setTimeout(gcTypRender,4200)}
+    else if(m.t==='fout')agToast(m.tekst)};
+  ws.onclose=()=>{GC.verbonden=false;clearInterval(GC.ping);gcRender();gcOpnieuw()};ws.onerror=()=>{}}
+function gcOpnieuw(){clearTimeout(GC.her);GC.her=setTimeout(gcVerbind,Math.min(30000,1500*2**GC.poging++))}
+const gcZichtbaar=()=>!document.hidden&&(!!document.querySelector('#v-groep.show')||(window.ISZAK&&typeof ZT!=='undefined'&&ZT==='groep'));
+function gcStuur(tekst){tekst=String(tekst||'').trim();if(!tekst)return false;if(!GC.ws||GC.ws.readyState!==1){agToast('Geen verbinding met de groepschat. Even geduld, hij verbindt opnieuw.');return false}
+  GC.ws.send(JSON.stringify({t:'bericht',tekst:tekst.slice(0,1000)}));return true}
+function gcBadge(){const n=GC.ongelezen;$$('[data-g="groep"] .gc-badge,[data-zt="groep"] .gc-badge').forEach(b=>{b.textContent=n>99?'99+':n;b.hidden=!n})}
+function gcTypRender(){const nu=Date.now(),wie=Object.values(GC.typen).filter(x=>nu-x.t<4000).map(x=>x.naam);$$('.gc-typt').forEach(el=>el.textContent=wie.length?`${wie.slice(0,2).join(' en ')}${wie.length>2?' en anderen':''} ${wie.length===1?'typt':'typen'}…`:'')}
+function gcLijst(){const ik=gcId();let h='',vorige='',vorigeVan='',vorigeT=0;
+  for(const b of GC.berichten){const d=new Date(b.ts),dag=ymd(d);if(dag!==vorige){h+=`<div class="gc-dag"><span>${dag===ymd(new Date())?'Vandaag':dag===ymd(addDays(new Date(),-1))?'Gisteren':DAGV[d.getDay()]+' '+d.getDate()+' '+MAANDV[d.getMonth()]}</span></div>`;vorige=dag;vorigeVan=''}
+    const eigen=b.van===ik,reeks=b.van===vorigeVan&&b.ts-vorigeT<300000;vorigeVan=b.van;vorigeT=b.ts;
+    h+=`<div class="gc-m ${eigen?'eigen':''} ${reeks?'reeks':''}" data-gcm="${b.id}">${eigen?'':`<span class="gc-av" style="--c:${gcKleur(b.van)}" aria-hidden="true">${reeks?'':esc(gcIni(b.naam))}</span>`}
+      <div class="gc-b">${!eigen&&!reeks?`<b class="gc-n" style="color:${gcKleur(b.van)}">${esc(b.naam)}</b>`:''}<div class="gc-t">${gcLink(b.tekst)}</div><span class="gc-tijd">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${eigen?`<button class="gc-weg" data-gcweg="${b.id}" aria-label="Bericht verwijderen" title="Verwijderen">✕</button>`:''}</span></div></div>`}
+  return h||`<div class="gc-leeg"><b>Nog geen berichten</b><p>Zeg hallo tegen de andere lerenden. Iedereen die de app gebruikt, leest mee.</p></div>`}
+function gcRender(naarOnder){gcBadge();const el=$('#gcBody'),zk=window.ISZAK&&typeof ZT!=='undefined'&&ZT==='groep'?$('#zkMain'):null;
+  if(gcZichtbaar()){GC.ongelezen=0;gcBadge()}
+  for(const doel of [el,zk].filter(Boolean)){const lijst=doel.querySelector('.gc-lijst');
+    if(!doel.querySelector('.gc')){doel.innerHTML=gcSkelet(doel===zk)}
+    const st=doel.querySelector('.gc-st');if(st)st.innerHTML=GC.verbonden?`<i class="dot ok"></i>${GC.online.length} online`:'<i class="dot"></i>verbinden…';
+    const on=doel.querySelector('.gc-online');if(on)on.innerHTML=GC.online.map(o=>`<li><span class="gc-av" style="--c:${gcKleur(o.id)}">${esc(gcIni(o.naam))}</span>${esc(o.naam)}${o.id===gcId()?' <small>(jij)</small>':''}</li>`).join('')||'<li class="muted">Niemand online</li>';
+    const L=doel.querySelector('.gc-lijst'),onder=L.scrollHeight-L.scrollTop-L.clientHeight<80;L.innerHTML=gcLijst();if(!lijst||(naarOnder&&onder))L.scrollTop=L.scrollHeight;
+    const nm=doel.querySelector('.gc-naamvak');if(nm)nm.hidden=!!gcNaam();const inv=doel.querySelector('.gc-in');if(inv)inv.hidden=!gcNaam()}}
+function gcSkelet(compact){return`<div class="gc ${compact?'compact':''}"><div class="gc-hoofd"><div class="gc-hk"><div><h3>Groepschat</h3><small class="gc-st"></small></div><button class="act" data-gcnaam>Naam: <b>${esc(gcNaam()||'kies')}</b></button></div>
+    <p class="gc-let">Iedereen die A.I.D, Agent gebruikt, leest mee. Deel geen privégegevens. Berichten blijven 30 dagen bewaard; je eigen berichten kun je verwijderen.</p>
+    <div class="gc-lijst" role="log" aria-live="polite" aria-label="Berichten"></div><div class="gc-typt" aria-live="polite"></div>
+    <form class="gc-naamvak" data-gcnaamform hidden><label>Hoe heet je in de groepschat?<input class="in" name="n" maxlength="30" placeholder="Bijv. je voornaam" autocomplete="nickname"></label><button class="btn sm">Meedoen</button></form>
+    <form class="gc-in" data-gcform><textarea class="in" name="t" rows="1" maxlength="1000" placeholder="Bericht aan de groep…" aria-label="Bericht aan de groep"></textarea><button class="btn" aria-label="Versturen">➤</button></form></div>
+    ${compact?'':'<aside class="gc-zij"><h5>Online</h5><ul class="gc-online"></ul></aside>'}</div>`}
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('[data-gcform]')){e.preventDefault();if(gcStuur(f.t.value)){f.t.value='';f.t.style.height=''}}
+  if(f.matches('[data-gcnaamform]')){e.preventDefault();const n=f.n.value.trim().slice(0,30);if(!n)return f.n.focus();try{localStorage.setItem('aid-groep-naam',n)}catch(er){}if(GC.ws&&GC.ws.readyState===1)GC.ws.send(JSON.stringify({t:'naam',naam:n}));else gcVerbind();$$('.gc').forEach(g=>g.parentElement.innerHTML='');gcRender(true);setTimeout(()=>{const t=$('.gc-in textarea');if(t)t.focus()},50)}});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.matches||!t.matches('.gc-in textarea'))return;if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();t.form.requestSubmit();return}
+  if(Date.now()-GC.laatstTypen>2500&&GC.ws&&GC.ws.readyState===1){GC.laatstTypen=Date.now();GC.ws.send('{"t":"typen"}')}});
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.gc-in textarea')){const t=e.target;t.style.height='';t.style.height=Math.min(140,t.scrollHeight)+'px'}});
+document.addEventListener('click',e=>{const w=e.target.closest('[data-gcweg]');if(w){if(confirm('Dit bericht verwijderen voor iedereen?')&&GC.ws&&GC.ws.readyState===1)GC.ws.send(JSON.stringify({t:'verwijder',id:w.dataset.gcweg}));return}
+  if(e.target.closest('[data-gcnaam]')){const n=prompt('Je naam in de groepschat:',gcNaam());if(n&&n.trim()){try{localStorage.setItem('aid-groep-naam',n.trim().slice(0,30))}catch(er){}if(GC.ws&&GC.ws.readyState===1)GC.ws.send(JSON.stringify({t:'naam',naam:n.trim().slice(0,30)}));else gcVerbind();$$('.gc').forEach(g=>g.parentElement.innerHTML='');gcRender(true)}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!GC.ws||GC.ws.readyState>1)gcVerbind();if(gcZichtbaar()){GC.ongelezen=0;gcBadge()}}});
+setTimeout(gcVerbind,3000);
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
 (async()=>{let ai='';try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),2600);const r=await fetch(agCfg().url.replace(/\/$/,'')+'/v1/status',{signal:ctrl.signal});clearTimeout(to);const d=await r.json();ai=r.ok&&d.ok?String(d.model||''):''}catch(e){}

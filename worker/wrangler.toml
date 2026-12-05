@@ -1,5 +1,5 @@
 name = "aid-agent"
-main = "src/index.js"
+main = "src/main.js"
 compatibility_date = "2026-11-01"
 account_id = "d04a557951d9fa2d14cb99995b129fe3"
 
@@ -32,3 +32,12 @@ DAGLIMIET_LEERLING = "0"
 #   npx wrangler secret put DEEPSEEK_API_KEY      (DeepSeek, eerste keus)
 #   npx wrangler secret put ANTHROPIC_API_KEY     (optioneel, Claude)
 #   npx wrangler secret put TOEGANGSCODES   (komma-gescheiden, bijv. groep1-x7k2,instructeur-9qp4)
+
+# Groepschat (Durable Object, SQLite: beschikbaar op het gratis abonnement)
+[[durable_objects.bindings]]
+name = "GROEP"
+class_name = "Groepschat"
+
+[[migrations]]
+tag = "groepschat-v1"
+new_sqlite_classes = ["Groepschat"]

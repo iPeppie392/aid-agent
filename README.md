@@ -73,6 +73,10 @@ De software spreekt nooit: geen voorleesstem, geen audio-uitvoer. Nikita antwoor
 
 Planning › Agenda is een volwaardige agenda: **week** (tijdraster 07:00–23:00 met huidige-tijdlijn), **4 weken** en **maand**, met ISO-weeknummers en opleidingsweken. Klik op een leeg vak voor een nieuwe afspraak (titel, datum, begintijd, duur, soort, notitie); sleep afspraken naar een andere dag of tijd (per kwartier). Toetsmomenten uit het toetsplan en het examen staan er automatisch in. **Post-its** (vijf kleuren) plak je op een dag of hang je op het **prikbord**; slepen kan tussen dagen en prikbord. Zijpaneel: minikalender, vandaag en binnenkort, prikbord en legenda. Werkt met muis en aanraken.
 
+## Groepschat
+
+Tab **Groepschat** (onder Leren; op de telefoon de knop **Groep**): iedereen die de app gebruikt, chat realtime met elkaar. Alleen tekst. Je kiest zelf een naam; je ziet wie er online is en wie er typt; een rode teller toont ongelezen berichten. Eigen berichten kun je verwijderen. Berichten blijven 30 dagen bewaard (de laatste 300 zichtbaar), hooguit één bericht per seconde per persoon. Server: Cloudflare Durable Object `Groepschat` (SQLite, WebSocket met hibernation; beschikbaar op het gratis abonnement), route `/v1/groep/ws`, code in `worker/src/groep.js`.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.

@@ -6,6 +6,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import cfg from "../../agent/agent.json" with { type: "json" };
 import { bouwVerzoek, leesAntwoord } from "../../agent/verzoek.js";
 
+
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
@@ -241,6 +243,12 @@ async function koppel(req, env, url) {
 export async function handle(req, env, client) {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
+  if (url.pathname === "/v1/groep/ws") {
+    const origin = req.headers.get("Origin") || "", toegestaan = (env.OPEN_ORIGINS || "*").split(",").map((o) => o.trim());
+    if (!(env.OPEN_TOEGANG === "1" && (toegestaan.includes("*") || toegestaan.includes(origin)))) return json({ fout: "Geen toegang." }, 401);
+    if (!env.GROEP) return json({ fout: "Groepschat is niet ingesteld." }, 503);
+    return env.GROEP.get(env.GROEP.idFromName("algemeen")).fetch(req);
+  }
   if (url.pathname.startsWith("/v1/koppel")) {
     const origin = req.headers.get("Origin") || "", toegestaan = (env.OPEN_ORIGINS || "*").split(",").map((o) => o.trim());
     if (!(env.OPEN_TOEGANG === "1" && (toegestaan.includes("*") || toegestaan.includes(origin)))) return json({ fout: "Geen toegang." }, 401);
