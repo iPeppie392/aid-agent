@@ -32,6 +32,18 @@ De chatbot is gekoppeld aan de hele opleiding en werkt samen met de lerende naar
 - **AI-formatieve toets**: Nikita stelt vragen op over meerdere Bloom-niveaus; de app neemt de toets af, laat hem nakijken, zet de uitslag in de tijdlijn, werkt de Bloom-stand bij en legt het resultaat vast in het portfolio.
 - **Nikita-knoppen** op elk scherm (Voortgang, meetmomenten, Bloom per vak, Leerlijn, Planning, Portfolio, Reflectie, Lesstof) openen de chat met een passende vraag.
 
+## Voorspellen (Vooruitblik)
+
+De app voorspelt met eigen rekenmodellen (controleerbaar, ook zonder internet); Nikita krijgt de uitkomsten mee om uit te leggen en er een plan van te maken, zonder zelf getallen te verzinnen.
+
+- **Kans op een voldoende** per summatieve toets, met marge en de factoren erachter (dekking op de toetsdag, onthouden op de toetsdag, formatieve uitslag). Zichtbaar op de tijdlijn en in het detailpaneel.
+- **Aankomst op het doelniveau** per vak: grafiek met werkelijke lijn, verwachte lijn en onzekerheidswaaier, doelniveau en eindtoets.
+- **Vergeetcurve** (FSRS per kaart): welke onderwerpen op de toetsdag dreigen weg te zakken, met knop om ze in te plannen.
+- **Leertijd**: nodig tegenover beschikbaar tot de eindtoets.
+- **Signalen**: niet geleerd, dalend tempo, overschatting, te laat op doelniveau, tekort aan leertijd.
+- **Wat-als-schuif**: minuten per week; kans en aankomstdatum bewegen mee.
+- **Controle achteraf**: de laatste voorspelling vóór een toets wordt bewaard en na de uitslag vergeleken; het model stelt zich geleidelijk bij.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
