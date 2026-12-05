@@ -432,7 +432,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .jr-title{font-size:calc(15px*var(--fs));font-weight:600;color:var(--text);line-height:1.2}
 .lg{display:inline-flex;align-items:center;gap:6px;font-size:calc(12px*var(--fs));color:var(--muted);margin-left:12px}
 .lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.jr svg{width:100%;height:auto;max-height:230px;display:block;overflow:visible}
+.jr svg{width:100%;height:auto;display:block;overflow:visible}
 
 .jr .dot{cursor:pointer;transition:r .15s}
 .jr .dot:hover{r:10}
@@ -936,7 +936,6 @@ body.norp .right{display:none}
         <input type="file" id="oplFile" accept=".json,application/json" aria-label="Toetsmatrijs kiezen" hidden>
         <div class="card bv" id="bloomVak"></div>
         <div class="grid" id="kpis"></div>
-        <div class="card jr" id="jrLL"></div>
         <div class="grid">
           <div class="card full" id="rdVG"></div>
           <div class="card full" id="llRoutes"></div>
@@ -1653,7 +1652,6 @@ const TOUR=[
  {h:'Leergesprek',t:'Leergesprek',sel:'#v-ig .igchat',v:'ig',x:'In het leergesprek stemt de instructeur af hoe je wilt werken: ervaring, doel, uitlegvorm, planning en feedbackstijl. Je kunt typen, dicteren of inspreken. Doe dit bij de start; de antwoorden sturen de uitleg en opdrachten.'},
  {h:'Voortgang',t:'Opleiding van A tot Z',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
  {h:'Voortgang',t:'Startpositie en stijlen',sel:'#llRoutes',v:'vg',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
- {h:'Voortgang',t:'Voortgang in één beeld',sel:'#jrLL',v:'vg',x:'De grafiek toont per opdracht op welk denkniveau je werkte en in welke stijl. Het gearceerde vlak bovenin zijn de kernwaarden: toepassen, analyseren, evalueren en creëren.'},
  {h:'Voortgang',t:'Rode draad',sel:'#rdVG',v:'vg',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
  {h:'Leren',t:'Les',sel:'#v-les .composer',v:'les',x:'In de les geeft de instructeur uitleg en stelt vragen. Antwoord door te typen, te dicteren of in te spreken. Typ bijvoorbeeld “start les”, “overhoor me” of “hoe sta ik ervoor?”.'},
@@ -3068,17 +3066,17 @@ $('#pfPrintBtn').onclick=printPF;
 const BAND={kunstenaar:'#b9826f',ontwerper:'#6f8fc9',ambachtsman:'#bfa24e'};
 const opdrachtEvents=()=>S.beh.filter(e=>e.src==='opdracht'&&e.bloom&&!e.skip);
 const ratingLabel=v=>v>=.9?'ging goed':v>=.5?'ging wel':'lastig';
-function journeySVG(){
+function journeySVG(Wb){
   const ev=opdrachtEvents();
-  const W=900,H=250,L=128,R=20,T=10,B=34,ch=H-T-B,row=ch/6;
+  const W=Math.max(320,Math.round(Wb||900)),H=250,L=W<520?104:128,R=20,T=10,B=34,ch=H-T-B,row=ch/6;
   const yOf=k=>T+ch-(BL.findIndex(b=>b.k===k)+.5)*row;
-  const n=Math.max(ev.length,8),step=(W-L-R)/n,xOf=i=>L+step*(i+.5);
+  const n=Math.max(ev.length,W<520?6:8),step=(W-L-R)/n,xOf=i=>L+step*(i+.5);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Voortgang: denkniveau per opdracht">`;
-  s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${row*4}" fill="rgba(168,69,60,.08)"/>`;
-  s+=`<text x="${W-R-8}" y="${T+15}" text-anchor="end" fill="#c98b84" font-size="11" font-weight="600" letter-spacing=".6">KERNWAARDEN</text>`;
+  s+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${row*6}" fill="rgba(168,69,60,.08)"/>`;
+  s+=`<text x="${W-R-8}" y="${T+15}" text-anchor="end" fill="#c98b84" font-size="11" font-weight="600" letter-spacing=".6">TAXONOMIE VAN BLOOM</text>`;
   BL.forEach((b,i)=>{const y=yOf(b.k),kern=KERN.includes(b.k);
     s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#262e44"/>`;
-    s+=`<text x="${L-12}" y="${y+4}" text-anchor="end" fill="${kern?'#e6e9f2':'#8b93ad'}" font-size="12" font-weight="${kern?600:400}">${i+1}  ${b.n}</text>`});
+    s+=`<text x="${L-12}" y="${y+4}" text-anchor="end" fill="#c4cbdc" font-size="12" font-weight="600">${i+1}  ${b.n}</text>`});
   s+=`<text x="${L-12}" y="${H-12}" text-anchor="end" fill="#8b93ad" font-size="11">opdracht</text>`;
   for(let i=0;i<n;i++)s+=`<text x="${xOf(i)}" y="${H-12}" text-anchor="middle" fill="${i<ev.length?'#c4cbdc':'#4a5470'}" font-size="11">${i+1}</text>`;
   if(ev.length>1)s+=`<polyline points="${ev.map((e,i)=>`${xOf(i)},${yOf(e.bloom)}`).join(' ')}" fill="none" stroke="#4f5a72" stroke-width="2"/>`;
@@ -3086,6 +3084,8 @@ function journeySVG(){
   if(!ev.length)s+=`<text x="${(L+W-R)/2}" y="${T+ch/2+4}" text-anchor="middle" fill="#8b93ad" font-size="13">Na je eerste opdracht verschijnt hier je eerste punt.</text>`;
   return s+'</svg>';
 }
+let jrRO=null;function jrWatch(){if(jrRO||!window.ResizeObserver)return;let t;jrRO=new ResizeObserver(es=>{if(es.some(e=>{const el=e.target,w=Math.round(e.contentRect.width);return w&&Math.abs(w-(+el.dataset.w||0))>4}))
+  {clearTimeout(t);t=setTimeout(renderJourney,60)}});['#jrLL','#jrWP'].forEach(id=>{const el=$(id);if(el)jrRO.observe(el)})}
 function renderJourney(){
   const ev=opdrachtEvents(),nx=curStep(),dp=nx?null:deepenStep();
   const kern=ev.filter(e=>KERN.includes(e.bloom)).length,top=ev.reduce((m,e)=>Math.max(m,BL.findIndex(b=>b.k===e.bloom)),-1);
@@ -3095,8 +3095,9 @@ function renderJourney(){
   else msg=`${ev.length} opdracht${ev.length>1?'en':''} gedaan, waarvan <b>${kern}</b> op een kernwaarde. Hoogste niveau tot nu toe: <b>${top+1} · ${BL[top].n}</b>.${nx?` Volgende: <b>${esc(nx.topic)}</b>.`:dp?` Volgende: <b>${esc(dp.card.topic)}</b> op niveau ${BLn(dp.level)}.`:''}`;
   const legend=STY.map(k=>`<span class="lg"><i style="background:${BAND[k]}"></i>${LV[k].n.replace('De ','').replace(/^./,c=>c.toUpperCase())}</span>`).join('');
   const btn=!S.route.start?'<button class="btn sm" data-jr="test">Startpositie bepalen</button>':nx||dp?'<button class="btn sm" data-jr="next">Volgende opdracht</button>':'';
-  const html=`<div class="jr-h"><span class="jr-title">Jouw voortgang</span><span class="muted" style="font-size:calc(12px*var(--fs))">denkniveau per opdracht · kleur = stijl</span><div class="sp"></div>${legend}</div>${journeySVG()}<div class="jr-f"><span class="jmsg">${msg}</span>${btn}</div>`;
-  ['#jrLL','#jrWP'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html});
+  const html=`<div class="jr-h"><span class="jr-title">Jouw voortgang</span><span class="muted" style="font-size:calc(12px*var(--fs))">denkniveau per opdracht · kleur = stijl</span><div class="sp"></div>${legend}</div>%%SVG%%<div class="jr-f"><span class="jmsg">${msg}</span>${btn}</div>`;
+  ['#jrLL','#jrWP'].forEach(id=>{const el=$(id);if(!el)return;const w=el.clientWidth?el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight):0;el.dataset.w=Math.round(w);el.innerHTML=html.replace('%%SVG%%',journeySVG(w))});
+  jrWatch();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jr]');if(!b)return;if(b.dataset.jr==='test')return openTest();LP=null;startStep()});
 
