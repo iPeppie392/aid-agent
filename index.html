@@ -789,10 +789,11 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .pr-st{flex:1;min-width:240px}.pr-st h3{font-size:calc(19px*var(--fs));margin:0 0 6px;display:flex;align-items:center}.pr-st .opl-sub{margin:6px 0 0}
 .pr-kn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pr-auto{display:flex;align-items:center;gap:6px;font-size:calc(12.5px*var(--fs));color:var(--muted);cursor:pointer;min-height:28px}
-.pr-ex{display:grid;grid-template-columns:230px 1fr;gap:10px;min-height:360px}
+.pr-ex{display:grid;grid-template-columns:330px 1fr;gap:10px;min-height:360px}
 .pr-mappen{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px}
-.pr-mappen button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:var(--muted);font-size:calc(13.5px*var(--fs))}
-.pr-mappen button svg{width:17px;height:17px;flex:none;color:var(--warn)}.pr-mappen button span{flex:1}.pr-mappen button b{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--muted)}
+.pr-mappen button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;color:var(--muted);font-size:calc(13.5px*var(--fs))}
+.pr-nr{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(199,154,75,.14);color:var(--warn);font-weight:700;font-size:calc(12px*var(--fs))}.pr-mn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.pr-mn b{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-mn small{font-size:calc(11.5px*var(--fs));color:var(--muted);line-height:1.35}.pr-tel{flex:none;text-align:right;font-size:calc(12px*var(--fs));font-weight:600;display:flex;flex-direction:column}.pr-tel small{font-weight:400;font-size:calc(11px*var(--fs))}
+.pr-wk{display:flex;align-items:center;gap:8px;margin:10px 4px 2px;padding:6px 6px 4px;border-bottom:1px solid var(--line);font-weight:600;font-size:calc(13px*var(--fs))}.pr-wk svg{width:16px;height:16px;color:var(--warn);flex:none}.pr-wk .muted{margin-left:auto;font-weight:400;font-size:calc(12px*var(--fs))}
 .pr-mappen button:hover,.pr-mappen button:focus-visible{background:rgba(134,165,219,.08);color:var(--text)}.pr-mappen button.on{background:rgba(134,165,219,.14);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
 .pr-best{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px;display:flex;flex-direction:column;min-width:0}
 .pr-pad{font-size:calc(12px*var(--fs));color:var(--muted);padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
@@ -800,7 +801,7 @@ body.zakmodus #zak{display:flex;flex-direction:column;min-height:100dvh;backgrou
 .pr-f:hover,.pr-f:focus-visible{background:rgba(134,165,219,.08)}.pr-fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-f .muted{font-size:calc(12px*var(--fs))}
 .pr-fi{font-size:calc(10px*var(--fs));font-weight:700;text-align:center;padding:3px 0;border-radius:4px;background:rgba(134,165,219,.14);color:var(--accent)}.pr-fi.b{background:rgba(199,154,75,.15);color:var(--warn)}
 .pr-leeg{padding:16px 10px}.pr-md{overflow:auto;max-height:66vh;line-height:1.6}.pr-pre{overflow:auto;max-height:66vh;white-space:pre-wrap;font-size:12.5px}
-@media (max-width:900px){.pr-ex{grid-template-columns:1fr}.pr-mappen{flex-direction:row;flex-wrap:wrap}.pr-mappen button{flex:none}}
+@media (max-width:900px){.pr-ex{grid-template-columns:1fr}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -4346,37 +4347,47 @@ if(!window.ISZAK){$('#kpChip')&&($('#kpChip').onclick=kpInbox);setInterval(()=>{
    In Chrome en Edge kies je één keer een map; daarna houdt de app die automatisch bij (File System Access API).
    In andere browsers download je alles als ZIP. */
 const PR_HANDLE_KEY='prod:map:'+(typeof PROF!=='undefined'?PROF.active:'');
-let PR_MAP=null,PR_BEZIG=false,PR_T=null,PR_LIJST=null,PR_PERM='geen',PR_SEL='Overzicht';
+let PR_MAP=null,PR_BEZIG=false,PR_T=null,PR_LIJST=null,PR_PERM='geen',PR_SEL='';
 const prKan=()=>'showDirectoryPicker' in window;
 const prNaam=s=>String(s||'naamloos').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'naamloos';
 const prDatum=t=>ymd(new Date(t));
 const prExt=(mime,naam)=>{const m=String(naam||'').match(/\.[a-z0-9]{2,5}$/i);if(m)return m[0].toLowerCase();return/pdf/.test(mime)?'.pdf':/jpeg/.test(mime)?'.jpg':/png/.test(mime)?'.png':/webm/.test(mime)?'.webm':/mp4|m4a/.test(mime)?'.m4a':''};
 const csvC=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-/* alle producten opbouwen: pad → {tekst} of {blob} */
-async function prBouw(){const F=[],add=(pad,inh,t)=>F.push({pad,...inh,t:t||now()});const P=oplPlan(),pts=oplPunten(P);
-  // overzicht
+/* indeling: 00 Opleiding · 01, 02 … per module (vak) in de volgorde van de opleiding, met daarin per week een map
+   met datums · 99 Back-up. Producten staan in de module van hun vak en in de week van hun datum. */
+const pr2=n=>String(n).padStart(2,'0');
+function prModules(){const P=oplPlan();return P.blokken.map((b,i)=>({vak:b.vak,start:b.start,eind:b.eind,map:`${pr2(i+1)} ${prNaam(b.naam)} · week ${b.wk0}–${b.wk0+b.weken-1} (${fmtD(b.start)} – ${fmtD(b.eind)})`}))}
+function prWeek(datum){const P=oplPlan(),w=oplWeek(P,datum);if(w<1)return'Week 00 · vóór de start';const ma=addDays(parse(P.start),(w-1)*7),zo=addDays(ma,6);
+  return`Week ${pr2(w)} · ${ma.getDate()} ${MAAND[ma.getMonth()]}${ma.getFullYear()!==zo.getFullYear()?' '+ma.getFullYear():''} – ${zo.getDate()} ${MAAND[zo.getMonth()]} ${zo.getFullYear()}`}
+function prModule(vak,datum){const M=prModules();if(!M.length)return{map:'01 Opleiding'};const v=M.find(m=>m.vak===vak);if(v)return v;
+  const d=datum||ymd(new Date());return M.find(m=>d>=m.start&&d<=ymd(addDays(parse(m.eind),2)))||(d<M[0].start?M[0]:M.at(-1))}
+const prVakVanTopic=t=>{if(!t)return null;const v=S.vakken.find(x=>x.naam===t);if(v)return v.id;const c=S.cards.find(c=>c.topic===t);return c?vakOfCard(c):null};
+const prIn=(vak,datum,naam)=>`${prModule(vak,datum).map}/${prWeek(datum)}/${naam}`;
+async function prBouw(){const F=[],add=(pad,inh,t)=>F.push({pad,...inh,t:t||now()});const P=oplPlan(),pts=oplPunten(P),O='00 Opleiding';
   const V=S.vakken.map(v=>({v,b:bloomVak(v.id),x:vsVak(v.id)}));
-  add('00 Overzicht.md',{tekst:`# A.I.D, Agent — Opleiding Verbindingsdienst\n\nLerende: ${S.profile.naam||'–'}  \nInstructeur: ${BN()}  \nBijgewerkt: ${new Date().toLocaleString('nl-NL')}\n\n## Einddoel\n${einddoelTekst()}\n\n## Looptijd\n${fmtD(P.start)} tot en met ${fmtD(P.eind)}\n\n## Stand per vak\n${V.map(({v,b,x})=>`### ${v.naam}\n- Beheerst tot: ${blNaam(b.tot)} (taxonomie van Bloom)\n- Per niveau: ${BL.map((l,i)=>`${l.n} ${Math.round(b.pct[i]*100)}%`).join(', ')}\n- Nu ${Math.round(x.dekNu*100)}% van het doelniveau\n- Kans op een voldoende voor de eindtoets: ${x.kans==null?'nog te weinig gegevens':Math.round(x.kans*100)+'% (± '+Math.round(x.marge*100)+'%)'}\n- Doelniveau verwacht: ${x.rest<=0?'bereikt':x.eta?fmtD(ymd(x.eta)):'–'}`).join('\n\n')}\n\n## Toetsen en uitslagen\n${pts.map(t=>{const u=oplUit(t.id);return`- ${t.datum} · ${oplSoortNaam(t.soort)} · ${t.naam}${t.vak?' · '+vakNaam(t.vak):''}: ${u?(u.score||'')+(u.behaald===true?' (behaald)':u.behaald===false?' (niet behaald)':''):'nog geen uitslag'}`}).join('\n')}\n`});
+  add(`${O}/Overzicht.md`,{tekst:`# A.I.D, Agent — Opleiding Verbindingsdienst\n\nLerende: ${S.profile.naam||'–'}  \nInstructeur: ${BN()}  \nBijgewerkt: ${new Date().toLocaleString('nl-NL')}\n\n## Einddoel\n${einddoelTekst()}\n\n## Looptijd en modules\n${fmtD(P.start)} tot en met ${fmtD(P.eind)}\n\n${prModules().map(m=>`- ${m.map}`).join('\n')}\n\n## Stand per vak\n${V.map(({v,b,x})=>`### ${v.naam}\n- Beheerst tot: ${blNaam(b.tot)} (taxonomie van Bloom)\n- Per niveau: ${BL.map((l,i)=>`${l.n} ${Math.round(b.pct[i]*100)}%`).join(', ')}\n- Nu ${Math.round(x.dekNu*100)}% van het doelniveau\n- Kans op een voldoende voor de eindtoets: ${x.kans==null?'nog te weinig gegevens':Math.round(x.kans*100)+'% (± '+Math.round(x.marge*100)+'%)'}\n- Doelniveau verwacht: ${x.rest<=0?'bereikt':x.eta?fmtD(ymd(x.eta)):'–'}`).join('\n\n')}\n`});
+  add(`${O}/Leerdoelen en planning.md`,{tekst:`# Leerdoelen en planning\n\n## Leerdoelen\n${(S.goals||[]).map(g=>`- ${g.t}${g.d?' (deadline '+g.d+')':''} — ${g.p||0}%`).join('\n')||'–'}\n\n## Agenda\n${(S.agenda||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`- ${e.date} ${e.time} · ${e.kind}: ${e.title}${e.done?' (gedaan)':''}`).join('\n')||'–'}\n`});
+  if(S.coach&&S.coach.tekst)add(`${O}/Coachplan.md`,{tekst:`# Coachplan van ${BN()}\n\n${new Date(S.coach.t).toLocaleString('nl-NL')}\n\n${zonderActies(S.coach.tekst)}\n`},S.coach.t);
+  add(`${O}/LEESMIJ.txt`,{tekst:`Deze map wordt bijgehouden door A.I.D, Agent.\n\nIndeling volgt de opleiding:\n- 00 Opleiding: overzicht, einddoel, stand per vak, leerdoelen, planning en coachplan.\n- 01, 02 …: één map per module (vak) met de weken en datums. In elke week staan de producten van die week op datum: portfolio met bewijsstukken, reflecties, toetsen en uitslagen, lesstof en gesprekken. In de module zelf staan ook de oefenkaarten en het toetsplan met uitslagen.\n- 99 Back-up: een volledige back-up. Die zet je terug via Instellingen › Back-up terugzetten.\n\nPas bestanden hier niet aan: de app werkt ze bij. Je portfolio is verzegeld; de originele, verzegelde versie staat in de app.\n`});
+  // per module: toetsplan en oefenkaarten
+  prModules().forEach(m=>{const T=pts.filter(t=>t.vak===m.vak);
+    add(`${m.map}/Toetsplan en uitslagen.md`,{tekst:`# Toetsplan en uitslagen — ${vakNaam(m.vak)}\n\n| Week | Datum | Soort | Toets | Uitslag | Opmerking |\n|---|---|---|---|---|---|\n${T.map(t=>{const u=oplUit(t.id)||{};return`| ${oplWeek(P,t.datum)} | ${t.datum} | ${oplSoortNaam(t.soort)} | ${t.naam} | ${u.score||''}${u.behaald===true?' behaald':u.behaald===false?' niet behaald':''} | ${(u.opm||'').replace(/\|/g,'/')} |`}).join('\n')}\n`});
+    const C=vakCards(m.vak);add(`${m.map}/Oefenkaarten.csv`,{tekst:'﻿'+[['Onderwerp','Vraag','Antwoord','Voorbeeld','Herhaalbak','Keer gezien'].map(csvC).join(';'),...C.map(c=>[c.topic,c.q,c.a,c.ex||'',c.box,c.seen||0].map(csvC).join(';'))].join('\n')})});
   // portfolio
-  for(const e of S.portfolio){const basis=`Portfolio/${prDatum(e.t)} ${prNaam(e.titel)}`;
+  for(const e of S.portfolio){const d=prDatum(e.t),vak=prVakVanTopic(e.topic),basis=prIn(vak,d,`${d} Portfolio – ${prNaam(e.titel)}`);
     add(basis+'.md',{tekst:`# ${e.titel}\n\nSoort: ${(PFT[e.type]||['',''])[1]}  \nDatum: ${new Date(e.t).toLocaleString('nl-NL')}  \nDoor: ${e.bron==='lerende'?'de lerende':e.bron}${e.topic?`  \nOnderwerp: ${e.topic}`:''}${e.bloom?`  \nDenkniveau: ${e.bloom}`:''}\n\n${e.tekst||''}\n\n---\nVerzegeld (SHA-256): ${e.hash||e.seal||''}\n`},e.t);
     if(e.file){try{const b=await IDB.get(e.id);if(b)add(basis+prExt(b.type,e.file.name),{blob:b},e.t)}catch(er){}}}
   // reflecties
-  (S.refl||[]).forEach((r,i)=>add(`Reflecties/${r.d} ${prNaam(r.topic||'reflectie')}${i?'':''}.md`,{tekst:`# Reflectie${r.topic?': '+r.topic:''}\n\n${r.d}\n\n${RQ.map((q,j)=>`**${q}**\n${(r.a||[])[j]||'–'}`).join('\n\n')}\n`}));
-  // toetsen
-  add('Toetsen/Uitslagen.md',{tekst:`# Toetsen en uitslagen\n\n| Datum | Soort | Toets | Vak | Uitslag | Opmerking |\n|---|---|---|---|---|---|\n${pts.map(t=>{const u=oplUit(t.id)||{};return`| ${t.datum} | ${oplSoortNaam(t.soort)} | ${t.naam} | ${vakNaam(t.vak)||''} | ${u.score||''}${u.behaald===true?' behaald':u.behaald===false?' niet behaald':''} | ${(u.opm||'').replace(/\|/g,'/')} |`}).join('\n')}\n`});
-  Object.values(S.aiToetsen||{}).forEach(T=>add(`Toetsen/${prDatum(T.t)} ${prNaam(T.titel)}.md`,{tekst:`# ${T.titel}\n\nVak: ${vakNaam(T.vak)}  \n${T.uitslag?`Uitslag: ${T.uitslag.pct}% (${T.uitslag.goed} goed, ${T.uitslag.deels} deels, ${T.uitslag.fout} fout)`:'Nog niet gemaakt'}\n\n${T.vragen.map((v,i)=>{const r=T.uitslag&&T.uitslag.per[i]||{};return`## ${i+1}. ${v.onderwerp} (${(BL.find(b=>b.k===v.niveau)||{}).n||''})\n${v.vraag}\n\n**Jouw antwoord:** ${T.antwoorden[i]||'–'}\n\n**Modelantwoord:** ${v.antwoord}${r.s?`\n\n**Oordeel:** ${r.s}${r.fb?' — '+r.fb:''}`:''}`}).join('\n\n')}\n`},T.t));
-  // lesstof
-  for(const s of S.sources){if(/^seed/.test(s.id))continue;let t=s.text;if(!t){try{t=await IDB.get(srcKey(s.id))}catch(er){}}if(t)add(`Lesstof/${s.added||''} ${prNaam(s.name)}.txt`,{tekst:t})}
-  // oefenkaarten per vak
-  S.vakken.forEach(v=>{const C=vakCards(v.id);add(`Oefenkaarten/${prNaam(v.naam)}.csv`,{tekst:'\ufeff'+[['Onderwerp','Vraag','Antwoord','Voorbeeld','Herhaalbak','Keer gezien'].map(csvC).join(';'),...C.map(c=>[c.topic,c.q,c.a,c.ex||'',c.box,c.seen||0].map(csvC).join(';'))].join('\n')})});
-  // doelen, planning, coach, chats
-  add('Leerdoelen en planning.md',{tekst:`# Leerdoelen en planning\n\n## Leerdoelen\n${(S.goals||[]).map(g=>`- ${g.t}${g.d?' (deadline '+g.d+')':''} — ${g.p||0}%`).join('\n')||'–'}\n\n## Agenda\n${(S.agenda||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`- ${e.date} ${e.time} · ${e.kind}: ${e.title}${e.done?' (gedaan)':''}`).join('\n')||'–'}\n`});
-  if(S.coach&&S.coach.tekst)add('Coachplan.md',{tekst:`# Coachplan van ${BN()}\n\n${new Date(S.coach.t).toLocaleString('nl-NL')}\n\n${zonderActies(S.coach.tekst)}\n`},S.coach.t);
-  (S.chats||[]).forEach(c=>{const M=(c.msgs||[]).filter(m=>m.content&&!m.img);if(M.length<2)return;add(`Chats/${prDatum(c.t||now())} ${prNaam((M.find(m=>m.role==='user')||{}).content||'gesprek').slice(0,50)}.md`,{tekst:`# Gesprek met ${BN()}\n\n`+M.map(m=>`**${m.role==='user'?'Jij':BN()}:** ${zonderActies(m.content)}`).join('\n\n')+'\n'},c.t)});
-  // volledige back-up (zonder media; die staan al als losse bestanden in Portfolio)
-  add('Back-up/aid-backup-laatste.json',{blob:await backupBlob(false)});
-  add('LEESMIJ.txt',{tekst:`Deze map wordt bijgehouden door A.I.D, Agent.\n\nHier staan al je producten: portfolio (met bewijsstukken), reflecties, toetsen en uitslagen, lesstof, oefenkaarten, leerdoelen en planning, het coachplan en je gesprekken met ${BN()}.\n\nBack-up/aid-backup-laatste.json is een volledige back-up. Die zet je terug via Instellingen › Back-up terugzetten.\n\nPas bestanden hier niet aan: de app overschrijft ze bij de volgende update. Je portfolio is verzegeld; de originele, verzegelde versie staat in de app.\n`});
+  (S.refl||[]).forEach(r=>add(prIn(prVakVanTopic(r.topic),r.d,`${r.d} Reflectie – ${prNaam(r.topic||'algemeen')}.md`),{tekst:`# Reflectie${r.topic?': '+r.topic:''}\n\n${r.d}\n\n${RQ.map((q,j)=>`**${q}**\n${(r.a||[])[j]||'–'}`).join('\n\n')}\n`}));
+  // uitslagen per meetmoment, in de week van de toets
+  pts.filter(t=>oplUit(t.id)&&t.soort!=='agenda').forEach(t=>{const u=oplUit(t.id);add(prIn(t.vak,t.datum,`${t.datum} Toets – ${oplSoortNaam(t.soort)} – ${prNaam(t.naam)}.md`),{tekst:`# ${t.naam}${t.vak?' — '+vakNaam(t.vak):''}\n\nSoort: ${oplSoortNaam(t.soort)}  \nDatum: ${t.datum} (week ${oplWeek(P,t.datum)})  \nUitslag: ${u.score||'–'}${u.behaald===true?' (behaald)':u.behaald===false?' (niet behaald)':''}  \nIngevoerd: ${u.datum||''}\n\n${u.opm||''}\n${S.vs.log&&S.vs.log[t.id]?`\nVoorspelde kans op een voldoende: ${Math.round(S.vs.log[t.id].kans*100)}%\n`:''}`})});
+  // formatieve toetsen van Nikita
+  Object.values(S.aiToetsen||{}).forEach(T=>{const d=prDatum(T.t);add(prIn(T.vak,d,`${d} Toets – ${prNaam(T.titel)}.md`),{tekst:`# ${T.titel}\n\nVak: ${vakNaam(T.vak)}  \n${T.uitslag?`Uitslag: ${T.uitslag.pct}% (${T.uitslag.goed} goed, ${T.uitslag.deels} deels, ${T.uitslag.fout} fout)`:'Nog niet gemaakt'}\n\n${T.vragen.map((v,i)=>{const r=T.uitslag&&T.uitslag.per[i]||{};return`## ${i+1}. ${v.onderwerp} (${(BL.find(b=>b.k===v.niveau)||{}).n||''})\n${v.vraag}\n\n**Jouw antwoord:** ${T.antwoorden[i]||'–'}\n\n**Modelantwoord:** ${v.antwoord}${r.s?`\n\n**Oordeel:** ${r.s}${r.fb?' — '+r.fb:''}`:''}`}).join('\n\n')}\n`},T.t)});
+  // lesstof (eigen toegevoegde stof), in de week waarin hij is toegevoegd
+  for(const s of S.sources){if(/^seed/.test(s.id))continue;let t=s.text;if(!t){try{t=await IDB.get(srcKey(s.id))}catch(er){}}const d=s.added||ymd(new Date());if(t)add(prIn(s.vak||null,d,`${d} Lesstof – ${prNaam(s.name)}.txt`),{tekst:t})}
+  // gesprekken met Nikita
+  (S.chats||[]).forEach(c=>{const M=(c.msgs||[]).filter(m=>m.content&&!m.img);if(M.length<2)return;const d=prDatum(c.t||(M[1]&&M[1].t)||now());add(prIn(null,d,`${d} Gesprek – ${prNaam((M.find(m=>m.role==='user')||{}).content||'gesprek').slice(0,50)}.md`),{tekst:`# Gesprek met ${BN()}\n\n`+M.map(m=>`**${m.role==='user'?'Jij':BN()}:** ${zonderActies(m.content)}`).join('\n\n')+'\n'},c.t)});
+  add('99 Back-up/aid-backup-laatste.json',{blob:await backupBlob(false)});
   const gezien={};F.forEach(f=>{const k=f.pad.toLowerCase();if(gezien[k]){gezien[k]++;f.pad=f.pad.replace(/(\.[a-z0-9]+)$/i,` (${gezien[k]})$1`)}else gezien[k]=1});
   return F}
 const prSig=f=>f.blob?`b${f.blob.size}:${f.blob.type}`:`t${f.tekst.length}:${[...f.tekst].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)}`;
@@ -4386,9 +4397,12 @@ async function prKies(){try{const h=await showDirectoryPicker({id:'aid-producten
 async function prLaad(){if(!prKan())return;try{PR_MAP=await IDB.get(PR_HANDLE_KEY)}catch(e){}if(PR_MAP){try{PR_PERM=await PR_MAP.queryPermission({mode:'readwrite'})}catch(e){PR_PERM='prompt'}}}
 async function prToestemming(){if(!PR_MAP)return false;try{PR_PERM=await PR_MAP.requestPermission({mode:'readwrite'})}catch(e){PR_PERM='denied'}renderProducten();return PR_PERM==='granted'}
 async function prSchrijf(dir,pad,inh){const delen=pad.split('/');let d=dir;for(const p of delen.slice(0,-1))d=await d.getDirectoryHandle(p,{create:true});const fh=await d.getFileHandle(delen.at(-1),{create:true}),w=await fh.createWritable();await w.write(inh.blob||new Blob([inh.tekst],{type:'text/plain;charset=utf-8'}));await w.close()}
+async function prVerwijder(dir,pad){const delen=pad.split('/'),ketting=[dir];try{let d=dir;for(const p of delen.slice(0,-1)){d=await d.getDirectoryHandle(p);ketting.push(d)}await d.removeEntry(delen.at(-1))}catch(e){return}
+  for(let i=ketting.length-1;i>0;i--){try{await ketting[i-1].removeEntry(delen[i-1])}catch(e){break}}}
 async function prSync(volledig){if(PR_BEZIG||!PR_MAP||PR_PERM!=='granted')return;PR_BEZIG=true;renderProducten();let n=0,fout='';
   try{const F=await prBouw();PR_LIJST=F;S.prod=S.prod||{};const sig=S.prod.sig||{};
     for(const f of F){const s=prSig(f);if(!volledig&&sig[f.pad]===s)continue;try{await prSchrijf(PR_MAP,f.pad,f);sig[f.pad]=s;n++}catch(e){fout=e.message;if(e.name==='NotAllowedError'){PR_PERM='prompt';break}}}
+    const nu=new Set(F.map(f=>f.pad));for(const pad of Object.keys(sig))if(!nu.has(pad)){await prVerwijder(PR_MAP,pad);delete sig[pad]}
     S.prod.sig=sig;S.prod.laatst=now();S.prod.aantal=F.length;save()}catch(e){fout=e.message}
   PR_BEZIG=false;renderProducten();if(volledig)agToast(fout?'Bijwerken deels mislukt: '+fout:`Map bijgewerkt: ${n} ${n===1?'bestand':'bestanden'} geschreven.`)}
 function prAuto(){clearTimeout(PR_T);if(PR_MAP&&PR_PERM==='granted'&&(S.prod||{}).auto!==false)PR_T=setTimeout(()=>prSync(false),8000)}
@@ -4397,21 +4411,23 @@ async function prZip(){const b=$('#prZip');if(b){b.disabled=true;b.textContent='
     const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`A.I.D Agent producten${S.profile.naam?' '+prNaam(S.profile.naam):''} ${ymd(new Date())}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
   catch(e){agToast('De ZIP kon niet worden gemaakt: '+e.message)}renderProducten()}
 /* tab Producten */
-const PR_MAPPEN=[['Overzicht','Overzicht, einddoel en stand per vak'],['Portfolio','Verzegelde portfolio-items en bewijsstukken'],['Reflecties','Je reflecties'],['Toetsen','Uitslagen en formatieve toetsen'],['Lesstof','Toegevoegde lesstof'],['Oefenkaarten','Alle oefenkaarten per vak'],['Planning','Leerdoelen, agenda en coachplan'],['Chats','Gesprekken met je instructeur'],['Back-up','Volledige back-up om terug te zetten']];
-const prMapVan=p=>{const d=p.split('/')[0];return p.includes('/')?d:/Overzicht|LEESMIJ/.test(p)?'Overzicht':'Planning'};
+const PR_UITLEG={'00 Opleiding':'Overzicht, einddoel, stand per vak, leerdoelen, planning en coachplan','99 Back-up':'Volledige back-up om terug te zetten'};
 async function renderProducten(){const el=$('#prBody');if(!el)return;if(!PR_LIJST&&!el.dataset.laden){el.dataset.laden=1;try{PR_LIJST=await prBouw()}catch(e){PR_LIJST=[]}delete el.dataset.laden}
-  const L=PR_LIJST||[],P=S.prod||{},per={};L.forEach(f=>{(per[prMapVan(f.pad)]=per[prMapVan(f.pad)]||[]).push(f)});
+  const L=PR_LIJST||[],P=S.prod||{},per={};L.forEach(f=>{const m=f.pad.split('/')[0];(per[m]=per[m]||[]).push(f)});const mappen=Object.keys(per).sort();if(!per[PR_SEL])PR_SEL=mappen.find(m=>/^0[1-9]/.test(m)&&per[m].some(f=>/\/Week /.test(f.pad)))||mappen[0]||'';
   const status=!prKan()?`<span class="pill warn">Deze browser kan geen map bijhouden</span><p class="opl-sub">Gebruik Chrome of Edge op je laptop of pc om een map automatisch bij te houden. Hier kun je alles als ZIP downloaden.</p>`
     :!PR_MAP?`<span class="pill warn">Nog geen map gekozen</span><p class="opl-sub">Kies één keer een map, bijvoorbeeld in Documenten of in je OneDrive. De app maakt daarin de map <b>A.I.D, Agent – Producten</b> en houdt die automatisch bij.</p>`
     :PR_PERM!=='granted'?`<span class="pill warn">Map ${esc(P.map||'')} wacht op toestemming</span><p class="opl-sub">Je browser vraagt na het opnieuw openen om toestemming. Kies bij de vraag <b>Toestaan bij elk bezoek</b>, dan hoeft dit niet meer.</p>`
     :`<span class="pill ok">${PR_BEZIG?'Bezig met bijwerken…':'Bijgehouden'}</span><p class="opl-sub">Map <b>${esc(P.map||'')} › A.I.D, Agent – Producten</b> · ${P.aantal||L.length} bestanden${P.laatst?' · laatst bijgewerkt '+fmtDT(P.laatst):''}. Elke wijziging komt er binnen enkele seconden in.</p>`;
-  const sel=PR_SEL,F=(per[sel]||[]).slice().sort((a,b)=>b.pad.localeCompare(a.pad));
+  const sel=PR_SEL,F=(per[sel]||[]),groep={};F.forEach(f=>{const d=f.pad.split('/');const g=d.length>2?d[1]:'';(groep[g]=groep[g]||[]).push(f)});
+  const gNamen=Object.keys(groep).sort((a,b)=>a===''?-1:b===''?1:a.localeCompare(b));
+  const fRij=f=>`<button class="pr-f" data-prf="${esc(f.pad)}"><span class="pr-fi ${f.blob?'b':'t'}">${esc((f.pad.match(/\.([a-z0-9]+)$/i)||['',''])[1].toUpperCase())}</span><span class="pr-fn">${esc(f.pad.split('/').pop())}</span><span class="muted">${f.blob?Math.max(1,Math.round(f.blob.size/1024))+' kB':Math.max(1,Math.round(new Blob([f.tekst]).size/1024))+' kB'}</span></button>`;
   el.innerHTML=`<div class="card pr-kop"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
       <div class="pr-st"><h3>Producten${IB('Een map met alles wat je hebt gemaakt en geleerd: je portfolio met bewijsstukken, reflecties, toetsen en uitslagen, lesstof, oefenkaarten, leerdoelen en planning, het coachplan, je gesprekken en een volledige back-up. De map wordt automatisch bijgehouden, zodat je altijd een actuele kopie buiten de browser hebt.')}</h3>${status}</div>
       <div class="pr-kn">${prKan()?(!PR_MAP?`<button class="btn sm" id="prKies">Map kiezen</button>`:PR_PERM!=='granted'?`<button class="btn sm" id="prPerm">Toestemming geven</button><button class="act" id="prKies">Andere map</button>`:`<button class="btn sm" id="prNu" ${PR_BEZIG?'disabled':''}>Nu bijwerken</button><button class="act" id="prKies">Andere map</button>`):''}<button class="btn ghost sm" id="prZip">Download als ZIP</button>
       ${PR_MAP&&prKan()?`<label class="pr-auto"><input type="checkbox" id="prAutoCb" ${P.auto!==false?'checked':''}> Automatisch bijhouden</label>`:''}</div></div>
-    <div class="pr-ex"><nav class="pr-mappen" aria-label="Mappen">${PR_MAPPEN.map(([m,u])=>`<button class="${m===sel?'on':''}" data-prm="${m}" title="${esc(u)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>${m}</span><b>${(per[m]||[]).length}</b></button>`).join('')}</nav>
-      <div class="pr-best"><div class="pr-pad">A.I.D, Agent – Producten › ${esc(sel)}</div>${F.length?F.map((f,i)=>`<button class="pr-f" data-prf="${esc(f.pad)}"><span class="pr-fi ${f.blob?'b':'t'}">${esc((f.pad.match(/\.([a-z0-9]+)$/i)||['',''])[1].toUpperCase())}</span><span class="pr-fn">${esc(f.pad.split('/').pop())}</span><span class="muted">${f.blob?Math.max(1,Math.round(f.blob.size/1024))+' kB':Math.max(1,Math.round(new Blob([f.tekst]).size/1024))+' kB'}</span></button>`).join(''):`<p class="opl-sub pr-leeg">${(PR_MAPPEN.find(x=>x[0]===sel)||[])[1]}: nog leeg.</p>`}</div></div>`;
+    <div class="pr-ex"><nav class="pr-mappen" aria-label="Modules">${mappen.map(m=>{const w=new Set(per[m].map(f=>f.pad.split('/')).filter(d=>d.length>2).map(d=>d[1])).size;const[nr,...rest]=m.split(' ');const naam=rest.join(' ').split(' · ')[0],sub=(m.match(/ · (.*)$/)||['',PR_UITLEG[m]||''])[1];
+        return`<button class="${m===sel?'on':''}" data-prm="${esc(m)}" title="${esc(m)}"><span class="pr-nr">${esc(nr)}</span><span class="pr-mn"><b>${esc(naam)}</b><small>${esc(sub)}</small></span><span class="pr-tel">${per[m].length}${w?`<small>${w} wk</small>`:''}</span></button>`}).join('')}</nav>
+      <div class="pr-best"><div class="pr-pad">A.I.D, Agent – Producten › ${esc(sel)}</div>${F.length?gNamen.map(g=>`${g?`<div class="pr-wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>${esc(g)}<span class="muted">${groep[g].length}</span></div>`:''}${groep[g].slice().sort((a,b)=>a.pad.localeCompare(b.pad)).map(fRij).join('')}`).join(''):`<p class="opl-sub pr-leeg">Nog leeg.</p>`}</div></div>`;
   const q=(id,f)=>{const b=$(id);if(b)b.onclick=f};q('#prKies',prKies);q('#prPerm',async()=>{if(await prToestemming())prSync(true)});q('#prNu',()=>prSync(true));q('#prZip',prZip);
   const cb=$('#prAutoCb');if(cb)cb.onchange=()=>{S.prod.auto=cb.checked;save();if(cb.checked)prSync(false)}}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-prm]');if(m){PR_SEL=m.dataset.prm;renderProducten();return}
