@@ -646,6 +646,46 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .ait-score b{font-size:calc(30px*var(--fs))}
 .ait-lijst{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:46vh}
 .ait-v{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg2)}.ait-v p{margin:6px 0 0;line-height:1.5;font-size:calc(13px*var(--fs))}
+.vs{margin-bottom:10px;padding:16px 18px}
+.vs-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.vs-kop h4{margin:0}
+.vs-wat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);font-size:calc(13px*var(--fs))}
+.vs-wat input[type=range]{flex:1;min-width:160px;max-width:360px;accent-color:var(--tq);height:24px}
+.vs-wat b{min-width:64px;font-size:calc(15px*var(--fs))}
+.vs-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:10px}
+.vs-vak{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg2);min-width:0}
+.vs-vk{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vs-vk h5{font-size:calc(15px*var(--fs));margin:0 0 2px}.vs-vk .muted{font-size:calc(12px*var(--fs))}
+.vs-kans{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex:none}
+.vs-kans b{font-size:calc(26px*var(--fs));line-height:1}.vs-kans span{font-size:calc(11.5px*var(--fs));color:var(--muted)}
+.vs-kans.ok b,.vs-kg.ok{color:var(--ok)}.vs-kans.mid b,.vs-kg.mid{color:var(--warn)}.vs-kans.laag b,.vs-kg.laag{color:var(--bad)}
+.vs-svg{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.vs-grid{stroke:var(--grid)}.vs-as{fill:var(--muted);font-size:10.5px}.vs-doel{fill:var(--tq);font-size:10.5px;font-weight:600}.vs-tl{fill:var(--muted);font-size:10.5px}
+.vs-toets{stroke:var(--accent);stroke-dasharray:3 3}.vs-nu{stroke:var(--tq);stroke-width:1.5}
+.vs-waaier{fill:rgba(134,165,219,.16)}.vs-prog{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.vs-echt{fill:none;stroke:var(--tq);stroke-width:2.5;stroke-linejoin:round}.vs-nupt{fill:var(--tq);stroke:var(--panel);stroke-width:2}
+.vs-eta{fill:var(--ok);stroke:var(--panel);stroke-width:2}.vs-eta.laat{fill:var(--bad)}
+.vs-zin,.vs-tijd{margin:8px 0 0;font-size:calc(13px*var(--fs));line-height:1.5}
+.vs-laat{color:var(--bad);font-weight:600}.vs-optijd{color:var(--ok);font-weight:600}
+.vs-onder{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.vs-onder h5{font-size:calc(13px*var(--fs));margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.vs-wz{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 44px auto;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:calc(13px*var(--fs))}
+.vs-wz:first-of-type{border-top:0}.vs-wz span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-wz .bb{height:10px;border-radius:3px;background:var(--panel);position:relative;overflow:hidden}
+.vs-wz .bb i{position:absolute;inset:0 auto 0 0;background:var(--warn);border-radius:3px}.vs-wz .bb i.nu{background:rgba(134,165,219,.35)}
+.vs-sg{margin:0 0 6px;padding:7px 10px;border-radius:6px;border-left:3px solid var(--warn);background:rgba(199,154,75,.08);font-size:calc(13px*var(--fs));line-height:1.45}
+.vs-sg.bad{border-left-color:var(--bad);background:rgba(207,107,107,.08)}
+.vs-bt{margin-top:8px}
+.vs-det{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.vs-det p{margin:6px 0 0;font-size:calc(13px*var(--fs))}
+.vs-meter{position:relative;height:10px;border-radius:5px;background:var(--track);margin-top:8px;overflow:hidden}
+.vs-meter i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ok)}.vs-meter.mid i{background:var(--warn)}.vs-meter.laag i{background:var(--bad)}
+.vs-meter em{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.18)}
+.vs-kg{font-size:calc(20px*var(--fs))}
+.vs-fac{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:3px;font-size:calc(12.5px*var(--fs))}.vs-fac li{display:flex;justify-content:space-between;gap:10px}
+.tl-kans{position:absolute;bottom:31px;left:50%;transform:translateX(-50%);font-size:calc(10.5px*var(--fs));font-weight:700;padding:0 5px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap;line-height:16px}
+.tl-kans.ok{color:var(--ok)}.tl-kans.mid{color:var(--warn)}.tl-kans.laag{color:var(--bad)}
+:root[data-theme="light"] .vs-meter em{background:rgba(20,26,43,.12)}:root[data-theme="light"] .vs-doel{fill:#0a6b63}:root[data-theme="light"] .vs-echt{stroke:#0a7d74}:root[data-theme="light"] .vs-nupt{fill:#0a7d74}:root[data-theme="light"] .vs-nu{stroke:#0a7d74}:root[data-theme="light"] .vs-waaier{fill:rgba(47,86,148,.12)}
+@media (max-width:900px){.vs-onder{grid-template-columns:1fr}}
+@media (max-width:640px){.vs-grid2{grid-template-columns:1fr}.vs-wz{grid-template-columns:minmax(0,1fr) 70px 40px auto}.vs-wat input[type=range]{min-width:120px}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -1045,6 +1085,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="card opl" id="oplVG"></div>
         <input type="file" id="oplFile" accept=".json,application/json" aria-label="Toetsmatrijs kiezen" hidden>
+        <div class="card vs" id="vsVG"></div>
         <div class="card coach" id="coachVG"></div>
         <div class="card bv" id="bloomVak"></div>
         <div class="grid" id="kpis"></div>
@@ -2001,7 +2042,7 @@ $('#planBtn').onclick=()=>{planWeek();go('ag')};
 
 /* ---------- voortgang ---------- */
 function renderProgress(){
-  renderOpl();if(typeof renderCoach==='function')renderCoach();renderBloomVak();
+  renderOpl();if(typeof renderVooruitblik==='function')renderVooruitblik();if(typeof renderCoach==='function')renderCoach();renderBloomVak();
   const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,ex=examDays();
   $('#kpis').innerHTML=[
     ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
@@ -2069,6 +2110,13 @@ function oplStatus(x,nuK){const u=oplUit(x.id);if(u&&u.behaald===true)return['be
 const OPL_VORM={formatief:'<circle cx="12" cy="12" r="7.5"/>',summatief:'<rect x="6" y="6" width="12" height="12" rx="1.5" transform="rotate(45 12 12)"/>',examen:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',agenda:'<rect x="5.5" y="5.5" width="13" height="13" rx="3"/>'};
 const oplIcoon=(x,st)=>`<svg viewBox="0 0 24 24" class="tl-i ${x.soort} ${st}" aria-hidden="true">${OPL_VORM[x.soort]}</svg>`;
 const oplSoortNaam=s=>({formatief:'Formatief',summatief:'Summatief',examen:'Examen',agenda:'Eigen toets'})[s];
+function vsDetail(x,u){const v=vsVak(x.vak),log=S.vs.log[x.id],ck=(S.vs.checks||[]).find(c=>c.id===x.id);
+  if(u)return log?`<div class="vs-det"><b>Voorspelling achteraf</b><p>Voorspeld: ${pctS(log.kans)} kans op een voldoende. Uitslag: ${u.behaald===true?'behaald':u.behaald===false?'niet behaald':'ingevoerd'}.${ck?` ${(ck.kans>=.5)===(ck.uit===1)?'<span class="vs-optijd">De voorspelling klopte.</span>':'<span class="vs-laat">De voorspelling klopte niet; het model is bijgesteld.</span>'}`:''}</p></div>`:'';
+  if(v.kans==null)return`<div class="vs-det"><b>Kans op een voldoende</b><p class="muted">Nog te weinig gegevens. Na een paar opdrachten of herhalingen in ${esc(v.naam)} voorspelt de app je kans.</p></div>`;
+  const plus=vsWatAls(x.vak,Math.round(v.tp.perWeek)+60);
+  return`<div class="vs-det"><b>Kans op een voldoende</b><div class="vs-meter ${kansKl(v.kans)}"><i style="width:${Math.round(v.kans*100)}%"></i><em style="left:${Math.max(0,v.kans-v.marge)*100}%;width:${Math.min(1,2*v.marge)*100}%"></em></div><p><b class="vs-kg ${kansKl(v.kans)}">${pctS(v.kans)}</b> <span class="muted">± ${pctS(v.marge)}</span></p>
+    <ul class="vs-fac">${v.factoren.map(([n,w])=>`<li><span>${n}</span><b class="${w>=.55?'vs-optijd':'vs-laat'}">${pctS(w)}</b></li>`).join('')}</ul>
+    ${plus.kans!=null&&plus.kans-v.kans>=.03?`<p class="muted">Met een uur per week extra: ${pctS(plus.kans)}.</p>`:''}</div>`}
 function oplNkKnoppen(x,u,nuK){const ai=Object.values(S.aiToetsen||{}).filter(t=>t.toets===x.id).sort((a,b)=>b.t-a.t)[0];let h='';
   if(ai)h+=`<button class="btn sm" data-ait="${ai.id}">${ai.uitslag?'Toets van '+esc(BN())+' bekijken':'Toets van '+esc(BN())+' maken'}</button>`;
   if(x.soort==='formatief'&&!u&&!ai)h+=nkBtn('toetsmaken','Laat Nikita een toets maken',x.id);
@@ -2084,7 +2132,7 @@ function oplDetail(P,pts,x,nuK){if(!x)return'<p class="muted">Klik op een punt i
   return`<div class="tl-dkop">${oplIcoon(x,st)}<div><h5>${esc(x.naam)}${x.vak&&x.soort!=='examen'?` · ${esc(vakNaam(x.vak))}`:''}</h5><span class="pill ${x.soort==='formatief'?'warn':x.soort==='summatief'?'ac':'pu'}">${oplSoortNaam(x.soort)}</span> <span class="tl-st ${st}">${stl}</span></div>
       <div class="tl-nav"><button class="act" data-tl-ga="${i-1}" ${i<=0?'disabled':''} aria-label="Vorig meetmoment">‹</button><span class="muted">${i+1} / ${pts.length}</span><button class="act" data-tl-ga="${i+1}" ${i>=pts.length-1?'disabled':''} aria-label="Volgend meetmoment">›</button></div></div>
     <div class="tl-dgrid"><div><p class="tl-wat">${OPL_UITLEG[x.soort]}</p><dl class="opl-gegevens">${rij('Datum',`${DAGEN[parse(x.datum).getDay()]} ${fmtD(x.datum)} · week ${oplWeek(P,x.datum)}`)}${rij('Wanneer',wanneer)}${x.onderwerpen.length?rij('Inhoud',`${x.onderwerpen.length} onderwerpen · ${x.matrijs?'toetsmatrijs vastgesteld':'toetsmatrijs volgt'}`):''}${rij('Vorm',x.vorm&&esc(x.vorm))}${rij('Duur',x.duur&&esc(String(x.duur)))}${rij('Weging',x.weging!==undefined&&x.weging!==''?esc(String(x.weging)):'')}${rij('Cesuur',x.cesuur&&esc(x.cesuur))}</dl>
-      <div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}${oplNkKnoppen(x,u,nuK)}</div></div>
+      ${x.soort==='summatief'&&typeof vsVak==='function'?vsDetail(x,u):''}<div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}${oplNkKnoppen(x,u,nuK)}</div></div>
       <div>${uitslag}</div></div>`}
 let OPL_EDIT=false;
 function renderOpl(){const el=$('#oplVG');if(!el)return;
@@ -2104,7 +2152,8 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
   // punten in banen zodat ze elkaar niet overlappen
   const W=Math.max(280,(el.clientWidth||1100)-32),last=[-1e9,-1e9,-1e9];
   const knop=pts.map(x=>{const px=pos(x.datum)/100*W;let ln=last.findIndex(l=>px-l>=30);if(ln<0)ln=2;last[ln]=px;const[st,stl]=oplStatus(x,nuK);
-    return`<button class="tl-p ${x.id===OPL_SEL?'sel':''}" style="left:${pos(x.datum)}%;--ln:${ln}" data-tl="${esc(x.id)}" aria-pressed="${x.id===OPL_SEL}" aria-label="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?', '+vakNaam(x.vak):'')+', '+fmtD(x.datum)+', '+stl)}" title="${esc(oplSoortNaam(x.soort)+' · '+(x.vak&&x.soort!=='examen'?vakNaam(x.vak)+' · ':'')+fmtD(x.datum)+' · '+stl)}">${oplIcoon(x,st)}</button>`}).join('');
+    const kv=x.soort==='summatief'&&!oplUit(x.id)&&typeof vsVak==='function'?vsVak(x.vak).kans:null;
+    return`<button class="tl-p ${x.id===OPL_SEL?'sel':''}" style="left:${pos(x.datum)}%;--ln:${ln}" data-tl="${esc(x.id)}" aria-pressed="${x.id===OPL_SEL}" aria-label="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?', '+vakNaam(x.vak):'')+', '+fmtD(x.datum)+', '+stl+(kv!=null?', kans op voldoende '+pctS(kv):''))}" title="${esc(oplSoortNaam(x.soort)+' · '+(x.vak&&x.soort!=='examen'?vakNaam(x.vak)+' · ':'')+fmtD(x.datum)+' · '+stl)}">${oplIcoon(x,st)}${kv!=null?`<span class="tl-kans ${kansKl(kv)}">${pctS(kv)}</span>`:''}</button>`}).join('');
   const blokken=P.blokken.map(b=>{const l=pos(b.start),r=pos(ymd(addDays(parse(b.eind),2)));return`<div class="tl-blok" style="left:${l}%;width:${Math.max(0,r-l)}%;--k:${b.k}"><span>${esc(b.naam)}</span><small>week ${b.wk0}–${b.wk0+b.weken-1}</small></div>`}).join('');
   const nuIn=nuK>=dmin&&nuK<=dmax;
   const rij=(x,aansl)=>{const[st,stl]=oplStatus(x,nuK),d=dg(x),u=oplUit(x.id);return`<div class="opl-rij ${x.id===OPL_SEL?'sel':''}"><div class="wnr"><b>Week ${oplWeek(P,x.datum)}</b>${fmtD(x.datum)}</div>
@@ -3598,7 +3647,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',einddoel:einddoelTekst(),doelniveau:blNaam(S.opl.doelniveau-1),geselecteerd_meetmoment:OPL_SEL||'',recente_opdrachten:opdrachtEvents().slice(-8).map(e=>({onderwerp:e.topic,niveau:e.bloom,score:Math.round((e.v||0)*100)/100})),recente_reflecties:(S.refl||[]).slice(0,3).map(r=>({datum:r.d,onderwerp:r.topic,antwoorden:r.a})),ai_toetsen:Object.values(S.aiToetsen||{}).slice(-5).map(t=>({titel:t.titel,vak:vakNaam(t.vak),gemaakt:!!t.uitslag,score:t.uitslag?t.uitslag.pct+'%':null})),bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{naam:"Opleiding Verbindingsdienst",start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:oplPunten(P).map(x=>({id:x.id,naam:x.naam,soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    toets:S.profile.exam||'',einddoel:einddoelTekst(),voorspellingen:typeof vsVoorNikita==='function'?vsVoorNikita():null,doelniveau:blNaam(S.opl.doelniveau-1),geselecteerd_meetmoment:OPL_SEL||'',recente_opdrachten:opdrachtEvents().slice(-8).map(e=>({onderwerp:e.topic,niveau:e.bloom,score:Math.round((e.v||0)*100)/100})),recente_reflecties:(S.refl||[]).slice(0,3).map(r=>({datum:r.d,onderwerp:r.topic,antwoorden:r.a})),ai_toetsen:Object.values(S.aiToetsen||{}).slice(-5).map(t=>({titel:t.titel,vak:vakNaam(t.vak),gemaakt:!!t.uitslag,score:t.uitslag?t.uitslag.pct+'%':null})),bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{naam:"Opleiding Verbindingsdienst",start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:oplPunten(P).map(x=>({id:x.id,naam:x.naam,soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id],uitslag:oplUit(x.id)||null}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
     vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
     portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
     doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
@@ -3776,7 +3825,8 @@ const NK_VRAAG={
   portfolio:()=>`Vat mijn portfolio samen per vak: wat heb ik laten zien en op welk niveau van Bloom? Wat ontbreekt er nog richting mijn einddoel? Zet de samenvatting klaar als notitie in mijn portfolio.`,
   reflectie:()=>`Help me reflecteren op wat ik deze week heb gedaan. Stel me de drie reflectievragen één voor één en zet daarna de reflectie klaar om op te slaan.`,
   lesstof:()=>`Maak van de lesstof van ${vakNaam()} opdrachten en oefenkaarten op de hogere niveaus van Bloom (toepassen, analyseren, evalueren, creëren) en zet ze klaar.`,
-  uitleg:arg=>`Leg dit uit, kort en met een voorbeeld uit het veld: ${arg}`};
+  uitleg:arg=>`Leg dit uit, kort en met een voorbeeld uit het veld: ${arg}`,
+  prognose:()=>`Bespreek mijn vooruitblik: wat is mijn kans op een voldoende per eindtoets, haal ik mijn doelniveau op tijd, wat dreigt weg te zakken en welke signalen zie je? Leg uit waarom en wat het meeste oplevert. Zet de belangrijkste stappen klaar in mijn planning.`};
 $$('[data-nkic]').forEach(b=>b.insertAdjacentHTML('afterbegin',NK_IC));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nikita]');if(!b)return;const f=NK_VRAAG[b.dataset.nikita];if(f)nikita(f(b.dataset.nkArg))});
 
@@ -3804,7 +3854,7 @@ async function aiToetsNakijken(){const T=S.aiToetsen[AIT.id];AIT.busy=true;AIT.k
   const pct=Math.round(per.reduce((a,x)=>a+x.score,0)/per.length*100),tel=k=>per.filter(x=>x.s===k).length;
   T.uitslag={pct,per,goed:tel('goed'),deels:tel('deels'),fout:tel('fout'),datum:ymd(new Date())};
   // Bloom-stand per onderwerp bijwerken met wat je in de toets liet zien
-  T.vragen.forEach((v,i)=>{if(per[i].score>0)bl(v.onderwerp,v.niveau,per[i].score===1?.8:.5)});
+  T.vragen.forEach((v,i)=>{if(per[i].score>0)bl(v.onderwerp,v.niveau,per[i].score===1?.8:.5);S.beh.push({topic:v.onderwerp,v:per[i].score,t:now(),src:'aitoets',bloom:v.niveau})});if(S.beh.length>400)S.beh.splice(0,S.beh.length-400);
   if(T.toets){S.opl.uitslag=S.opl.uitslag||{};S.opl.uitslag[T.toets]={score:pct+'%',behaald:pct>=55,opm:`Formatieve toets van ${BN()}: ${T.vragen.length} vragen, ${tel('goed')} goed, ${tel('deels')} deels, ${tel('fout')} fout.`,datum:ymd(new Date())};S.opl.gedaan[T.toets]=ymd(new Date())}
   pf('opdracht',`${T.titel} (${pct}%)`,`Formatieve toets ${vakNaam(T.vak)}, gemaakt en nagekeken met ${BN()}.\n\n`+T.vragen.map((v,i)=>`${i+1}. ${v.onderwerp} (${BL.find(b=>b.k===v.niveau).n}): ${per[i].s}`).join('\n'),{topic:vakNaam(T.vak)},'A.I.D');
   AIT.busy=false;save();refreshAll();aiToetsRender()}
@@ -3812,7 +3862,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ait]');if(
 
 /* ---- Coach-paneel op Voortgang ---- */
 async function coachMaak(){if(S.coach&&S.coach.busy)return;S.coach={busy:true,tekst:'',t:now(),acties:[]};renderCoach();
-  const vraag=`Maak mijn coachplan. Schrijf kort (max. 120 woorden) en concreet in drie delen met kopjes: **Waar je staat** (t.o.v. mijn einddoel en de toetsen), **Wat nu het belangrijkst is**, **Je volgende drie stappen** (genummerd, met datum). Zet de stappen ook klaar als acties in mijn planning of als opdrachten.`;
+  const vraag=`Maak mijn coachplan. Schrijf kort (max. 120 woorden) en concreet in drie delen met kopjes: **Waar je staat** (t.o.v. mijn einddoel en de toetsen), **Wat nu het belangrijkst is**, **Je volgende drie stappen** (genummerd, met datum). Gebruik de voorspellingen (kans op voldoende, verwacht doelniveau, wat dreigt weg te zakken) en noem de belangrijkste. Zet de stappen ook klaar als acties in mijn planning of als opdrachten.`;
   try{const c=agCfg();const r=await fetch(c.url.replace(/\/$/,'')+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId,naam:BN(),context:chatContext(),berichten:[{role:'user',content:vraag}]})});
     if(!r.ok)throw new Error('serverfout '+r.status);const t=await r.text();S.coach={busy:false,tekst:t,t:now(),acties:chatActies(t)||[]}}
   catch(e){S.coach={busy:false,fout:'Het coachplan kon niet worden gemaakt: '+(e.message||'geen verbinding')+'.',t:now(),acties:[]}}save();renderCoach()}
@@ -3833,6 +3883,124 @@ function einddoelBewerk(){modal('Einddoel van de opleiding',`<p class="opl-sub">
   <label class="opl-sub">Beheersen tot niveau van Bloom<br><select class="in" id="edNiv">${BL.map((b,i)=>`<option value="${i+1}" ${S.opl.doelniveau===i+1?'selected':''}>${i+1} · ${b.n}</option>`).join('')}</select></label>
   <div class="row"><button class="btn sm" id="edOk">Opslaan</button>${nkBtn('einddoel','Samen met Nikita formuleren')}</div>`);
   $('#edOk').onclick=()=>{const t=$('#edTxt').value.trim().slice(0,600);S.opl.einddoel=t;S.opl.doelniveau=+$('#edNiv').value||3;save();closeModal();refreshAll()}}
+/* ================= Voorspellen =================
+   Rekenmodellen in de app (controleerbaar, ook zonder internet); Nikita krijgt de uitkomsten mee
+   om uit te leggen en er een plan van te maken.
+   - Vergeetcurve: FSRS-stabiliteit per kaart → kans dat je het op een datum nog weet.
+   - Tempo: leertijd per week (recent zwaarder) en minuten per Bloom-stap (geleerd uit jouw gegevens).
+   - Aankomst op het doelniveau per vak, met onzekerheidswaaier.
+   - Kans op een voldoende per summatieve toets (dekking, onthouden, formatieve uitslag), met marge.
+   - Controle achteraf: na een echte uitslag wordt gekeken of de voorspelling klopte; het model stelt zich bij. */
+if(!S.vs)S.vs={log:{},bias:0,checks:[]};
+let VS_WHATIF=null;
+const vsSom=(a,b)=>{let s=0;for(let i=a;i<b;i++)s+=mins(addDays(new Date(),-i));return s};
+function vsTempo(){const r14=vsSom(0,14),p14=vsSom(14,28),totaal=Object.values(S.log||{}).reduce((a,x)=>a+(+x||0),0);
+  const ewma=.65*(r14/2)+.35*(p14/2);const gepland=+S.profile.week||150;const echt=ewma>=15;
+  const stappen=Object.keys(S.bloom||{}).reduce((a,t)=>a+topicNiveau(t)+1,0);
+  const mps=stappen>=3&&totaal>=30?Math.max(8,Math.min(90,totaal/stappen)):30;
+  return{perWeek:VS_WHATIF!=null?VS_WHATIF:echt?ewma:gepland,echt:Math.round(ewma),gepland,bron:VS_WHATIF!=null?'wat-als':echt?'gemeten':'gepland',mps,mpsZeker:stappen>=10,r14,p14,totaal}}
+function vsRet(c,datum){if(!c.st||!c.last)return null;const t=Math.max(0,(parse(datum)-c.last)/DAY);return fR(t,c.st)}
+const vsKaarten=id=>S.cards.filter(c=>vakOfCard(c)===id&&c.st&&c.last);
+const vsSum=id=>oplPlan().toetsen.find(t=>t.vak===id&&t.soort==='summatief');
+const vsForm=id=>{const P=oplPlan();for(const t of P.toetsen.filter(t=>t.vak===id&&t.soort==='formatief')){const u=oplUit(t.id);if(u){const s=String(u.score||'').replace(',','.'),n=parseFloat(s);if(/%/.test(s)&&n>=0)return Math.min(1,n/100);if(n>=0&&n<=10)return n/10;if(typeof u.behaald==='boolean')return u.behaald?.7:.4}}
+  const ai=Object.values(S.aiToetsen||{}).filter(t=>t.vak===id&&t.uitslag).sort((a,b)=>b.t-a.t)[0];return ai?ai.uitslag.pct/100:null};
+/* per vak: stand, aankomst op doelniveau, leertijd, kans op de summatieve toets */
+function vsVak(id){const T=vakPad(id),doel=S.opl.doelniveau,n=Math.max(1,T.length),nv=T.map(topicNiveau),tp=vsTempo(),P=oplPlan();
+  const nodig=n*doel,gehaald=nv.reduce((a,x)=>a+Math.min(doel,x+1),0),rest=nodig-gehaald,nu=new Date();nu.setHours(0,0,0,0);
+  const blok=P.blokken.find(b=>b.vak===id),start=blok&&parse(blok.start)>nu?parse(blok.start):nu;
+  const stapPerWeek=tp.perWeek/tp.mps,rel=(tp.mpsZeker?.2:.4)+(tp.bron==='gepland'?.15:0);
+  const eta=f=>rest<=0?nu:stapPerWeek*f<=0?null:addDays(start,Math.ceil(rest/(stapPerWeek*f)*7));
+  const dekking=(d,f=1)=>{const w=Math.max(0,(parse(d)-start)/DAY/7);return Math.min(1,(gehaald+stapPerWeek*f*w)/nodig)};
+  const sum=vsSum(id),D=sum?sum.datum:P.eind;
+  const kaarten=vsKaarten(id),rD=kaarten.length?kaarten.reduce((a,c)=>a+vsRet(c,D),0)/kaarten.length:null,rN=kaarten.length?kaarten.reduce((a,c)=>a+vsRet(c,ymd(nu)),0)/kaarten.length:null;
+  const act=Math.min(1,tp.perWeek/Math.max(30,tp.gepland));const C=dekking(D);
+  const R=rD==null?C*.8:rD+(rN-rD)*act*.8,F=vsForm(id);
+  const ev=S.beh.filter(e=>T.includes(e.topic)).length,genoeg=ev>=3||F!=null||kaarten.length>=3;
+  const base=F!=null?.45*C+.25*R+.3*F:.6*C+.4*R;
+  const kans=genoeg?Math.max(.02,Math.min(.98,1/(1+Math.exp(-9*(base-.55)))+(S.vs.bias||0))):null;
+  const marge=Math.max(.06,.3-(ev+(F!=null?5:0))*.01);
+  const wkTot=Math.max(0,(parse(D)-start)/DAY/7),beschikbaar=Math.round(tp.perWeek*wkTot),nodigMin=Math.round(rest*tp.mps);
+  return{id,naam:vakNaam(id),doel,nodig,gehaald,rest,dekNu:gehaald/nodig,start,eta:eta(1),etaVroeg:eta(1+rel),etaLaat:eta(Math.max(.2,1-rel)),dekking,rel,
+    sum,D,C,R,F,rN,kans,marge,genoeg,factoren:[['Dekking op de toetsdag',C],['Onthouden op de toetsdag',R],...(F!=null?[['Formatieve uitslag',F]]:[])],beschikbaar,nodigMin,tekort:nodigMin-beschikbaar,tp,blok}}
+/* onderwerpen die vóór de toets dreigen weg te zakken */
+function vsWegzakkers(max=6){const out=[];S.vakken.forEach(v=>{const sum=vsSum(v.id),D=sum&&sum.datum>=ymd(new Date())?sum.datum:ymd(addDays(new Date(),14));const per={};
+  vsKaarten(v.id).forEach(c=>{(per[c.topic]=per[c.topic]||[]).push(c)});
+  Object.entries(per).forEach(([t,cs])=>{const rD=cs.reduce((a,c)=>a+vsRet(c,D),0)/cs.length,rN=cs.reduce((a,c)=>a+vsRet(c,ymd(new Date())),0)/cs.length;if(rD<.7)out.push({topic:t,vak:v.id,rD,rN,D,toets:!!sum})})});
+  return out.sort((a,b)=>a.rD-b.rD).slice(0,max)}
+/* signalen */
+function vsSignalen(){const s=[],tp=vsTempo(),dagen=Object.keys(S.log||{}).filter(k=>S.log[k]>0).sort(),laatst=dagen.at(-1);
+  if(laatst){const d=Math.round((parse(ymd(new Date()))-parse(laatst))/DAY);if(d>=4)s.push(['bad',`Je hebt ${d} dagen niet geleerd. Na een week zonder herhalen zakt veel weg.`])}
+  if(tp.p14>=30&&tp.r14<tp.p14*.5)s.push(['warn',`Je leertijd daalt: ${tp.r14} minuten in de laatste twee weken, tegen ${tp.p14} in de twee weken daarvoor.`]);
+  const c3=S.stats.cal[3];if(c3&&c3[1]>=5&&c3[0]/c3[1]<.6)s.push(['warn',`Als je "heel zeker" bent, klopt je antwoord maar ${Math.round(c3[0]/c3[1]*100)}% van de keren. Je overschat jezelf; herhaal ook wat makkelijk voelt.`]);
+  S.vakken.forEach(v=>{const x=vsVak(v.id);if(!x.sum||x.rest<=0)return;
+    if(!x.eta)s.push(['bad',`${x.naam}: zonder leertijd haal je het doelniveau niet.`]);
+    else if(ymd(x.eta)>x.D)s.push(['bad',`${x.naam}: op dit tempo haal je het doelniveau ${Math.round((x.eta-parse(x.D))/DAY)} dagen na de eindtoets.`]);
+    if(x.tekort>30&&x.D>=ymd(new Date()))s.push(['warn',`${x.naam}: je hebt tot de eindtoets ongeveer ${uur(x.nodigMin)} nodig en bij dit tempo ${uur(x.beschikbaar)} beschikbaar.`])});
+  const w=vsWegzakkers(20).filter(x=>x.toets).length;if(w)s.push(['warn',`${w} ${w===1?'onderwerp dreigt':'onderwerpen dreigen'} vóór de toets weg te zakken.`]);
+  return s}
+const uur=m=>m<60?`${Math.max(0,Math.round(m))} min`:`${Math.round(m/60*10)/10} uur`.replace('.',',');
+const pctS=x=>Math.round(x*100)+'%';
+const kansKl=k=>k==null?'':k>=.75?'ok':k>=.5?'mid':'laag';
+/* controle achteraf: laatste voorspelling vóór de toets bewaren, na de uitslag vergelijken en bijstellen */
+function vsControle(){const P=oplPlan(),nuK=ymd(new Date());let ch=false;
+  P.toetsen.filter(t=>t.soort==='summatief').forEach(t=>{const u=oplUit(t.id);
+    if(!u&&t.datum>=nuK){const x=vsVak(t.vak);if(x.kans!=null&&(!S.vs.log[t.id]||S.vs.log[t.id].d!==nuK)){S.vs.log[t.id]={d:nuK,kans:Math.round(x.kans*100)/100};ch=true}}
+    if(u&&typeof u.behaald==='boolean'&&S.vs.log[t.id]&&!S.vs.checks.some(c=>c.id===t.id)){S.vs.checks.push({id:t.id,kans:S.vs.log[t.id].kans,uit:u.behaald?1:0,d:nuK});ch=true;
+      const cs=S.vs.checks;S.vs.bias=Math.max(-.15,Math.min(.15,.6*cs.reduce((a,c)=>a+(c.uit-c.kans),0)/(cs.length+4)))}});
+  if(ch)save()}
+function vsBetrouwbaar(){const cs=S.vs.checks||[];return{n:cs.length,goed:cs.filter(c=>(c.kans>=.5)===(c.uit===1)).length}}
+/* Bloom-dekking per vak in de tijd, teruggerekend uit je activiteiten */
+function vsHistorie(id){const T=vakPad(id),doel=S.opl.doelniveau,nodig=Math.max(1,T.length*doel),lv={},pts=[];
+  const niv=e=>e.bloom?BL.findIndex(b=>b.k===e.bloom):e.src==='spel'||e.src==='radio'?2:0;
+  S.beh.filter(e=>T.includes(e.topic)&&!e.skip&&(e.v||0)>=.6).sort((a,b)=>a.t-b.t).forEach(e=>{const i=niv(e);if(i>(lv[e.topic]??-1)){lv[e.topic]=i;pts.push([e.t,Object.values(lv).reduce((a,x)=>a+Math.min(doel,x+1),0)/nodig])}});
+  return pts}
+/* ---------- Vooruitblik-kaart ---------- */
+function vsGrafiek(x,W){const H=176,L=40,R=12,T=14,B=26,P=oplPlan(),nu=new Date();nu.setHours(0,0,0,0);
+  const x0=parse(P.start),eindKand=[parse(P.eind),x.etaLaat||x.eta||parse(P.eind),parse(x.D)].filter(Boolean),x1=addDays(new Date(Math.max(...eindKand.map(d=>+d))),7);
+  const xs=d=>L+(W-L-R)*Math.min(1,Math.max(0,(d-x0)/(x1-x0))),ys=v=>T+(H-T-B)*(1-Math.min(1,Math.max(0,v)));
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="vs-svg" role="img" aria-label="${esc(x.naam)}: nu ${pctS(x.dekNu)} van het doelniveau${x.eta?', verwacht op '+fmtD(ymd(x.eta)):''}">`;
+  [0,.5,1].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" class="vs-grid"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end" class="vs-as">${v*100}%</text>`});
+  for(let d=new Date(x0.getFullYear(),x0.getMonth()+1,1);d<x1;d=new Date(d.getFullYear(),d.getMonth()+1,1))s+=`<text x="${xs(d)}" y="${H-8}" text-anchor="middle" class="vs-as">${MAAND[d.getMonth()]}</text>`;
+  s+=`<text x="${L+4}" y="${ys(1)-4}" text-anchor="start" class="vs-doel">doelniveau ${x.doel} · ${BL[x.doel-1].n.toLowerCase()}</text>`;
+  if(x.sum){const xd=xs(parse(x.D));s+=`<line x1="${xd}" x2="${xd}" y1="${T}" y2="${H-B}" class="vs-toets"/><text x="${xd-4}" y="${T+10}" text-anchor="end" class="vs-tl">eindtoets</text>`}
+  // waaier en verwachte lijn
+  if(x.rest>0&&x.eta){const pv=(d,f)=>{const w=Math.max(0,(d-x.start)/DAY/7);return Math.min(1,(x.gehaald+x.tp.perWeek/x.tp.mps*f*w)/x.nodig)};
+    const stp=[];for(let d=new Date(x.start);d<=x1;d=addDays(d,3))stp.push(d);stp.push(x1);
+    s+=`<polygon class="vs-waaier" points="${stp.map(d=>`${xs(d)},${ys(pv(d,1+x.rel))}`).join(' ')} ${stp.slice().reverse().map(d=>`${xs(d)},${ys(pv(d,Math.max(.2,1-x.rel)))}`).join(' ')}"/>`;
+    s+=`<polyline class="vs-prog" points="${xs(nu)},${ys(x.dekNu)} ${xs(x.start)},${ys(x.dekNu)} ${stp.map(d=>`${xs(d)},${ys(pv(d,1))}`).join(' ')}"/>`;
+    s+=`<circle cx="${xs(x.eta)}" cy="${ys(1)}" r="5" class="vs-eta ${x.sum&&ymd(x.eta)>x.D?'laat':''}"><title>Verwacht: ${fmtD(ymd(x.eta))}</title></circle>`}
+  // werkelijke lijn
+  const h=vsHistorie(x.id),pts=[[+x0,0],...h.filter(p=>p[0]>=+x0),[+nu,x.dekNu]];
+  s+=`<polyline class="vs-echt" points="${pts.map(p=>`${xs(new Date(p[0]))},${ys(p[1])}`).join(' ')}"/>`;
+  s+=`<line x1="${xs(nu)}" x2="${xs(nu)}" y1="${T}" y2="${H-B}" class="vs-nu"/><circle cx="${xs(nu)}" cy="${ys(x.dekNu)}" r="4" class="vs-nupt"/>`;
+  return s+'</svg>'}
+function renderVooruitblik(){const el=$('#vsVG');if(!el)return;vsControle();
+  const tp=vsTempo(),V=S.vakken.map(v=>vsVak(v.id)),W=Math.max(300,Math.round(((el.clientWidth||1100)-60)/(innerWidth>900&&V.length>1?2:1))-30);
+  const wz=vsWegzakkers(),sg=vsSignalen(),bt=vsBetrouwbaar();
+  const vakHtml=x=>{const late=x.sum&&x.eta&&ymd(x.eta)>x.D,dagen=x.eta&&x.sum?Math.round((x.eta-parse(x.D))/DAY):0;
+    const zin=x.rest<=0?`<b>Doelniveau bereikt.</b> Blijf herhalen zodat het blijft hangen.`:!x.eta?`<b>Geen leertijd</b>: zonder leren kom je niet verder.`:
+      `Op dit tempo haal je doelniveau ${x.doel} rond <b>${fmtD(ymd(x.eta))}</b>${x.sum?late?`, <span class="vs-laat">${dagen} dagen na de eindtoets</span>`:`, <span class="vs-optijd">${-dagen} dagen vóór de eindtoets</span>`:''}. <span class="muted">Marge: ${x.etaVroeg?fmtD(ymd(x.etaVroeg)):'?'} – ${x.etaLaat?fmtD(ymd(x.etaLaat)):'?'}.</span>`;
+    return`<div class="vs-vak"><div class="vs-vk"><div><h5>${esc(x.naam)}</h5><span class="muted">nu ${pctS(x.dekNu)} van het doelniveau · ${x.rest} ${x.rest===1?'stap':'stappen'} te gaan</span></div>
+      ${x.sum?`<div class="vs-kans ${kansKl(x.kans)}" title="Kans op een voldoende voor de eindtoets"><b>${x.kans==null?'–':pctS(x.kans)}</b><span>${x.kans==null?'te weinig gegevens':'kans op voldoende · ±'+pctS(x.marge)}</span></div>`:''}</div>
+      ${vsGrafiek(x,W)}<p class="vs-zin">${zin}</p>
+      ${x.sum&&x.rest>0&&x.D>=ymd(new Date())?`<p class="vs-tijd">Leertijd tot de eindtoets: <b>${uur(x.nodigMin)}</b> nodig, <b>${uur(x.beschikbaar)}</b> beschikbaar${x.tekort>0?` · <span class="vs-laat">tekort ${uur(x.tekort)}</span>`:' · <span class="vs-optijd">genoeg</span>'}</p>`:''}</div>`};
+  el.innerHTML=`<div class="vs-kop"><h4><span>Vooruitblik${IB('Voorspellingen op basis van jouw gegevens: je leertijd (de laatste twee weken tellen zwaarder), hoeveel minuten je gemiddeld per stap op de taxonomie van Bloom nodig hebt, en de vergeetcurve van je oefenkaarten (FSRS). De waaier laat de onzekerheid zien: hoe meer je leert, hoe smaller hij wordt. Na elke echte uitslag controleert de app of de voorspelling klopte en stelt zich bij.')}</span></h4>${nkBtn('prognose','Bespreek met Nikita')}</div>
+    <div class="vs-wat"><label for="vsMin">Wat als je per week</label><input type="range" id="vsMin" min="0" max="600" step="15" value="${Math.round(tp.perWeek)}" aria-valuetext="${Math.round(tp.perWeek)} minuten per week"><b id="vsMinV">${Math.round(tp.perWeek)} min</b><span>leert?</span><span class="muted">${tp.bron==='wat-als'?`Nu: ${tp.echt>=15?tp.echt+' min per week gemeten':tp.gepland+' min per week gepland'}.`:tp.bron==='gemeten'?'Gemeten in de laatste weken. Schuif om te zien wat meer of minder leren oplevert.':'Je geplande leertijd (nog te weinig gemeten). Schuif om te zien wat het oplevert.'}</span>${VS_WHATIF!=null?'<button class="act" id="vsReset">Terug naar nu</button>':''}</div>
+    <div class="vs-grid2">${V.map(vakHtml).join('')}</div>
+    <div class="vs-onder"><div><h5>Dreigt weg te zakken vóór de toets</h5>${wz.length?wz.map(w=>`<div class="vs-wz"><span>${esc(w.topic)} <small class="muted">${esc(vakNaam(w.vak))}</small></span><div class="bb" title="Nu ${pctS(w.rN)}, op ${fmtD(w.D)} ${pctS(w.rD)}"><i style="width:${Math.round(w.rN*100)}%" class="nu"></i><i style="width:${Math.round(w.rD*100)}%"></i></div><b>${pctS(w.rD)}</b><button class="act" data-vs-plan="${esc(w.topic)}|${w.vak}">Inplannen</button></div>`).join(''):'<p class="opl-sub">Niets dat dreigt weg te zakken. Zodra je oefenkaarten herhaalt, voorspelt de app per onderwerp hoeveel je op de toetsdag nog weet.</p>'}</div>
+      <div><h5>Signalen</h5>${sg.length?sg.map(([k,t])=>`<p class="vs-sg ${k}">${esc(t)}</p>`).join(''):'<p class="opl-sub">Geen waarschuwingen. Goed bezig.</p>'}
+      <p class="opl-sub vs-bt">${bt.n?`Betrouwbaarheid: ${bt.goed} van ${bt.n} voorspellingen klopten${S.vs.bias?` · model bijgesteld met ${S.vs.bias>0?'+':''}${Math.round(S.vs.bias*100)} procentpunt`:''}.`:'Na de eerste echte uitslag laat de app zien of de voorspelling klopte.'}</p></div></div>`;
+}
+$('#vsVG')&&$('#vsVG').addEventListener('input',e=>{if(e.target.id!=='vsMin')return;VS_WHATIF=+e.target.value;$('#vsMinV').textContent=VS_WHATIF+' min';clearTimeout(renderVooruitblik.t);renderVooruitblik.t=setTimeout(()=>{const f=document.activeElement===e.target;renderVooruitblik();renderOpl();if(f)$('#vsMin').focus()},120)});
+$('#vsVG')&&$('#vsVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='vsReset'){VS_WHATIF=null;renderVooruitblik();renderOpl();return}
+  if(b.dataset.vsPlan){const[t,v]=b.dataset.vsPlan.split('|'),d=ymd(addDays(new Date(),1));S.agenda.push({id:'e'+now(),date:d,time:S.profile.tijd,kind:'Herhalen',title:`Herhalen: ${t} (${vakNaam(v)})`,done:false});save();refreshAll();agToast(`Ingepland: ${t}, morgen om ${S.profile.tijd}.`)}});
+/* samenvatting voor Nikita */
+function vsVoorNikita(){const V=S.vakken.map(v=>vsVak(v.id));return{uitleg:'Berekend door de app (niet zelf verzinnen of wijzigen): kans op voldoende voor de eindtoets per vak, verwachte datum doelniveau, leertijd nodig en beschikbaar.',
+  leertijd_per_week:Math.round(V[0]?V[0].tp.perWeek:0)+' min ('+(V[0]?V[0].tp.bron:'')+')',minuten_per_bloomstap:Math.round(V[0]?V[0].tp.mps:30),
+  per_vak:V.map(x=>({vak:x.naam,nu:pctS(x.dekNu)+' van doelniveau',kans_eindtoets:x.kans==null?'te weinig gegevens':pctS(x.kans)+' ±'+pctS(x.marge),eindtoets:x.sum?x.D:null,verwacht_doelniveau:x.rest<=0?'bereikt':x.eta?ymd(x.eta):'niet zonder leertijd',nodig_tot_toets:uur(x.nodigMin),beschikbaar_tot_toets:uur(x.beschikbaar),factoren:Object.fromEntries(x.factoren.map(([k,v])=>[k,pctS(v)]))})),
+  dreigt_weg_te_zakken:vsWegzakkers().map(w=>`${w.topic} (${vakNaam(w.vak)}): nu ${pctS(w.rN)}, op ${w.D} ${pctS(w.rD)}`),signalen:vsSignalen().map(s=>s[1]),betrouwbaarheid:vsBetrouwbaar(),wat_als_een_uur_per_week_extra:V.map(x=>{const y=vsWatAls(x.id,Math.round(x.tp.perWeek)+60);return{vak:x.naam,kans_eindtoets:y.kans==null?null:pctS(y.kans),verwacht_doelniveau:y.rest<=0?'bereikt':y.eta?ymd(y.eta):null}})}}
+function vsWatAls(id,min){const o=VS_WHATIF;VS_WHATIF=min;const x=vsVak(id);VS_WHATIF=o;return x}
 syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
 (function greet(){
