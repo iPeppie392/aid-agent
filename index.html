@@ -559,6 +559,44 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .pill.bad{background:rgba(207,107,107,.15);color:var(--bad)}
 @media (max-width:900px){.tl-kpi{grid-template-columns:repeat(2,1fr)}.tl-dgrid{grid-template-columns:1fr}}
 @media (max-width:640px){.tl-blok small{display:none}.tl-blok{padding:6px;height:40px}.tl-blok span{font-size:calc(11px*var(--fs))}.tl-baan{height:150px}.tl-leg .sp{display:none}}
+.opl.card{padding:0 16px 16px;overflow:visible}
+.oh{position:relative;display:flex;align-items:center;gap:24px;padding:24px 26px;margin:0 -16px;border-radius:var(--r) var(--r) 0 0;background:radial-gradient(120% 140% at 0% 0%,rgba(71,106,159,.28),transparent 55%),linear-gradient(180deg,var(--panel2),var(--panel));border:0;border-bottom:1px solid var(--line)}
+.oh-l{flex:1;min-width:0}
+.oh-eb{font-size:calc(11.5px*var(--fs));font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+.oh h2{font-size:calc(30px*var(--fs));font-weight:700;letter-spacing:-.4px;line-height:1.15;margin:2px 0 12px;color:var(--text)}
+.oh-meta{display:flex;flex-wrap:wrap;gap:8px}
+.oh-meta>span{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:calc(13px*var(--fs));color:var(--text);white-space:nowrap}
+.oh-meta svg{width:15px;height:15px;color:var(--muted);flex:none}
+.oh-mx{color:var(--warn)!important;border-color:rgba(199,154,75,.35)!important}.oh-mx svg{color:var(--warn)!important}
+.oh-mx.ok{color:var(--ok)!important;border-color:rgba(94,158,126,.35)!important}.oh-mx.ok svg{color:var(--ok)!important}
+.oh-mx .ib{margin-left:0}
+.oh-r{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;margin-right:34px}
+.oh-ring{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--tq) calc(var(--p)*1%),rgba(255,255,255,.07) 0);display:grid;place-items:center}
+.oh-ring>div{width:86px;height:86px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.oh-ring b{font-size:calc(18px*var(--fs));font-weight:700}.oh-ring small{font-size:calc(12px*var(--fs));color:var(--muted)}
+.oh-pct{font-size:calc(12px*var(--fs));color:var(--muted)}
+.oh-menu{position:absolute;top:12px;right:12px}
+.oh-menu summary{list-style:none;cursor:pointer;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--muted);border:1px solid transparent}
+.oh-menu summary::-webkit-details-marker{display:none}
+.oh-menu summary:hover,.oh-menu[open] summary,.oh-menu summary:focus-visible{color:var(--text);border-color:var(--line);background:var(--panel2)}
+.oh-menu summary svg{width:18px;height:18px}
+.oh-dd{position:absolute;right:0;top:40px;z-index:20;min-width:230px;background:var(--panel2);border:1px solid #3a4559;border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.oh-dd button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 12px;border-radius:6px;font-size:calc(13.5px*var(--fs));color:var(--text)}
+.oh-dd button:hover,.oh-dd button:focus-visible{background:rgba(134,165,219,.14)}
+.oh-dd button[disabled]{opacity:.5;cursor:default}
+.oh-stats{display:grid;grid-template-columns:1fr 1fr 2fr;margin:16px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);overflow:hidden}
+.oh-stats>*{padding:12px 18px;display:flex;flex-direction:column;gap:2px;min-width:0;border-left:1px solid var(--line)}
+.oh-stats>*:first-child{border-left:0}
+.oh-stats span{font-size:calc(11.5px*var(--fs));color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.oh-stats b{font-size:calc(20px*var(--fs));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oh-stats b small{font-size:calc(14px*var(--fs));color:var(--muted);font-weight:500}
+.oh-stats>* >small{font-size:calc(12.5px*var(--fs));color:var(--muted)}
+.oh-vlg{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 18px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);position:relative}
+.oh-vlg::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--muted)}
+.oh-vlg:hover,.oh-vlg:focus-visible{background:rgba(134,165,219,.08)}.oh-vlg:hover::after{color:var(--text)}
+.oh-vlg b{padding-right:22px}
+@media (max-width:900px){.oh{padding:18px}.oh h2{font-size:calc(24px*var(--fs))}.oh-r{margin-right:0}.oh-stats{grid-template-columns:1fr 1fr}.oh-vlg,.oh-stats>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:640px){.opl.card{padding:0 12px 12px}.oh{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 16px;margin:0 -12px}.oh-r{flex-direction:row;gap:12px;align-self:stretch}.oh-ring{width:72px;height:72px}.oh-ring>div{width:58px;height:58px}.oh-ring b{font-size:calc(14px*var(--fs))}.oh-ring small{font-size:calc(11px*var(--fs))}.oh-l{padding-right:36px}.oh-meta{gap:6px}.oh-meta>span{white-space:normal;padding:4px 9px;font-size:calc(12.5px*var(--fs))}.oh-meta .ib{width:24px;height:24px}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -2017,11 +2055,17 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
       <div class="acties"><button class="btn ghost sm" data-tl="${esc(x.id)}" data-tl-scroll>${u?'Uitslag bekijken':'Details'}</button>${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}</div></div>`};
   const blok=b=>{const ts=T.filter(x=>x.vak===b.vak);if(!ts.length)return'';return`<div class="opl-paar" style="--k:${b.k}"><h5><span>${esc(b.naam)}</span><small>week ${b.wk0} t/m ${b.wk0+b.weken-1} · ${b.onderwerpen.length} onderwerpen</small></h5>${ts.map((x,i)=>rij(x,i&&x.soort==='summatief'&&ts[i-1].soort==='formatief')).join('')}</div>`};
   const los=T.filter(x=>!P.blokken.some(b=>b.vak===x.vak));
-  el.innerHTML=`<div class="opl-kop"><div><h3>Opleiding Verbindingsdienst</h3>
-      <p class="opl-sub"><b>${fmtD(P.start)}</b> tot en met <b>${fmtD(P.eind)}</b> · <b>${weken} weken</b> · ${fase}</p>
-      <p class="opl-sub" style="margin-top:4px">${P.vast?`<span class="pill ok">Toetsmatrijs vastgesteld</span> ${P.bron?esc(P.bron):''}`:`<span class="pill warn">Concept</span> De toetsmatrijs wordt later vastgesteld. Tot dan zijn looptijd en toetsweken een schatting op basis van de leerlijn.`}</p></div>
-    <div class="row" style="gap:6px"><button class="btn ghost sm" id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button class="btn ghost sm" id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button class="btn ghost sm" id="oplAg">Toetsen in agenda</button></div></div>
-    <div class="tl-kpi"><div><span>Verstreken</span><b>${verstreken}%</b><i><em style="width:${verstreken}%"></em></i></div><div><span>Toetsen gemaakt</span><b>${gemaakt} / ${T.length}</b></div><div><span>Summatief behaald</span><b>${beh} / ${sum.length}</b></div><div><span>Volgende</span><b title="${volgende?esc(volgende.naam):''}">${volgende?(volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' '+esc(vakNaam(volgende.vak)):''}`):'–'}</b>${volgende?`<small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`}</small>`:''}</div></div>
+  const ringTop=nuK<P.start?'Start':nuK>P.eind?'Klaar':`Week ${wk}`,ringSub=nuK<P.start?`over ${Math.round((ps-parse(nuK))/DAY)} dagen`:nuK>P.eind?`${weken} weken`:`van ${weken}`;
+  const ico={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',klok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',mx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>'};
+  el.innerHTML=`<header class="oh">
+      <div class="oh-l"><div class="oh-eb">Opleiding</div><h2>Verbindingsdienst</h2>
+        <div class="oh-meta"><span>${ico.cal}${fmtD(P.start)} – ${fmtD(P.eind)}</span><span>${ico.klok}${weken} weken</span><span class="oh-mx ${P.vast?'ok':''}">${ico.mx}Toetsmatrijs ${P.vast?'vastgesteld':'concept'}${IB(P.vast?'De toetsmatrijs is vastgesteld'+(P.bron?': '+P.bron:'')+'. Data en inhoud van de toetsen komen daaruit.':'De toetsmatrijs wordt later vastgesteld. Tot dan zijn looptijd en toetsweken een schatting op basis van de leerlijn.')}</span></div></div>
+      <div class="oh-r"><div class="oh-ring" style="--p:${verstreken}" role="img" aria-label="${verstreken}% van de opleiding verstreken"><div><b>${ringTop}</b><small>${ringSub}</small></div></div><span class="oh-pct">${verstreken}% verstreken</span></div>
+      <details class="oh-menu"><summary aria-label="Opleiding beheren" title="Beheren"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></summary>
+        <div class="oh-dd"><button id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button id="oplAg">Toetsen in agenda zetten</button></div></details>
+    </header>
+    <div class="oh-stats"><div><span>Toetsen gemaakt</span><b>${gemaakt}<small> / ${T.length}</small></b></div><div><span>Summatief behaald</span><b>${beh}<small> / ${sum.length}</small></b></div>
+      ${volgende?`<button class="oh-vlg" data-tl="${esc(volgende.id)}"><span>Volgend meetmoment</span><b>${volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' · '+esc(vakNaam(volgende.vak)):''}`}</b><small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`} · ${fmtD(volgende.datum)}</small></button>`:'<div><span>Volgend meetmoment</span><b>–</b></div>'}</div>
     <div class="tl" role="group" aria-label="Tijdlijn van de opleiding met ${pts.length} meetmomenten. Gebruik de pijltjestoetsen om tussen de punten te gaan.">
       <div class="tl-mnd">${mnd}</div>
       <div class="tl-baan">${blokken}<div class="tl-voorbij" style="width:${nuIn?pos(nuK):nuK>dmax?100:0}%"></div><div class="tl-tik">${tik}</div>${nuIn?`<b class="tl-nu ${pos(nuK)>82?'r':''}" style="left:${pos(nuK)}%"><span>Vandaag</span></b>`:''}<div class="tl-pnt">${knop}</div></div>
@@ -2067,6 +2111,7 @@ $('#oplVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.tlGa!==undefined){const P=oplPlan(),pts=oplPunten(P),x=pts[+b.dataset.tlGa];if(x){OPL_SEL=x.id;OPL_EDIT=false;renderOpl()}return}
   if(b.hasAttribute('data-tl-uitedit')){OPL_EDIT=true;renderOpl();$('#oplVG [data-tl-form] input')?.focus();return}
   if(b.hasAttribute('data-tl-uitweg')){if(confirm('Deze uitslag verwijderen?')){delete S.opl.uitslag[OPL_SEL];delete S.opl.gedaan[OPL_SEL];save();renderOpl()}return}
+  if(b.closest('.oh-dd')){const d=b.closest('details');if(d)d.open=false}
   if(b.id==='oplEdit')return oplAanpassen();
   if(b.id==='oplImp')return modal('Toetsmatrijs importeren',`<p class="opl-sub">De toetsmatrijs wordt aangeleverd als JSON-bestand. Download eerst het sjabloon: daarin staan alle toetsen en onderwerpen al klaar, je vult alleen de aantallen, vorm, duur, weging en cesuur in.</p><div class="row"><button class="btn sm" id="oplKies">Bestand kiezen</button><button class="btn ghost sm" id="oplSj2">Sjabloon downloaden</button></div>`),$('#oplKies').onclick=()=>{closeModal();$('#oplFile').click()},$('#oplSj2').onclick=oplSjabloon;
   if(b.id==='oplAg'){const P=oplPlan(),t=ymd(new Date());let n=0;P.toetsen.filter(x=>x.datum>=t).forEach(x=>{const id='eopl-'+x.id;if(S.agenda.some(a=>a.id===id))return;S.agenda.push({id,date:x.datum,time:'09:00',kind:'Toets',title:`${x.soort==='formatief'?'Formatieve':'Summatieve'} toets ${vakNaam(x.vak)}`,done:false});n++});save();refreshAll();return agToast(n?`${n} toetsmomenten in je agenda gezet.`:'Alle komende toetsen staan al in je agenda.')}
