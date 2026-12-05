@@ -377,7 +377,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .kernbar span{font-size:calc(11px*var(--fs));font-weight:600;color:#c98b84;background:var(--panel);padding:0 8px;margin-top:-8px;height:14px;line-height:14px;text-transform:uppercase;letter-spacing:.6px}
 .kernbar span{display:inline-flex;align-items:center;height:auto;margin-top:-12px;line-height:1.2}
 .kernbar .ib{margin-left:6px}
-#tipBox.rijk{max-width:min(400px,calc(100vw - 16px));padding:14px 16px}
+#tipBox.rijk{max-width:min(400px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:14px 16px}
 #tipBox.rijk b{color:var(--text)}
 #tipBox .bpir{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px}
 #tipBox.rijk p{margin:0 0 8px}
@@ -515,6 +515,23 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .opl-gegevens{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:calc(13px*var(--fs))}
 .opl-gegevens dt{color:var(--muted)}
 @media (max-width:640px){.opl-plan{grid-template-columns:1fr}.opl-rij{grid-template-columns:78px 1fr}.opl-rij .acties{grid-column:1/-1;justify-content:flex-start}.opl-blok span{font-size:calc(11px*var(--fs))}}
+.bv{margin-bottom:10px}
+.bv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-top:10px}
+.bv-vak{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg2);display:flex;flex-direction:column;gap:10px}
+.bv-vak.on{border-color:rgba(91,127,184,.6)}
+.bv-vak h5{font-size:calc(15px*var(--fs));display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bv-st{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bv-st>div{background:var(--panel);border-radius:8px;padding:8px 10px;font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.4}
+.bv-st b{display:block;color:var(--text);font-size:calc(14px*var(--fs))}
+.bv-trap{display:flex;flex-direction:column-reverse;gap:3px}
+.bv-tr{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;font-size:calc(12px*var(--fs));color:var(--muted)}
+.bv-tr .bb{height:12px;border-radius:3px;background:var(--panel);overflow:hidden;position:relative}
+.bv-tr .bb i{position:absolute;inset:0 auto 0 0;background:rgba(168,69,60,.55);border-radius:3px}
+.bv-tr.ok{color:var(--text)}.bv-tr.ok .bb i{background:#a8453c}
+.bv-tr.nu b{color:#e8a49c}
+.bv-tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bv-tr .bb::after{content:"";position:absolute;top:0;bottom:0;left:80%;border-left:1px dashed rgba(230,233,242,.45)}
+@media (max-width:640px){.bv-grid{grid-template-columns:1fr}.bv-tr{grid-template-columns:96px 1fr 38px}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
 /* Werkplaats */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -917,6 +934,7 @@ body.norp .right{display:none}
       <div class="pad">
         <div class="card opl" id="oplVG"></div>
         <input type="file" id="oplFile" accept=".json,application/json" aria-label="Toetsmatrijs kiezen" hidden>
+        <div class="card bv" id="bloomVak"></div>
         <div class="grid" id="kpis"></div>
         <div class="card jr" id="jrLL"></div>
         <div class="grid">
@@ -1693,7 +1711,7 @@ function vakStats(id){const cs=S.cards.filter(c=>vakOfCard(c)===id),topics=[...n
 function renderVakken(){const el=$('#vkList');if(!el)return;
   const acts=v=>[['ll','Leerlijn'],['les','Les'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(v.id==='mc'?[['spel','Spelalfabet'],['radio','Radioverkeer']]:[]);
   el.innerHTML=S.vakken.map(v=>{const x=vakStats(v.id),on=v.id===S.vak;return`<div class="vk ${on?'on':''}"><h3><span>${esc(v.naam)}</span>${on?'<span class="pill ok">actief</span>':''}</h3>
-    <div class="vkst"><div><b>${x.topics}</b>onderwerpen</div><div><b>${x.beheerst}</b>beheerst</div><div><b>${x.due}</b>te herhalen</div><div><b>${Math.round(x.kern*100)}%</b>kernwaarden</div></div>
+    <div class="vkst"><div><b>${x.topics}</b>onderwerpen</div><div><b>${x.beheerst}</b>beheerst</div><div><b>${x.due}</b>te herhalen</div><div><b>${(b=>b.tot<0?'–':b.tot+1+' · '+BL[b.tot].n)(bloomVak(v.id))}</b>Bloom beheerst tot</div></div>
     <div class="muted" style="font-size:calc(12px*var(--fs))">${x.bronnen} ${x.bronnen===1?'bron':'bronnen'} · ${x.last?'laatst geoefend '+fmtDT(x.last):'nog niet geoefend'}</div>
     <div class="vkact">${acts(v).map(([k,l])=>`<button class="${k==='ll'?'btn sm':'act'}" data-vk="${v.id}:${k}">${l}${k==='oef'&&x.due?` (${x.due})`:''}</button>`).join('')}</div>
     <div class="row" style="justify-content:flex-end"><button class="act" data-vkren="${v.id}" style="font-size:calc(11px*var(--fs))">Naam wijzigen</button></div></div>`}).join('')+
@@ -1873,7 +1891,7 @@ $('#planBtn').onclick=()=>{planWeek();go('ag')};
 
 /* ---------- voortgang ---------- */
 function renderProgress(){
-  renderOpl();
+  renderOpl();renderBloomVak();
   const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,ex=examDays();
   $('#kpis').innerHTML=[
     ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
@@ -2179,12 +2197,13 @@ document.getElementById('pFs').onchange=e=>{S.profile.fs=Number(e.target.value);
 document.getElementById('pBot').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=BN();return}S.profile.bot=v;save();refreshAll()};
 /* info-knop: één uitlegvenster voor de hele app */
 /* Rijke uitleg in het info-venster (data-tiphtml) */
-const TIPS_HTML={bloom:()=>{const lagen=[...BL].reverse(),n=lagen.length,W=360,H=228,top=8,lh=(H-top)/n;
+const TIPS_HTML={bloom:()=>{const lagen=[...BL].reverse(),n=lagen.length,W=360,H=222,top=2,lh=(H-top)/n;
   let svg=`<svg class="bpir" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piramide van Bloom: van onder naar boven onthouden, begrijpen, toepassen, analyseren, evalueren, creëren">`;
-  lagen.forEach((b,i)=>{const y0=top+i*lh,y1=y0+lh-2,w0=W*(i)/n,w1=W*(i+1)/n,x=v=>W/2+v/2,xl=v=>W/2-v/2,a=.95-i*.1;
+  const wt=120,ww=i=>wt+(W-wt)*i/n;
+  lagen.forEach((b,i)=>{const y0=top+i*lh,y1=y0+lh-2,w0=ww(i),w1=ww(i+1),x=v=>W/2+v/2,xl=v=>W/2-v/2,a=.95-i*.1;
     svg+=`<polygon points="${xl(w0)},${y0} ${x(w0)},${y0} ${x(w1)},${y1} ${xl(w1)},${y1}" fill="rgba(168,69,60,${a.toFixed(2)})"/>`;
-    svg+=`<text x="${W/2}" y="${(y0+y1)/2+4}" text-anchor="middle" fill="#fff" font-size="${i<1?10:12}" font-weight="600">${n-i}${i<1?'':' · '+b.n}</text>`});
-  svg+=`<text x="${W/2+W/n/2+6}" y="${top+lh/2+4}" fill="#e6e9f2" font-size="11" font-weight="600">Creëren</text></svg>`;
+    svg+=`<text x="${W/2}" y="${(y0+y1)/2+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">${n-i} · ${b.n}</text>`});
+  svg+='</svg>';
   return`<p><b>Taxonomie van Bloom</b>: een indeling van denken in zes niveaus, van eenvoudig naar complex. Bedacht door Benjamin Bloom (1956) en in 2001 herzien door Anderson en Krathwohl.</p>${svg}
   <p>De piramide laat zien dat elk niveau rust op het niveau eronder: eerst moet je iets <b>onthouden</b> en <b>begrijpen</b>, pas dan kun je het <b>toepassen</b>, <b>analyseren</b>, <b>evalueren</b> en er iets nieuws mee <b>creëren</b>.</p>
   <p>Niveau 1 tot en met 3 heet lagere-orde-denken, 4 tot en met 6 hogere-orde-denken. Elke opdracht in de app krijgt een niveau; de rode draad laat zien hoeveel onderwerpen je per niveau al beheerst.</p>`}};
@@ -2193,7 +2212,7 @@ function IB(t){return`<button class="ib" type="button" aria-label="Uitleg" data-
   const hide=()=>{box.style.display='none';if(cur)cur.classList.remove('on');cur=null};
   document.addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b){if(!e.target.closest('#tipBox'))hide();return}
     e.preventDefault();e.stopPropagation();if(cur===b)return hide();hide();cur=b;b.classList.add('on');const th=b.dataset.tiphtml&&TIPS_HTML[b.dataset.tiphtml];if(th){box.innerHTML=th();box.classList.add('rijk')}else{box.textContent=b.dataset.tip;box.classList.remove('rijk')}box.style.display='block';
-    const r=b.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;let x=Math.min(innerWidth-w-8,Math.max(8,r.left-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;box.style.left=x+'px';box.style.top=y+'px'},true);
+    const r=b.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;let x=Math.min(innerWidth-w-8,Math.max(8,r.left-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;y=Math.max(8,Math.min(y,innerHeight-h-8));box.style.left=x+'px';box.style.top=y+'px'},true);
   addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,true);addEventListener('resize',hide)})();
 function modal(title,html){$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#modal').classList.add('show')}
 const closeModal=()=>$('#modal').classList.remove('show');
@@ -2634,15 +2653,36 @@ function deepenStep(){
 }
 function renderThread(){
   const T=pathTopics().map(c=>c.topic),n=T.length||1;
-  const html=`<div class="thread"><div class="kernbar"><span>Taxonomie van Bloom<button class="ib" type="button" aria-label="Uitleg over de taxonomie van Bloom" data-tip="Taxonomie van Bloom" data-tiphtml="bloom">i</button></span></div>${BL.map((b,i)=>{const pc=Math.round(T.filter(t=>reached(t,b.k)).length/n*100),kern=KERN.includes(b.k);
+  const html=`<div class="thread"><div class="kernbar"><span>Taxonomie van Bloom<button class="ib" type="button" aria-label="Uitleg over de taxonomie van Bloom" data-tip="Taxonomie van Bloom" data-tiphtml="bloom">i</button></span></div>${BL.map((b,i)=>{const pc=Math.round(T.filter(t=>topicNiveau(t)>=i).length/n*100),kern=KERN.includes(b.k);
     return`<div class="knot ${kern?'kern':''}"><div class="kc" style="--p:${pc}"><span>${i+1}</span></div><b>${b.n}</b><small>${b.v}</small><em>${pc}% van de onderwerpen</em></div>`}).join('')}</div>`;
-  ['#rdWP','#rdLL','#rdVG'].forEach(id=>{const el=$(id);if(el)el.innerHTML=`<h4>Rode draad <span class="muted">van onthouden naar creëren</span></h4>${html}`});
+  ['#rdWP','#rdLL','#rdVG'].forEach(id=>{const el=$(id);if(el)el.innerHTML=`<h4>Rode draad · ${esc(vakNaam())} <span class="muted">van onthouden naar creëren</span></h4>${html}`});
   const M=$('#bmVG'),M2=$('#bmLL');
   const tbl=`<div class="bm"><table><tr><th>Onderwerp</th>${BL.map((b,i)=>`<th class="${KERN.includes(b.k)?'kh':''}" title="${b.v}">${i+1}<br><span>${b.n}</span></th>`).join('')}</tr>${pathTopics().map(c=>`<tr><td>${esc(c.topic)}</td>${BL.map(b=>{const v=(S.bloom[c.topic]||{})[b.k]||0;return`<td><button class="cell" data-bm="${esc(c.topic)}|${b.k}" title="${esc(c.topic)} · ${b.n}: ${Math.round(v*100)}% · klik voor een opdracht op dit niveau" style="background:rgba(168,69,60,${v?(.15+v*.6).toFixed(2):0})">${v>=.6?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</table></div>
     <p class="muted" style="font-size:calc(11px*var(--fs));margin-top:8px">Elk vakje koppelt een onderwerp aan een denkniveau. Hoe donkerder, hoe beter je het hebt laten zien. Klik op een vakje voor een analoge opdracht op dat niveau.</p>`;
   if(M)M.innerHTML=`<h4>Koppeling onderwerp × denkniveau</h4>${tbl}`;if(M2)M2.innerHTML=`<h4>Koppeling onderwerp × denkniveau</h4>${tbl}`;
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bm]');if(!c)return;const[t,k]=c.dataset.bm.split('|');const card=pathTopics().find(x=>x.topic===t);if(card)startStep(card,k)});
+/* ---------- Taxonomie van Bloom per vak ----------
+   Een onderwerp staat op het hoogste denkniveau dat je er hebt laten zien (≥ 60%); wie een hoger niveau
+   laat zien, heeft de lagere niveaus van dat onderwerp ook. Een niveau is per vak beheerst als minstens
+   BLOOM_DREMPEL van de onderwerpen van het vak dat niveau (of hoger) heeft bereikt. */
+const BLOOM_DREMPEL=.8;
+const topicNiveau=t=>{const b=S.bloom[t]||{};let n=-1;BL.forEach((x,i)=>{if((b[x.k]||0)>=.6)n=i});return n};
+const vakPad=id=>{const vc=vakCards(id),seen=new Set(),o=[];vc.filter(c=>!isSeed(c)).concat(vc.filter(isSeed)).forEach(c=>{if(!seen.has(c.topic)){seen.add(c.topic);o.push(c.topic)}});return o};
+function bloomVak(id){const T=vakPad(id),n=T.length,nv=T.map(topicNiveau),pct=BL.map((b,i)=>n?nv.filter(x=>x>=i).length/n:0);
+  let tot=-1;pct.forEach((p,i)=>{if(p>=BLOOM_DREMPEL&&tot===i-1)tot=i});
+  const ci=T.findIndex(t=>!S.pathDone[t]),hoogst=Math.max(-1,...nv);
+  return{n,pct,tot,hoogst,cur:ci<0?null:{i:ci,topic:T[ci],niveau:nv[ci]},af:T.filter(t=>S.pathDone[t]).length,gemiddeld:n?nv.reduce((a,x)=>a+x+1,0)/n:0}}
+const blNaam=i=>i<0?'nog geen niveau':`${i+1} · ${BL[i].n}`;
+function renderBloomVak(){const el=$('#bloomVak');if(!el)return;
+  el.innerHTML=`<h4><span>Taxonomie van Bloom per vak<button class="ib" type="button" aria-label="Uitleg" data-tip="Per vak zie je waar je in de leerstof bent en tot welk niveau van Bloom je het vak beheerst. Een onderwerp telt op het hoogste niveau dat je er in een opdracht hebt laten zien; de lagere niveaus heb je dan ook. Een niveau geldt als beheerst als je het bij minstens ${Math.round(BLOOM_DREMPEL*100)}% van de onderwerpen van het vak hebt laten zien (de stippellijn).">i</button><button class="ib" type="button" aria-label="Uitleg over de taxonomie van Bloom" data-tip="Taxonomie van Bloom" data-tiphtml="bloom">?</button></span></h4>
+  <div class="bv-grid">${S.vakken.map(v=>{const x=bloomVak(v.id),on=v.id===S.vak,nuNiv=x.cur?x.cur.niveau:x.hoogst;
+    return`<div class="bv-vak ${on?'on':''}"><h5>${esc(v.naam)}${on?'<span class="pill ok">actief</span>':''}</h5>
+      <div class="bv-st"><div>Waar je nu bent<b>${x.cur?`Onderwerp ${x.cur.i+1} van ${x.n}`:x.n?'Alle onderwerpen gehad':'Nog geen lesstof'}</b>${x.cur?esc(x.cur.topic)+' · '+blNaam(x.cur.niveau):x.n?'Verdiepen op hogere niveaus':''}</div>
+      <div>Beheerst tot<b>${blNaam(x.tot)}</b>hoogste niveau laten zien: ${x.hoogst<0?'nog geen':BL[x.hoogst].n.toLowerCase()}</div></div>
+      <div class="bv-trap" role="img" aria-label="${esc(v.naam)}: ${BL.map((b,i)=>b.n+' '+Math.round(x.pct[i]*100)+'%').join(', ')}">${BL.map((b,i)=>`<div class="bv-tr ${i<=x.tot?'ok':''} ${x.cur&&i===x.cur.niveau?'nu':''}"><span>${i<=x.tot?'✓ ':''}<b>${i+1}</b> ${b.n}</span><div class="bb"><i style="width:${Math.round(x.pct[i]*100)}%"></i></div><span>${Math.round(x.pct[i]*100)}%</span></div>`).join('')}</div>
+      ${on?'':`<div class="row"><button class="act" data-bv="${v.id}">Verder met dit vak</button></div>`}</div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bv]');if(!b)return;setVak(b.dataset.bv);go('ll')});
 function pathTopics(){const seen=new Set(),o=[];ownCards().forEach(c=>{if(!seen.has(c.topic)){seen.add(c.topic);o.push(c)}});return o}
 const curStep=()=>pathTopics().find(c=>!S.pathDone[c.topic]);
 /* Stijlkeuze als "multi-armed bandit" (Thompson sampling):
@@ -3378,7 +3418,7 @@ function chatContext(){try{const P=pathTopics(),cur=curStep(),VC=vakCards(),t=ym
     beheerst:VC.filter(c=>c.box>=4).map(c=>c.topic).slice(0,12),lastig:VC.filter(c=>c.seen&&c.box<=1).map(c=>c.topic).slice(0,8),te_herhalen:dueCards().length,
     leergesprek_afgerond:!!S.intake.done,startpositie_bepaald:!!S.route.start,mbti:S.route.type||'',startstijl:S.route.start||'',voorkeuren:IQ.map(q=>[q.t,prefLabel(q)]).filter(x=>x[1]).map(x=>x.join(': ')),
     agenda_vandaag:S.agenda.filter(e=>e.date===t&&!e.done).map(e=>`${e.time} ${e.kind}: ${e.title}`),doelen:(S.goals||[]).filter(g=>(g.p||0)<100).map(g=>g.t).slice(0,5),
-    toets:S.profile.exam||'',opleiding:(()=>{const P=oplPlan();return{start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id]}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
+    toets:S.profile.exam||'',bloom_per_vak:S.vakken.map(v=>{const x=bloomVak(v.id);return{vak:v.naam,waar:x.cur?`onderwerp ${x.cur.i+1} van ${x.n}: ${x.cur.topic}`:'alle onderwerpen gehad',beheerst_tot:blNaam(x.tot),hoogste_niveau:blNaam(x.hoogst),per_niveau:Object.fromEntries(BL.map((b,i)=>[b.n,Math.round(x.pct[i]*100)+'%']))}}),opleiding:(()=>{const P=oplPlan();return{start:P.start,eind:P.eind,toetsmatrijs_vastgesteld:P.vast,toetsen:P.toetsen.map(x=>({soort:x.soort,vak:vakNaam(x.vak),datum:x.datum,gemaakt:!!S.opl.gedaan[x.id]}))}})(),geheugen_leeragent:(S.agent&&S.agent.mem||'').slice(0,800),
     vandaag:t,vakken:S.vakken.map(x=>({id:x.id,naam:x.naam,actief:x.id===S.vak})),
     portfolio:S.portfolio.slice(-15).map(e=>({id:e.id,soort:e.type,titel:e.titel,datum:ymd(new Date(e.t)),tekst:e.tekst.slice(0,220)})),
     doelen_lijst:(S.goals||[]).map(g=>({id:g.id,tekst:g.t,deadline:g.d||'',procent:g.p||0})),
