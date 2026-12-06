@@ -3102,6 +3102,7 @@ async function zGedeeld(){if(!/[?&]gedeeld=1/.test(location.search)||!('caches' 
   try{const c=await caches.open('aid-gedeeld'),ks=await c.keys(),F=[];
     for(const k of ks){const r=await c.match(k);if(!r)continue;const b=await r.blob();if(/\/tekst$/.test(k.url))F.push(new File([b],'Gedeelde tekst.txt',{type:'text/plain'}));else F.push(new File([b],decodeURIComponent(r.headers.get('X-Naam')||'bestand'),{type:b.type}));await c.delete(k)}
     if(!F.length)return;if(!window.ISZAK){agToast(`${F.length} gedeeld ${F.length===1?'bestand':'bestanden'} ontvangen. Leg ze vast via de Zakmodus op je telefoon of voeg ze toe via Lesstof of Portfolio.`);return}
+    if(!zSleutel()){agToast('Koppel eerst je telefoon met je laptop (QR-code bij Instellingen op de laptop); deel het bestand daarna opnieuw.');return}
     ZT='vastleggen';zRender();ZDEEL=F.slice(1);zFormulier(F[0]);if(ZDEEL.length)agToast(`${F.length} bestanden gedeeld; je legt ze één voor één vast.`)}catch(e){}}
 syncProfile();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
