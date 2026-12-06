@@ -2075,7 +2075,7 @@ function tourPlace(){if(TI<0)return;const st=TOUR[TI],spot=$('#tourSpot'),card=$
     Object.assign(card.style,{left:x+'px',top:y+'px',transform:'none'})}
   else{Object.assign(spot.style,{display:'block',top:'50%',left:'50%',width:'0px',height:'0px'});Object.assign(card.style,{left:'50%',top:'50%',transform:'translate(-50%,-50%)'})}}
 function tourClose(){TI=-1;['#tourSpot','#tourCard'].forEach(sl=>{const e=$(sl);e&&e.remove()});try{localStorage.setItem(TOUR_KEY,JSON.stringify({done:true}))}catch(e){}}
-function tourStart(i){tourShow(i||0)}
+function tourStart(i){if(window.ISZAK)return;tourShow(i||0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;if(a==='next')tourShow(TI+1);else if(a==='prev')tourShow(TI-1);else tourClose()});
 addEventListener('keydown',e=>{if(TI<0)return;if(e.target.closest&&e.target.closest('input,textarea,select')&&e.key!=='Escape')return;
   if(e.key==='Escape'){e.preventDefault();tourClose()}else if(e.key==='ArrowRight'){e.preventDefault();tourShow(TI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();tourShow(TI-1)}});
@@ -4699,7 +4699,7 @@ OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
   OPEN.stap(2,ai?'klaar':'fout',ai?`${BN()} (AI) verbonden · ${/deepseek/i.test(ai)?'DeepSeek':ai.replace(/^@cf\//,'')}`:`${BN()} (AI) nu niet bereikbaar · de app werkt gewoon`);OPEN.doel(80);
   OPEN.stap(3,'bezig');try{if(typeof vsVak==='function')S.vakken.forEach(v=>vsVak(v.id))}catch(e){}OPEN.stap(3,'klaar');OPEN.doel(95);OPEN.klaar()})();
 if(window.ISZAK){tourClose();zakStart()}
-(function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!t||!t.done)setTimeout(()=>tourStart(t&&t.step||0),600)})();
+(function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!window.ISZAK&&(!t||!t.done))setTimeout(()=>{if(!window.ISZAK)tourStart(t&&t.step||0)},600)})();
 (function greet(){
   const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
   const ev=S.agenda.filter(e=>e.date===t&&!e.done),ex=examDays();
