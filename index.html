@@ -4010,7 +4010,7 @@ async function kpQR(){if(!kpGekoppeld()){S.koppel={sleutel:kpHex(16),sinds:now()
     <p class="opl-sub">Op je telefoon kun je daarna je overzicht bekijken, foto's en bestanden vastleggen, opnemen en met ${esc(BN())} praten. Alles wat je vastlegt komt hier binnen onder <b>Van je telefoon</b>.</p>
     <p class="opl-sub kp-priv">De code is een geheime sleutel: deel hem niet. Vastgelegde items staan tijdelijk op de server en worden verwijderd zodra je ze hier hebt verwerkt (uiterlijk na 21 dagen).</p></div>`);
   kpStuur(true);
-  try{await loadLib('vendor/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');const q=qrcode(0,'M');q.addData(link);q.make();const el=$('#kpQrImg');if(el)el.innerHTML=q.createSvgTag({cellSize:5,margin:3,scalable:true})}
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');const q=qrcode(0,'M');q.addData(link);q.make();const el=$('#kpQrImg');if(el)el.innerHTML=q.createSvgTag({cellSize:5,margin:3,scalable:true})}
   catch(e){const el=$('#kpQrImg');if(el)el.innerHTML=`<p class="opl-sub">De QR-code kon niet worden geladen. Open deze link op je telefoon:</p><code class="kp-link">${esc(link)}</code>`}
   renderKoppelInst()}
 async function kpOntkoppel(){if(!kpGekoppeld())return;if(!confirm('Telefoon ontkoppelen? De telefoon kan daarna niets meer versturen of bekijken, en wat nog op de server staat wordt verwijderd.'))return;
@@ -4139,7 +4139,7 @@ async function prSync(volledig){if(PR_BEZIG||!PR_MAP||PR_PERM!=='granted')return
   PR_BEZIG=false;renderProducten();if(volledig)agToast(fout?'Bijwerken deels mislukt: '+fout:`Map bijgewerkt: ${n} ${n===1?'bestand':'bestanden'} geschreven.`)}
 function prAuto(){clearTimeout(PR_T);if(PR_MAP&&PR_PERM==='granted'&&(S.prod||{}).auto!==false)PR_T=setTimeout(()=>prSync(false),8000)}
 async function prZip(){const b=$('#prZip');if(b){b.disabled=true;b.textContent='ZIP maken…'}
-  try{await loadLib('vendor/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip(),F=await prBouw();PR_LIJST=F;F.forEach(f=>z.file(f.pad,f.blob||f.tekst,{date:new Date(f.t)}));
+  try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip(),F=await prBouw();PR_LIJST=F;F.forEach(f=>z.file(f.pad,f.blob||f.tekst,{date:new Date(f.t)}));
     const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`A.I.D Agent producten${S.profile.naam?' '+prNaam(S.profile.naam):''} ${ymd(new Date())}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
   catch(e){agToast('De ZIP kon niet worden gemaakt: '+e.message)}renderProducten()}
 /* tab Producten */
