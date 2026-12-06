@@ -1093,22 +1093,6 @@ body.norp .right{display:none}
       <div class="pad" id="wpOverview" style="display:none">
         <div class="card jr" id="jrWP"></div>
         <div class="flow" id="flow"></div>
-        <div class="todo">
-          <div class="todo-h"><div class="orb"></div><div><b>Openstaande acties</b><div class="muted" style="font-size:calc(12px*var(--fs))" id="todoSub"></div></div><div class="sp"></div></div>
-          <div id="todoList"></div>
-        </div>
-        <div class="card">
-          <h4><span>Opdrachten<button class="ib" type="button" aria-label="Uitleg" data-tip="Klik op een opdracht om hem naar de volgende kolom te zetten. Met Start helpt de instructeur je bij de opdracht.">i</button></span><span><button class="act" id="aiTasks">Opdrachten laten voorstellen</button></span></h4>
-          <div class="row" style="margin-bottom:12px">
-            <input class="in" id="tkT" aria-label="Nieuwe opdracht" placeholder="Nieuwe opdracht, bijv. van je instructeur…" style="flex:1;min-width:180px">
-            <select class="in" id="tkK" aria-label="Soort opdracht"><option>Opdracht</option><option>Lezen</option><option>Les</option><option>Uitleggen</option><option>Schema</option><option>Samenvatting</option><option>Oefentoets</option></select>
-            <input class="in" type="date" id="tkD" aria-label="Deadline" title="Deadline">
-            <select class="in" id="tkTopic" aria-label="Onderwerp" title="Koppel aan onderwerp" style="max-width:180px"></select>
-            <button class="btn sm" id="tkAdd">Toevoegen</button>
-          </div>
-          <div class="board" id="board"></div>
-          
-        </div>
         <div class="wpgrid">
           <div class="card">
             <h4><span>Lesstof<button class="ib" type="button" aria-label="Uitleg" data-tip="De lesstof is de bron waaruit de instructeur uitleg, vragen en opdrachten haalt.">i</button></span><span class="muted" id="srcCount"></span></h4>
@@ -1377,7 +1361,7 @@ body.norp .right{display:none}
         </div>
         <div class="grid">
           <div class="card wide"><h4><span>Gegevens<button class="ib" type="button" aria-label="Uitleg" data-tip="Alles staat alleen in deze browser op deze computer. Worden de browsergegevens gewist, dan is alles weg. Maak daarom regelmatig een back-up; daarmee kun je ook overstappen naar een andere computer.">i</button></span><span class="muted" id="bkLast"></span></h4>
-            <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button><button class="act" id="agGeheugen">Wat Nikita onthoudt</button><button class="act" id="tourBtn2">Rondleiding opnieuw</button></div></div>
+            <div class="row"><button class="btn sm" id="bkBtn">Back-up in Producten</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button><button class="act" id="agGeheugen">Wat Nikita onthoudt</button><button class="act" id="tourBtn2">Rondleiding opnieuw</button></div></div>
           <div class="card wide"><h4><span>Profielen<button class="ib" type="button" aria-label="Uitleg" data-tip="Gebruiken meerdere lerenden deze computer, maak dan per lerende een profiel. Elk profiel heeft een eigen voortgang, portfolio en lesstof.">i</button></span><button class="act" id="npBtn">Nieuw profiel</button></h4><div id="profList"></div></div>
         </div>
         <div class="row"><button class="btn ghost sm" id="resetBtn">Alles wissen en opnieuw beginnen</button></div>
@@ -1537,6 +1521,7 @@ try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!S||!S.cards)S=fresh();
 if(!S.sources)S.sources=[{...SEEDSRC}];
 if(!S.tasks)S.tasks=[];
+setTimeout(()=>{let n=0;S.tasks.forEach(t=>{if(t.status!=='done'&&!S.agenda.some(a=>a.task===t.id)){S.agenda.push(taakAfspraak(t));n++}});if(n)save()},0);
 if(!S.pref)S.pref={notes:[],asked:[]};
 if(!S.intake)S.intake={step:0,done:false};
 if(!S.route)S.route={start:null,bron:null,log:[]};
@@ -2415,7 +2400,7 @@ function syncProfile(){
 [['#pNaam','naam'],['#pVak','vak'],['#pExam','exam'],['#pSessie','sessie',Number],['#pTijd','tijd'],['#pWeek','week',Number],['#pEisen','eisen'],['#pToon','toon']].forEach(([s,k,f])=>{$(s).onchange=e=>{S.profile[k]=f?f(e.target.value):e.target.value;save();if(k==='sessie'&&!tm.run)setTimer(S.profile.sessie);refreshAll()}});
 $$('.tog').forEach(t=>t.onclick=()=>{const k=t.dataset.k;S.profile[k]=!S.profile[k];save();syncProfile()});
 $('#pSpraakSrv').onchange=e=>{S.profile.cloudSpraak=e.target.value==='server';save();renderSpeechSetting()};renderSpeechSetting();
-$('#bkBtn').onclick=backupDialog;$('#rsBtn').onclick=importDialog;$('#npBtn').onclick=newProfile;
+$('#bkBtn').onclick=()=>go('prod');$('#rsBtn').onclick=importDialog;$('#npBtn').onclick=newProfile;
 $('#resetBtn').onclick=()=>{if(!confirm('Alle voortgang, doelen en agenda wissen? Je portfolio blijft bewaard: dat kan niet gewist worden.'))return;const keep=S.portfolio;S=fresh();S.portfolio=keep;save();location.reload()};
 
 /* ---------- focus timer ---------- */
@@ -2598,7 +2583,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(
 const TK={Opdracht:'#5b7fb8',Lezen:'#5e9e7e',Les:'#7d74a8',Uitleggen:'#c4ae6a',Schema:'#b98a96',Samenvatting:'#6a9cb0',Oefentoets:'#c79a4b'};
 const TASK_BL={Lezen:'onthouden',Les:'begrijpen',Uitleggen:'begrijpen',Samenvatting:'begrijpen',Schema:'analyseren',Oefentoets:'onthouden',Opdracht:'toepassen'};
 function addTask(t){t.bloom=t.bloom||TASK_BL[t.kind]||'toepassen';t.id='t'+now().toString(36)+Math.random().toString(36).slice(2,5);t.status=t.status||'todo';S.tasks.push(t);
-  if(t.due)S.agenda.push({id:'e'+t.id,date:t.due,time:S.profile.tijd,kind:'Deadline',title:t.title,done:false,task:t.id});save()}
+  S.agenda.push(taakAfspraak(t));save()}
+const taakAfspraak=t=>({id:'e'+t.id,date:t.due||ymd(new Date()),time:S.profile.tijd||'19:00',kind:t.kind==='Oefentoets'?'Toets':'Les',title:t.title,done:t.status==='done',task:t.id,notitie:t.topic?'Onderwerp: '+t.topic:''});
 function syncTaskAgenda(t){const e=S.agenda.find(a=>a.task===t.id);if(e)e.done=t.status==='done'}
 const cardOf=topic=>topic?S.cards.find(c=>c.topic===topic):null;
 function startTask(x){
@@ -2613,7 +2599,7 @@ function startTask(x){
   modal(x.title,`<p style="line-height:1.6">${x.kind==='Schema'?'Maak op papier of digitaal een schema, tijdlijn of tekening. Woord en beeld samen onthoud je beter (dual coding).':'Werk aan deze opdracht. Klaar? Vink hem dan af, dan houdt '+BN()+' je voortgang bij.'}${c?`<br><br><b>Onderwerp:</b> ${esc(c.topic)}<span class="muted"> · ${esc(c.a)}</span>`:''}</p><div class="row"><button class="btn sm" id="tkDone">Klaar ✓</button></div>`);
   $('#tkDone').onclick=()=>{x.status='done';syncTaskAgenda(x);save();closeModal();refreshAll()};
 }
-function renderBoard(){
+function renderBoard(){if(!$('#board'))return;
   const t=ymd(new Date());
   $('#board').innerHTML=[['todo','Te doen'],['doing','Bezig'],['done','Klaar']].map(([k,n])=>{
     const ts=S.tasks.filter(x=>x.status===k).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
@@ -2622,13 +2608,6 @@ function renderBoard(){
       <div class="tt2">${esc(x.title)}</div><div class="row" style="justify-content:space-between">${x.due?`<small style="color:${late?'var(--bad)':'var(--muted)'}">${late?'verlopen · ':''}${fmtDay(x.due)}</small>`:'<small></small>'}${k!=='done'?`<button class="act" data-start="${x.id}">▶ Start</button>`:''}</div></div>`}).join('')||'<div class="empty" style="padding:10px;font-size:calc(12px*var(--fs))">–</div>'}</div>`}).join('');
   const sel=$('#tkTopic'),v=sel.value;sel.innerHTML='<option value="">Geen onderwerp</option>'+[...new Set(S.cards.map(c=>c.topic))].map(t=>`<option>${esc(t)}</option>`).join('');sel.value=v;
 }
-$('#board').onclick=e=>{const d=e.target.dataset;
-  if(d.del){S.tasks=S.tasks.filter(x=>x.id!==d.del);S.agenda=S.agenda.filter(a=>a.task!==d.del);save();refreshAll();return}
-  if(d.start){startTask(S.tasks.find(x=>x.id===d.start));return}
-  const el=e.target.closest('.task');if(!el)return;const x=S.tasks.find(t=>t.id===el.dataset.id);
-  x.status={todo:'doing',doing:'done',done:'todo'}[x.status];syncTaskAgenda(x);save();refreshAll();};
-$('#tkAdd').onclick=()=>{const t=$('#tkT').value.trim();if(!t)return;addTask({title:t,kind:$('#tkK').value,due:$('#tkD').value,topic:$('#tkTopic').value,origin:'jij'});$('#tkT').value='';$('#tkD').value='';refreshAll()};
-$('#tkT').onkeydown=e=>{if(e.key==='Enter')$('#tkAdd').click()};
 function aiTasks(){
   const pool=ownCards().sort((a,b)=>a.box-b.box||a.seen-b.seen),open=new Set(S.tasks.filter(x=>x.status!=='done').map(x=>x.topic)),topics=[];
   for(const c of pool){if(!open.has(c.topic)&&!topics.includes(c.topic))topics.push(c.topic);if(topics.length>=3)break}
@@ -2640,7 +2619,7 @@ function aiTasks(){
   refreshAll();
   teacher(`Ik heb nieuwe opdrachten voor je klaargezet, gericht op je zwakste onderwerpen: <b>${topics.map(esc).join('</b>, <b>')||'herhaling'}</b>. Ze wisselen af tussen lezen, uitleggen en een schema maken, met de deadlines in je agenda.`,{buttons:[['Naar werkplaats',()=>go('wp')]]});
 }
-$('#aiTasks').onclick=aiTasks;
+if($('#aiTasks'))$('#aiTasks').onclick=aiTasks;
 
 /* ---------- skills van de agent & geleerd ---------- */
 function renderAgentSkills(){
@@ -2691,7 +2670,7 @@ function todos(){
   if(!S.intake.done)T.unshift({ic:'',t:'Voer het leergesprek met '+BN()+'',s:S.intake.step?`Je was bij vraag ${S.intake.step+1} van ${IQ.length}: maak het af`:'Dan weet ik hoe jij het beste leert en stem ik alles op jou af',b:['Start gesprek',()=>go('ig')]});
   return T;
 }
-function renderTodos(){
+function renderTodos(){if(!$('#todoList'))return;
   TODO=todos();
   $('#todoSub').textContent=TODO.length?`${TODO.length} punt${TODO.length>1?'en':''} · op basis van je lesstof, opdrachten, agenda en voortgang`:'Alles is bij.';
   $('#todoList').innerHTML=TODO.map((x,i)=>`<div class="ti"><div class="ic">${x.ic}</div><div class="tx">${esc(x.t)}<small>${esc(x.s)}</small></div>${x.b?`<button class="act" data-ti="${i}">${x.b[0]}</button>`:''}</div>`).join('')||'<div class="empty">Geen openstaande acties. Neem pauze, of laat '+BN()+' nieuwe opdrachten maken.</div>';
@@ -4507,11 +4486,12 @@ function agEvForm(e,nieuw){const soorten=['Les','Herhalen','Toets','Deadline'];
     <div class="agp-rij"><label class="agp-l">Datum<input class="in" type="date" id="evD1" value="${e.date}"></label><label class="agp-l">Begin<input class="in" type="time" id="evS1" value="${e.time}" step="900"></label><label class="agp-l">Duur<select class="in" id="evU1">${[15,25,30,45,60,90,120].map(m=>`<option value="${m}" ${agDuur(e)===m?'selected':''}>${m<60?m+' min':m/60+' uur'}</option>`).join('')}</select></label></div>
     <div class="agp-soort" role="radiogroup" aria-label="Soort">${soorten.map(k=>`<button role="radio" aria-checked="${e.kind===k}" class="${e.kind===k?'on':''}" data-evk="${k}" style="--k:${AG_KL[k]}">${k}</button>`).join('')}</div>
     <textarea class="in" id="evN1" rows="2" maxlength="500" placeholder="Notitie (optioneel)" aria-label="Notitie">${esc(e.notitie||'')}</textarea>
-    <div class="row"><button class="btn sm" id="evOk">${nieuw?'Toevoegen':'Opslaan'}</button>${nieuw?'':`<button class="btn ghost sm" id="evKlaar">${e.done?'Niet gedaan':'Afvinken'}</button><button class="act" id="evDel">Verwijderen</button>`}</div>`,nieuw?'Nieuwe afspraak':'Afspraak');
+    <div class="row"><button class="btn sm" id="evOk">${nieuw?'Toevoegen':'Opslaan'}</button>${nieuw?'':`${e.task&&S.tasks.some(t=>t.id===e.task)&&!e.done?'<button class="btn sm" id="evStart">Start opdracht</button>':''}<button class="btn ghost sm" id="evKlaar">${e.done?'Niet gedaan':'Afvinken'}</button><button class="act" id="evDel">Verwijderen</button>`}</div>`,nieuw?'Nieuwe afspraak':'Afspraak');
   let soort=e.kind;$$('[data-evk]').forEach(b=>b.onclick=()=>{soort=b.dataset.evk;$$('[data-evk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});$('#evT1').focus();
   $('#evOk').onclick=()=>{const t=$('#evT1').value.trim();if(!t){$('#evT1').focus();return}const d=$('#evD1').value;if(!isYmd(d))return;
     Object.assign(e,{title:t,date:d,time:$('#evS1').value||'19:00',duur:+$('#evU1').value,kind:soort,notitie:$('#evN1').value.trim()});if(nieuw)S.agenda.push(e);save();agPopDicht();refreshAll()};
-  const k=$('#evKlaar');if(k)k.onclick=()=>{e.done=!e.done;save();agPopDicht();refreshAll()};
+  const k=$('#evKlaar');if(k)k.onclick=()=>{e.done=!e.done;const t=S.tasks.find(x=>x.id===e.task);if(t)t.status=e.done?'done':'todo';save();agPopDicht();refreshAll()};
+  const st=$('#evStart');if(st)st.onclick=()=>{agPopDicht();startTask(S.tasks.find(x=>x.id===e.task))};
   const dl=$('#evDel');if(dl)dl.onclick=()=>{S.agenda=S.agenda.filter(x=>x.id!==e.id);save();agPopDicht();refreshAll()}}
 function agNieuw(datum,tijd){agEvForm({id:'e'+now(),date:datum||ymd(new Date()),time:tijd||S.profile.tijd||'19:00',kind:'Les',title:'',done:false},true)}
 /* popover */
