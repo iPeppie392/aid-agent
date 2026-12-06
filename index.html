@@ -561,7 +561,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .oh-dd button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 12px;border-radius:6px;font-size:calc(13.5px*var(--fs));color:var(--text)}
 .oh-dd button:hover,.oh-dd button:focus-visible{background:rgba(134,165,219,.14)}
 .oh-dd button[disabled]{opacity:.5;cursor:default}
-.oh-stats{display:grid;grid-template-columns:1fr 1fr 2fr;margin:16px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);overflow:hidden}
+.oh-stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 2fr;margin:16px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);overflow:hidden}
 .oh-stats>*{padding:12px 18px;display:flex;flex-direction:column;gap:2px;min-width:0;border-left:1px solid var(--line)}
 .oh-stats>*:first-child{border-left:0}
 .oh-stats span{font-size:calc(11.5px*var(--fs));color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
@@ -1066,7 +1066,6 @@ body.norp .right{display:none}
       <button id="navMeer" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Meer</span></button>
     </nav>
     <div class="meer" id="meerSheet" hidden role="menu" aria-label="Meer onderdelen"></div>
-    <div class="foot"><div class="muted" id="profSide" style="margin-bottom:6px"></div><b id="streakSide">0</b>dagen op rij geleerd<div class="bar" style="margin-top:10px"><i id="weekBar" style="width:0%"></i></div><div style="margin-top:6px" id="weekTxt">0 / 150 min deze week</div></div>
   </aside>
 
   <main class="main">
@@ -1075,10 +1074,8 @@ body.norp .right{display:none}
       <div class="status"><i class="dot" id="dot"></i><span id="stat"><span class="bn">A.I.D</span> luistert</span></div>
       <div class="sp"></div>
       <button class="botchip" data-rename title="Naam van je instructeur wijzigen"><i></i><span class="bn">Nikita</span></button>
-      <button class="act agchip" id="agChip" title="Leeragent">Leeragent</button>
       <button class="act kpchip" id="kpChip" type="button" hidden title="Van je telefoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>0</b></button><button class="act" id="tourBtn" title="Rondleiding door de app">Rondleiding</button>
       <button class="icobtn thema-btn" id="themaBtn" type="button" aria-label="Licht thema" aria-pressed="false" title="Licht of donker"><svg class="maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button class="icobtn" id="rpBtn" title="Zijpaneel tonen/verbergen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
     </header>
 
     <!-- LES -->
@@ -1094,7 +1091,6 @@ body.norp .right{display:none}
       <div class="desk" id="wpDesk"><div class="dock" id="dock"></div></div>
       <input type="file" id="dkFile" aria-label="Bestand kiezen" hidden>
       <div class="pad" id="wpOverview" style="display:none">
-        <div class="card" id="rdWP"></div>
         <div class="card jr" id="jrWP"></div>
         <div class="flow" id="flow"></div>
         <div class="todo">
@@ -1214,7 +1210,6 @@ body.norp .right{display:none}
 
     <section class="view" id="v-vk">
       <div class="pad">
-        <div id="agAdvVk"></div>
         <div class="vkgrid" id="vkList"></div>
       </div>
     </section>
@@ -1310,11 +1305,8 @@ body.norp .right{display:none}
         <div class="card vs" id="vsVG"></div>
         <div class="card coach" id="coachVG"></div>
         <div class="card bv" id="bloomVak"></div>
-        <div class="grid" id="kpis"></div>
         <div class="grid">
-          <div class="card full" id="rdVG"></div>
           <div class="card full" id="llRoutes"></div>
-          <div class="card full" id="bmVG"></div>
         </div>
       </div>
     </section>
@@ -1385,10 +1377,7 @@ body.norp .right{display:none}
         </div>
         <div class="grid">
           <div class="card wide"><h4><span>Gegevens<button class="ib" type="button" aria-label="Uitleg" data-tip="Alles staat alleen in deze browser op deze computer. Worden de browsergegevens gewist, dan is alles weg. Maak daarom regelmatig een back-up; daarmee kun je ook overstappen naar een andere computer.">i</button></span><span class="muted" id="bkLast"></span></h4>
-            <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button><button class="act" id="tourBtn2">Rondleiding opnieuw</button></div></div>
-          <details class="card wide adv"><summary>Geavanceerd: verbinding met de leeragent</summary><h4><span>Leeragent<button class="ib" type="button" aria-label="Uitleg" data-tip="De leeragent (een AI-model) beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. De leeragent is standaard actief via de server; een toegangscode is niet nodig. Je hoeft hier niets in te stellen. Alleen leerstappen, scores en je eigen tekst worden verstuurd, geen namen; typ geen vertrouwelijke informatie.">i</button></span><span class="pill" id="aiState"></span></h4>
-            <div class="row" style="margin-bottom:6px"><input class="in" id="agUrl" placeholder="Server, bijv. https://aid-agent.….workers.dev" aria-label="Adres van de leeragent-server" style="flex:2;min-width:200px"><input class="in" id="agCode" placeholder="Toegangscode (optioneel)" aria-label="Toegangscode leeragent (optioneel)" style="flex:1;min-width:120px" autocomplete="off"><button class="btn sm" id="agSave">Verbinden</button></div>
-            <p class="muted" id="aiMsg" style="font-size:calc(12px*var(--fs));margin-top:6px"></p></details>
+            <div class="row"><button class="btn sm" id="bkBtn">Back-up maken</button><button class="btn ghost sm" id="rsBtn">Back-up terugzetten</button><button class="act" id="agGeheugen">Wat Nikita onthoudt</button><button class="act" id="tourBtn2">Rondleiding opnieuw</button></div></div>
           <div class="card wide"><h4><span>Profielen<button class="ib" type="button" aria-label="Uitleg" data-tip="Gebruiken meerdere lerenden deze computer, maak dan per lerende een profiel. Elk profiel heeft een eigen voortgang, portfolio en lesstof.">i</button></span><button class="act" id="npBtn">Nieuw profiel</button></h4><div id="profList"></div></div>
         </div>
         <div class="row"><button class="btn ghost sm" id="resetBtn">Alles wissen en opnieuw beginnen</button></div>
@@ -1396,18 +1385,6 @@ body.norp .right{display:none}
     </section>
   </main>
 
-  <aside class="right">
-    <div class="teacher"><div class="orb" id="orb"></div><div><b><span class="bn">A.I.D</span></b><small>Theorie-instructeur</small></div></div>
-    <div class="nudge"><div class="lbl">Aandachtspunt <button id="nudgeNext" title="Volgende">↻</button></div><div id="nudge"></div></div>
-    <div class="card">
-      <h3>Focussessie <span id="tmLbl">25 min</span></h3>
-      <div class="timer">
-        <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#232b45" stroke-width="6"/><circle id="tmRing" cx="42" cy="42" r="36" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#5b7fb8"/><stop offset="1" stop-color="#7d74a8"/></linearGradient></defs></svg>
-        <div><div class="tt" id="tmTxt">25:00</div><div class="row" style="margin-top:8px"><button class="btn sm" id="tmGo">Start</button><button class="btn ghost sm" id="tmRst">↺</button></div></div>
-      </div>
-    </div>
-    <div class="card"><h3><span>Lesopbouw<button class="ib" type="button" aria-label="Uitleg" data-tip="Elke les volgt directe instructie (EDI): voorkennis activeren, uitleg met voorbeeld, begeleid oefenen, zelfstandig oefenen, reflecteren. Herhaling wordt automatisch ingepland.">i</button></span><span>EDI</span></h3></div>
-  </aside>
 </div>
 
 <div id="pfPrint"></div>
@@ -1569,8 +1546,6 @@ if(!S.portfolio)S.portfolio=[];
 if(!S.profile.bot)S.profile.bot='Nikita';
 if(!S.profile.fs)S.profile.fs=1;
 if(!S.profile.fsV){if(S.profile.fs<1)S.profile.fs=1;S.profile.fsV=2}
-if(S.profile.rp===undefined)S.profile.rp=false;
-function applyRp(){document.body.classList.toggle('norp',!S.profile.rp);const b=document.getElementById('rpBtn');if(b)b.classList.toggle('on',!!S.profile.rp)}
 function applyFs(){document.documentElement.style.setProperty('--fs',(+S.profile.fs||1)*(innerWidth>=1200?1.1:1));const f=document.getElementById('pFs');if(f)f.value=String(S.profile.fs)}
 applyFs();
 /* naam die de lerende aan de instructeur geeft */
@@ -1916,9 +1891,7 @@ $('#ncSave').onclick=()=>{const t=$('#ncT').value.trim(),q=$('#ncQ').value.trim(
   S.cards.push({id:'c'+now(),topic:t,q,a,ex:'',box:1,due:0,seen:0,vak:S.vak});save();['#ncT','#ncQ','#ncA'].forEach(s=>$(s).value='');$('#addCard').style.display='none';refreshAll();nextCard()};
 
 function renderAI(){const st=$('#aiState');if(!st)return;const m=agMode(),on=m!=='lokaal';st.className='pill '+(on?'ok':'');st.textContent=m==='server'?'server':'niet ingesteld';const c=agCfg(),u=$('#agUrl'),cd=$('#agCode');if(u&&document.activeElement!==u)u.value=c.url;if(cd&&document.activeElement!==cd)cd.value=c.code;setAgState(AGSTATE.st)}
-$('#tourBtn2').onclick=()=>tourStart(0);
-$('#agSave').onclick=async()=>{const url=$('#agUrl').value.trim(),code=$('#agCode').value.trim();localStorage.setItem(AG_KEY,JSON.stringify({url,code}));$('#aiMsg').textContent='Verbinden…';
-  try{const r=await fetch(url.replace(/\/$/,'')+'/v1/status');const d=await r.json();$('#aiMsg').textContent=r.ok?`Verbonden met de leeragent (${d.model}).`:'Server gevonden, maar de status is niet in orde.'}catch(e){$('#aiMsg').textContent='Geen verbinding met dit adres.'}renderAI()};
+$('#tourBtn2').onclick=()=>tourStart(0);$('#agGeheugen').onclick=()=>agentPanel();
 
 /* ---------- LEERAGENT: beoordeelt en stuurt bij na elke leerstap ----------
    server: de altijd-aan Worker (DeepSeek, met Workers AI als terugval);
@@ -1952,7 +1925,7 @@ async function agentGrade(card,ans){const r=await agentCall('antwoord',{vraag:ca
 async function agentStep(soort,gegevens){if(agMode()==='lokaal')return;const r=await agentCall('stap',{soort,...gegevens,context:agentContext(gegevens.onderwerp)});if(!r)return;
   const a=r.aanpassing||{},v=r.volgende||{};S.agent.next={actie:v.actie||'',onderwerp:v.onderwerp||'',reden:v.reden||'',stijl:a.stijl||'',denkniveau:a.denkniveau||'',steun:a.steun||'',waarom:a.reden||'',t:now()};
   S.agent.log.unshift({t:now(),soort,onderwerp:gegevens.onderwerp||'',beoordeling:r.beoordeling||'',feedback:r.feedback||'',aanpassing:a,volgende:v});S.agent.log=S.agent.log.slice(0,40);
-  save();agToast(r.feedback);renderAgentAdvies()}
+  save()}
 function agentTick(soort,topic,n){S.agent.cnt=S.agent.cnt||{};S.agent.cnt[soort]=(S.agent.cnt[soort]||0)+1;if(S.agent.cnt[soort]%n)return;
   const ev=S.beh.filter(e=>e.src===soort||(soort==='vraag'&&e.src==='vraag-eigen')).slice(-n);
   agentStep(soort==='vraag'?'herhalen':soort,{onderwerp:topic,laatste:ev.map(e=>({onderwerp:e.topic,score:Math.round(e.v*100)/100})),zwakke_letters:soort==='spel'?spWeak():undefined})}
@@ -1977,8 +1950,7 @@ async function agentPanel(){const m=agMode(),lg=S.agent.log;let mem=S.agent.mem;
   modal(`Leeragent ${BN()}`,`<p style="line-height:1.6">${m==='lokaal'?'Er is nog geen leeragent ingesteld. De ingebouwde regels sturen bij. Stel de leeragent in bij Instellingen › Geavanceerd.':`De leeragent beoordeelt elke leerstap en past aanpak, denkniveau en steun aan. Verbonden met de server.`}</p>
     <h4 style="margin-top:6px">Wat de agent over je bijhoudt</h4><pre>${esc(mem||'Nog niets.')}</pre>
     <h4>Laatste beslissingen</h4>${lg.length?`<div style="max-height:260px;overflow:auto">${lg.slice(0,15).map(x=>`<div class="lrow"><div><b>${esc(x.soort)}${x.onderwerp?' · '+esc(x.onderwerp):''}</b> <span class="muted">${fmtDT(x.t)}</span><small>${esc(x.beoordeling)} ${x.aanpassing&&x.aanpassing.reden?'Aanpassing: '+esc([x.aanpassing.stijl,x.aanpassing.denkniveau,x.aanpassing.steun&&('steun '+x.aanpassing.steun)].filter(Boolean).join(', '))+' – '+esc(x.aanpassing.reden):''}</small></div></div>`).join('')}</div>`:'<p class="muted">Nog geen beslissingen.</p>'}
-    <div class="row" style="margin-top:8px"><button class="act" id="agWipe">Geheugen wissen</button><button class="act" id="agSet">Instellingen</button></div>`);
-  $('#agSet').onclick=()=>{$('#modal').classList.remove('show');go('inst');setTimeout(()=>{const d=$('details.adv');if(d)d.open=true;const k=$('#agUrl');k&&k.scrollIntoView({block:'center'})},100)};
+    <div class="row" style="margin-top:8px"><button class="act" id="agWipe">Geheugen wissen</button></div>`);
   $('#agWipe').onclick=async()=>{S.agent={log:[],mem:'',next:null,cnt:{}};save();if(m==='server'){try{const c=agCfg();await fetch(c.url.replace(/\/$/,'')+'/v1/geheugen',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c.code,leerling:S.agentId})})}catch(e){}}$('#modal').classList.remove('show');renderAgentAdvies()}}
 
 /* ---------- reflectie met feedback (AI of ingebouwde coach) ---------- */
@@ -2025,7 +1997,6 @@ const TOUR=[
  {h:'Basis',t:'Chat',sel:'#nav [data-g="chat"]',v:'vk',x:'Chat (turquoise) opent een los venster dat boven alles blijft. Versleep het aan de titelbalk, maak het groter aan de hoek rechtsonder en sluit het met het kruisje. Je kunt maximaal vijf gesprekken bewaren als tabbladen; bij een zesde verdwijnt het oudste. Je praat er vrij met de chatbot, aangedreven door DeepSeek. Je kunt over elk onderwerp vragen stellen, ook buiten de lesstof. Begin je bericht met “Maak een afbeelding van …” of zet de beeldknop aan, dan maakt de chat een afbeelding die je kunt downloaden. Elk nieuw gesprek begint met “Hello, from Russia with love.” Het antwoord verschijnt woord voor woord; met de rode knop stop je het.'},
  {h:'Basis',t:'Je instructeur',sel:'.botchip',v:'vk',x:'Je instructeur heet standaard Nikita. Klik op de naam om hem te veranderen. Die naam zie en hoor je overal in de app.'},
  {h:'Basis',t:'Uitleg op aanvraag',sel:'#v-vk .vk',v:'vk',x:'Uitleg staat niet in beeld maar achter de knopjes met een i. Klik erop voor een korte toelichting; klik nogmaals of druk Esc om te sluiten. Met het paneel-icoon rechtsboven klap je het zijpaneel met timer en aandachtspunt open.'},
- {h:'Basis',t:'Leeragent',sel:'#agChip',v:'vk',x:'Achter de app werkt een leeragent: een AI-model beoordeelt elke leerstap en past aanpak, denkniveau en steun aan op jou. Klik hier om te zien wat de agent besloot en wat hij over je leerproces bijhoudt. Zonder verbinding sturen de ingebouwde regels bij.'},
  {h:'Vakken',t:'Vakken',sel:'#vkList',v:'vk',x:'Hier staan al je vakken met onderwerpen, beheerste onderwerpen, kaarten om te herhalen en de score op de kernwaarden. Per vak kies je direct wat je wilt doen: Leerlijn, Les, Oefenen, Werkplaats, Reflecteren of Lesstof toevoegen.'},
  {h:'Vakken',t:'Nieuw vak',sel:'#vkNew',v:'vk',x:'Maak een nieuw vak aan door een naam in te vullen. Daarna voeg je er lesstof aan toe; daar maakt de instructeur onderwerpen, vragen en opdrachten van.'},
  {h:'Lesstof',t:'Lesstof toevoegen',sel:'#v-ls .grid',v:'ls',x:'Sleep bestanden (TXT, PDF, Word) in het vak of spreek de stof in. Kies bovenaan aan welk vak de lesstof wordt toegevoegd. Koppen in je tekst worden onderwerpen, regels als “Begrip: uitleg” worden vraagkaarten.'},
@@ -2033,7 +2004,6 @@ const TOUR=[
  {h:'Producten',t:'Producten',sel:'#prBody .pr-kop',v:'prod',x:'Alles wat je maakt en leert komt in een map: portfolio met bewijsstukken, reflecties, toetsen, lesstof, oefenkaarten, planning, gesprekken en een volledige back-up. Kies één keer een map; daarna houdt de app hem automatisch bij.'},
  {h:'Voortgang',t:'Opleiding Verbindingsdienst',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
  {h:'Voortgang',t:'Startpositie en stijlen',sel:'#llRoutes',v:'vg',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
- {h:'Voortgang',t:'Rode draad',sel:'#rdVG',v:'vg',x:'Alles hangt aan zes denkniveaus, van onthouden tot creëren. Je ziet per niveau welk deel van de onderwerpen je al hebt laten zien.'},
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
  {h:'Leren',t:'Les',sel:'#v-les .composer',v:'les',x:'In de les geeft de instructeur uitleg en stelt vragen. Antwoord door te typen, te dicteren of in te spreken. Typ bijvoorbeeld “start les”, “overhoor me” of “hoe sta ik ervoor?”.'},
  {h:'Leren',t:'Oefenen en herhalen',sel:'#boxes',v:'oef',x:'Herhalen wordt gepland met FSRS: elke kaart komt terug op het moment dat je hem anders zou vergeten. De automatische score is leidend; kies je hoger, dan vraagt de app om een korte bevestiging.'},
@@ -2045,7 +2015,6 @@ const TOUR=[
  {h:'Planning',t:'Doelen',sel:'#v-dl .grid',v:'dl',x:'Hier stel je leerdoelen op; de instructeur toetst ze op SMART (specifiek, meetbaar, tijdgebonden).'},
  {h:'Instellingen',t:'Instellingen',sel:'#v-inst .grid',v:'inst',x:'Hier stel je je naam, de naam van je instructeur, lettergrootte, spraak naar tekst en feedbackstijl in. Spraak-naar-tekst gebeurt bij voorkeur op je eigen apparaat; via een server alleen na toestemming.'},
  {h:'Instellingen',t:'Back-up en profielen',sel:'#bkBtn',v:'inst',x:'Alles staat alleen in deze browser. Maak daarom regelmatig een back-up; daarmee stap je ook over naar een andere computer. Hier maak je ook profielen voor meerdere lerenden en stel je optioneel de AI-assistent in.'},
- {h:'Voortgang',t:'Voortgang',sel:'#kpis',v:'vg',x:'Kerncijfers: je reeks, leertijd deze week, hoeveel je goed ophaalt en hoeveel kaarten je beheerst.'},
  {h:'Voortgang',t:'Verzegeld portfolio',sel:'#v-pf .card',v:'pf',x:'Het portfolio vult zich automatisch met opdrachten, mijlpalen en reflecties; eigen bewijs voeg je toe als PDF. Alles is verzegeld met een hashketen: niets kan worden gewijzigd, alleen spelfouten via een voorstel dat je zelf kiest.'},
  {h:'Voortgang',t:'Reflecteren met feedback',sel:'#rfForm',v:'refl',x:'Beantwoord drie korte vragen en vraag daarna feedback: van de AI-assistent als die is ingesteld, anders van de ingebouwde coach. Jij beslist wat je overneemt; in het portfolio komt jouw eigen tekst.'},
  {h:'Instructeur',t:'Instructeursoverzicht',sel:'#nav [data-g="ins"]',v:'vk',x:'De instructeur ziet per lerende de voortgang en controleert portfolio’s en back-ups. Met Vastleggen wordt de vingerafdruk van een portfolio bewaard, zodat latere wijzigingen opvallen. Het overzicht kan met een pincode worden afgeschermd.'},
@@ -2251,11 +2220,6 @@ $('#planBtn').onclick=()=>{planWeek();go('ag')};
 /* ---------- voortgang ---------- */
 function renderProgress(){
   renderOpl();if(typeof renderVooruitblik==='function')renderVooruitblik();if(typeof renderCoach==='function')renderCoach();renderBloomVak();
-  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,ex=examDays();
-  $('#kpis').innerHTML=[
-    ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
-    ['Ophalen goed',acc+'%',S.stats.answers+' vragen'],['Beheerst',m,`/ ${VC.length} kaarten`+(ex!==null?` · toets over ${ex} d`:'')]
-  ].map(k=>`<div class="card"><h4>${k[0]}</h4><div class="kpi">${k[1]}<small>${k[2]}</small></div></div>`).join('');
 
 }
 
@@ -2370,7 +2334,7 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
       <details class="oh-menu"><summary aria-label="Opleiding beheren" title="Beheren"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></summary>
         <div class="oh-dd"><button id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button id="oplAg">Toetsen in agenda zetten</button></div></details>
     </header>
-    <div class="oh-stats"><div><span>Toetsen gemaakt</span><b>${gemaakt}<small> / ${T.length}</small></b></div><div><span>Summatief behaald</span><b>${beh}<small> / ${sum.length}</small></b></div>
+    <div class="oh-stats"><div><span>Reeks</span><b>${streak()}<small> ${streak()===1?'dag':'dagen'}</small></b></div><div><span>Deze week</span><b>${weekMins()}<small> / ${S.profile.week} min</small></b></div><div><span>Toetsen gemaakt</span><b>${gemaakt}<small> / ${T.length}</small></b></div><div><span>Summatief behaald</span><b>${beh}<small> / ${sum.length}</small></b></div>
       ${volgende?`<button class="oh-vlg" data-tl="${esc(volgende.id)}"><span>Volgend meetmoment</span><b>${volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' · '+esc(vakNaam(volgende.vak)):''}`}</b><small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`} · ${fmtD(volgende.datum)}</small></button>`:'<div><span>Volgend meetmoment</span><b>–</b></div>'}</div>
     <div class="tl" role="group" aria-label="Tijdlijn van de opleiding met ${pts.length} meetmomenten. Gebruik de pijltjestoetsen om tussen de punten te gaan.">
       <div class="tl-mnd">${mnd}</div>
@@ -2455,42 +2419,12 @@ $('#bkBtn').onclick=backupDialog;$('#rsBtn').onclick=importDialog;$('#npBtn').on
 $('#resetBtn').onclick=()=>{if(!confirm('Alle voortgang, doelen en agenda wissen? Je portfolio blijft bewaard: dat kan niet gewist worden.'))return;const keep=S.portfolio;S=fresh();S.portfolio=keep;save();location.reload()};
 
 /* ---------- focus timer ---------- */
-const tm={len:25*60,left:25*60,run:false,iv:null};
-function setTimer(m){clearInterval(tm.iv);tm.run=false;tm.len=tm.left=m*60;$('#tmLbl').textContent=m+' min';$('#tmGo').textContent='Start';drawTimer()}
-function drawTimer(){$('#tmTxt').textContent=z(Math.floor(tm.left/60))+':'+z(tm.left%60);$('#tmRing').style.strokeDashoffset=226.2*(1-tm.left/tm.len)}
-function toggleTimer(){
-  if(tm.run){clearInterval(tm.iv);tm.run=false;$('#tmGo').textContent='Verder';return}
-  tm.run=true;$('#tmGo').textContent='Pauze';let acc=0;
-  tm.iv=setInterval(()=>{tm.left--;acc++;if(acc>=60){addMinutes(1);acc=0}drawTimer();
-    if(tm.left<=0){clearInterval(tm.iv);tm.run=false;go('les');teacher(`Focussessie afgerond${naam()}. Neem nu 5 minuten echte pauze: even bewegen, niet op je telefoon. Daarna kort reflecteren?`,{buttons:[['Reflecteren',()=>reflect()]]});setTimer(S.profile.sessie)}},1000);
-}
-$('#tmGo').onclick=toggleTimer;$('#tmRst').onclick=()=>setTimer(S.profile.sessie);
 
-/* ---------- right panel: today + nudges ---------- */
-function nudges(){
-  const n=[],d=dueCards().length,st=streak(),ex=examDays(),wm=weekMins();
-  if(d)n.push(`Er liggen <b>${d}</b> kaarten klaar. Nu herhalen is precies op tijd: net voordat je ze vergeet.`);
-  n.push(st?`<b>${st} ${st>1?'dagen':'dag'} op rij.</b> Elke dag een beetje werkt beter dan één lange sessie.`:'Begin vandaag een nieuwe reeks. Tien minuten is al genoeg.');
-  if(ex!==null&&ex>=0)n.push(`Nog <b>${ex} dagen</b> tot je toets in ${esc(S.profile.vak)}. ${ex>7?'Ruim de tijd: spreid je herhalingen.':'Focus nu op je zwakste onderwerpen.'}`);
-  n.push(`Weekdoel: <b>${wm}/${S.profile.week} min</b>. ${wm>=S.profile.week?'Gehaald.':'Nog '+(S.profile.week-wm)+' minuten te gaan.'}`);
-  const g=S.goals.filter(g=>g.p<100&&g.d).sort((a,b)=>a.d.localeCompare(b.d))[0];
-  if(g)n.push(`Je doel “${esc(g.t)}” staat op <b>${g.p}%</b>. Wat is de kleinste volgende stap?`);
-  if(S.profile.eisen)n.push(`Je gaf aan: “${esc(S.profile.eisen.slice(0,90))}${S.profile.eisen.length>90?'…':''}”. Daar houd ik rekening mee.`);
-  if(!S.intake.done)n.push('Voer het <b>leergesprek</b> met me, dan weet ik hoe jij het beste leert en stem ik alles daarop af.');
-  n.push(pick(['Oefen het spelalfabet hardop: op de radio moet het vanzelf gaan.','Bedenk je bericht in je hoofd voordat je de spreektoets indrukt.','Leg een procedure uit aan een maat: als je het kunt uitleggen, beheers je het.','Fouten maken tijdens het oefenen helpt je om het onder druk wél goed te doen.','Oefen ook met storing of lawaai op de achtergrond: zo is het in het veld ook.']));
-  return n;
-}
-let ni=0;
-function renderNudge(){const n=nudges();$('#nudge').innerHTML=n[ni%n.length]}
-$('#nudgeNext').onclick=()=>{ni++;renderNudge()};
 function renderToday(){renderTodos()}
-function refreshSide(){
-  const st=streak(),wm=weekMins();$('#streakSide').textContent=st+' ';$('#weekBar').style.width=Math.min(100,wm/S.profile.week*100)+'%';$('#weekTxt').textContent=`${wm} / ${S.profile.week} min deze week`;
-  const d=dueCards().length;$('#dueBadge').textContent=d||'';$('#dueBadge').style.display=d?'':'none';
-}
+function refreshSide(){const d=dueCards().length,b=$('#dueBadge');if(b){b.textContent=d||'';b.style.display=d?'':'none'}}
 function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}if(typeof prAuto==='function'){prAuto();if(document.querySelector('#v-prod.show')){PR_LIJST=null;renderProducten()}}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderNudge();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}if(typeof prAuto==='function'){prAuto();if(document.querySelector('#v-prod.show')){PR_LIJST=null;renderProducten()}}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
@@ -2618,7 +2552,7 @@ const srcNote=c=>`<span class="tag">${esc(srcName(c.src))}</span><br>`;
 
 /* bronnen bekijken */
 document.addEventListener('click',e=>{if(e.target.closest('[data-rename]'))renameBot()});
-applyRp();document.getElementById('rpBtn').onclick=()=>{S.profile.rp=!S.profile.rp;save();applyRp();setTimeout(fitDesk,60)};
+
 document.getElementById('pFs').onchange=e=>{S.profile.fs=Number(e.target.value);save();applyFs();setTimeout(fitDesk,50)};applyFs();
 document.getElementById('pBot').onchange=e=>{const v=e.target.value.trim();if(!v){e.target.value=BN();return}S.profile.bot=v;save();refreshAll()};
 /* info-knop: één uitlegvenster voor de hele app */
@@ -2791,7 +2725,7 @@ const IQ=[
  {k:'oefen',t:'Oefenen',q:'Hoe oefen je het liefst?',o:[['Hardop, zoals op de radio','hardop'],['Door te typen','typen'],['Afwisselend','mix']],
   ack:{hardop:'Goed, dat lijkt het meest op de praktijk. Ik vraag je je antwoorden hardop te geven.',typen:'Prima, dan werk je vooral met typen.',mix:'Dan wissel ik af tussen hardop en typen.'}},
  {k:'sessie',t:'Sessieduur',q:'Hoe lang kun je je meestal goed concentreren in één sessie?',o:[['15 minuten','15'],['25 minuten','25'],['45 minuten','45']],
-  after:v=>{S.profile.sessie=+v;if(!tm.run)setTimer(+v)},ack:{15:'Kort en krachtig: sessies van 15 minuten.',25:'Dan plan ik sessies van 25 minuten.',45:'Dan plan ik langere sessies van 45 minuten, met een pauze ertussen.'}},
+  after:v=>{S.profile.sessie=+v},ack:{15:'Kort en krachtig: sessies van 15 minuten.',25:'Dan plan ik sessies van 25 minuten.',45:'Dan plan ik langere sessies van 45 minuten, met een pauze ertussen.'}},
  {k:'tijd',t:'Leermoment',q:'Wanneer leer je het liefst?',o:[['Ochtend','07:00'],['Middag','13:00'],['Avond','19:00'],['Wisselt met mijn rooster','wissel']],
   after:v=>{if(v!=='wissel')S.profile.tijd=v},ack:{wissel:'Dan plan ik flexibel. Zet je diensten gerust in de agenda, dan plan ik eromheen.'}},
  {k:'plek',t:'Plek',q:'Waar leer je meestal?',o:[['Op de kazerne','kazerne'],['Thuis','thuis'],['Onderweg of in het veld','veld']],
@@ -3077,16 +3011,9 @@ function deepenStep(){
   const c=P.slice().sort((a,b)=>sc(a)-sc(b))[0];if(sc(c)>=4)return null;
   return{card:c,level:KERN.find(k=>!reached(c.topic,k))};
 }
-function renderThread(){
-  const T=pathTopics().map(c=>c.topic),n=T.length||1;
-  const html=`<div class="thread"><div class="kernbar"><span>Taxonomie van Bloom<button class="ib" type="button" aria-label="Uitleg over de taxonomie van Bloom" data-tip="Taxonomie van Bloom" data-tiphtml="bloom">i</button></span></div>${BL.map((b,i)=>{const pc=Math.round(T.filter(t=>topicNiveau(t)>=i).length/n*100),kern=KERN.includes(b.k);
-    return`<div class="knot ${kern?'kern':''}"><div class="kc" style="--p:${pc}"><span>${i+1}</span></div><b>${b.n}</b><small>${b.v}</small><em>${pc}% van de onderwerpen</em></div>`}).join('')}</div>`;
-  ['#rdWP','#rdLL','#rdVG'].forEach(id=>{const el=$(id);if(el)el.innerHTML=`<h4>Rode draad · ${esc(vakNaam())} <span class="muted">van onthouden naar creëren</span></h4>${html}`});
-  const M=$('#bmVG'),M2=$('#bmLL');
-  const tbl=`<div class="bm"><table><tr><th>Onderwerp</th>${BL.map((b,i)=>`<th class="${KERN.includes(b.k)?'kh':''}" title="${b.v}">${i+1}<br><span>${b.n}</span></th>`).join('')}</tr>${pathTopics().map(c=>`<tr><td>${esc(c.topic)}</td>${BL.map(b=>{const v=(S.bloom[c.topic]||{})[b.k]||0;return`<td><button class="cell" data-bm="${esc(c.topic)}|${b.k}" title="${esc(c.topic)} · ${b.n}: ${Math.round(v*100)}% · klik voor een opdracht op dit niveau" style="background:rgba(168,69,60,${v?(.15+v*.6).toFixed(2):0})">${v>=.6?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</table></div>
-    <p class="muted" style="font-size:calc(11px*var(--fs));margin-top:8px">Elk vakje koppelt een onderwerp aan een denkniveau. Hoe donkerder, hoe beter je het hebt laten zien. Klik op een vakje voor een analoge opdracht op dat niveau.</p>`;
-  if(M)M.innerHTML=`<h4>Koppeling onderwerp × denkniveau</h4>${tbl}`;if(M2)M2.innerHTML=`<h4>Koppeling onderwerp × denkniveau</h4>${tbl}`;
-}
+function renderThread(){const M=$('#bmBloom');if(!M)return;
+  M.innerHTML=`<div class="bm"><table><tr><th>Onderwerp</th>${BL.map((b,i)=>`<th class="${KERN.includes(b.k)?'kh':''}" title="${b.v}">${i+1}<br><span>${b.n}</span></th>`).join('')}</tr>${pathTopics().map(c=>`<tr><td>${esc(c.topic)}</td>${BL.map(b=>{const v=(S.bloom[c.topic]||{})[b.k]||0;return`<td><button class="cell" data-bm="${esc(c.topic)}|${b.k}" title="${esc(c.topic)} · ${b.n}: ${Math.round(v*100)}% · klik voor een opdracht op dit niveau" style="background:rgba(168,69,60,${v?(.15+v*.6).toFixed(2):0})">${v>=.6?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</table></div>
+  <p class="muted" style="font-size:calc(11px*var(--fs));margin-top:8px">Elk vakje koppelt een onderwerp aan een denkniveau. Hoe donkerder, hoe beter je het hebt laten zien. Klik op een vakje voor een opdracht op dat niveau.</p>`}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-bm]');if(!c)return;const[t,k]=c.dataset.bm.split('|');const card=pathTopics().find(x=>x.topic===t);if(card)startStep(card,k)});
 /* ---------- Taxonomie van Bloom per vak ----------
    Een onderwerp staat op het hoogste denkniveau dat je er hebt laten zien (≥ 60%); wie een hoger niveau
@@ -3107,7 +3034,8 @@ function renderBloomVak(){const el=$('#bloomVak');if(!el)return;
       <div class="bv-st"><div>Waar je nu bent<b>${x.cur?`Onderwerp ${x.cur.i+1} van ${x.n}`:x.n?'Alle onderwerpen gehad':'Nog geen lesstof'}</b>${x.cur?esc(x.cur.topic)+' · '+blNaam(x.cur.niveau):x.n?'Verdiepen op hogere niveaus':''}</div>
       <div>Beheerst tot<b>${blNaam(x.tot)}</b>hoogste niveau laten zien: ${x.hoogst<0?'nog geen':BL[x.hoogst].n.toLowerCase()}</div></div>
       <div class="bv-trap" role="img" aria-label="${esc(v.naam)}: ${BL.map((b,i)=>b.n+' '+Math.round(x.pct[i]*100)+'%').join(', ')}">${BL.map((b,i)=>`<div class="bv-tr ${i<=x.tot?'ok':''} ${x.cur&&i===x.cur.niveau?'nu':''} ${i===S.opl.doelniveau-1?'doel':''}"><span>${i<=x.tot?'✓ ':''}<b>${i+1}</b> ${b.n}</span><div class="bb"><i style="width:${Math.round(x.pct[i]*100)}%"></i></div><span>${Math.round(x.pct[i]*100)}%</span></div>`).join('')}</div>
-      <div class="row">${x.tot+1<S.opl.doelniveau?nkBtn('bloom',`Naar niveau ${S.opl.doelniveau} met Nikita`,v.id):'<span class="pill ok">Doelniveau bereikt</span>'}${on?'':`<button class="act" data-bv="${v.id}">Verder met dit vak</button>`}</div></div>`}).join('')}</div>`}
+      <div class="row">${x.tot+1<S.opl.doelniveau?nkBtn('bloom',`Naar niveau ${S.opl.doelniveau} met Nikita`,v.id):'<span class="pill ok">Doelniveau bereikt</span>'}${on?'':`<button class="act" data-bv="${v.id}">Verder met dit vak</button>`}</div></div>`}).join('')}</div>
+  <details class="bv-det"><summary>Per onderwerp en denkniveau · ${esc(vakNaam())}</summary><div id="bmBloom"></div></details>`;renderThread()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bv]');if(!b)return;setVak(b.dataset.bv);go('ll')});
 function pathTopics(){const seen=new Set(),o=[];ownCards().forEach(c=>{if(!seen.has(c.topic)){seen.add(c.topic);o.push(c)}});return o}
 const curStep=()=>pathTopics().find(c=>!S.pathDone[c.topic]);
@@ -3244,7 +3172,7 @@ function renderRun(){
     const ok=TOUT.s1>=.45&&TOUT.ok2;
     R.innerHTML=`<h4>Voorkennis: ${esc(c.topic)}</h4><div class="rbanner" style="--c:${ok?'var(--ok)':'var(--warn)'}"><b>${ok?'Aangetoond.':'Nog niet aangetoond.'}</b> Open vraag: ${Math.round(TOUT.s1*100)}% van de kernbegrippen · meerkeuze: ${TOUT.ok2?'goed':'fout'}.<br>${ok?'Het onderwerp is vastgelegd als beheerst. Je gaat door naar de volgende stap.':'Geen probleem: met de opdracht zit het snel goed.'}</div>
       <div class="ans" style="margin-top:10px;line-height:1.6"><b>Modelantwoord:</b> ${esc(c.a)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-ll="toEnd">${ok?'Volgende stap':'Start de opdracht'}</button></div>`;return}
-  if(!LP){const c=curStep();R.innerHTML=agentAdviesHtml()+(c?`<h4><span>Volgende opdracht${IB('Eerst een peiling van één vraag. Daarna wordt de aanpak gekozen en krijg je een opdracht met pen en papier of met een collega.')}</span></h4><div class="tq">${esc(c.topic)}</div><div class="row"><button class="btn sm" data-ll="next">Start opdracht</button><button class="btn ghost sm" data-ll="tout">Ik beheers dit al</button>${nkBtn('opdracht','Hulp van Nikita')}${IB('Ken je dit onderwerp al uit opleiding of praktijk? Laat het zien met een korte toets van twee vragen. Beide goed: het onderwerp wordt als beheerst vastgelegd in je portfolio en je gaat door naar de volgende stap.')}</div>`:(()=>{const d=deepenStep();return d?`<h4>Verdiepen langs de rode draad</h4><p style="line-height:1.6">Je hebt elke stap van de leerlijn één keer gedaan. Nu ga je dieper: <b>${esc(d.card.topic)}</b> op het niveau <b>${BLn(d.level)}</b>, een kernwaarde.</p><button class="btn sm" data-ll="next" style="margin-top:12px">▶ Start verdieping</button>`:`<h4>Alle kernwaarden bereikt</h4><p style="line-height:1.6">Je hebt bij elk onderwerp toepassen, analyseren, evalueren en creëren laten zien. Voeg nieuwe lesstof toe om verder te gaan.</p>`})());return}
+  if(!LP){const c=curStep();R.innerHTML=(c?`<h4><span>Volgende opdracht${IB('Eerst een peiling van één vraag. Daarna wordt de aanpak gekozen en krijg je een opdracht met pen en papier of met een collega.')}</span></h4><div class="tq">${esc(c.topic)}</div><div class="row"><button class="btn sm" data-ll="next">Start opdracht</button><button class="btn ghost sm" data-ll="tout">Ik beheers dit al</button>${nkBtn('opdracht','Hulp van Nikita')}${IB('Ken je dit onderwerp al uit opleiding of praktijk? Laat het zien met een korte toets van twee vragen. Beide goed: het onderwerp wordt als beheerst vastgelegd in je portfolio en je gaat door naar de volgende stap.')}</div>`:(()=>{const d=deepenStep();return d?`<h4>Verdiepen langs de rode draad</h4><p style="line-height:1.6">Je hebt elke stap van de leerlijn één keer gedaan. Nu ga je dieper: <b>${esc(d.card.topic)}</b> op het niveau <b>${BLn(d.level)}</b>, een kernwaarde.</p><button class="btn sm" data-ll="next" style="margin-top:12px">▶ Start verdieping</button>`:`<h4>Alle kernwaarden bereikt</h4><p style="line-height:1.6">Je hebt bij elk onderwerp toepassen, analyseren, evalueren en creëren laten zien. Voeg nieuwe lesstof toe om verder te gaan.</p>`})());return}
   const c=LP.card,head=`<h4>Opdracht ${LP.idx+1}: ${esc(c.topic)} <span class="pill ${LP.phase==='check'||LP.phase==='checked'?'ac':'pu'}">${{check:'1 · peiling',checked:'1 · peiling',instr:'2 · aanpak',analog:'3 · opdracht',rate:'4 · nabespreking',done:'klaar'}[LP.phase]}</span>${LP.phase==='check'?IB('De peiling is geen toets: het antwoord bepaalt alleen welke aanpak en welk denkniveau nu passen.'):''}</h4>`;
   if(LP.phase==='check'){
     R.innerHTML=`${head}<div class="tq">${esc(c.q)}</div>
@@ -4693,7 +4621,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-gcweg]');i
   if(e.target.closest('[data-gcnaam]')){const n=prompt('Je naam in de groepschat:',gcNaam());if(n&&n.trim()){try{localStorage.setItem('aid-groep-naam',n.trim().slice(0,30))}catch(er){}if(GC.ws&&GC.ws.readyState===1)GC.ws.send(JSON.stringify({t:'naam',naam:n.trim().slice(0,30)}));else gcVerbind();$$('.gc').forEach(g=>g.parentElement.innerHTML='');gcRender(true)}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!GC.ws||GC.ws.readyState>1)gcVerbind();if(gcZichtbaar()){GC.ongelezen=0;gcBadge()}}});
 setTimeout(gcVerbind,3000);
-syncProfile();setTimer(S.profile.sessie);renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
+syncProfile();renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
 (async()=>{let ai='';try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),2600);const r=await fetch(agCfg().url.replace(/\/$/,'')+'/v1/status',{signal:ctrl.signal});clearTimeout(to);const d=await r.json();ai=r.ok&&d.ok?String(d.model||''):''}catch(e){}
   OPEN.stap(2,ai?'klaar':'fout',ai?`${BN()} (AI) verbonden · ${/deepseek/i.test(ai)?'DeepSeek':ai.replace(/^@cf\//,'')}`:`${BN()} (AI) nu niet bereikbaar · de app werkt gewoon`);OPEN.doel(80);
