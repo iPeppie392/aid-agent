@@ -71,7 +71,7 @@ De software spreekt nooit: geen voorleesstem, geen audio-uitvoer. Nikita antwoor
 
 ## Agenda
 
-Planning › Agenda is een volwaardige agenda: **week** (tijdraster 07:00–23:00 met huidige-tijdlijn), **4 weken** en **maand**, met ISO-weeknummers en opleidingsweken. Klik op een leeg vak voor een nieuwe afspraak (titel, datum, begintijd, duur, soort, notitie); sleep afspraken naar een andere dag of tijd (per kwartier). Toetsmomenten uit het toetsplan en het examen staan er automatisch in. **Post-its** (vijf kleuren) plak je op een dag of hang je op het **prikbord**; slepen kan tussen dagen en prikbord. Zijpaneel: minikalender, vandaag en binnenkort, prikbord en legenda. Werkt met muis en aanraken.
+Planning › Agenda is een volwaardige agenda (opdrachten staan hier ook, met een knop Start opdracht): **week** (tijdraster 07:00–23:00 met huidige-tijdlijn), **4 weken** en **maand**, met ISO-weeknummers en opleidingsweken. Klik op een leeg vak voor een nieuwe afspraak (titel, datum, begintijd, duur, soort, notitie); sleep afspraken naar een andere dag of tijd (per kwartier). Toetsmomenten uit het toetsplan en het examen staan er automatisch in. **Post-its** (vijf kleuren) plak je op een dag of hang je op het **prikbord**; slepen kan tussen dagen en prikbord. Zijpaneel: minikalender, vandaag en binnenkort, prikbord en legenda. Werkt met muis en aanraken.
 
 ## Groepschat
 
