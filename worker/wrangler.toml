@@ -17,8 +17,9 @@ binding = "AI"
 
 [vars]
 AI_MODEL = "@cf/openai/gpt-oss-120b"
-# Eerste keus; bij een fout volgt de terugval (deepseek → workers-ai).
-AI_PROVIDER = "workers-ai"
+# Eerste keus DeepSeek; bij een fout volgt de terugval naar Workers AI.
+AI_PROVIDER = "deepseek"
+TERUGVAL = "1"
 DEEPSEEK_MODEL = "deepseek-flash"
 # Open toegang voor het testpanel: werkt zonder code, vanaf elke website, zonder daglimiet.
 # Beperken kan later: OPEN_ORIGINS = "https://ipeppie392.github.io", DAGLIMIET = "3000", DAGLIMIET_LEERLING = "300".

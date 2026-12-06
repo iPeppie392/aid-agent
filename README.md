@@ -99,7 +99,7 @@ Met Exporteren krijg je een bestand dat je weer kunt importeren. Een verwijderde
 - `index.html` (pagina), `app.css` (opmaak), `app.js` (app), `sw.js` (service worker: offline, delen naar de app), `manifest.webmanifest` (installeren, snelkoppelingen, delen).
 - Offline: de app wordt op het apparaat bewaard; pagina en code worden altijd eerst vers opgehaald. Installeer de app (Chrome › Toevoegen aan startscherm) voor het beste resultaat; de app vraagt blijvende opslag aan.
 - Delen naar de app (Android): deel een foto of bestand met **A.I.D, Agent**; in de Zakmodus staat het klaar onder Vastleggen.
-- AI: Cloudflare Workers AI (`@cf/openai/gpt-oss-120b`, gratis dagtegoed van 10.000 neurons; daarna tot de volgende dag geen AI). DeepSeek kan terug met `AI_PROVIDER = "deepseek"`.
+- AI: DeepSeek (`AI_PROVIDER = "deepseek"`), met Cloudflare Workers AI (`@cf/openai/gpt-oss-120b`) als terugval (`TERUGVAL = "1"`). Alleen Workers AI kan met `AI_PROVIDER = "workers-ai"`, maar het gratis dagtegoed is snel op.
 - Nikita werkt als tutor: kort, eerst zelf laten proberen, hints in stappen, geen antwoorden tijdens een lopende toets; vaste vakkennis uit `agent/agent.json`.
 - Evaluatie voor het testpanel: na 5 leerdagen (en elke 14 dagen) een korte vragenlijst op Voortgang, ook via Instellingen; resultaten en gebruik per onderdeel in de back-up en in Producten (`00 Opleiding/Evaluatie en gebruik.md`).
 - Tests: `.github/workflows/tests.yml` draait bij elke push een rooktest (laptop, tablet, telefoon) en de servertests.
