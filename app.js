@@ -2284,6 +2284,10 @@ function actieHtml(m,mi){return(m.acties||[]).map((a,ai)=>{const A=CHAT_ACTIES[a
   <div class="cact-b">${a.status==='gedaan'?`<span class="pill ok">Uitgevoerd</span>${a.scherm?`<button class="act" data-cgo="${a.scherm}">${esc(TITLES[a.scherm]||'Bekijken')}</button>`:''}`:a.status==='nee'?'<span class="muted">Niet uitgevoerd</span>':geldig?`<button class="btn sm" data-cdo="${mi}:${ai}">Uitvoeren</button><button class="act" data-cno="${mi}:${ai}">Niet doen</button>`:''}</div></div>`}).join('')}
 function chatVoerUit(mi,ai){const m=CC().msgs[mi],a=m&&m.acties&&m.acties[ai];if(!a||a.status)return;const A=CHAT_ACTIES[a.actie];if(!A.ok(a))return;
   try{a.scherm=A.doe(a);a.status='gedaan';save();refreshAll()}catch(e){a.status='nee';agToast('Dit lukte niet: '+(e.message||'onbekende fout'))}save();chatRender()}
+const ACTIE_VRAAG=/\b(zet|plan|plannen|inplannen|voeg|toevoeg|maak|maken|herstelplan|agenda|afspraak|kaart|kaarten|oefenkaart|toets|doel|verbeter|spelfout|portfolio|reflectie|opslaan|klaarzetten|wissel)/i;
+async function chatActiesOphalen(hist,antwoord,signal){const c=agCfg();
+  const r=await fetch(c.url.replace(/\/$/,'')+'/v1/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal,body:JSON.stringify({code:c.code,leerling:S.agentId,naam:BN(),context:chatContext(),berichten:[...hist,{role:'assistant',content:zonderActies(antwoord)},{role:'user',content:'Zet wat je net voorstelde nu klaar als acties. Antwoord uitsluitend met het aid-acties-blok met geldige JSON, zonder andere tekst.'}]})});
+  if(!r.ok)return null;const t=await r.text(),m=t.match(/```(?:aid-acties|json)?\s*([\s\S]*?)```/)||[null,t];try{const L=JSON.parse(m[1].trim());return JSON.stringify(Array.isArray(L)?L:[L])}catch(e){return null}}
 async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
   const inp=$('#cInp'),M=CC().msgs;
   if(opnieuw){if(M[M.length-1]&&M[M.length-1].fout)M.pop()}else{const t=inp.value.trim();if(!t)return;M.push({role:'user',content:t.slice(0,6000),t:now(),...(CIMG||isBeeld(t)?{beeld:1}:{})});inp.value='';inp.style.height='';CIMG=false;chatImgBtn()}
@@ -2299,7 +2303,10 @@ async function chatSend(opnieuw){if(CH){CH.gestopt=1;CH.abort();return}
     const rd=r.body.getReader(),dec=new TextDecoder();
     for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(to);to=setTimeout(()=>ctrl.abort(),60000);bot.content+=dec.decode(value,{stream:true});
       if(!raf)raf=requestAnimationFrame(()=>{raf=0;const bij=box.scrollHeight-box.scrollTop-box.clientHeight<90;bub.innerHTML=mdChat(zonderActies(bot.content));if(bij)box.scrollTop=box.scrollHeight})}
-    if(!bot.content.trim())throw new Error('leeg antwoord');const ac=chatActies(bot.content);if(ac&&ac.length)bot.acties=ac}
+    if(!bot.content.trim())throw new Error('leeg antwoord');let ac=chatActies(bot.content);
+    // vangnet: vroeg de lerende iets klaar te zetten maar kwam er geen actieblok, vraag dan alleen de acties nog eens op
+    if(!(ac&&ac.length)&&vr&&ACTIE_VRAAG.test(vr.content)){try{const extra=await chatActiesOphalen(hist,bot.content,ctrl.signal);if(extra){bot.content+='\n\n```aid-acties\n'+extra+'\n```';ac=chatActies(bot.content)}}catch(er){}}
+    if(ac&&ac.length)bot.acties=ac}
   catch(e){if(bot.content.trim())bot.content+=ctrl.gestopt?' …':'\n\n[Verbinding onderbroken.]';else{bot.fout=1;bot.content=ctrl.gestopt?'Gestopt.':'Geen antwoord ontvangen ('+(e.name==='AbortError'?'te lang geen reactie':e.message||'geen verbinding')+').'}}
   finally{clearTimeout(to);cancelAnimationFrame(raf);CH=null;box.removeAttribute('aria-busy');save();chatRender();chatBtn()}}
 $('#cSend').onclick=()=>chatSend();

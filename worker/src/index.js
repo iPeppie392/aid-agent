@@ -72,9 +72,13 @@ async function viaWorkersAI(env, verzoek, schema, model) {
     { role: "system", content: `${verzoek.system}\n\nAntwoord uitsluitend met één JSON-object dat aan dit schema voldoet, zonder tekst ervoor of erna:\n${JSON.stringify(schema)}` },
     ...verzoek.messages,
   ];
-  const r = await env.AI.run(model || aiModel(env), { messages, response_format: { type: "json_schema", json_schema: schema }, max_tokens: 1500, temperature: 0.3 });
-  if (env.AI_DEBUG && r) console.log(JSON.stringify(r).slice(0, 800));
-  return normaliseer(parseLos(aiTekst(r)), schema);
+  for (let poging = 0; ; poging++) {
+    try {
+      const r = await env.AI.run(model || aiModel(env), { messages, response_format: { type: "json_schema", json_schema: schema }, max_tokens: 3500, temperature: 0.3, reasoning: { effort: "low" } });
+      if (env.AI_DEBUG && r) console.log(JSON.stringify(r).slice(0, 800));
+      return normaliseer(parseLos(aiTekst(r)), schema);
+    } catch (e) { if (poging >= 1) throw e; }
+  }
 }
 
 /* ---------- DeepSeek (OpenAI-compatibele API) ---------- */
@@ -345,7 +349,8 @@ Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet he
     }
     const lt = body.context && typeof body.context === "object" && typeof body.context.lopende_toets === "string" && body.context.lopende_toets ? body.context.lopende_toets.slice(0, 120) : "";
     const toetsRegel = lt ? `\n\nBELANGRIJK: de lerende maakt op dit moment de toets "${lt}". Beantwoord geen inhoudelijke vragen over de leerstof en geef geen hints of uitleg die op een toetsvraag kunnen slaan. Zeg vriendelijk en kort dat je na het inleveren alles samen doorneemt. Alleen vragen over de bediening van de app beantwoord je.` : "";
-    return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx + toetsRegel }, ...berichten]);
+    const slot = ctx ? `\n\nTot slot, heel belangrijk: vraagt de lerende iets te plannen, toe te voegen, te maken, klaar te zetten of te wijzigen in de app, eindig je antwoord dan ALTIJD met het blok \`\`\`aid-acties met geldige JSON (zie hierboven); beschrijf het niet alleen in tekst. Gebruik voor datums en weekdagen uitsluitend vandaag, vandaag_voluit en komende_dagen uit de context.` : "";
+    return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx + toetsRegel + slot }, ...berichten]);
   }
 
   if (url.pathname === "/v1/beeld" && req.method === "POST") {
