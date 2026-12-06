@@ -54,7 +54,6 @@
 .nav button[data-g="chat"].open{background:rgba(64,224,208,.22);box-shadow:inset 0 0 0 1px var(--tq)}
 @media (max-width:640px){.cwin{left:0!important;top:0!important;width:100vw!important;height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px))!important;max-width:none;max-height:none;border-radius:0;border-width:0 0 1px;resize:none}.cwtop{cursor:default}}
 @media (pointer:coarse){.ctab button{min-height:36px;padding:0 10px}}
-#chatWin .composer{background:rgba(8,12,18,.85)}
 #chatWin .box{border-color:rgba(64,224,208,.55)}#chatWin .box:focus-within{border-color:var(--tq);box-shadow:0 0 0 1px var(--tq)}
 .cimg{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid rgba(64,224,208,.5);background:#05080d}
 .cimgph{display:flex;align-items:center;justify-content:center;gap:8px;width:min(420px,62vw);aspect-ratio:1;border:1px dashed rgba(64,224,208,.55);border-radius:8px;color:var(--muted)}
@@ -62,12 +61,6 @@
 @media (max-width:640px){#agToast{top:8px;right:8px;left:8px;max-width:none}}
 .wbtn{flex:none}
 @media (max-width:640px){.spgrid{grid-template-columns:1fr!important}#tourBtn{display:none}}
-#navMeer{display:none}
-.meer{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:9600;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
-.meer[hidden]{display:none}
-.meer button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:10px;font-size:12px;color:var(--text);text-align:center;min-height:44px}
-.meer button svg{width:22px;height:22px}
-.meer button:hover,.meer button:focus-visible{background:var(--panel)}
 .cact{margin-top:10px;padding:10px 12px;border:1px solid rgba(64,224,208,.55);border-radius:10px;background:rgba(64,224,208,.07)}
 .cact.gedaan{border-color:var(--ok);background:rgba(94,158,126,.1)}.cact.nee{opacity:.7}
 .cact-t{line-height:1.5}.cact-v{margin-top:6px;padding-left:10px;border-left:2px solid var(--line);color:var(--muted);font-size:calc(13px*var(--fs));white-space:pre-wrap}
@@ -94,7 +87,7 @@ details.adv[open]>summary{margin-bottom:10px}
 html,body{height:100%}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:calc(14px*var(--fs));overflow:hidden}
 button{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:176px 1fr 260px;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh}
+.app{display:grid;grid-template-columns:176px 1fr;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh}
 /* Sidebar */
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 8px;backdrop-filter:blur(10px)}
 .brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 4px 16px;text-align:center}
@@ -112,8 +105,6 @@ button{font:inherit;color:inherit}
 .nav button.active{background:rgba(91,127,184,.14);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
 .nav svg{width:15px;height:15px;flex:none}
 .nav .badge{margin-left:auto;font-size:calc(11px*var(--fs));background:var(--btn);color:#fff;border-radius:99px;padding:1px 7px;font-weight:600}
-.side .foot{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.5}
-.side .foot b{color:var(--text);font-size:calc(22px*var(--fs));display:block}
 .bar{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .6s}
 /* Main */
@@ -135,12 +126,7 @@ button{font:inherit;color:inherit}
 .view{flex:1;display:none;min-height:0}
 .view.show{display:flex}
 /* Lesson stepper */
-.steps{display:flex;gap:6px;padding:10px 18px 0;flex-wrap:wrap}
-.step{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:calc(12px*var(--fs));padding:6px 12px 6px 6px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted);transition:.15s}
-.step i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:calc(11px*var(--fs));font-weight:700;background:var(--bg2)}
-.step.cur{color:var(--text);border-color:var(--accent);box-shadow:var(--glow)}
-.step.cur i{background:var(--btn);color:#fff}
-.step.done i{background:var(--ok);color:#0e1f18}
+
 /* Chat */
 .chat{flex-direction:column}
 .msgs{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
@@ -165,26 +151,18 @@ button{font:inherit;color:inherit}
 .typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes b{50%{transform:translateY(-4px);opacity:.4}}
-.composer{padding:8px 18px 12px}
-.recbar{display:none;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;border-radius:12px;background:rgba(192,96,96,.08);border:1px solid rgba(192,96,96,.35);font-size:calc(12px*var(--fs))}
-.recbar.show{display:flex}
-.recbar canvas{flex:1;height:28px}
-.recbar .live{color:var(--muted);flex:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .box{display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px 4px 4px 12px;transition:.15s}
 .box:focus-within{border-color:var(--accent);box-shadow:var(--glow)}
-.box textarea,.inp{all:unset;flex:1;resize:none;min-height:22px;max-height:140px;line-height:1.5;padding:7px 0;color:var(--text);white-space:pre-wrap}
+.box textarea{all:unset;flex:1;resize:none;min-height:22px;max-height:140px;line-height:1.5;padding:7px 0;color:var(--text);white-space:pre-wrap}
 textarea::placeholder,input::placeholder{color:var(--muted)}
 .send{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--btn);flex:none}
 .send svg{width:15px;height:15px}
-.hint{font-size:calc(11px*var(--fs));color:var(--muted);margin-top:8px;text-align:center}
 /* Generic */
 .pad{padding:12px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .card h4{font-size:calc(12px*var(--fs));color:var(--muted);font-weight:500;margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card h4 span{text-transform:none;letter-spacing:0}
-.kpi{font-size:calc(28px*var(--fs));font-weight:700}
-.kpi small{font-size:calc(12px*var(--fs));color:var(--muted);font-weight:500;margin-left:6px}
 .wide{grid-column:span 2}.full{grid-column:1/-1}
 .btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:7px;background:var(--btn);color:#fff;font-weight:600;font-size:calc(13px*var(--fs));text-align:center;transition:.15s}
 .btn:hover{filter:brightness(1.1)}
@@ -243,7 +221,6 @@ input[type=range]{accent-color:var(--accent);width:160px}
 #tourCard .tf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #tourCard select{max-width:180px}
 @media (prefers-reduced-motion:reduce){#tourSpot{transition:none}}
-.agchip.ok{border-color:rgba(94,158,126,.6)}.agchip.bad{border-color:rgba(207,107,107,.6)}
 #agToast{position:fixed;right:16px;top:62px;z-index:9400;max-width:min(420px,calc(100vw - 32px));background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;display:none;gap:4px 10px;grid-template-columns:1fr auto;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:calc(13px*var(--fs));line-height:1.5}
 #agToast.show{display:grid}#agToast b{grid-column:1}#agToast span{grid-column:1}#agToast button{grid-column:2;grid-row:1/3;align-self:start}
 .seg .act.sel{border-color:var(--accent);background:rgba(91,127,184,.18)}
@@ -265,21 +242,9 @@ input[type=range]{accent-color:var(--accent);width:160px}
 .smart span{font-size:calc(11px*var(--fs));font-weight:700;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
 .smart span.y{background:rgba(94,158,126,.15);color:var(--ok);border-color:transparent}
 /* Right panel */
-.right{background:var(--side);border-left:1px solid var(--line);padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(10px)}
-.teacher{display:flex;gap:10px;align-items:center}
-.orb{width:38px;height:38px;border-radius:50%;flex:none;position:relative;background:#4b5f86;border:3px solid #6a7da3;border-width:2px}
+
 
 @keyframes spin{to{transform:rotate(360deg)}}
-.teacher b{font-size:calc(15px*var(--fs));display:block}
-.teacher small{color:var(--muted);font-size:calc(12px*var(--fs))}
-.nudge{background:var(--panel2);border:1px solid rgba(91,127,184,.3);border-radius:var(--r);padding:14px;font-size:calc(13px*var(--fs));line-height:1.55}
-.nudge .lbl{font-size:calc(11px*var(--fs));color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;justify-content:space-between}
-.nudge .lbl button{all:unset;cursor:pointer;color:var(--muted)}
-.right h3{font-size:calc(13px*var(--fs));font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.right h3 span{color:var(--muted);font-weight:400;font-size:calc(11px*var(--fs))}
-.timer{display:flex;align-items:center;gap:12px}
-.timer svg{width:64px;height:64px;flex:none}
-.timer .tt{font-family:inherit;font-size:calc(22px*var(--fs));font-weight:500}
 .tl{display:flex;flex-direction:column;gap:8px;font-size:calc(13px*var(--fs))}
 .tl div{display:flex;gap:10px;align-items:center}
 .tl i{width:8px;height:8px;border-radius:50%;flex:none}
@@ -343,27 +308,13 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
   .dkl{display:none}
 }
 /* Rode draad (denkniveaus) */
-.thread{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:30px}
-.thread{--c:calc((100% - 30px)/6)}
-.thread::before{content:"";position:absolute;left:calc(var(--c)/2);right:calc(var(--c)/2);top:calc(30px + 22px - 1.5px);height:3px;background:#a8453c;border-radius:2px}
-.kernbar{position:absolute;top:0;left:calc(var(--c)/2);right:calc(var(--c)/2);height:20px;border:1px solid rgba(168,69,60,.55);border-bottom:0;border-radius:8px 8px 0 0;display:flex;justify-content:center}
-.kernbar span{font-size:calc(11px*var(--fs));font-weight:600;color:var(--rose2);background:var(--panel);padding:0 8px;margin-top:-8px;height:14px;line-height:14px;text-transform:uppercase;letter-spacing:.6px}
-.kernbar span{display:inline-flex;align-items:center;height:auto;margin-top:-12px;line-height:1.2}
-.kernbar .ib{margin-left:6px}
+
 #tipBox.rijk{max-width:min(400px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:14px 16px}
 #tipBox.rijk b{color:var(--text)}
 #tipBox .bpir{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px}
 #tipBox.rijk p{margin:0 0 8px}
 #tipBox.rijk p:last-child{margin:0}
-.knot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;position:relative;z-index:1}
-.knot .kc{width:44px;height:44px;border-radius:50%;background:conic-gradient(#a8453c calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;margin-bottom:6px}
-.knot .kc span{width:34px;height:34px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:calc(14px*var(--fs))}
-.knot.kern .kc span{color:var(--rose)}
-.knot b{font-size:calc(13px*var(--fs))}
-.knot small{font-size:calc(11px*var(--fs));color:var(--muted);line-height:1.35;max-width:130px}
-.knot em{font-style:normal;font-size:calc(11px*var(--fs));color:var(--muted);font-variant-numeric:tabular-nums}
 .blchip{font-size:calc(11px*var(--fs));font-weight:600;padding:2px 8px;border-radius:99px;color:var(--rose);background:rgba(168,69,60,.14);border:1px solid rgba(168,69,60,.35);white-space:nowrap}
-.step .blt{font-size:calc(11px*var(--fs));color:var(--muted);margin-left:4px;padding-left:6px;border-left:1px solid var(--line)}
 .bm{overflow-x:auto}
 .bm table{border-collapse:separate;border-spacing:4px;width:100%;font-size:calc(12px*var(--fs))}
 .bm th{font-weight:600;color:var(--muted);font-size:calc(11px*var(--fs));text-align:center;padding:4px}
@@ -372,7 +323,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .bm td:first-child{white-space:nowrap;padding-right:10px;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 .bm .cell{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;min-width:34px;height:26px;border-radius:6px;border:1px solid var(--line);font-size:calc(12px*var(--fs));color:#fff;box-sizing:border-box}
 .bm .cell:hover{border-color:var(--text)}
-@media (max-width:900px){.thread{grid-template-columns:repeat(3,1fr);row-gap:18px;padding-top:4px}.thread::before{display:none}.kernbar{position:static;grid-column:1/-1;border:0;height:auto}.kernbar span{margin:0}}
+
 /* Portfolio */
 .pfi{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pfi:last-child{border:0}
@@ -572,7 +523,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .oh-vlg::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--muted)}
 .oh-vlg:hover,.oh-vlg:focus-visible{background:rgba(134,165,219,.08)}.oh-vlg:hover::after{color:var(--text)}
 .oh-vlg b{padding-right:22px}
-@media (max-width:900px){.oh{padding:18px}.oh h2{font-size:calc(24px*var(--fs))}.oh-r{margin-right:0}.oh-stats{grid-template-columns:1fr 1fr}.oh-vlg,.oh-stats>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){.oh{padding:18px}.oh h2{font-size:calc(24px*var(--fs))}.oh-r{margin-right:0}.oh-stats{grid-template-columns:1fr 1fr}.oh-stats>*{border-top:1px solid var(--line)}.oh-stats>:nth-child(-n+2){border-top:0}.oh-stats>:nth-child(odd){border-left:0}.oh-vlg{grid-column:1/-1;border-left:0!important}}
 @media (max-width:640px){.opl.card{padding:0 12px 12px}.oh{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 16px;margin:0 -12px}.oh-r{flex-direction:row;gap:12px;align-self:stretch}.oh-ring{width:72px;height:72px}.oh-ring>div{width:58px;height:58px}.oh-ring b{font-size:calc(14px*var(--fs))}.oh-ring small{font-size:calc(11px*var(--fs))}.oh-l{padding-right:36px}.oh-meta{gap:6px}.oh-meta>span{white-space:normal;padding:4px 9px;font-size:calc(12.5px*var(--fs))}.oh-meta .ib{width:24px;height:24px}}
 
 :root[data-theme="light"]{color-scheme:light;--side:rgba(255,255,255,.92);--rdtxt:#2a3350;--bg:#e9edf4;--bg2:#f4f6fa;--panel:#ffffff;--panel2:#f6f8fc;--line:#d5dbe7;--line2:#c3cbdb;--text:#141a2b;--muted:#535d76;--accent:#2f5694;--btn:#36609f;--accent2:#5a50a3;--ok:#2b7350;--warn:#8a5d0c;--bad:#b03636;--strong:#2a3350;--rose:#9a3a31;--rose2:#9a3a31;--rose3:#a8453c;--grid:#e1e6ef;--dim:#9aa3b8;--track:rgba(20,26,43,.09);--chip:rgba(20,26,43,.03);--dock:rgba(255,255,255,.95);--glow:0 0 0 1px rgba(47,86,148,.35)}
@@ -902,6 +853,10 @@ div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
 .gc.compact .gc-hoofd{border-radius:14px}.gc.compact .gc-in textarea{font-size:16px}.gc.compact .gc-naamvak .in{font-size:16px}
 @media (max-width:900px){.gc{grid-template-columns:1fr}.gc-zij{display:none}}
 @media (max-width:640px){.gc-in textarea,.gc-naamvak .in{font-size:16px}}
+#chatWin .composer{background:rgba(8,12,18,.85)}
+.composer{padding:8px 18px 12px}
+@media (max-width:640px){.composer{padding:10px 16px 14px}}
+
 @media (max-width:1150px){.ag-wrap{grid-template-columns:1fr}.ag-zij{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 @media (max-width:760px){.ag-main{overflow-x:auto}.agw-kop,.agw-hele,.agw-raster{min-width:640px}.agr-kop,.agr-grid{min-width:640px}.agp-rij{grid-template-columns:1fr 1fr}}
 @media (max-width:1150px){.igwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.igprof{border-left:0;border-top:1px solid var(--line);max-height:30vh}}
@@ -912,10 +867,6 @@ div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
 .fnode small{color:var(--muted);font-size:calc(11px*var(--fs));text-transform:uppercase;letter-spacing:.6px}
 .fnode b{display:block;font-size:calc(22px*var(--fs));margin:4px 0 2px}
 .fnode span{color:var(--muted);font-size:calc(12px*var(--fs))}
-.todo{background:var(--panel2);border:1px solid rgba(91,127,184,.3);border-radius:var(--r);padding:14px}
-.todo-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.todo-h .orb{width:40px;height:40px}
-.todo-h b{font-size:calc(15px*var(--fs))}
 .ti{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:10px;background:rgba(10,13,20,.45);margin-top:5px}
 .ti .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);flex:none}
 .ti .tx{flex:1;min-width:0}.ti .tx small{display:block;color:var(--muted);font-size:calc(12px*var(--fs))}
@@ -928,14 +879,8 @@ div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
 .src .ic{width:34px;height:34px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:calc(11px*var(--fs));font-weight:700;color:var(--accent);flex:none;font-family:inherit}
 .src .tx{flex:1;min-width:0}.src .tx div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .src small{color:var(--muted);font-size:calc(11px*var(--fs))}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .col{background:var(--bg2);border-radius:9px;padding:7px;min-height:110px;display:flex;flex-direction:column;gap:8px}
 .col h5{font-size:calc(11px*var(--fs));color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;padding:2px 2px 4px}
-.task{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px;font-size:calc(12px*var(--fs));line-height:1.4;cursor:pointer;transition:.15s}
-.task:hover{border-color:var(--accent)}
-.task .tt2{font-weight:500;font-size:calc(13px*var(--fs));margin:6px 0}
-.task .del{color:var(--muted);cursor:pointer;opacity:0;padding:0 2px}
-.task:hover .del{opacity:1}
 .sk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:calc(13px*var(--fs))}
 .sk:last-child{border:0}
 .sk .e{width:28px;text-align:center;flex:none}
@@ -946,7 +891,7 @@ div.ag-vl{cursor:default}div.ag-vl .ag-mom{display:inline-block}
 .modal pre{white-space:pre-wrap;font-family:inherit;font-size:calc(13px*var(--fs));line-height:1.6;overflow:auto;background:var(--bg2);padding:14px;border-radius:10px;flex:1;min-height:60px}
 @media (max-width:1500px){.wpgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.wpgrid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;gap:10px}.fnode::after{display:none}}
-@media (max-width:640px){.board{grid-template-columns:1fr}}
+
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 /* info-knop (i): uitleg op aanvraag */
 .ib{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font:600 10px/1 Inter,system-ui,sans-serif;font-style:italic;vertical-align:middle;margin-left:6px;flex:none;text-transform:none;letter-spacing:0}
@@ -980,45 +925,29 @@ small{font-size:max(11px,.85em)}
 .ib{font-size:11px}
 /* zijpaneel in- en uitklappen */
 body.norp .app{grid-template-columns:176px 1fr}
-body.norp .right{display:none}
-.nudge,.todo{padding:10px}
 .src,.sk{padding:6px 0}
-@media (max-width:1150px){.app{grid-template-columns:176px 1fr}body.norp .app{grid-template-columns:176px 1fr}.right{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1150px){.app{grid-template-columns:176px 1fr}body.norp .app{grid-template-columns:176px 1fr}.grid{grid-template-columns:repeat(2,1fr)}}
 /* pas op smalle schermen de zijbalk inklappen; het logo blijft dan groot */
-@media (max-width:900px){.app{grid-template-columns:76px 1fr}body.norp .app{grid-template-columns:76px 1fr}.logo{width:60px;height:60px;border-radius:13px}.brand{padding:4px 0 12px}.navkop,.brand div:last-child,.nav button span,.nav .badge,.side .foot{display:none}}
-@media (max-width:640px){.app{grid-template-columns:1fr}body.norp .app{grid-template-columns:1fr}.side{display:none}.top{padding:12px 16px}.msgs,.pad{padding:16px}.steps{padding:12px 16px 0}.composer{padding:10px 16px 14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.boxes{grid-template-columns:repeat(5,1fr);gap:4px}.status span{display:none}}
+@media (max-width:900px){.app{grid-template-columns:76px 1fr}body.norp .app{grid-template-columns:76px 1fr}.logo{width:60px;height:60px;border-radius:13px}.brand{padding:4px 0 12px}.navkop,.brand div:last-child,.nav button span,.nav .badge{display:none}}
+@media (max-width:640px){.app{grid-template-columns:60px 1fr}.side{padding:10px 4px}.logo{width:44px!important;height:44px!important}.top{padding:12px 16px}.msgs,.pad{padding:16px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.boxes{grid-template-columns:repeat(5,1fr);gap:4px}.status span{display:none}}
 
-/* telefoon: menu als balk onderin, kopbalk op twee regels, brede delen scrollen binnen hun vak */
+/* smal scherm (noodroute naast de Zakmodus): kopbalk op twee regels, brede delen scrollen binnen hun vak */
 @media (max-width:640px){
-  .side{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));z-index:9000;border-right:0;border-top:1px solid var(--line);background:var(--bg2)}
-  .side .brand,.side .foot,.navsep{display:none!important}
-  .nav{flex-direction:row;gap:2px;width:100%;justify-content:space-around}
-  .nav button{flex-direction:column;gap:2px;padding:5px 2px;min-width:0;flex:1 1 0;align-items:center}
-  .nav button[data-g="vk"],.nav button[data-g="wp"],.nav button[data-g="pf"],.nav button[data-g="refl"],.nav button[data-g="prod"],.nav button[data-g="groep"],.nav button[data-g="ls"],.nav button[data-g="ig"],.nav button[data-g="inst"],.nav button[data-g="ins"],.navkop{display:none!important}
-  .nav button[data-g="vg"]{order:1}.nav button[data-g="leren"]{order:2}.nav button[data-g="chat"]{order:3}.nav button[data-g="plan"]{order:4}#navMeer{order:5;display:flex!important}
-  .nav button span{display:block!important;font-size:11px;white-space:nowrap}
-  .nav .badge{display:none!important}
-  .main{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));min-width:0}
   .top{flex-wrap:wrap;padding:8px 14px 0;gap:4px 8px}
   .top h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
-  .top .status,#rpBtn,#agChip,.top .sp{display:none}
+  .top .status,.top .sp{display:none}
   .botchip{padding:2px 12px;font-size:14px;min-height:32px}
   #subnav{order:10;width:calc(100% + 28px);margin:0 -14px;padding:0 10px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;gap:0;border:0}
   #subnav .act{white-space:nowrap;flex:none;border:0;background:none;border-radius:0;padding:10px 8px 9px;min-height:40px;color:var(--muted);box-shadow:none;border-bottom:2px solid transparent}
   #subnav .act.sel{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
   .top:has(#subnav:empty){padding-bottom:8px}
-  .steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 14px 0}.step{flex:none}
-  #kpis{grid-template-columns:1fr 1fr!important;gap:8px}#kpis .kpi{font-size:22px}
   .vkact{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vkact>*{width:100%}
   .card>h4{flex-wrap:wrap;gap:6px}.card>h4>.row,.card>h4>.seg{flex:1 1 100%;min-width:0}
   #rfTopic,.card>h4 select{width:100%;max-width:100%;min-width:0}
   #spLang{display:flex}#spLang .act{flex:1;text-align:center}
-  #agToast{top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));font-size:13px}
   #agToast span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .pad{padding:12px}
   .grid>*,.wpgrid>*,.card{min-width:0}
-  #heat,#llTrack{overflow-x:auto;max-width:100%}
-  .dock{bottom:74px;max-width:calc(100vw - 16px);overflow-x:auto}
   .dk{min-width:52px}
   .vkst{grid-template-columns:repeat(2,1fr)}
   .row{flex-wrap:wrap}
@@ -1049,7 +978,7 @@ body.norp .right{display:none}
       <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span></button>
       <button data-g="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg><span>Vakken</span></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
-      <button data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span><em class="badge" id="todoBadge"></em></button>
+      <button data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span></button>
       <button data-g="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Chat</span></button>
       <button data-g="groep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-1a4 4 0 0 0-5-3.9"/><path d="M9 20H2v-1a5 5 0 0 1 10 0v1z"/><circle cx="7" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/></svg><span>Groepschat</span><b class="gc-badge" hidden>0</b></button>
       <div class="navkop">Plannen en bewijs</div>
@@ -1063,9 +992,7 @@ body.norp .right{display:none}
       <div class="navsep"></div>
       <button data-g="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Instellingen</span></button>
       <button data-g="ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Instructeur</span></button>
-      <button id="navMeer" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Meer</span></button>
     </nav>
-    <div class="meer" id="meerSheet" hidden role="menu" aria-label="Meer onderdelen"></div>
   </aside>
 
   <main class="main">
@@ -1167,20 +1094,6 @@ body.norp .right{display:none}
       </div>
     </section>
 
-    <section class="view chat" id="v-les">
-      <div class="steps" id="steps"></div>
-      <div class="msgs" id="msgs"></div>
-      <div class="composer">
-        <div class="recbar" id="recbar"><i class="dot rec"></i><b id="recTime">0:00</b><canvas id="recWave"></canvas><span class="live" id="recLive">Ik luister…</span><button class="act" id="recStop">Stop &amp; verstuur</button></div>
-        <div class="box">
-          <textarea id="inp" aria-label="Bericht aan de instructeur" rows="1" placeholder="Typ, dicteer of neem je antwoord op…"></textarea>
-          <button class="icobtn" id="micBtn" title="Spraak naar tekst (dicteren)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
-          <button class="icobtn" id="recBtn" title="Spraakopname (met transcriptie)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg></button>
-          <button class="send" id="send" aria-label="Versturen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
-        </div>
-        <div class="hint">Opdrachten<button class="ib" type="button" aria-label="Uitleg" data-tip="Voorbeelden: “start les”, “overhoor me”, “wat staat er in mijn agenda?”, “doel: …”, “hoe sta ik ervoor?”">i</button></div>
-      </div>
-    </section>
 
     <!-- CHAT -->
     <div class="cwin" id="chatWin" role="dialog" aria-label="Chat" hidden>
@@ -1627,48 +1540,16 @@ function dictate(btn,target){
 
 /* ---------- speech: recording (audio + live transcript) ---------- */
 let rec=null;
-async function startRec(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){teacher('Opnemen wordt niet ondersteund in deze browser.');return}
-  let stream;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){teacher('Ik krijg geen toegang tot je microfoon. Sta de microfoon toe en probeer het opnieuw.');return}
-  
-  const mr=new MediaRecorder(stream),chunks=[],t0=now();
-  rec={mr,stream,text:'',t0};
-  mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  mr.onstop=()=>{
-    const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
-    const url=URL.createObjectURL(blob),secs=Math.round((now()-t0)/1000),txt=rec.text;
-    stream.getTracks().forEach(t=>t.stop());
-    clearInterval(rec.tick);cancelAnimationFrame(rec.raf);if(rec.ac)rec.ac.close();
-    rec=null;$('#recbar').classList.remove('show');$('#recBtn').classList.remove('live');setStatus('',''+BN()+' luistert');
-    userAudio(url,txt,secs);
-  };
-  mr.start();
-  rec.sr=listen(t=>{rec&&(rec.text=t);$('#recLive').textContent=t||'Ik luister…'});
-  $('#recLive').textContent=SR?'Ik luister…':'Opname loopt (transcriptie niet beschikbaar in deze browser)';
-  $('#recbar').classList.add('show');$('#recBtn').classList.add('live');setStatus('rec','Opname loopt');
-  rec.tick=setInterval(()=>{const s=Math.floor((now()-t0)/1000);$('#recTime').textContent=Math.floor(s/60)+':'+z(s%60)},250);
-  try{
-    const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=256;
-    ac.createMediaStreamSource(stream).connect(an);rec.ac=ac;
-    const cv=$('#recWave'),cx=cv.getContext('2d'),buf=new Uint8Array(an.frequencyBinCount);
-    const draw=()=>{const w=cv.width=cv.clientWidth*2,h=cv.height=56;an.getByteFrequencyData(buf);cx.clearRect(0,0,w,h);const n=48,bw=w/n;
-      for(let i=0;i<n;i++){const v=buf[i*2]/255,bh=Math.max(3,v*h);cx.fillStyle=`rgba(192,96,96,${.35+v*.65})`;cx.fillRect(i*bw+2,(h-bh)/2,bw-4,bh)}
-      rec&&(rec.raf=requestAnimationFrame(draw))};draw();
-  }catch(e){}
-}
-function stopRec(){if(!rec)return;if(rec.sr)rec.sr.stop();setTimeout(()=>rec&&rec.mr.state!=='inactive'&&rec.mr.stop(),350)}
-$('#recBtn').onclick=()=>rec?stopRec():startRec();
-$('#recStop').onclick=stopRec;
-dictate($('#micBtn'),$('#inp'));
+
+
 
 /* ---------- chat ---------- */
 let pending=null, phase=-1, lessonCard=null;
 function bubble(who,html,extra,box='#msgs'){
   const m=document.createElement('div');m.className='msg '+who;
   m.innerHTML=`<div class="av">${who==='bot'?esc(BN().slice(0,2).toUpperCase()):'Jij'}</div><div><div class="bubble">${html}</div>${extra||''}</div>`;
-  $(box).append(m);$(box).scrollTop=1e9;return m;
+  const B=$(box);if(!B){const t=document.createElement('div');t.innerHTML=html;agToast(t.textContent.trim().slice(0,400));return m}
+  B.append(m);B.scrollTop=1e9;return m;
 }
 function teacher(html,opts={}){
   const btns=opts.buttons||[];
@@ -1678,16 +1559,9 @@ function teacher(html,opts={}){
   return m;
 }
 function think(fn,ms=650,box){const t=bubble('bot','<span class="typing"><span></span><span></span><span></span></span>','',box);setTimeout(()=>{t.remove();fn()},ms+Math.random()*400)}
-function userText(t){bubble('user',esc(t));handle(t)}
-function userAudio(url,txt,secs){
-  bubble('user',`<audio controls src="${url}"></audio><span class="tr">${txt?'“'+esc(txt)+'”':'(geen transcriptie)'} · ${secs}s</span>`);
-  addMinutes(0);
-  if(txt)handle(txt);else think(()=>teacher('Ik heb je opname bewaard, maar kon er geen tekst van maken. Je kunt hem terugluisteren, of je antwoord typen of dicteren.'));
-}
-function send(){const t=$('#inp').value.trim();if(!t)return;$('#inp').value='';$('#inp').style.height='';userText(t)}
-$('#send').onclick=send;
-$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
-$('#inp').oninput=e=>{e.target.style.height='';e.target.style.height=e.target.scrollHeight+'px'};
+
+
+
 
 /* keyword overlap → formative hint */
 const STOP=new Set('de het een en van in op te dat die dit is zijn je jij ik we wat waarom hoe om met door voor aan bij als dan niet wel ook naar uit over maar zodat waar heeft wordt kan kun er of tot dus nog meer veel weinig zich elke steeds moet moeten kunnen worden zoals bijvoorbeeld'.split(' '));
@@ -1725,116 +1599,25 @@ function grade(card,g,conf,src){
 function praise(){const t=S.profile.toon;return t==='mild'?pick(['Goed gedaan.','Dat gaat goed.','Sterk uitgevoerd.']):t==='streng'?pick(['Akkoord.','Voldoende; het kan scherper.','Correct. Volgende.']):pick(['Goed.','Correct.','Netjes uitgevoerd.'])}
 
 /* in-chat retrieval */
-function quiz(card){
-  card=card||dueCards().sort((a,b)=>a.box-b.box)[0]||S.cards.slice().sort((a,b)=>a.due-b.due)[0];
-  pending={type:'conf',card};
-  teacher(`Ophaaloefening over <b>${esc(card.topic)}</b>:<span class="q">${esc(card.q)}</span>Hoe zeker ben je dat je dit weet?`,{tag:'bak '+card.box,
-    buttons:[['Gok',()=>askAnswer(card,1)],['Redelijk zeker',()=>askAnswer(card,2)],['Heel zeker',()=>askAnswer(card,3)]]});
-}
-function askAnswer(card,conf){pending={type:'answer',card,conf};
-  if(S.pref.oefen==='hardop')teacher('Geef je antwoord <b>hardop</b>, net als op de radio: druk op om op te nemen of op om te dicteren.',{say:'Geef je antwoord hardop, net als op de radio.'});
-  else teacher('Geef nu je antwoord. Typ het, dicteer het met de microfoon, of neem het op.',{say:'Geef nu je antwoord.'})}
-function checkAnswer(card,ans,conf,after,ag){
-  if(ag===undefined&&ans&&agMode()!=='lokaal'){teacher(`${BN()} beoordeelt je antwoord…`);agentGrade(card,ans).then(r=>checkAnswer(card,ans,conf,after,r||null));return}
-  const o=ag?ag.o:overlap(ans,card.a),s=ag?ag.s:suggest(o.score);
-  const fb=ag?esc(ag.fb):o.hit.length?`Je noemde al: <b>${o.hit.slice(0,4).join(', ')}</b>.`:'Ik herken nog weinig kernbegrippen in je antwoord.';
-  const ex=S.profile.voorbeelden&&card.ex?`<br><span class="muted">Voorbeeld: ${esc(card.ex)}</span>`:'';
-  teacher(`<b>Feed back:</b> ${fb}<span class="q">${esc(card.a)}${ex}</span>Vergelijk het met jouw antwoord. Hoe beoordeel je jezelf? (Mijn inschatting: <b>${s}</b>.)`,{tag:'zelfbeoordeling',
-    buttons:[['fout','Fout','r'],['deels','Deels','y'],['goed','Goed','g']].map(([k,l,c])=>[l+(ans&&k===s?' (voorstel)':''),()=>gradeGate(k,s,o,!!(ans||'').trim(),g=>done(g)),c])});
-  function done(g){
-    const msg=grade(card,g,conf);
-    let cal='';if(conf===3&&g==='fout')cal=' Let op: je was heel zeker maar het klopte niet. Goed om te weten welke kennis je overschat.';
-    if(conf===1&&g==='goed')cal=' Je wist meer dan je dacht. Vertrouw wat meer op je eigen kennis.';
-    think(()=>after?after(g,msg+cal):teacher(`${g==='goed'?praise()+' ':''}<b>Feed forward:</b> ${msg}${cal}`,{buttons:dueCards().length?[['Volgende vraag',()=>quiz()],['Stoppen',()=>teacher('Prima. Goed gewerkt. Wil je nog kort reflecteren?',{buttons:[['Reflecteren',()=>reflect()]]})]]:[['Reflecteren',()=>reflect()]]}))
-  }
-}
+function quiz(card){const c=card||vakCards().slice().sort((a,b)=>a.box-b.box)[0];if(!c)return;nikita(`Overhoor me over "${c.topic}". Stel één open vraag tegelijk, wacht op mijn antwoord en geef dan feedback.`)}
+
+
 
 /* EDI lesson */
 const PHASE_BL=['onthouden','begrijpen','toepassen','toepassen','evalueren'];
 function renderSteps(){$('#steps').innerHTML=PHASES.map((p,i)=>`<button class="step ${i===phase?'cur':i<phase?'done':''}" data-p="${i}" title="Denkniveau: ${BLn(PHASE_BL[i])}"><i>${i<phase?'✓':i+1}</i>${p}<span class="blt">${BL.find(b=>b.k===PHASE_BL[i]).n}</span></button>`).join('')}
-$('#steps').onclick=e=>{const b=e.target.closest('.step');if(!b)return;const p=+b.dataset.p;if(p===0||!lessonCard)startLesson();else goPhase(p)};
-function startLesson(card){
-  lessonCard=card||ownCards().sort((a,b)=>a.box-b.box||a.seen-b.seen)[0];
-  goPhase(0);
-}
-function goPhase(p){
-  phase=p;renderSteps();const c=lessonCard;
-  if(p===0){pending={type:'activate'};teacher(`We starten een les over <b>${esc(c.topic)}</b>.<br><b>Doel van deze les (feed up):</b> je kunt na afloop in eigen woorden uitleggen wat ${esc(c.topic.toLowerCase())} is en waarom het werkt.<br><br>Eerst je voorkennis: wat weet je er al van? Eén zin is genoeg, en “geen idee” mag ook.`,{tag:'1 · activeren'})}
-  if(p===1){pending={type:'explain'};
-    const pv=S.pref.uitleg,kort=pv==='kort'||/kort/i.test(S.profile.eisen),zinnen=c.a.match(/[^.!?]+[.!?]+/g)||[c.a];
-    let uit=esc(c.a);
-    if(pv==='stap')uit='<br>'+zinnen.map((s,i)=>`<b>${i+1}.</b> ${esc(s.trim())}`).join('<br>');
-    if(kort)uit=esc(zinnen[0].trim());
-    const ex=c.ex&&(S.profile.voorbeelden||pv==='scenario')?`<br><br><b>${pv==='scenario'?'Praktijk':'Voorbeeld'}:</b> ${esc(c.ex)}`:(pv==='scenario'?'<br><br><b>Praktijk:</b> bedenk zelf een situatie in het veld waarin je dit nodig hebt.':'');
-    const sch=pv==='schema'?'<br><br><b>Tip:</b> zet dit meteen in een schema of tabel, dan zie je het overzicht.':'';
-    const sty=S.route.start?styleBest():null;
-    const pre=sty==='kunstenaar'?`Vraag je eerst eens af: wat zou er gebeuren als niemand “${esc(c.topic)}” zou kennen?<br><br>`:sty==='ontwerper'?`Stel je voor: in het veld gaat het mis met “${esc(c.topic)}”. Met deze uitleg los jij het op.<br><br>`:'';
-    teacher(`${pre}<b>Uitleg.</b> ${uit}${ex}${sch}<br><br>${kort?'Check:':'Check of het is overgekomen:'} leg het in één zin in je <b>eigen woorden</b> uit${S.pref.oefen==='hardop'?', hardop met of ':''}.`,{tag:'2 · uitleg'})}
-  if(p===2){pending={type:'guided'};const hint=c.a.split(' ').slice(0,4).join(' ');teacher(`<b>Begeleid oefenen.</b> Beantwoord de vraag. Ik help je op weg.<span class="q">${esc(c.q)}</span><span class="muted">Hint: het antwoord begint met “${esc(hint)}…”</span>`,{tag:'3 · begeleid'})}
-  if(p===3){pending=null;teacher(`<b>Zelfstandig oefenen.</b> Nu zonder hulp en door elkaar met andere onderwerpen (interleaving). Daardoor leer je herkennen welke kennis je wanneer nodig hebt.`,{tag:'4 · zelfstandig',buttons:[['Overhoor me hier',()=>quiz()],['Naar Oefenen',()=>go('oef')],['Door naar reflectie',()=>goPhase(4)]]})}
-  if(p===4){reflect(true)}
-}
+function startLesson(card){const c=card||(typeof curStep==='function'&&curStep())||vakCards()[0];if(!c)return nikita('Geef me een korte les over het actieve vak.');nikita(`Geef me een korte les over "${c.topic}": leg het uit in eenvoudige taal, geef een voorbeeld uit het veld en stel me daarna één open vraag om te checken of ik het snap.`)}
+
 const RQ=['Wat ging er goed?','Wat ging anders dan verwacht, en waarom?','Wat doe je volgende keer, en wanneer?'];
 function reflect(inLesson){if(inLesson){phase=4;renderSteps()}go('refl')}
 
 /* intent router */
-function handle(t){
-  const l=t.toLowerCase();
-  const opdracht=/^(hoe sta ik ervoor|overhoor me|wat staat er in mijn agenda|mijn agenda|agenda|stop|start les|nieuwe les)\??$/i.test(t.trim())||/^doel[:\s]/i.test(t);
-  if(pending&&!opdracht){const p=pending;pending=null;return think(()=>resolve(p,t))}
-  if(opdracht)pending=null;
-  think(()=>{
-    if(/^doel[:\s]/i.test(t)){const g=t.replace(/^doel[:\s]*/i,'').trim();addGoal(g,'');return}
-    if(/(start|begin).*les|^les\b|nieuwe les|leer me/.test(l))return startLesson(matchCard(l));
-    if(/overhoor|toets me|quiz|oefen|herhaal/.test(l))return quiz(matchCard(l));
-    if(/wat moet ik|nog (te )?doen|taken|opdracht|to ?do/.test(l))return todoTalk();
-    if(/lesstof|bron|upload|bestand|inspreken/.test(l))return teacher('Nieuwe lesstof voeg je toe in de tab <b>Lesstof</b>: sleep er bestanden in, of dicteer of neem de stof op. Ik maak er daarna zelf vragen en lessen van.',{buttons:[['Naar Lesstof',()=>go('ls')]]});
-    if(/agenda|planning|rooster|wanneer|vandaag|morgen/.test(l))return agendaTalk();
-    if(/voortgang|hoe sta ik|resultaat|cijfer|score/.test(l))return progressTalk();
-    if(/doel|wil |eis|wens|nodig/.test(l))return teacher('Laten we een leerdoel maken. Een goed doel is <b>specifiek</b>, <b>meetbaar</b> en heeft een <b>deadline</b>. Typ bijvoorbeeld: <i>doel: binnen 2 weken 10 kaarten in bak 4</i>. Je kunt ook bij <b>Planning › Doelen en instellingen</b> aangeven wat je van mij nodig hebt.',{buttons:[['Naar doelen en instellingen',()=>go('dl')]]});
-    if(/moe|geen zin|moeilijk|lastig|snap .*niet|stress|zenuw|kan dit niet/.test(l))return motivate();
-    if(/reflect/.test(l))return reflect();
-    const c=matchCard(l)||findCard(t);
-    const pr=c?null:findPara(t);
-    if(pr)return teacher(`<span class="tag">${esc(pr.s.name)}</span><br>Dit vond ik in je lesstof:<span class="q">${esc(pr.p)}</span>Wat valt je op? Probeer het in één zin samen te vatten (elaboratie).`);
-    if(c)return teacher(`${srcNote(c)}Over <b>${esc(c.topic)}</b>: ${esc(c.a)}${S.profile.voorbeelden?`<br><br><b>Voorbeeld:</b> ${esc(c.ex)}`:''}<br><br>Kun je zelf een voorbeeld bedenken uit je eigen vak? Dat helpt je het te onthouden (elaboratie).`,{buttons:[['Les hierover',()=>startLesson(c)],['Overhoor me',()=>quiz(c)]]});
-    teacher(pick([`Goede vraag${naam()}. Wat weet je er zelf al over? Als je eerst zelf nadenkt, onthoud je het antwoord beter.`,'Interessant. Waarom denk je dat het zo werkt? Probeer het eens in je eigen woorden.','Laten we het samen uitzoeken. Wat zou de eerste stap zijn?'])+' Of kies hieronder.',{buttons:[['Start les',()=>startLesson()],['Overhoor me',()=>quiz()],['Mijn agenda',()=>agendaTalk()]]});
-  });
-}
-function matchCard(l){return [...vakCards(),...S.cards].find(c=>l.includes(c.topic.toLowerCase())||words(c.topic).some(w=>w.length>4&&l.includes(w.slice(0,6))))}
-function resolve(p,t){
-  const c=lessonCard;
-  if(p.type==='conf')return checkAnswer(p.card,t,null);
-  if(p.type==='teachback'){
-    const o=overlap(t,p.card.a),tk=S.tasks.find(x=>x.id===p.task);
-    if(tk){tk.status='done';syncTaskAgenda(tk)}
-    bl(p.card.topic,'begrijpen',Math.min(1,o.score*1.6));
-    pf('opdracht',`Uitleg-opdracht: ${p.card.topic}`,`Jouw uitleg: “${t}”\nKernbegrippen genoemd: ${o.hit.join(', ')||'nog weinig'}.${o.miss.length?' Nog niet genoemd: '+o.miss.slice(0,3).join(', ')+'.':''}`,{topic:p.card.topic,bloom:'begrijpen'});
-    addMinutes(2);save();refreshAll();
-    return teacher(`<b>Feed back op je uitleg:</b> ${o.hit.length?`je noemde <b>${o.hit.slice(0,4).join(', ')}</b>`:'ik hoorde nog weinig kernbegrippen'}${o.miss.length?`; nog niet genoemd: <b>${o.miss.slice(0,3).join(', ')}</b>`:''}.<br>${o.score>=.45?praise()+' Je kunt het uitleggen, dus je snapt het.':'<b>Feed forward:</b> lees de stof nog eens en probeer het daarna opnieuw, met de gemiste begrippen erbij.'}<br><br>Opdracht afgevinkt ✓`,{buttons:[['Naar werkplaats',()=>go('wp')],['Overhoor me',()=>quiz(p.card)]]});
-  }
-  if(p.type==='answer')return checkAnswer(p.card,t,p.conf);
-  if(p.type==='activate'){const o=overlap(t,c.a);teacher((/geen idee|weet (het )?niet/i.test(t)?'Prima, eerlijk is goed. Dan bouwen we het samen op.':o.hit.length?`Mooi, je kent al begrippen als <b>${o.hit.slice(0,3).join(', ')}</b>. Daar bouwen we op voort.`:'Dank je. Goed dat je je voorkennis ophaalt: zo kan nieuwe kennis zich daaraan vastmaken.'),{buttons:[['Naar uitleg',()=>goPhase(1)]]});return}
-  if(p.type==='explain'){const o=overlap(t,c.a);bl(c.topic,'begrijpen',Math.min(1,o.score*1.6));save();teacher(o.score>=.2?`${praise()} Je pakt de kern: <b>${o.hit.slice(0,3).join(', ')}</b>.`:`Dank je. Wat ik nog mis: <b>${o.miss.slice(0,3).join(', ')}</b>. Lees die zin in de uitleg nog eens; daar gaat het om.`,{buttons:[['Begeleid oefenen',()=>goPhase(2)]]});return}
-  if(p.type==='guided')return checkAnswer(c,t,2,(g,msg)=>teacher(`<b>Feed forward:</b> ${msg}`,{buttons:[['Zelfstandig oefenen',()=>goPhase(3)]]}));
 
-}
-function agendaTalk(){
-  const t=ymd(new Date()),items=S.agenda.filter(e=>e.date>=t&&!e.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
-  const ex=examDays();
-  let h=items.length?'Dit staat er gepland:<br>'+items.map(e=>`• <b>${fmtDay(e.date)} ${e.time}</b> · ${esc(e.kind)}: ${esc(e.title)}`).join('<br>'):'Je agenda is nog leeg.';
-  h+=`<br><br>Er staan <b>${dueCards().length}</b> kaarten klaar om te herhalen.`;
-  if(ex!==null)h+=` Nog <b>${ex}</b> dagen tot je toets.`;
-  teacher(h,{buttons:[['Plan mijn week',()=>{planWeek();teacher('Klaar. Ik heb je week ingepland met korte sessies, verspreid over de dagen. Dat werkt beter dan alles in één keer.')}],['Open agenda',()=>go('ag')]]});
-}
-function progressTalk(){
-  const acc=S.stats.answers?Math.round(S.stats.correct/S.stats.answers*100):0,VC=vakCards(),m=VC.filter(c=>c.box>=4).length,st=streak();
-  const weak=S.cards.slice().sort((a,b)=>a.box-b.box)[0];
-  teacher(`<b>Hoe sta je ervoor (feed back):</b><br>• ${S.stats.answers} vragen beantwoord, ${acc}% goed<br>• ${m} van ${VC.length} kaarten beheerst (bak 4+)<br>• ${st} dagen op rij, ${weekMins()} minuten deze week<br><br><b>Volgende stap (feed forward):</b> ${S.stats.answers?`oefen <b>${esc(weak.topic)}</b>; daar valt nu het meeste te winnen.`:'begin met een eerste les, dan kan ik je voortgang gaan volgen.'}`,{buttons:[['Oefen dat',()=>quiz(weak)],['Bekijk voortgang',()=>go('vg')]]});
-}
-function motivate(){
-  teacher(`Dat is heel normaal${naam()}. Iets lastig vinden betekent dat je hersenen aan het werk zijn: die moeite zorgt juist voor leren. Je kunt het <b>nog</b> niet.<br><br>Zullen we het klein maken? Tien minuten, één onderwerp, en daarna stoppen.`,{buttons:[['10 minuten focus',()=>{setTimer(10);toggleTimer();quiz()}],['Liever later',()=>teacher('Prima. Ik zet een korte herhaling voor morgen in je agenda.')]]});
-}
+
+
+
+
+
 
 /* ---------- oefenen (flashcards) ---------- */
 let deckMode='due',cur=null,conf=0;
@@ -1990,7 +1773,6 @@ const TOUR=[
  {h:'Voortgang',t:'Opleiding Verbindingsdienst',sel:'#oplVG',v:'vg',x:'Bovenaan Voortgang zie je hoe lang de opleiding duurt, in welke week je zit en wanneer de toetsen zijn. Elk vak sluit af met een toetsweek: eerst een formatieve toets om te oefenen, aansluitend de summatieve toets die meetelt. De toetsmatrijs per toets volgt later.'},
  {h:'Voortgang',t:'Startpositie en stijlen',sel:'#llRoutes',v:'vg',x:'Hier bepaal je waar je start: als kunstenaar, ontwerper of ambachtsman. Doe de MBTI-test (48 stellingparen, ca. 8 minuten) of voer je eigen MBTI-uitslag in. Is een voorkeur onduidelijk, dan kies je zelf de beschrijving die het best past. Daarna kiest de app per opdracht de aanpak die bij jouw resultaten past.'},
  {h:'Leren',t:'Een opdracht',sel:'#llRun',v:'ll',x:'Een opdracht gaat in vier stappen: een korte peiling, de gekozen aanpak met uitleg, een analoge opdracht met pen en papier of een collega, en een korte nabespreking naar het voorbeeld van de after action review. Ken je een onderwerp al, kies dan “Ik beheers dit al” en laat het zien met twee toetsvragen.'},
- {h:'Leren',t:'Les',sel:'#v-les .composer',v:'les',x:'In de les geeft de instructeur uitleg en stelt vragen. Antwoord door te typen, te dicteren of in te spreken. Typ bijvoorbeeld “start les”, “overhoor me” of “hoe sta ik ervoor?”.'},
  {h:'Leren',t:'Oefenen en herhalen',sel:'#boxes',v:'oef',x:'Herhalen wordt gepland met FSRS: elke kaart komt terug op het moment dat je hem anders zou vergeten. De automatische score is leidend; kies je hoger, dan vraagt de app om een korte bevestiging.'},
  {h:'Leren',t:'NATO-spelalfabet',sel:'#spBody',v:'spel',x:'Oefen het spelalfabet in drie vormen: naslag met uitspraak, flitsen en spellen. Kies bovenaan tussen Engels (NAVO) en een Nederlandstalig net; die verschillen in cijferuitspraak en aankondiging (I spell / ik spel).'},
  {h:'Leren',t:'Radioverkeer',sel:'#rdList',v:'radio',x:'Oefen radioprocedure in scenario’s met een netleider: radio check, opdracht bevestigen, SAY AGAIN, positie en tijd doorgeven. Na elke uitzending zie je per onderdeel wat goed ging.'},
@@ -2042,7 +1824,7 @@ function vakStats(id){const cs=S.cards.filter(c=>vakOfCard(c)===id),topics=[...n
   const kern=topics.length?topics.reduce((a,t)=>a+KERN.filter(k=>((S.bloom[t]||{})[k]||0)>=.6).length,0)/(topics.length*KERN.length):0;
   const ts=S.beh.filter(e=>tset.has(e.topic)).map(e=>e.t);return{topics:topics.length,beheerst:cs.filter(c=>c.box>=4).length,due:cs.filter(c=>c.due<=now()).length,kern,last:ts.length?Math.max(...ts):0,bronnen:S.sources.filter(x=>x.vak===id).length}}
 function renderVakken(){const el=$('#vkList');if(!el)return;
-  const acts=v=>[['ll','Leerlijn'],['les','Les'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(v.id==='mc'?[['spel','Spelalfabet'],['radio','Radioverkeer']]:[]);
+  const acts=v=>[['ll','Leerlijn'],['nk','Les met Nikita'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(v.id==='mc'?[['spel','Spelalfabet'],['radio','Radioverkeer']]:[]);
   el.innerHTML=S.vakken.map(v=>{const x=vakStats(v.id),on=v.id===S.vak;return`<div class="vk ${on?'on':''}"><h3><span>${esc(v.naam)}</span>${on?'<span class="pill ok">actief</span>':''}</h3>
     <div class="vkst"><div><b>${x.topics}</b>onderwerpen</div><div><b>${x.beheerst}</b>beheerst</div><div><b>${x.due}</b>te herhalen</div><div><b>${(b=>b.tot<0?'–':b.tot+1+' · '+BL[b.tot].n)(bloomVak(v.id))}</b>Bloom beheerst tot</div></div>
     <div class="muted" style="font-size:calc(12px*var(--fs))">${x.bronnen} ${x.bronnen===1?'bron':'bronnen'} · ${x.last?'laatst geoefend '+fmtDT(x.last):'nog niet geoefend'}</div>
@@ -2051,7 +1833,7 @@ function renderVakken(){const el=$('#vkList');if(!el)return;
     `<div class="vk" style="border-style:dashed"><h3>Nieuw vak</h3><p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.5">Een vak bundelt eigen lesstof met een eigen leerlijn, oefeningen en voortgang.</p><div class="row"><input class="in" id="vkNew" placeholder="Naam van het vak" aria-label="Naam nieuw vak" style="flex:1;min-width:160px"><button class="btn sm" id="vkAdd">Toevoegen</button></div></div>`;
   $('#vkAdd').onclick=()=>{const n=$('#vkNew').value.trim();if(!n)return;const id='v'+now().toString(36);S.vakken.push({id,naam:n});setVak(id);go('ls')};
   const ls=$('#lsVak');if(ls){ls.innerHTML=S.vakken.map(v=>`<option value="${v.id}" ${v.id===S.vak?'selected':''}>${esc(v.naam)}</option>`).join('')}}
-document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vk]')){const[id,v]=b.dataset.vk.split(':');setVak(id);go(v);return}
+document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vk]')){const[id,v]=b.dataset.vk.split(':');setVak(id);if(v==='nk')return startLesson();go(v);return}
   if(b=e.target.closest('[data-vkren]')){const v=S.vakken.find(x=>x.id===b.dataset.vkren);modal('Naam van het vak',`<input class="in" id="vkRn" value="${esc(v.naam)}" aria-label="Naam van het vak" style="width:100%"><div class="row" style="margin-top:8px"><button class="btn sm" id="vkRnOk">Opslaan</button></div>`);$('#vkRnOk').onclick=()=>{const n=$('#vkRn').value.trim();if(n){v.naam=n;if(v.id===S.vak)S.profile.vak=n;save();refreshAll()}$('#modal').classList.remove('show')}}});
 
 /* ---------- NATO-spelalfabet ---------- */
@@ -2191,7 +1973,7 @@ $('#rdMic').onclick=()=>{const btn=$('#rdMic');if(rdRec){rdRec.stop();rdRec=null
   rdRec=listen(t=>{$('#rdInp').value=t},()=>{rdRec=null;btn.classList.remove('live')},'en-GB');if(rdRec)btn.classList.add('live')};
 
 /* ---------- agenda ---------- */
-function monday(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d}
+
 function fmtDay(s){const d=parse(s),t=ymd(new Date());if(s===t)return'Vandaag';if(s===ymd(addDays(new Date(),1)))return'Morgen';return DAGEN[d.getDay()]+' '+d.getDate()+' '+MAAND[d.getMonth()]}
 function fmtWhen(ts){const d=Math.ceil((ts-now())/DAY);return d<=0?'vandaag nog':d===1?'morgen':`over ${d} dagen`}
 function planWeek(){
@@ -2376,11 +2158,7 @@ $('#oplVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* ---------- doelen & profiel ---------- */
 const smart=(t,d)=>({S:t.split(/\s+/).length>=5,M:/\d/.test(t),T:!!d||/\b(binnen|uiterlijk|voor (de|het|eind)|deze week|weken|dagen|maand)\b/i.test(t)});
-function addGoal(t,d){
-  if(!t)return;S.goals.push({id:'g'+now(),t,d,p:0});save();refreshAll();
-  const s=smart(t,d),tips=[];if(!s.S)tips.push('maak het specifieker: wát precies?');if(!s.M)tips.push('maak het meetbaar met een getal');if(!s.T)tips.push('geef het een deadline');
-  teacher(`Doel opgeslagen: <b>${esc(t)}</b>. ${tips.length?'Om het sterker te maken: '+tips.join(', ')+'.':'Dit is een SMART doel.'}`,{buttons:[['Bekijk doelen',()=>go('dl')]]});
-}
+
 $('#gAdd').onclick=()=>{const t=$('#gTxt').value.trim();if(!t)return;const d=$('#gDate').value;$('#gTxt').value='';$('#gDate').value='';
   const s=smart(t,d);S.goals.push({id:'g'+now(),t,d,p:0});save();refreshAll();
   $('#gHint').innerHTML=s.S&&s.M&&s.T?'<span style="color:var(--ok)">Voldoet aan SMART</span>':'Tip van '+BN()+': '+[!s.S&&'maak het specifieker',!s.M&&'voeg een getal toe',!s.T&&'kies een deadline'].filter(Boolean).join(', ')};
@@ -2448,7 +2226,7 @@ function addSource(name,type,text){
   const s={id,name,type,added:ymd(new Date()),chars:text.length,text:text.slice(0,200000),vak:tv};
   const hadSeed=S.sources.some(x=>x.id==='seed')&&!S.sources.some(x=>x.id!=='seed');
   S.sources.push(s);S.cards.push(...cards);IDB.put(srcKey(id),s.text).catch(()=>{});save();refreshAll();showResult(s,cards);
-  const btns=cards.length?[['Start les',()=>{go('les');startLesson(cards[0])}],['Naar werkplaats',()=>go('wp')]]:[];
+  const btns=cards.length?[['Start les',()=>startLesson(cards[0])],['Naar werkplaats',()=>go('wp')]]:[];
   if(hadSeed&&cards.length)btns.push(['Voorbeeldmodule weghalen',()=>{S.sources=S.sources.filter(x=>x.id!=='seed');S.cards=S.cards.filter(c=>c.src!=='seed');S.tasks=S.tasks.filter(t=>!SEED.some(q=>q[0]===t.topic));S.agenda=S.agenda.filter(e=>!['e1','e3'].includes(e.id));save();refreshAll();teacher('De voorbeeldmodule is weg. Vanaf nu werk ik alleen met jouw lesstof.')}]);
   teacher(`Ik heb <b>${esc(name)}</b> gelezen en er <b>${cards.length}</b> onderwerpen uit gehaald. Die staan nu als vragen in je herhaalbakken en op je takenlijst.${hadSeed&&cards.length?' Wil je de voorbeeldmodule weghalen, zodat ik alleen jouw stof gebruik?':''}`,{buttons:btns});
   return s;
@@ -2461,7 +2239,7 @@ function showResult(s,cards){
 }
 $('#lsResult').onclick=e=>{const d=e.target.dataset;
   if(d.dc){S.cards=S.cards.filter(c=>c.id!==d.dc);save();e.target.closest('.sk').remove();refreshAll();return}
-  if(d.lsles){const c=S.cards.find(c=>c.src===d.lsles);if(c){go('les');startLesson(c)}return}
+  if(d.lsles){const c=S.cards.find(c=>c.src===d.lsles);if(c)startLesson(c);return}
   if('gowp' in d)go('wp')};
 /* eerst de meegeleverde kopie (offline), alleen als die ontbreekt via internet */
 async function loadLib(local,remote){try{await loadScript(local);return true}catch(e){await loadScript(remote);return false}}
@@ -2525,15 +2303,10 @@ $('#lsSave').onclick=()=>{
 };
 
 /* agent-geheugen doorzoeken */
-function findCard(q){const qw=words(q);if(!qw.length)return null;let best=null,bs=0;
-  S.cards.forEach(c=>{const tw=words(c.topic+' '+c.q);const s=qw.filter(w=>tw.some(x=>x.slice(0,5)===w.slice(0,5))).length/qw.length;if(s>bs){bs=s;best=c}});return bs>=.5?best:null}
-function findPara(q){const qw=words(q);if(!qw.length)return null;let best=null,bs=0;
-  S.sources.forEach(s=>{if(!s.text)return;
-    s.text.split(/\n\s*\n/).flatMap(p=>{if(p.length<=1500)return[p];const ls=p.split('\n'),o=[];for(let i=0;i<ls.length;i+=6)o.push(ls.slice(i,i+6).join(' '));return o})
-     .forEach(p=>{p=p.replace(/\s+/g,' ').trim();if(p.length<40)return;const pw=words(p);const h=qw.filter(w=>pw.some(x=>x.slice(0,5)===w.slice(0,5))).length/qw.length;if(h>bs){bs=h;best={p:p.slice(0,600),s}}})});
-  return bs>=.5?best:null}
+
+
 const srcName=id=>(S.sources.find(s=>s.id===id)||{}).name||'lesstof';
-const srcNote=c=>`<span class="tag">${esc(srcName(c.src))}</span><br>`;
+
 
 /* bronnen bekijken */
 document.addEventListener('click',e=>{if(e.target.closest('[data-rename]'))renameBot()});
@@ -2572,7 +2345,7 @@ function openSource(id){
   const txt=(id==='seed'?'Algemene basis volgens NAVO-radioprocedures. Bij verschillen gaan de voorschriften en de lesstof van jouw opleiding altijd voor.\n\n':id==='seed-ant'?'Algemene basis antennetechniek voor tactische radioverbindingen. Waarden en formules zijn vuistregels; bij verschillen gaan het voorschrift van jouw set en de lesstof van jouw opleiding altijd voor.\n\n':'')+(s.text||cs.map(c=>`${c.topic}\n${c.a}${c.ex?'\nVoorbeeld: '+c.ex:''}`).join('\n\n'));
   modal(s.name,`<div class="row"><span class="pill ac">${esc(s.type)}</span><span class="muted" style="font-size:calc(12px*var(--fs))">${cs.length} onderwerpen · toegevoegd ${fmtDay(s.added)}</span><div class="sp"></div>${cs.length?'<button class="btn sm" id="srcLes">Les uit deze bron</button>':''}<button class="btn ghost sm" id="srcDel">Verwijderen</button></div>
    <div>${cs.slice(0,24).map(c=>`<span class="pill pu" style="display:inline-block;margin:0 4px 4px 0">${esc(c.topic)}</span>`).join('')}</div><pre>${esc(txt.slice(0,20000))}${txt.length>20000?'\n…':''}</pre>`);
-  if($('#srcLes'))$('#srcLes').onclick=()=>{closeModal();go('les');startLesson(cs.slice().sort((a,b)=>a.box-b.box)[0])};
+  if($('#srcLes'))$('#srcLes').onclick=()=>{closeModal();startLesson(cs.slice().sort((a,b)=>a.box-b.box)[0])};
   $('#srcDel').onclick=()=>{if(!confirm(`“${s.name}” en de ${cs.length} vragen eruit verwijderen?`))return;S.sources=S.sources.filter(x=>x.id!==id);S.cards=S.cards.filter(c=>c.src!==id);
     if(!S.cards.length){S.cards=fresh().cards;if(!S.sources.some(x=>x.id==='seed'))S.sources.unshift({...SEEDSRC})}
     save();closeModal();refreshAll();if($('#v-oef').classList.contains('show'))nextCard()};
@@ -2590,12 +2363,12 @@ const cardOf=topic=>topic?S.cards.find(c=>c.topic===topic):null;
 function startTask(x){
   const c=cardOf(x.topic);if(x.status==='todo'){x.status='doing';save()}refreshAll();
   if(x.kind==='Oefentoets'){go('oef');$('[data-m=mix]').click();return}
-  if(x.kind==='Uitleggen'&&c){go('les');pending={type:'teachback',card:c,task:x.id};teacher(`<b>Opdracht:</b> leg <b>${esc(c.topic)}</b> uit alsof je het aan een collega uitlegt. Neem het op met , dicteer het met of typ het. Daarna krijg je feedback van mij.`);return}
+  if(x.kind==='Uitleggen'&&c){nikita(`Ik ga "${c.topic}" uitleggen alsof ik het aan een nieuwe collega uitleg. Lees mijn uitleg straks, beoordeel hem tegen de stof en vertel wat er ontbreekt of niet klopt.`);return}
   if(x.kind==='Lezen'&&c){const s=S.sources.find(q=>q.id===c.src);let txt=c.a;if(s&&s.text){const i=s.text.indexOf(c.topic);if(i>=0)txt=s.text.slice(i,i+2500)}
     modal(x.title,`<span class="muted" style="font-size:calc(12px*var(--fs))">${esc(srcName(c.src))}</span><pre>${esc(txt)}</pre><div class="row"><button class="btn sm" id="rdDone">Gelezen ✓</button><button class="btn ghost sm" id="rdQuiz">Overhoor me hierover</button></div>`);
     $('#rdDone').onclick=()=>{x.status='done';syncTaskAgenda(x);save();closeModal();refreshAll()};
-    $('#rdQuiz').onclick=()=>{x.status='done';syncTaskAgenda(x);save();closeModal();go('les');quiz(c)};return}
-  if(c&&x.kind!=='Schema'){go('les');startLesson(c);return}
+    $('#rdQuiz').onclick=()=>{x.status='done';syncTaskAgenda(x);save();closeModal();quiz(c)};return}
+  if(c&&x.kind!=='Schema'){startLesson(c);return}
   modal(x.title,`<p style="line-height:1.6">${x.kind==='Schema'?'Maak op papier of digitaal een schema, tijdlijn of tekening. Woord en beeld samen onthoud je beter (dual coding).':'Werk aan deze opdracht. Klaar? Vink hem dan af, dan houdt '+BN()+' je voortgang bij.'}${c?`<br><br><b>Onderwerp:</b> ${esc(c.topic)}<span class="muted"> · ${esc(c.a)}</span>`:''}</p><div class="row"><button class="btn sm" id="tkDone">Klaar ✓</button></div>`);
   $('#tkDone').onclick=()=>{x.status='done';syncTaskAgenda(x);save();closeModal();refreshAll()};
 }
@@ -2677,10 +2450,7 @@ function renderTodos(){if(!$('#todoList'))return;
   const b=$('#todoBadge');b.textContent=TODO.length||'';b.style.display=TODO.length?'':'none';
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-ti]');if(el&&TODO[el.dataset.ti])TODO[el.dataset.ti].b[1]()});
-function todoTalk(){
-  const T=todos();if(!T.length)return teacher('Alles is bij. Wil je extra oefenen, of zal ik nieuwe opdrachten voor je maken?',{buttons:[['Maak opdrachten',aiTasks],['Extra oefenen',()=>quiz()]]});
-  teacher(`Dit staat nog open:<br>${T.slice(0,5).map(x=>`${x.ic} <b>${esc(x.t)}</b> <span class="muted">· ${esc(x.s)}</span>`).join('<br>')}<br><br>Begin met het eerste punt, dat heeft de meeste prioriteit.`,{buttons:[[T[0].b[0],T[0].b[1]],['Naar werkplaats',()=>go('wp')]]});
-}
+
 function renderWorkspace(){
   renderSources();renderBoard();const[sk,skn]=renderAgentSkills(),m=renderLearned();
   const open=S.tasks.filter(x=>x.status!=='done').length;
@@ -3705,9 +3475,8 @@ function rMC(c,b){
 
 /* ---------- navigation ---------- */
 const TITLES={prod:'Producten',groep:'Groepschat',inst:'Instellingen',vk:'Vakken',refl:'Reflectie',spel:'Spelalfabet',ins:'Instructeur',radio:'Radioverkeer',pf:'Portfolio',wp:'Werkplaats',ll:'Leerlijn',ig:'Leergesprek',ls:'Lesstof',les:'Les',oef:'Oefenen',ag:'Agenda',vg:'Voortgang',dl:'Doelen'};
-const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','les','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],prod:['prod'],groep:['groep'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
+const GROUPS={inst:['inst'],vk:['vk'],wp:['wp'],leren:['ll','oef','spel','radio'],plan:['ag','dl'],vg:['vg'],pf:['pf'],refl:['refl'],prod:['prod'],groep:['groep'],ls:['ls'],ig:['ig'],ins:['ins']},LASTV={};
 /* telefoon: vier vaste knoppen onderin, de rest onder Meer */
-const MEER=['vk','wp','groep','pf','refl','prod','ls','ig','inst','ins'];
 
 /* ---------- Chat: DeepSeek als vrije chatbot; elk gesprek begint met dezelfde begroeting ---------- */
 const CHAT_GROET='Hello, from Russia with love.';let CH=null,CIMG=false;const CIMGS=new Map(),imgKey=id=>PROF.active+':img:'+id;
@@ -3860,17 +3629,8 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));$('#navMeer').classList.toggle('active',MEER.includes(g));meerDicht();
+function go(v){if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
-function meerDicht(){const m=$('#meerSheet');if(m&&!m.hidden){m.hidden=true;$('#navMeer').setAttribute('aria-expanded','false')}}
-function meerOpen(){const m=$('#meerSheet');if(!m.hidden)return meerDicht();
-  m.innerHTML=MEER.map(g=>{const b=$(`#nav [data-g="${g}"]`);return`<button role="menuitem" data-meer="${g}">${b.querySelector('svg').outerHTML}<span>${b.querySelector('span').textContent}</span></button>`}).join('')+
-   `<button role="menuitem" data-meer="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg><span>Rondleiding</span></button>`;
-  m.hidden=false;$('#navMeer').setAttribute('aria-expanded','true');m.querySelector('button').focus()}
-$('#navMeer').onclick=e=>{e.stopPropagation();meerOpen()};
-$('#meerSheet').onclick=e=>{const b=e.target.closest('[data-meer]');if(!b)return;const g=b.dataset.meer;meerDicht();if(g==='tour')return tourStart(0);if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
-document.addEventListener('click',e=>{if(!e.target.closest('#meerSheet,#navMeer'))meerDicht()});
-addEventListener('keydown',e=>{if(e.key==='Escape')meerDicht()});
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='chat')return chatToggle();if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
 
@@ -4601,24 +4361,13 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-gcweg]');i
   if(e.target.closest('[data-gcnaam]')){const n=prompt('Je naam in de groepschat:',gcNaam());if(n&&n.trim()){try{localStorage.setItem('aid-groep-naam',n.trim().slice(0,30))}catch(er){}if(GC.ws&&GC.ws.readyState===1)GC.ws.send(JSON.stringify({t:'naam',naam:n.trim().slice(0,30)}));else gcVerbind();$$('.gc').forEach(g=>g.parentElement.innerHTML='');gcRender(true)}}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!GC.ws||GC.ws.readyState>1)gcVerbind();if(gcZichtbaar()){GC.ongelezen=0;gcBadge()}}});
 setTimeout(gcVerbind,3000);
-syncProfile();renderSteps();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
+syncProfile();refreshAll();nextCard();deskInit();loadSourceTexts();document.body.append($('#chatWin'));go("vg");if(CW().open)chatToggle(true);setTimeout(agentSessieStart,1500);
 OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
 (async()=>{let ai='';try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),2600);const r=await fetch(agCfg().url.replace(/\/$/,'')+'/v1/status',{signal:ctrl.signal});clearTimeout(to);const d=await r.json();ai=r.ok&&d.ok?String(d.model||''):''}catch(e){}
   OPEN.stap(2,ai?'klaar':'fout',ai?`${BN()} (AI) verbonden · ${/deepseek/i.test(ai)?'DeepSeek':ai.replace(/^@cf\//,'')}`:`${BN()} (AI) nu niet bereikbaar · de app werkt gewoon`);OPEN.doel(80);
   OPEN.stap(3,'bezig');try{if(typeof vsVak==='function')S.vakken.forEach(v=>vsVak(v.id))}catch(e){}OPEN.stap(3,'klaar');OPEN.doel(95);OPEN.klaar()})();
 if(window.ISZAK){tourClose();zakStart()}
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!window.ISZAK&&(!t||!t.done))setTimeout(()=>{if(!window.ISZAK)tourStart(t&&t.step||0)},600)})();
-(function greet(){
-  const h=new Date().getHours(),gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond',d=dueCards().length,t=ymd(new Date());
-  const ev=S.agenda.filter(e=>e.date===t&&!e.done),ex=examDays();
-  let msg=`${gr}${naam()}. Ik ben <b>${BN()}</b>, je theorie-instructeur voor <b>${esc(S.profile.vak)}</b>.`;
-  msg+=ev.length?` Vandaag staat er <b>${esc(ev[0].kind.toLowerCase())}: ${esc(ev[0].title)}</b> om ${ev[0].time} gepland.`:'';
-  msg+=d?` Er liggen <b>${d}</b> kaarten klaar om te herhalen.`:'';
-  if(ex!==null&&ex>=0)msg+=` Nog ${ex} dagen tot je toets.`;
-  if(!S.intake.done)msg+='<br><br>Rond eerst het <b>leergesprek</b> af; daarmee stem ik de lessen af op jouw werkwijze.';
-  msg+='<br><br>Waar wil je mee beginnen?';
-  teacher(msg,{buttons:[['Start les',()=>startLesson()],['Overhoor me',()=>quiz()],['Mijn agenda',()=>agendaTalk()]]});
-})();
 </script>
 </body>
 </html>
