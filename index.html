@@ -4503,7 +4503,7 @@ prLaad().then(()=>{renderProducten();if(PR_MAP&&PR_PERM==='granted')prSync(false
 /* ---------- openingspagina: echte laadstappen, minimaal 1,5 seconde ---------- */
 const OPEN={stap(i,st,tekst){const li=document.querySelector(`#spStappen [data-sp="${i}"]`);if(li){li.className=st;if(tekst)li.textContent=tekst}const t=document.getElementById('spSt');if(t&&st==='bezig')t.textContent=li?li.textContent+'…':''},
   doel(v){window.SP_DOEL=Math.max(window.SP_DOEL||0,v);const r=document.getElementById('spRing');if(r)r.style.strokeDashoffset=String(352*(1-v/100))},
-  async klaar(){const wacht=Math.max(0,1500-(performance.now()-(window.SP_T0||0)));await new Promise(r=>setTimeout(r,wacht));OPEN.doel(100);await new Promise(r=>setTimeout(r,260));clearInterval(window.SP_IV);
+  async klaar(){const wacht=Math.max(0,1300-(performance.now()-(window.SP_T0||0)));await new Promise(r=>setTimeout(r,wacht));OPEN.doel(100);await new Promise(r=>setTimeout(r,200));clearInterval(window.SP_IV);
     const b=document.getElementById('spBar'),p=document.getElementById('spPct');if(b)b.style.width='100%';if(p)p.textContent='100%';const t=document.getElementById('spSt');if(t)t.textContent='Klaar';
     const el=document.getElementById('splash');if(!el)return;el.classList.add('weg');el.setAttribute('aria-busy','false');setTimeout(()=>el.remove(),500)}};
 OPEN.stap(0,'klaar');OPEN.stap(1,'bezig');OPEN.doel(30);
