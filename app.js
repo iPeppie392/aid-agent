@@ -542,18 +542,45 @@ function setVak(id){if(!S.vakken.some(v=>v.id===id))return;const ander=S.vak!==i
 function vakStats(id){const cs=S.cards.filter(c=>vakOfCard(c)===id),topics=[...new Set(cs.map(c=>c.topic))],tset=new Set(topics);
   const kern=topics.length?topics.reduce((a,t)=>a+KERN.filter(k=>((S.bloom[t]||{})[k]||0)>=.6).length,0)/(topics.length*KERN.length):0;
   const ts=S.beh.filter(e=>tset.has(e.topic)).map(e=>e.t);return{topics:topics.length,beheerst:cs.filter(c=>c.box>=4).length,due:cs.filter(c=>c.due<=now()).length,kern,last:ts.length?Math.max(...ts):0,bronnen:S.sources.filter(x=>x.vak===id).length}}
+// schermen die bij één vak horen (bijv. spelalfabet bij MC, trainers bij CCNA 1); andere modules vullen dit aan
+const VAK_EXTRA={mc:[['spel','Spelalfabet'],['radio','Radioverkeer']]};
 function renderVakken(){const el=$('#vkList');if(!el)return;
-  const acts=v=>[['ll','Leerlijn'],['nk','Les met Nikita'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(v.id==='mc'?[['spel','Spelalfabet'],['radio','Radioverkeer']]:[]);
+  const acts=v=>[['ll','Leerlijn'],['nk','Les met Nikita'],['oef','Oefenen'],['wp','Werkplaats'],['refl','Reflecteren'],['ls','Lesstof toevoegen']].concat(VAK_EXTRA[v.id]||[]);
   el.innerHTML=S.vakken.map(v=>{const x=vakStats(v.id),on=v.id===S.vak;return`<div class="vk ${on?'on':''}"><h3><span>${esc(v.naam)}</span>${on?'<span class="pill ok">actief</span>':''}</h3>
     <div class="vkst"><div><b>${x.topics}</b>onderwerpen</div><div><b>${x.beheerst}</b>beheerst</div><div><b>${x.due}</b>te herhalen</div><div><b>${(b=>b.tot<0?'–':b.tot+1+' · '+BL[b.tot].n)(bloomVak(v.id))}</b>Bloom beheerst tot</div></div>
     <div class="muted" style="font-size:calc(12px*var(--fs))">${x.bronnen} ${x.bronnen===1?'bron':'bronnen'} · ${x.last?'laatst geoefend '+fmtDT(x.last):'nog niet geoefend'}</div>
     <div class="vkact">${acts(v).map(([k,l])=>`<button class="${k==='ll'?'btn sm':'act'}" data-vk="${v.id}:${k}">${l}${k==='oef'&&x.due?` (${x.due})`:''}</button>`).join('')}</div>
-    <div class="row" style="justify-content:flex-end"><button class="act" data-vkren="${v.id}" style="font-size:calc(11px*var(--fs))">Naam wijzigen</button></div></div>`}).join('')+
-    `<div class="vk" style="border-style:dashed"><h3>Nieuw vak</h3><p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.5">Een vak bundelt eigen lesstof met een eigen leerlijn, oefeningen en voortgang.</p><div class="row"><input class="in" id="vkNew" placeholder="Naam van het vak" aria-label="Naam nieuw vak" style="flex:1;min-width:160px"><button class="btn sm" id="vkAdd">Toevoegen</button></div></div>`;
+    <div class="row" style="justify-content:flex-end"><button class="act" data-vkren="${v.id}" style="font-size:calc(11px*var(--fs))">Naam wijzigen</button>${S.vakken.length>1?`<button class="act" data-vkweg="${v.id}" style="font-size:calc(11px*var(--fs))">Vak verwijderen</button>`:''}</div></div>`}).join('')+
+    `<div class="vk" style="border-style:dashed"><h3>Nieuw vak</h3><p class="muted" style="font-size:calc(12px*var(--fs));line-height:1.5">Een vak bundelt eigen lesstof met een eigen leerlijn, oefeningen en voortgang.</p><div class="row"><input class="in" id="vkNew" placeholder="Naam van het vak" aria-label="Naam nieuw vak" style="flex:1;min-width:160px"><button class="btn sm" id="vkAdd">Toevoegen</button></div>${window.ccna&&!ccna.ccIs()?`<p class="muted" style="font-size:calc(12px*var(--fs));margin-top:10px">Of zet de kant-en-klare lesmodule terug: <button class="act" data-ccplaats>CCNA 1 toevoegen</button></p>`:''}${S.vakWeg?`<p class="muted" style="font-size:calc(12px*var(--fs));margin-top:10px">Laatst verwijderd: ${esc(S.vakWeg.vak.naam)} (${fmtD(S.vakWeg.op)}). <button class="act" data-vkterug>Terugzetten</button></p>`:''}</div>`;
   $('#vkAdd').onclick=()=>{const n=$('#vkNew').value.trim();if(!n)return;const id='v'+now().toString(36);S.vakken.push({id,naam:n});setVak(id);go('ls')};
   const ls=$('#lsVak');if(ls){ls.innerHTML=S.vakken.map(v=>`<option value="${v.id}" ${v.id===S.vak?'selected':''}>${esc(v.naam)}</option>`).join('')}}
 document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vk]')){const[id,v]=b.dataset.vk.split(':');setVak(id);if(v==='nk')return startLesson();go(v);return}
+  if(b=e.target.closest('[data-vkweg]'))return vakWegVraag(b.dataset.vkweg);
+  if(e.target.closest('[data-vkterug]'))return vakTerug();
+  if(e.target.closest('[data-ccplaats]'))return window.ccna&&ccna.plaats();
   if(b=e.target.closest('[data-vkren]')){const v=S.vakken.find(x=>x.id===b.dataset.vkren);modal('Naam van het vak',`<input class="in" id="vkRn" value="${esc(v.naam)}" aria-label="Naam van het vak" style="width:100%"><div class="row" style="margin-top:8px"><button class="btn sm" id="vkRnOk">Opslaan</button></div>`);$('#vkRnOk').onclick=()=>{const n=$('#vkRn').value.trim();if(n){v.naam=n;if(v.id===S.vak)S.profile.vak=n;save();refreshAll()}$('#modal').classList.remove('show')}}});
+
+/* ---------- vak verwijderen en terugzetten ----------
+   Haalt het vak met zijn kaarten, lesstof en toetsen weg. Uitslagen gaan via mxVervang naar het archief.
+   Het laatst verwijderde vak blijft bewaard en is met één klik terug te zetten. */
+const vakToetsen=id=>S.opl.matrijs?S.opl.matrijs.toetsen.filter(t=>(oplVak(t.vak)||{}).id===id):[];
+function vakWegVraag(id){const v=S.vakken.find(x=>x.id===id);if(!v||S.vakken.length<2)return;
+  const k=S.cards.filter(c=>c.vak===id).length,b=S.sources.filter(x=>x.vak===id).length,t=vakToetsen(id).length;
+  modal('Vak verwijderen',`<p style="line-height:1.55">Je verwijdert <b>${esc(v.naam)}</b>: ${k} ${k===1?'kaart':'kaarten'}, ${b} ${b===1?'bron':'bronnen'}${t?` en ${t} ${t===1?'toets':'toetsen'} uit de toetsmatrijs`:''}. Uitslagen gaan naar het archief.</p><p class="muted" style="font-size:calc(12.5px*var(--fs));margin-top:6px">Je kunt het vak daarna terugzetten via Vakken.</p><div class="row" style="margin-top:12px"><button class="btn sm" id="vkWegOk">Verwijderen</button><button class="act" id="vkWegNee">Annuleren</button></div>`);
+  $('#vkWegNee').onclick=closeModal;$('#vkWegOk').onclick=()=>{closeModal();vakWeg(id)}}
+function vakWeg(id){const i=S.vakken.findIndex(x=>x.id===id);if(i<0||S.vakken.length<2)return;const v=S.vakken[i];
+  const bewaar={vak:v,plek:i,op:ymd(new Date()),cards:S.cards.filter(c=>c.vak===id),sources:S.sources.filter(x=>x.vak===id),weken:S.opl.weken[id],ccna:id==='ccna1'?S.ccna:undefined,matrijs:S.opl.matrijs?mxKloon(S.opl.matrijs):null,mxT:null};
+  const t=vakToetsen(id);
+  if(t.length){mxVervang({...S.opl.matrijs,toetsen:S.opl.matrijs.toetsen.filter(x=>!t.includes(x))},v.naam+' verwijderd');bewaar.mxT=S.opl.mxVorige&&S.opl.mxVorige.t}
+  S.vakken.splice(i,1);S.cards=S.cards.filter(c=>c.vak!==id);S.sources=S.sources.filter(x=>x.vak!==id);delete S.opl.weken[id];
+  if(id==='ccna1')S.ccna={geplaatst:S.ccna&&S.ccna.geplaatst||ymd(new Date()),af:{},sub:{goed:0,totaal:0,per:{}},cli:{klaar:{}}};
+  S.vakWeg=bewaar;if(S.vak===id)setVak(S.vakken[0].id);save();refreshAll();go('vk');agToast(v.naam+' is verwijderd. Terugzetten kan via Vakken.')}
+function vakTerug(){const w=S.vakWeg;if(!w)return;if(S.vakken.some(x=>x.id===w.vak.id)){S.vakWeg=null;return refreshAll()}
+  S.vakken.splice(Math.min(w.plek,S.vakken.length),0,w.vak);S.cards.push(...w.cards);S.sources.push(...w.sources.filter(x=>!S.sources.some(y=>y.id===x.id)));if(w.weken)S.opl.weken[w.vak.id]=w.weken;if(w.ccna)S.ccna=w.ccna;
+  S.vakWeg=null;
+  if(w.matrijs){if(w.mxT&&S.opl.mxVorige&&S.opl.mxVorige.t===w.mxT)mxTerug();else{const terug=vakToetsenUit(w);if(terug.length&&S.opl.matrijs)mxVervang({...S.opl.matrijs,toetsen:[...S.opl.matrijs.toetsen,...terug]},w.vak.naam+' teruggezet')}}
+  setVak(w.vak.id);save();refreshAll();agToast(w.vak.naam+' is teruggezet.')}
+const vakToetsenUit=w=>w.matrijs.toetsen.filter(t=>t.vak===w.vak.id||t.vak===w.vak.naam);
 
 /* ---------- NATO-spelalfabet ---------- */
 const NATO=[['A','Alfa','AL-fah','Alfa'],['B','Bravo','BRAH-voh','Bravo'],['C','Charlie','CHAR-lee','Tsjarlie'],['D','Delta','DELL-tah','Delta'],['E','Echo','ECK-oh','Ekko'],['F','Foxtrot','FOKS-trot','Fokstrot'],['G','Golf','GOLF','Golf'],['H','Hotel','hoh-TELL','Ho-tel'],['I','India','IN-dee-ah','India'],['J','Juliett','JEW-lee-ett','Dzjoe-li-et'],['K','Kilo','KEY-loh','Kie-lo'],['L','Lima','LEE-mah','Lie-ma'],['M','Mike','MIKE','Majk'],['N','November','no-VEM-ber','No-vember'],['O','Oscar','OSS-cah','Oskar'],['P','Papa','pah-PAH','Pa-pa'],['Q','Quebec','keh-BECK','Ke-bek'],['R','Romeo','ROW-me-oh','Ro-mee-o'],['S','Sierra','see-AIR-rah','Sie-erra'],['T','Tango','TANG-go','Tango'],['U','Uniform','YOU-nee-form','Joe-nie-form'],['V','Victor','VIK-tah','Viktor'],['W','Whiskey','WISS-key','Wis-kie'],['X','X-ray','ECKS-ray','Eks-ree'],['Y','Yankee','YANG-key','Jen-kie'],['Z','Zulu','ZOO-loo','Zoe-loe']];
@@ -801,10 +828,17 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
   let mnd='',tik='';for(let d=new Date(s.getFullYear(),s.getMonth()+1,1);d<=e;d=new Date(d.getFullYear(),d.getMonth()+1,1))mnd+=`<span style="left:${pos(ymd(d))}%">${MAAND[d.getMonth()]}${d.getMonth()===0?' '+d.getFullYear():''}</span>`;
   for(let d=new Date(ps),n=1;d<=e;d=addDays(d,7),n++)if(d>=s)tik+=`<span style="left:${pos(ymd(d))}%" class="${(n-1)%4===0?'m':''}"></span>`;
   // punten in banen zodat ze elkaar niet overlappen
-  const W=Math.max(280,(el.clientWidth||1100)-32),last=[-1e9,-1e9,-1e9];
-  const knop=pts.map(x=>{const px=pos(x.datum)/100*W;let ln=last.findIndex(l=>px-l>=30);if(ln<0)ln=2;last[ln]=px;const[st,stl]=oplStatus(x,nuK);
-    const kv=x.soort==='summatief'&&!oplUit(x.id)&&typeof vsVak==='function'?vsVak(x.vak).kans:null;
-    return`<button class="tl-p ${x.id===OPL_SEL?'sel':''}" style="left:${pos(x.datum)}%;--ln:${ln}" data-tl="${esc(x.id)}" aria-pressed="${x.id===OPL_SEL}" aria-label="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?', '+vakNaam(x.vak):'')+', '+fmtD(x.datum)+', '+stl+(kv!=null?', kans op voldoende '+pctS(kv):''))}" title="${esc(oplSoortNaam(x.soort)+' · '+(x.vak&&x.soort!=='examen'?vakNaam(x.vak)+' · ':'')+fmtD(x.datum)+' · '+stl)}">${oplIcoon(x,st)}${kv!=null?`<span class="tl-kans ${kansKl(kv)}">${pctS(kv)}</span>`:''}</button>`}).join('');
+  // elk punt krijgt een eigen plek onder de vakbalk: nooit over tekst of over elkaar heen.
+  // Breedte = icoon (30px) plus eventueel het kanslabel; zoveel banen als nodig (max 8).
+  const FS=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||1,W=Math.max(matchMedia('(max-width:640px)').matches?676:280,(el.clientWidth||1100)-34),last=[],TUSSEN=4,MAXB=8,eerste={},kansVan=x=>eerste[x.vak]===x.id&&typeof vsVak==='function'?vsVak(x.vak).kans:null,baan={},naarL={};
+  // kans op voldoende is per vak: alleen tonen bij de eerstvolgende open summatieve toets van dat vak
+  pts.filter(x=>x.soort==='summatief'&&!oplUit(x.id)&&x.datum>=nuK).sort((a,b)=>a.datum<b.datum?-1:1).forEach(x=>{if(x.vak&&!eerste[x.vak])eerste[x.vak]=x.id});
+  [...pts].sort((a,b)=>a.datum<b.datum?-1:a.datum>b.datum?1:0).forEach(x=>{const kv=kansVan(x),px=pos(x.datum)/100*W,bw=30+(kv!=null?(6+7.5*pctS(kv).length)*FS:0),links=px-15+bw>W-2,l=links?px+15-bw:px-15,r=l+bw;if(links)naarL[x.id]=1;
+    let ln=last.findIndex(e=>l-e>=TUSSEN);if(ln<0){if(last.length<MAXB)ln=last.length;else ln=last.indexOf(Math.min(...last))}last[ln]=Math.max(last[ln]??-1e9,r);baan[x.id]=ln});
+  const nBaan=Math.max(2,last.length);
+  const knop=pts.map(x=>{const ln=baan[x.id];const[st,stl]=oplStatus(x,nuK);
+    const kv=kansVan(x);
+    return`<button class="tl-p ${x.id===OPL_SEL?'sel':''} ${kv!=null?'k':''} ${naarL[x.id]?'l':''}" style="left:${pos(x.datum)}%;--ln:${ln}" data-tl="${esc(x.id)}" aria-pressed="${x.id===OPL_SEL}" aria-label="${esc(oplSoortNaam(x.soort)+': '+x.naam+(x.vak&&x.soort!=='examen'?', '+vakNaam(x.vak):'')+', '+fmtD(x.datum)+', '+stl+(kv!=null?', kans op voldoende '+pctS(kv):''))}" title="${esc(oplSoortNaam(x.soort)+' · '+(x.vak&&x.soort!=='examen'?vakNaam(x.vak)+' · ':'')+fmtD(x.datum)+' · '+stl)}">${oplIcoon(x,st)}${kv!=null?`<span class="tl-kans ${kansKl(kv)}">${pctS(kv)}</span>`:''}</button>`}).join('');
   const blokken=P.blokken.map(b=>{const l=pos(b.start),r=pos(ymd(addDays(parse(b.eind),2)));return`<div class="tl-blok" style="left:${l}%;width:${Math.max(0,r-l)}%;--k:${b.k}"><span>${esc(b.naam)}</span><small>week ${b.wk0}–${b.wk0+b.weken-1}</small></div>`}).join('');
   const nuIn=nuK>=dmin&&nuK<=dmax;
   const rij=(x,aansl)=>{const[st,stl]=oplStatus(x,nuK),d=dg(x),u=oplUit(x.id);return`<div class="opl-rij ${x.id===OPL_SEL?'sel':''}"><div class="wnr"><b>Week ${oplWeek(P,x.datum)}</b>${fmtD(x.datum)}</div>
@@ -825,7 +859,7 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
       ${volgende?`<button class="oh-vlg" data-tl="${esc(volgende.id)}"><span>Volgend meetmoment</span><b>${volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' · '+esc(vakNaam(volgende.vak)):''}`}</b><small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`} · ${fmtD(volgende.datum)}</small></button>`:'<div><span>Volgend meetmoment</span><b>–</b></div>'}</div>
     <div class="tl" role="group" aria-label="Tijdlijn van de opleiding met ${pts.length} meetmomenten. Gebruik de pijltjestoetsen om tussen de punten te gaan.">
       <div class="tl-mnd">${mnd}</div>
-      <div class="tl-baan">${blokken}<div class="tl-voorbij" style="width:${nuIn?pos(nuK):nuK>dmax?100:0}%"></div><div class="tl-tik">${tik}</div>${nuIn?`<b class="tl-nu ${pos(nuK)>82?'r':''}" style="left:${pos(nuK)}%"><span>Vandaag</span></b>`:''}<div class="tl-pnt">${knop}</div></div>
+      <div class="tl-baan" style="--nb:${nBaan}">${blokken}<div class="tl-voorbij" style="width:${nuIn?pos(nuK):nuK>dmax?100:0}%"></div><div class="tl-tik">${tik}</div>${nuIn?`<b class="tl-nu ${pos(nuK)>82?'r':''}" style="left:${pos(nuK)}%"><span>Vandaag</span></b>`:''}<div class="tl-pnt">${knop}</div></div>
       <div class="tl-as"><span>${fmtD(dmin)}</span><span>${fmtD(dmax)}</span></div>
     </div>
     <div class="tl-leg"><span>${oplIcoon({soort:'formatief'},'gepland')}Formatief</span><span>${oplIcoon({soort:'summatief'},'gepland')}Summatief</span><span>${oplIcoon({soort:'examen'},'gepland')}Examen</span><span>${oplIcoon({soort:'agenda'},'gepland')}Eigen toets</span><span class="sp"></span><span><i class="tl-dot behaald"></i>Behaald</span><span><i class="tl-dot niet"></i>Niet behaald</span><span><i class="tl-dot gemaakt"></i>Gemaakt</span><span><i class="tl-dot open"></i>Uitslag ontbreekt</span><span><i class="tl-dot gepland"></i>Gepland</span></div>
@@ -2557,7 +2591,7 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){if(!document.getElementById('v-'+v))return;if(LIVE&&!$('#dot').classList.contains('rec'))liveWeg();if(typeof gebruikTel==='function')gebruikTel('schermen',v);if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
+function go(v){if(['cc','sub','cli'].includes(v)&&window.ccna&&!ccna.ccIs())v='vk';if(!document.getElementById('v-'+v))return;if(LIVE&&!$('#dot').classList.contains('rec'))liveWeg();if(typeof gebruikTel==='function')gebruikTel('schermen',v);if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='chat')return chatToggle();if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});

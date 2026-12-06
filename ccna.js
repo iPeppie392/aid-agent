@@ -196,17 +196,24 @@ const ccTopicsVan = (n) => SEED_CC.filter((x) => x[1] === n).map((x) => x[0]);
 
 /* ---------- toevoegen aan het profiel (één keer; bestaande voortgang blijft) ---------- */
 const SEEDSRC_CC = { id: 'seed-ccna1', name: 'CCNA 1: Introduction to Networks (lesmodule)', type: 'INFO', added: ymd(new Date()), chars: 0, vak: CC };
+// CCNA 1 is een gewoon vak: het wordt één keer klaargezet en is daarna te hernoemen of te verwijderen.
+// Een verwijderd vak komt niet stiekem terug; via Vakken > Nieuw vak is het opnieuw toe te voegen.
+const ccIs = () => S.vakken.some((v) => v.id === CC);
 let nieuw = false;
-if (!S.vakken.some((v) => v.id === CC)) { S.vakken.push({ id: CC, naam: 'CCNA 1: Introduction to Networks' }); nieuw = true; }
-if (!S.sources.some((x) => x.id === SEEDSRC_CC.id)) S.sources.push({ ...SEEDSRC_CC });
-SEED_CC.forEach((sd, i) => {
-  const c = S.cards.find((c) => c.src === SEEDSRC_CC.id && c.topic === sd[0]);
-  if (!c) S.cards.push({ id: 'cc' + i + '_' + now().toString(36), src: SEEDSRC_CC.id, vak: CC, topic: sd[0], q: sd[2], a: sd[3], ex: sd[4], box: 1, due: 0, seen: 0 });
-  else Object.assign(c, { q: sd[2], a: sd[3], ex: sd[4] });
-});
-SEED_CC.forEach((sd) => { VELD[sd[0]] = sd[5]; });
-if (!S.opl.weken[CC]) S.opl.weken[CC] = 12;
+function ccKaarten() {
+  if (!S.sources.some((x) => x.id === SEEDSRC_CC.id)) S.sources.push({ ...SEEDSRC_CC });
+  SEED_CC.forEach((sd, i) => {
+    const c = S.cards.find((c) => c.src === SEEDSRC_CC.id && c.topic === sd[0]);
+    if (!c) S.cards.push({ id: 'cc' + i + '_' + now().toString(36), src: SEEDSRC_CC.id, vak: CC, topic: sd[0], q: sd[2], a: sd[3], ex: sd[4], box: 1, due: 0, seen: 0 });
+    else Object.assign(c, { q: sd[2], a: sd[3], ex: sd[4] });
+  });
+  if (!S.opl.weken[CC]) S.opl.weken[CC] = 12;
+  S.ccna = S.ccna || { af: {}, sub: { goed: 0, totaal: 0, per: {} }, cli: { klaar: {} } };
+}
 S.ccna = S.ccna || { af: {}, sub: { goed: 0, totaal: 0, per: {} }, cli: { klaar: {} } };
+if (!S.ccna.geplaatst) { if (!ccIs()) { S.vakken.push({ id: CC, naam: 'CCNA 1: Introduction to Networks' }); nieuw = true; } S.ccna.geplaatst = ymd(new Date()); }
+if (ccIs()) ccKaarten();
+SEED_CC.forEach((sd) => { VELD[sd[0]] = sd[5]; });
 
 /* ---------- toetsmomenten (toetsmatrijs) ---------- */
 // Bloom-profiel per module voor 10 vragen: [onthouden, begrijpen, toepassen, analyseren, evalueren, creëren]
@@ -244,7 +251,7 @@ function ccToetsen() {
 }
 MX_MODERN[CC] = { toetsen: ccToetsen };
 // bestaande matrijs: CCNA-toetsen één keer toevoegen (een verwijderde matrijs blijft verwijderd)
-if (S.opl.matrijs && !S.opl.ccToegevoegd && !S.opl.matrijs.toetsen.some((t) => t.vak === CC)) {
+if (ccIs() && S.opl.matrijs && !S.opl.ccToegevoegd && !S.opl.matrijs.toetsen.some((t) => t.vak === CC)) {
   const n = mxNormaliseer({ ...S.opl.matrijs, toetsen: [...S.opl.matrijs.toetsen, ...ccToetsen()] }, true);
   if (n.m) { n.m.status = S.opl.matrijs.status === 'concept' ? 'concept' : 'vastgesteld'; S.opl.matrijs = n.m; }
 }
@@ -460,8 +467,20 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-cl
 
 /* ---------- inhaken op de app ---------- */
 Object.assign(TITLES, { cc: 'CCNA 1', sub: 'Subnettrainer', cli: 'IOS-trainer' });
-GROUPS.ccna = ['cc', 'sub', 'cli'];
+// geen eigen knop in het menu: de schermen horen bij het vak en staan onder Vakken, zolang het vak bestaat
+Object.defineProperty(GROUPS, 'vk', { get: () => (ccIs() ? ['vk', 'cc', 'sub', 'cli'] : ['vk']), enumerable: true, configurable: true });
+VAK_EXTRA[CC] = [['cc', 'Modules en toetsen'], ['sub', 'Subnettrainer'], ['cli', 'IOS-trainer']];
+// opnieuw toevoegen nadat het vak is verwijderd: vak, kaarten en (bij een bestaande matrijs) de toetsen
+function plaats() {
+  if (ccIs()) return setVak(CC);
+  S.vakken.push({ id: CC, naam: 'CCNA 1: Introduction to Networks' }); ccKaarten();
+  if (S.opl.matrijs && !S.opl.matrijs.toetsen.some((t) => t.vak === CC)) {
+    const n = mxNormaliseer({ ...S.opl.matrijs, toetsen: [...S.opl.matrijs.toetsen, ...ccToetsen()] }, true);
+    if (n.m) { n.m.status = S.opl.matrijs.status; mxVervang(n.m, 'CCNA 1 toegevoegd'); }
+  }
+  setVak(CC); save(); refreshAll(); agToast('CCNA 1 is weer toegevoegd als vak.');
+}
 const herteken = () => { if ($('#v-cc.show')) renderCC(); if ($('#v-sub.show') && !$('#subBody').contains(document.activeElement)) renderSub(); if ($('#v-cli.show') && !$('#cliBody').contains(document.activeElement)) renderCli(); };
-window.ccna = { renderCC, renderSub, renderCli, herteken, SEED_CC, CC_MODS, ccToetsen, CLI, v6Kort };
+window.ccna = { plaats, ccIs, renderCC, renderSub, renderCli, herteken, SEED_CC, CC_MODS, ccToetsen, CLI, v6Kort };
 if (nieuw) setTimeout(() => { try { refreshAll(); } catch (e) {} }, 0);
 })();

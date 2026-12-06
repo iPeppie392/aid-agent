@@ -78,7 +78,7 @@ Planning › Agenda is een volwaardige agenda (opdrachten staan hier ook, met ee
 Tab **Groepschat** (onder Leren; op de telefoon de knop **Groep**): iedereen die de app gebruikt, chat realtime met elkaar. Alleen tekst. Je kiest zelf een naam; je ziet wie er online is en wie er typt; een rode teller toont ongelezen berichten. Eigen berichten kun je verwijderen. Berichten blijven 30 dagen bewaard (de laatste 300 zichtbaar), hooguit één bericht per seconde per persoon. Server: Cloudflare Durable Object `Groepschat` (SQLite, WebSocket met hibernation; beschikbaar op het gratis abonnement), route `/v1/groep/ws`, code in `worker/src/groep.js`.
 
 ## CCNA 1: Introduction to Networks
-Het vak CCNA 1 volgt de opbouw van de Cisco Networking Academy-cursus (CCNA v7). Het staat in `ccna.js` en zit in het menu onder CCNA 1, met drie onderdelen.
+Het vak CCNA 1 volgt de opbouw van de Cisco Networking Academy-cursus (CCNA v7). Het staat in `ccna.js` en is een gewoon vak: geen eigen menuknop, maar via Vakken (knoppen bij het vak en tabbladen onder Vakken), met drie onderdelen. Zoals elk vak is het te hernoemen en te verwijderen ("Vak verwijderen": kaarten, lesstof en toetsen gaan mee, uitslagen naar het archief). Het laatst verwijderde vak is terug te zetten; CCNA 1 is daarnaast via Nieuw vak opnieuw toe te voegen.
 
 **CCNA 1 (overzicht)**
 - de 17 modules, elk met een leerdoel en de bijbehorende onderwerpen, gekleurd naar je niveau van Bloom;

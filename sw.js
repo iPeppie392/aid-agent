@@ -4,7 +4,7 @@
    - delen: foto's en bestanden die je vanuit een andere app naar A.I.D, Agent deelt, worden opgevangen
      en in de Zakmodus klaargezet om vast te leggen.
    - de server (AI, koppeling, groepschat) wordt nooit bewaard. */
-const VERSIE = 'aid-v2';
+const VERSIE = 'aid-v3';
 const KERN = ['./', './index.html', './app.js', './app.css', './ccna.js', './manifest.webmanifest', './assets/icoon-192.png', './assets/icoon-512.png', './assets/icoon-32.png', './assets/apple-touch-icon.png', './assets/chat-achtergrond.jpg'];
 
 self.addEventListener('install', (e) => {
