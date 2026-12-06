@@ -2253,13 +2253,15 @@ const isSpelfout=(van,naar)=>typeof van==='string'&&typeof naar==='string'&&(van
 const woordIn=(t,w)=>new RegExp(`(^|[^\\p{L}])${escRe(w)}(?=$|[^\\p{L}])`,'u').test(t||'');
 const str=(x,n)=>String(x==null?'':x).trim().slice(0,n);
 const vindVak=v=>S.vakken.find(x=>x.id===v||x.naam.toLowerCase()===String(v||'').toLowerCase());
+/* portfolio-item zoeken op id, en anders op titel of op het foute woord (de AI noemt soms de titel) */
+const pfItem=a=>S.portfolio.find(x=>x.id===a.item)||S.portfolio.find(x=>a.item&&String(x.titel).toLowerCase()===String(a.item).toLowerCase())||S.portfolio.find(x=>a.van&&(woordIn(x.titel,a.van)||woordIn(x.tekst,a.van)));
 const CHAT_ACTIES={
   portfolio_toevoegen:{tekst:a=>`Toevoegen aan je portfolio: <b>${esc(str(a.titel,120))}</b><div class="cact-v">${esc(str(a.tekst,400))}${str(a.tekst,9999).length>400?'…':''}</div>`,ok:a=>str(a.titel,120)&&str(a.tekst,4000),
     doe:a=>{pf('notitie',str(a.titel,120),str(a.tekst,4000)+'\n\n(Toegevoegd via de chat en bevestigd door de lerende.)',{topic:str(a.onderwerp,80)},'lerende');return'pf'}},
-  portfolio_spelling:{tekst:a=>{const e=S.portfolio.find(x=>x.id===a.item);return`Spelfout verbeteren in je portfolio (<i>${esc(e?e.titel:'')}</i>): <s>${esc(a.van)}</s> → <b>${esc(a.naar)}</b>`},
-    ok:a=>{const e=S.portfolio.find(x=>x.id===a.item);return e&&isSpelfout(a.van,a.naar)&&(woordIn(e.titel,a.van)||woordIn(e.tekst,a.van))},
+  portfolio_spelling:{tekst:a=>{const e=pfItem(a);return`Spelfout verbeteren in je portfolio (<i>${esc(e?e.titel:'')}</i>): <s>${esc(a.van)}</s> → <b>${esc(a.naar)}</b>`},
+    ok:a=>{const e=pfItem(a);return e&&isSpelfout(a.van,a.naar)&&(woordIn(e.titel,a.van)||woordIn(e.tekst,a.van))},
     weiger:'Dit is geen spelfout. Het portfolio is verzegeld: alleen spelfouten mogen worden verbeterd.',
-    doe:a=>{const e=S.portfolio.find(x=>x.id===a.item);applyFix(e,woordIn(e.titel,a.van)?'titel':'tekst',a.van,a.naar,[a.naar]);return'pf'}},
+    doe:a=>{const e=pfItem(a);applyFix(e,woordIn(e.titel,a.van)?'titel':'tekst',a.van,a.naar,[a.naar]);return'pf'}},
   doel_toevoegen:{tekst:a=>`Nieuw leerdoel: <b>${esc(str(a.tekst,200))}</b>${/^\d{4}-\d\d-\d\d$/.test(a.datum||'')?' · deadline '+esc(fmtDay(a.datum)):''}`,ok:a=>str(a.tekst,200),
     doe:a=>{S.goals.push({id:'g'+now(),t:str(a.tekst,200),d:/^\d{4}-\d\d-\d\d$/.test(a.datum||'')?a.datum:'',p:0});return'dl'}},
   doel_voortgang:{tekst:a=>{const g=(S.goals||[]).find(x=>x.id===a.doel);return`Voortgang van je doel <i>${esc(g?g.t:'')}</i> op <b>${Math.max(0,Math.min(100,Math.round(+a.procent||0)))}%</b>`},
