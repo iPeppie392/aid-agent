@@ -77,6 +77,23 @@ Planning › Agenda is een volwaardige agenda (opdrachten staan hier ook, met ee
 
 Tab **Groepschat** (onder Leren; op de telefoon de knop **Groep**): iedereen die de app gebruikt, chat realtime met elkaar. Alleen tekst. Je kiest zelf een naam; je ziet wie er online is en wie er typt; een rode teller toont ongelezen berichten. Eigen berichten kun je verwijderen. Berichten blijven 30 dagen bewaard (de laatste 300 zichtbaar), hooguit één bericht per seconde per persoon. Server: Cloudflare Durable Object `Groepschat` (SQLite, WebSocket met hibernation; beschikbaar op het gratis abonnement), route `/v1/groep/ws`, code in `worker/src/groep.js`.
 
+## Toetsmatrijs
+Voortgang › klik op "Toetsmatrijs" in de kop (of ⋯ › Toetsmatrijs beheren). De app plaatst één keer een moderne matrijs als concept, opgebouwd volgens de Cito-werkwijze in 5 stappen, de herziene taxonomie van Bloom en programmatisch toetsen. Per vak zijn er drie toetsen: een formatieve kennistoets met feedback (laag belang), een summatieve kennistoets (40%) en een praktijktoets met rubric (60%). Elke rij heeft een leerdoel en het aantal vragen per denkniveau.
+
+Alles is altijd te wijzigen:
+- naam, versie, status (concept of vastgesteld), verantwoording en beslisregel;
+- per toets alle gegevens en de rijen van de matrijs;
+- toetsen toevoegen en verwijderen;
+- de hele matrijs verwijderen, of vervangen door de moderne matrijs of door een JSON-bestand.
+
+Hoe een wijziging verloopt:
+- Elke wijziging wordt eerst gecontroleerd; bij een fout verandert er niets.
+- Uitslagen van toetsen die vervallen gaan naar het archief.
+- Vervallen toetsen verdwijnen uit de agenda.
+- De laatste wijziging kun je ongedaan maken.
+
+Met Exporteren krijg je een bestand dat je weer kunt importeren. Een verwijderde matrijs komt niet vanzelf terug.
+
 ## Opbouw en tests
 
 - `index.html` (pagina), `app.css` (opmaak), `app.js` (app), `sw.js` (service worker: offline, delen naar de app), `manifest.webmanifest` (installeren, snelkoppelingen, delen).

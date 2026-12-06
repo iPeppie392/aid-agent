@@ -702,12 +702,10 @@ function renderProgress(){
 }
 
 /* ---------- opleiding Verbindingsdienst: looptijd, blokken en toetsplan ----------
-   De toetsmatrijs wordt later vastgesteld. Twee manieren om hem in te voeren:
-   1. centraal voor iedereen: vul TOETSMATRIJS hieronder in (zelfde vorm als het sjabloon);
-   2. per lerende: Voortgang › Toetsmatrijs importeren (JSON-bestand volgens het sjabloon).
+   De toetsmatrijs staat in S.opl.matrijs en is altijd volledig te bewerken, te verwijderen en te
+   vervangen via Voortgang › Toetsmatrijs beheren (zie mxBeheer verderop).
    Zolang er geen matrijs is, toont de app een concept: per vak een blok, afgesloten met een
    formatieve toets die aansluitend wordt gevolgd door de summatieve toets in dezelfde toetsweek. */
-const TOETSMATRIJS=null;
 const oplVak=v=>S.vakken.find(x=>x.id===v||x.naam.toLowerCase()===String(v||"").trim().toLowerCase());
 const OPL_TPW=3,OPL_KL=['var(--accent)','var(--accent2)','var(--ok)','var(--warn)'];
 const vakTopics=id=>[...new Set(S.cards.filter(c=>vakOfCard(c)===id).map(c=>c.topic))];
@@ -715,13 +713,13 @@ const maandagVan=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate
 const fmtD=s=>{const d=parse(s);return d.getDate()+' '+MAAND[d.getMonth()]+' '+d.getFullYear()};
 const isYmd=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(parse(s));
 if(!S.opl){const eerst=Object.keys(S.log||{}).filter(isYmd).sort()[0]||ymd(new Date());S.opl={start:ymd(maandagVan(parse(eerst))),weken:{},gedaan:{},matrijs:null}}
-const oplMatrijs=()=>TOETSMATRIJS||S.opl.matrijs;
+const oplMatrijs=()=>S.opl.matrijs;
 function oplPlan(){
   const o=S.opl,M=oplMatrijs(),start=M&&M.opleiding&&isYmd(M.opleiding.start)?M.opleiding.start:o.start;
   let t=parse(start);const blokken=S.vakken.map((v,i)=>{const tp=vakTopics(v.id),w=Math.max(2,+o.weken[v.id]||Math.max(3,Math.ceil(tp.length/OPL_TPW))+1),b={vak:v.id,naam:v.naam,start:ymd(t),eind:ymd(addDays(t,w*7-3)),weken:w,wk0:Math.round((t-parse(start))/DAY/7)+1,onderwerpen:tp,k:OPL_KL[i%OPL_KL.length]};t=addDays(t,w*7);return b});
   let toetsen;
   if(M&&Array.isArray(M.toetsen)&&M.toetsen.length){
-    toetsen=M.toetsen.map((x,i)=>{const v=oplVak(x.vak)||{},rows=Array.isArray(x.matrijs)?x.matrijs:[];return{id:x.id||'m'+i,naam:x.naam||'Toets '+(i+1),vak:v.id||'',soort:/sum/i.test(x.soort)?'summatief':'formatief',datum:isYmd(x.datum)?x.datum:'',vorm:x.vorm||'',duur:x.duur||'',weging:x.weging??'',cesuur:x.cesuur||'',matrijs:rows.length?rows:null,onderwerpen:rows.length?rows.map(r=>r.onderwerp):(v.id?vakTopics(v.id):[]),concept:false}});
+    toetsen=M.toetsen.map((x,i)=>{const v=oplVak(x.vak)||{},rows=Array.isArray(x.matrijs)?x.matrijs:[];return{id:x.id||'m'+i,naam:x.naam||'Toets '+(i+1),vak:v.id||'',soort:/sum/i.test(x.soort)?'summatief':'formatief',stakes:x.stakes||'',datum:isYmd(x.datum)?x.datum:'',vorm:x.vorm||'',duur:x.duur||'',weging:x.weging??'',cesuur:x.cesuur||'',feedback:x.feedback||'',matrijs:rows.length?rows:null,onderwerpen:rows.length?[...new Set(rows.flatMap(r=>Array.isArray(r.onderwerpen)&&r.onderwerpen.length?r.onderwerpen:[r.onderwerp]).filter(Boolean))]:(v.id?vakTopics(v.id):[]),concept:false}});
     // blokken zonder vaste datum: toetsen zonder datum krijgen de toetsweek van hun vak
     // blokken laten aansluiten op de vastgestelde toetsdata: elk vak loopt tot en met zijn laatste toets
     let bs=parse(start);blokken.forEach(b=>{const d=toetsen.filter(x=>x.vak===b.vak&&x.datum).map(x=>x.datum).sort().at(-1);if(d&&parse(d)>=bs){b.start=ymd(bs);b.eind=d;b.weken=Math.max(1,Math.ceil(((parse(d)-bs)/DAY+1)/7));b.wk0=Math.round((maandagVan(bs)-parse(start))/DAY/7)+1;bs=maandagVan(addDays(parse(d),7))}else{const w=b.weken;b.start=ymd(bs);b.eind=ymd(addDays(bs,w*7-3));b.wk0=Math.round((bs-parse(start))/DAY/7)+1;bs=addDays(bs,w*7)}});
@@ -732,7 +730,7 @@ function oplPlan(){
   toetsen.sort((a,b)=>a.datum.localeCompare(b.datum)||(a.soort==='formatief'?-1:1));
   const laatst=[blokken.at(-1)?.eind,...toetsen.map(x=>x.datum)].filter(Boolean).sort().at(-1)||start;
   const eind=M&&M.opleiding&&isYmd(M.opleiding.eind)?M.opleiding.eind:laatst;
-  return{start,eind,blokken,toetsen,vast:!!M,centraal:!!TOETSMATRIJS,bron:M&&M.naam||''}
+  return{start,eind,blokken,toetsen,vast:!!(M&&M.status!=='concept'&&Array.isArray(M.toetsen)&&M.toetsen.length),bron:M&&M.naam||''}
 }
 const oplWeek=(P,d)=>Math.floor((parse(d)-parse(P.start))/DAY/7)+1;
 /* Interactieve tijdlijn: alle meetmomenten (toetsen uit het toetsplan, het examen uit het leergesprek en
@@ -807,10 +805,10 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
   const ico={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',klok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',mx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>'};
   el.innerHTML=`<header class="oh">
       <div class="oh-l"><div class="oh-eb">Opleiding</div><h2>Verbindingsdienst</h2>
-        <div class="oh-meta"><span>${ico.cal}${fmtD(P.start)} – ${fmtD(P.eind)}</span><span>${ico.klok}${weken} weken</span><span class="oh-mx ${P.vast?'ok':''}">${ico.mx}Toetsmatrijs ${P.vast?'vastgesteld':'concept'}${IB(P.vast?'De toetsmatrijs is vastgesteld'+(P.bron?': '+P.bron:'')+'. Data en inhoud van de toetsen komen daaruit.':'De toetsmatrijs wordt later vastgesteld. Tot dan zijn looptijd en toetsweken een schatting op basis van de leerlijn.')}</span></div></div>
+        <div class="oh-meta"><span>${ico.cal}${fmtD(P.start)} – ${fmtD(P.eind)}</span><span>${ico.klok}${weken} weken</span><span class="oh-mx ${P.vast?'ok':''}"><button class="oh-mxb" data-mxopen title="Toetsmatrijs beheren">${ico.mx}Toetsmatrijs ${P.vast?'vastgesteld':S.opl.matrijs?'concept':'ontbreekt'}</button>${IB(P.vast?'De toetsmatrijs is vastgesteld'+(P.bron?': '+P.bron:'')+'. Data en inhoud van de toetsen komen daaruit. Klik om hem te bekijken of te wijzigen.':S.opl.matrijs?'De toetsmatrijs'+(P.bron?' ('+P.bron+')':'')+' is nog een concept en kan altijd volledig worden gewijzigd, verwijderd of vervangen. Klik om hem te beheren.':'Er is geen toetsmatrijs. Looptijd en toetsweken zijn een schatting op basis van de leerlijn. Klik om een matrijs te plaatsen.')}</span></div></div>
       <div class="oh-r"><div class="oh-ring" style="--p:${verstreken}" role="img" aria-label="${verstreken}% van de opleiding verstreken"><div><b>${ringTop}</b><small>${ringSub}</small></div></div><span class="oh-pct">${verstreken}% verstreken</span></div>
       <details class="oh-menu"><summary aria-label="Opleiding beheren" title="Beheren"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></summary>
-        <div class="oh-dd"><button id="oplEdit"${P.centraal?' disabled title="Vastgesteld door de opleiding"':''}>Looptijd aanpassen</button><button id="oplImp"${P.centraal?' hidden':''}>Toetsmatrijs importeren</button><button id="oplAg">Toetsen in agenda zetten</button></div></details>
+        <div class="oh-dd"><button id="oplEdit">Looptijd aanpassen</button><button id="oplImp">Toetsmatrijs beheren</button><button id="oplAg">Toetsen in agenda zetten</button></div></details>
     </header>
     <div class="oh-stats"><div><span>Reeks</span><b>${streak()}<small> ${streak()===1?'dag':'dagen'}</small></b></div><div><span>Deze week</span><b>${weekMins()}<small> / ${S.profile.week} min</small></b></div><div><span>Toetsen gemaakt</span><b>${gemaakt}<small> / ${T.length}</small></b></div><div><span>Summatief behaald</span><b>${beh}<small> / ${sum.length}</small></b></div>
       ${volgende?`<button class="oh-vlg" data-tl="${esc(volgende.id)}"><span>Volgend meetmoment</span><b>${volgende.soort==='agenda'?esc(volgende.naam):`${oplSoortNaam(volgende.soort)}${volgende.vak&&volgende.soort!=='examen'?' · '+esc(vakNaam(volgende.vak)):''}`}</b><small>${dg(volgende)===0?'vandaag':`over ${dg(volgende)} ${dg(volgende)===1?'dag':'dagen'}`} · ${fmtD(volgende.datum)}</small></button>`:'<div><span>Volgend meetmoment</span><b>–</b></div>'}</div>
@@ -826,29 +824,216 @@ function renderOpl(){const el=$('#oplVG');if(!el)return;
 function oplToonMatrijs(id){const P=oplPlan(),x=P.toetsen.find(t=>t.id===id);if(!x)return;
   const rows=x.matrijs||x.onderwerpen.map(o=>({onderwerp:o})),som=k=>rows.reduce((a,r)=>a+(+r[k]||0),0),tot=BL.reduce((a,b)=>a+som(b.k),0);
   const cel=v=>v===undefined||v===''||v===null?'<td class="leeg">–</td>':`<td>${esc(String(v))}</td>`;
-  const gg=[['Vak',vakNaam(x.vak)],['Soort',x.soort==='formatief'?'Formatief (telt niet mee)':'Summatief (telt mee)'],['Datum',`week ${oplWeek(P,x.datum)}, ${fmtD(x.datum)}`],['Vorm',x.vorm],['Duur',x.duur],['Weging',x.weging===''||x.weging===undefined?'':x.weging],['Cesuur',x.cesuur]];
-  modal(`Toetsmatrijs · ${x.naam} · ${vakNaam(x.vak)}`,`${x.matrijs?'':`<p class="opl-sub"><span class="pill warn">Nog niet vastgesteld</span> Deze toetsmatrijs wordt later ingevuld: per onderwerp het aantal vragen op elk denkniveau, plus vorm, duur, weging en cesuur. De onderwerpen hieronder komen uit de leerlijn.</p>`}
+  const gg=[['Vak',vakNaam(x.vak)],['Soort',x.soort==='formatief'?'Formatief (telt niet mee)':'Summatief (telt mee)'],['Belang',x.stakes&&MX_STAKES[x.stakes]?MX_STAKES[x.stakes]+': '+MX_STAKES_UITLEG[x.stakes]:''],['Datum',`week ${oplWeek(P,x.datum)}, ${fmtD(x.datum)}`],['Vorm',x.vorm],['Duur',x.duur],['Weging',x.weging===''||x.weging===undefined?'':x.weging],['Cesuur',x.cesuur],['Feedback',x.feedback]];
+  modal(`Toetsmatrijs · ${x.naam} · ${vakNaam(x.vak)}`,`${x.matrijs?'':`<p class="opl-sub"><span class="pill warn">Nog niet vastgesteld</span> Er is voor deze toets nog geen matrijs: de onderwerpen hieronder komen uit de leerlijn. Via Toetsmatrijs beheren plaats je een matrijs of vul je hem zelf in.</p>`}
     <dl class="opl-gegevens">${gg.map(([k,v])=>`<dt>${k}</dt><dd>${v===undefined||v===''?'<span class="muted">volgt</span>':esc(String(v))}</dd>`).join('')}</dl>
-    <div class="opl-mxw"><table class="opl-mx"><thead><tr><th>Onderwerp</th>${BL.map(b=>`<th title="${esc(b.v)}">${b.n}</th>`).join('')}<th>Totaal</th></tr></thead><tbody>${rows.map(r=>{const t=BL.reduce((a,b)=>a+(+r[b.k]||0),0);return`<tr><td>${esc(r.onderwerp||'')}</td>${BL.map(b=>cel(r[b.k])).join('')}${x.matrijs?`<td><b>${t}</b></td>`:'<td class="leeg">–</td>'}</tr>`}).join('')}</tbody>${x.matrijs?`<tfoot><tr><th>Totaal</th>${BL.map(b=>`<th>${som(b.k)}</th>`).join('')}<th>${tot}</th></tr></tfoot>`:''}</table></div>`)}
-function oplSjabloon(){const P=oplPlan(),o={naam:'Toetsmatrijs (naam en versie)',_uitleg:'Vul per toets de gegevens in. soort: formatief of summatief. datum: JJJJ-MM-DD. vak: naam of id van het vak. matrijs: per onderwerp het aantal vragen per denkniveau (onthouden, begrijpen, toepassen, analyseren, evalueren, creeren). Importeer het bestand via Voortgang › Toetsmatrijs importeren.',
-  opleiding:{start:P.start,eind:P.eind},
-  toetsen:P.toetsen.map(x=>({naam:x.concept?(x.soort==='formatief'?'Formatieve':'Summatieve')+' toets '+vakNaam(x.vak):x.naam,vak:vakNaam(x.vak),soort:x.soort,datum:x.datum,vorm:'',duur:'',weging:x.soort==='summatief'?'':0,cesuur:'',matrijs:x.onderwerpen.map(t=>Object.assign({onderwerp:t},Object.fromEntries(BL.map(b=>[b.k,0]))))}))};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='toetsmatrijs-sjabloon.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+    <div class="opl-mxw"><table class="opl-mx"><thead><tr><th>Onderwerp</th>${BL.map(b=>`<th title="${esc(b.v)}">${b.n}</th>`).join('')}<th>Totaal</th></tr></thead><tbody>${rows.map(r=>{const t=BL.reduce((a,b)=>a+(+r[b.k]||0),0);return`<tr><td>${esc(r.onderwerp||'')}${r.leerdoel?`<small class="mx-ld">${esc(r.leerdoel)}</small>`:''}</td>${BL.map(b=>cel(r[b.k])).join('')}${x.matrijs?`<td><b>${t}</b></td>`:'<td class="leeg">–</td>'}</tr>`}).join('')}</tbody>${x.matrijs?`<tfoot><tr><th>Totaal</th>${BL.map(b=>`<th>${som(b.k)}</th>`).join('')}<th>${tot}</th></tr></tfoot>`:''}</table></div>
+    <div class="row">${S.opl.matrijs&&S.opl.matrijs.toetsen.some(t=>t.id===x.id)?`<button class="btn sm" data-mxbew="${S.opl.matrijs.toetsen.findIndex(t=>t.id===x.id)}">Deze toets bewerken</button>`:''}<button class="btn ghost sm" data-mxopen>Toetsmatrijs beheren</button></div>`)}
 function oplImporteer(f){const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){return agToast('Dit bestand is geen geldige toetsmatrijs (geen JSON).')}
-  const ts=Array.isArray(d)?d:d&&d.toetsen;if(!Array.isArray(ts)||!ts.length)return agToast('Geen toetsen gevonden in het bestand.');
-  const fout=ts.map((x,i)=>!x||typeof x!=='object'?`toets ${i+1} is leeg`:x.datum&&!isYmd(x.datum)?`toets ${i+1}: datum moet JJJJ-MM-DD zijn`:x.vak&&!oplVak(x.vak)?`toets ${i+1}: vak "${x.vak}" bestaat niet`:'').filter(Boolean);
-  if(fout.length)return agToast('Niet geïmporteerd: '+fout.slice(0,2).join('; ')+'.');
-  S.opl.matrijs=Array.isArray(d)?{toetsen:d}:{naam:typeof d.naam==='string'?d.naam.slice(0,80):'',opleiding:d.opleiding||null,toetsen:ts};S.opl.matrijs.geimporteerd=ymd(new Date());save();refreshAll();agToast(`Toetsmatrijs geïmporteerd: ${ts.length} toetsen.`)};r.readAsText(f)}
+  const n=mxNormaliseer(d,false);if(n.fout)return agToast('Niet geïmporteerd, er is niets gewijzigd: '+n.fout+'.');
+  if(S.opl.matrijs&&!confirm(`De huidige toetsmatrijs in zijn geheel vervangen door "${n.m.naam||f.name}" (${n.m.toetsen.length} toetsen)? Uitslagen van toetsen die vervallen gaan naar het archief. Je kunt dit direct ongedaan maken.`))return;
+  const g=mxVervang(n.m,'matrijs vervangen door '+(n.m.naam||f.name));if($('#modal').classList.contains('show'))mxBeheer();agToast(`Toetsmatrijs geplaatst: ${n.m.toetsen.length} toetsen`+(mxGevolg(g)?' ('+mxGevolg(g)+')':'')+'.')};r.readAsText(f)}
 function oplAanpassen(){const P=oplPlan();
   modal('Looptijd van de opleiding',`<p class="opl-sub">Kies de startdatum en hoeveel weken elk vak duurt. De laatste week van elk vak is de toetsweek: eerst de formatieve toets, aansluitend de summatieve toets.</p>
     <label class="opl-sub">Startdatum<br><input class="in" type="date" id="oplStart" value="${P.start}"></label>
     ${P.blokken.map(b=>`<label class="opl-sub">${esc(b.naam)} <span class="muted">(${b.onderwerpen.length} onderwerpen)</span><br><input class="in" type="number" min="2" max="52" data-oplw="${b.vak}" value="${b.weken}" style="width:110px"> weken</label>`).join('')}
-    ${S.opl.matrijs?`<p class="opl-sub">Er is een toetsmatrijs geïmporteerd${S.opl.matrijs.naam?` (${esc(S.opl.matrijs.naam)})`:''}. <button class="btn ghost sm" id="oplWeg">Matrijs verwijderen</button></p>`:''}
-    <div class="row"><button class="btn sm" id="oplOk">Opslaan</button><button class="btn ghost sm" id="oplSj">Sjabloon toetsmatrijs downloaden</button></div>`);
+    <p class="opl-sub">Toetsen, data en de toetsmatrijs zelf wijzig je via <button class="btn ghost sm" data-mxopen>Toetsmatrijs beheren</button></p>
+    <div class="row"><button class="btn sm" id="oplOk">Opslaan</button></div>`);
   $('#oplOk').onclick=()=>{const st=$('#oplStart').value;if(isYmd(st))S.opl.start=st;$$('[data-oplw]').forEach(i=>{const n=Math.round(+i.value);if(n>=2&&n<=52)S.opl.weken[i.dataset.oplw]=n});save();closeModal();refreshAll()};
-  $('#oplSj').onclick=oplSjabloon;
-  const w=$('#oplWeg');if(w)w.onclick=()=>{if(confirm('De geïmporteerde toetsmatrijs verwijderen? De app toont dan weer het concept.')){S.opl.matrijs=null;save();closeModal();refreshAll()}}}
+}
 $('#oplFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)oplImporteer(f)};
+/* ---------- Toetsmatrijs beheren: bewerken, verwijderen en vervangen ----------
+   Eén bron: S.opl.matrijs. Elke wijziging (één toets of de hele matrijs) loopt via mxVervang:
+   1. eerst controleren (mxNormaliseer), pas daarna iets aanpassen;
+   2. een volledige momentopname bewaren, zodat de laatste wijziging ongedaan kan;
+   3. uitslagen van toetsen die vervallen gaan naar het archief (niets gaat stil verloren);
+   4. vervallen toetsen verdwijnen uit de agenda, dan pas wordt de nieuwe matrijs geplaatst. */
+const MX_STAKES={laag:'Laag',midden:'Midden',hoog:'Hoog'};
+const MX_STAKES_UITLEG={laag:'oefenen met feedback, telt niet mee',midden:'voortgangsmeting, telt licht mee',hoog:'beslismoment, telt mee'};
+const mxId=()=>'mx'+now().toString(36)+Math.random().toString(36).slice(2,6);
+const mxIn=(s,r)=>[...r.querySelectorAll(s)];
+const mxKloon=o=>o==null?o:JSON.parse(JSON.stringify(o));
+const mxTot=x=>(x.matrijs||[]).reduce((a,r)=>a+BL.reduce((s,b)=>s+(+r[b.k]||0),0),0);
+function mxNormaliseer(d,leegMag){
+  if(d==null)return{m:null};
+  if(typeof d!=='object')return{fout:'Het bestand is geen toetsmatrijs.'};
+  const ts=Array.isArray(d)?d:d.toetsen;
+  if(!Array.isArray(ts)||(!ts.length&&!leegMag))return{fout:'Geen toetsen gevonden.'};
+  const fout=[],ids=new Set();
+  const toetsen=ts.map((x,i)=>{
+    if(!x||typeof x!=='object'){fout.push(`toets ${i+1} is leeg`);return null}
+    if(x.datum&&!isYmd(x.datum))fout.push(`toets ${i+1}: datum moet JJJJ-MM-DD zijn`);
+    if(x.vak&&!oplVak(x.vak))fout.push(`toets ${i+1}: vak "${x.vak}" bestaat niet in de app`);
+    let id=str(x.id,40)||'m'+i;if(ids.has(id))id=mxId();ids.add(id);
+    const rows=(Array.isArray(x.matrijs)?x.matrijs:[]).filter(r=>r&&typeof r==='object').map(r=>{
+      const o={onderwerp:str(r.onderwerp,120),leerdoel:str(r.leerdoel,300)};
+      if(Array.isArray(r.onderwerpen)&&r.onderwerpen.length)o.onderwerpen=r.onderwerpen.map(t=>str(t,120)).filter(Boolean);
+      BL.forEach(b=>{const n=Math.round(+r[b.k]||0);if(!(n>=0&&n<=500))fout.push(`toets ${i+1}: aantal bij ${b.n} moet tussen 0 en 500 liggen`);o[b.k]=Math.max(0,Math.min(500,n||0))});return o}).filter(r=>r.onderwerp||r.leerdoel);
+    const sum=/sum/i.test(x.soort||''),v=oplVak(x.vak);
+    return{id,naam:str(x.naam,80)||'Toets '+(i+1),vak:v?v.id:'',soort:sum?'summatief':'formatief',stakes:MX_STAKES[x.stakes]?x.stakes:(sum?'hoog':'laag'),
+      datum:isYmd(x.datum)?x.datum:'',vorm:str(x.vorm,120),duur:str(x.duur,40),weging:x.weging==null?'':str(x.weging,20),cesuur:str(x.cesuur,160),feedback:str(x.feedback,400),matrijs:rows}}).filter(Boolean);
+  if(fout.length)return{fout:fout.slice(0,3).join('; ')};
+  const o=d.opleiding&&typeof d.opleiding==='object'?{start:isYmd(d.opleiding.start)?d.opleiding.start:'',eind:isYmd(d.opleiding.eind)?d.opleiding.eind:''}:null;
+  return{m:{naam:Array.isArray(d)?'':str(d.naam,80),versie:Array.isArray(d)?'':str(d.versie,20),status:d.status==='concept'?'concept':'vastgesteld',bron:Array.isArray(d)?'':str(d.bron,500),beslisregel:Array.isArray(d)?'':str(d.beslisregel,400),
+    opleiding:o&&(o.start||o.eind)?o:null,toetsen,gewijzigd:ymd(new Date())}}}
+function mxVervang(nieuw,melding){
+  const oudP=oplPlan();
+  const snap={matrijs:mxKloon(S.opl.matrijs),uitslag:mxKloon(S.opl.uitslag||{}),gedaan:mxKloon(S.opl.gedaan||{}),archief:mxKloon(S.opl.archief||[]),agenda:mxKloon((S.agenda||[]).filter(a=>String(a.id).startsWith('eopl-'))),melding,t:now()};
+  S.opl.matrijs=nieuw?mxKloon(nieuw):null;if(S.opl.matrijs)S.opl.matrijs.gewijzigd=ymd(new Date());
+  const blijft=new Set(oplPlan().toetsen.map(t=>t.id));
+  S.opl.uitslag=S.opl.uitslag||{};S.opl.archief=S.opl.archief||[];let gearch=0,uitAg=0;
+  oudP.toetsen.filter(t=>!blijft.has(t.id)).forEach(t=>{
+    const u=S.opl.uitslag[t.id],g=S.opl.gedaan[t.id];
+    if(u||g){S.opl.archief.push({id:t.id,naam:t.naam,vak:t.vak,soort:t.soort,datum:t.datum,uitslag:u||null,gedaan:g||null,matrijs:(snap.matrijs&&snap.matrijs.naam)||'concept',tot:ymd(new Date())});gearch++}
+    delete S.opl.uitslag[t.id];delete S.opl.gedaan[t.id];
+    const n=S.agenda.length;S.agenda=S.agenda.filter(a=>!(a.id==='eopl-'+t.id&&!a.done));uitAg+=n-S.agenda.length;
+    if(OPL_SEL===t.id)OPL_SEL=null});
+  // data van toetsen die blijven: agenda-afspraak meeverhuizen als de datum is veranderd
+  oplPlan().toetsen.forEach(t=>{const a=S.agenda.find(a=>a.id==='eopl-'+t.id&&!a.done);if(a&&a.date!==t.datum)a.date=t.datum});
+  S.opl.mxVorige=snap;save();refreshAll();
+  return{gearch,uitAg}}
+function mxTerug(){const v=S.opl.mxVorige;if(!v)return;
+  const nu=S.opl.uitslag||{};S.opl.matrijs=v.matrijs;S.opl.uitslag=Object.assign({},v.uitslag,nu);S.opl.gedaan=Object.assign({},v.gedaan,S.opl.gedaan||{});S.opl.archief=v.archief;
+  S.agenda=S.agenda.filter(a=>!String(a.id).startsWith('eopl-')).concat(v.agenda);S.opl.mxVorige=null;save();refreshAll();agToast('Ongedaan gemaakt: '+(v.melding||'laatste wijziging')+'.')}
+function mxModal(t,h){modal(t,h);$('#modal').classList.add('breed')}
+
+/* De moderne matrijs (concept), opgebouwd volgens:
+   - Cito, toetsmatrijs in 5 stappen: onderwerpen, denkniveaus, weging, aantal vragen per onderwerp en niveau;
+   - herziene taxonomie van Bloom (zes niveaus), met nadruk op toepassen en analyseren;
+   - constructive alignment: per rij een leerdoel dat in de toets terugkomt;
+   - programmatisch toetsen: laag-stakes oefentoets met feedback vóór de hoog-stakes toetsen,
+     en een eindoordeel per vak op basis van meerdere meetmomenten (kennis én praktijk). */
+const MX_MODERN={
+  mc:{kennis:[
+    ['Spelalfabet en cijfers','Spelt namen, roepnamen en getallen foutloos en vlot met het NATO-spelalfabet en de juiste cijferuitspraak.',['NATO-spelalfabet','Alfabet A tot M','Alfabet N tot Z','Cijfers uitspreken','Spellen en cijfers aankondigen','Telefoonalfabet en NATO-spelalfabet'],[2,1,3,1,0,0],[1,1,2,0,0,0]],
+    ['Procedurewoorden','Kiest in een gegeven situatie het juiste procedurewoord en legt het verschil uit (bijvoorbeeld ROGER tegenover WILCO).',['ROGER','WILCO','OVER en OUT','SAY AGAIN'],[1,2,3,2,0,0],[1,1,2,0,0,0]],
+    ['Verbinding opbouwen en controleren','Bouwt een verbinding op volgens de oproepvolgorde, voert een radio check uit en beoordeelt de kwaliteit van de verbinding.',['Oproepvolgorde','Radio check','RSVP','Netleider'],[1,2,4,2,1,0],[0,1,2,1,0,0]],
+    ['Verbindingsdiscipline en COMSEC','Past verbindingsdiscipline en COMSEC-regels toe en herkent overtredingen in een netverkeer.',['Verbindingsdiscipline','COMSEC'],[1,2,2,2,1,0],[1,1,1,1,0,0]],
+    ['Tijd en berichten','Noteert tijden in Zulu-tijd en stelt een SALUTE-rapport en een 9-liner MEDEVAC volledig en in de juiste volgorde op.',['Zulu-tijd','SALUTE-rapport','9-liner MEDEVAC'],[1,1,3,1,1,0],[0,1,2,1,0,0]]],
+   praktijk:[
+    ['Verbinding opbouwen en afsluiten','Volgt de oproepvolgorde, gebruikt de juiste procedurewoorden en sluit correct af.',['Oproepvolgorde','OVER en OUT','ROGER','WILCO'],'toepassen'],
+    ['Spellen en getallen doorgeven','Geeft namen, coördinaten en getallen foutloos door met het NATO-spelalfabet.',['NATO-spelalfabet','Cijfers uitspreken'],'toepassen'],
+    ['Discipline en COMSEC in het net','Houdt het net kort en zakelijk en geeft geen gevoelige informatie in klare taal.',['Verbindingsdiscipline','COMSEC'],'toepassen'],
+    ['Slechte verbinding oplossen','Herkent een slechte verbinding (RSVP), zoekt de oorzaak en neemt passende maatregelen.',['RSVP','Radio check'],'analyseren'],
+    ['Bericht opstellen en doorgeven','Stelt onder tijdsdruk een SALUTE-rapport of 9-liner MEDEVAC op en geeft het door.',['SALUTE-rapport','9-liner MEDEVAC'],'creeren'],
+    ['Reflectie op eigen optreden','Beoordeelt het eigen netverkeer en noemt twee concrete verbeterpunten.',[],'evalueren']]},
+  ant:{kennis:[
+    ['Golven en frequentiebanden','Rekent tussen frequentie en golflengte en plaatst HF, VHF en UHF met hun toepassing.',['Frequentie en golflengte','Frequentiebanden HF, VHF en UHF'],[2,2,3,1,0,0],[1,1,2,0,0,0]],
+    ['Voortplanting','Verklaart grondgolf, ruimtegolf, NVIS en zichtlijn en kiest de juiste voortplanting bij een gegeven afstand en terrein.',['Grondgolf','Ruimtegolf en dode zone','NVIS','Zichtlijn en radiohorizon','Polarisatie'],[1,2,3,2,1,0],[1,1,1,1,0,0]],
+    ['Antennetypen en berekenen','Berekent de lengte van een dipool en kiest het passende antennetype bij een opdracht.',['Lengte van een dipool','Zweepantenne','Dipool en inverted V','Richtantennes en winst'],[1,1,4,2,0,0],[0,1,2,1,0,0]],
+    ['Aanpassing en voeding','Verklaart impedantie en SWR, gebruikt de antennetuner en beoordeelt kabels, connectoren en aarding.',['Impedantie en SWR','Antennetuner','Coaxkabel en connectoren','Tegencapaciteit en aarding'],[1,2,3,2,1,0],[1,1,1,1,0,0]],
+    ['Opstellen, veiligheid en storingen','Kiest een opstelplaats met oog op terrein, veiligheid en EMCON en zoekt storingen systematisch op.',['Opstellen en terrein','Veiligheid bij antennes','Antennes en EMCON','Storingen zoeken'],[1,1,2,1,1,0],[0,1,2,1,0,0]]],
+   praktijk:[
+    ['Dipool berekenen en opbouwen','Berekent de beenlengte voor een opgegeven frequentie en bouwt de dipool correct op.',['Lengte van een dipool','Dipool en inverted V'],'creeren'],
+    ['SWR meten en aanpassen','Meet de SWR, verklaart de waarde en past de antenne of tuner aan tot een bruikbare waarde.',['Impedantie en SWR','Antennetuner'],'analyseren'],
+    ['Opstelplaats kiezen','Kiest en verantwoordt een opstelplaats met oog op terrein, voortplanting en EMCON.',['Opstellen en terrein','Antennes en EMCON'],'evalueren'],
+    ['Veilig werken','Werkt volgens de veiligheidsregels bij masten, hoogspanning en zenden.',['Veiligheid bij antennes'],'toepassen'],
+    ['Storing zoeken','Spoort een ingebouwde storing op met een vaste, logische aanpak.',['Storingen zoeken','Coaxkabel en connectoren'],'analyseren']]}};
+function mxModern(){
+  const BK=BL.map(b=>b.k),rij=(o,l,ow,a)=>Object.assign({onderwerp:o,leerdoel:l,onderwerpen:ow},Object.fromEntries(BK.map((k,i)=>[k,a[i]||0])));
+  const toetsen=S.vakken.flatMap(v=>{
+    let d=MX_MODERN[v.id];
+    if(!d){const tp=vakTopics(v.id),gr=[];for(let i=0;i<tp.length;i+=4)gr.push(tp.slice(i,i+4));
+      d={kennis:gr.map(g=>[g.join(', '),`Legt ${g.join(', ')} uit en past het toe in een praktijksituatie.`,g,[1,1,2,1,0,0],[1,1,1,0,0,0]]),
+         praktijk:gr.slice(0,5).map(g=>[g[0],`Laat in een praktijkopdracht zien dat de lerende ${g[0]} beheerst.`,g,'toepassen'])}}
+    const nm=v.naam;
+    return[
+      {id:'f-'+v.id,naam:'Formatieve kennistoets '+nm,vak:v.id,soort:'formatief',stakes:'laag',vorm:'Digitaal: meerkeuze en korte open vragen',duur:'40 min',weging:'0',cesuur:'Geen cijfer: feedback per leerdoel',
+        feedback:'Direct na afloop per leerdoel: wat ging goed en wat moet je herhalen. Nikita maakt er een herstelplan van voor de summatieve toetsen.',matrijs:d.kennis.map(([o,l,ow,,f])=>rij(o,l,ow,f))},
+      {id:'s-'+v.id,naam:'Summatieve kennistoets '+nm,vak:v.id,soort:'summatief',stakes:'hoog',vorm:'Digitaal: meerkeuze en open casusvragen',duur:'60 min',weging:'40%',cesuur:'70% van de punten (cijfer 5,5)',
+        feedback:'Uitslag met toelichting per leerdoel binnen 5 werkdagen; inzage en herkansing volgens het examenreglement.',matrijs:d.kennis.map(([o,l,ow,s])=>rij(o,l,ow,s))},
+      {id:'p-'+v.id,naam:'Praktijktoets '+nm,vak:v.id,soort:'summatief',stakes:'hoog',vorm:'Praktijkopdracht met beoordelingsrubric, twee beoordelaars',duur:'45 min',weging:'60%',cesuur:'Alle kritische criteria voldoende en minimaal 70% van de rubricpunten',
+        feedback:'Mondelinge nabespreking direct na de opdracht en een ingevuld rubricformulier.',matrijs:d.praktijk.map(([o,l,ow,k])=>rij(o,l,ow,BK.map(x=>x===k?1:0)))}]});
+  return{naam:'Toetsmatrijs Opleiding Verbindingsdienst',versie:'2026.1',status:'concept',
+    bron:'Opgebouwd volgens de Cito-werkwijze voor een toetsmatrijs in 5 stappen, de herziene taxonomie van Bloom en programmatisch toetsen: per vak een oefentoets met feedback (laag belang) vóór de kennistoets en de praktijktoets (hoog belang). Bij praktijktoetsen telt elke rij als één beoordelingscriterium.',
+    beslisregel:'Een vak is behaald als de kennistoets en de praktijktoets samen (40% en 60%) minimaal 5,5 zijn en geen van beide lager dan 5,0. De summatieve toetsen maak je pas na de formatieve toets en de feedback daarop.',
+    opleiding:null,toetsen,gewijzigd:ymd(new Date())}}
+
+function mxBeheer(){const M=S.opl.matrijs,P=oplPlan(),v=S.opl.mxVorige,ar=S.opl.archief||[];
+  mxModal('Toetsmatrijs beheren',`<div class="mx">
+   ${M?`<form class="mx-kop" data-mxkop>
+      <label>Naam<input class="in" name="naam" maxlength="80" value="${esc(M.naam||'')}"></label>
+      <label>Versie<input class="in" name="versie" maxlength="20" value="${esc(M.versie||'')}"></label>
+      <label>Status<select class="in" name="status"><option value="concept"${M.status==='concept'?' selected':''}>Concept</option><option value="vastgesteld"${M.status!=='concept'?' selected':''}>Vastgesteld</option></select></label>
+      <label class="mx-breed">Verantwoording<textarea class="in" name="bron" rows="2" maxlength="500">${esc(M.bron||'')}</textarea></label>
+      <label class="mx-breed">Beslisregel per vak<textarea class="in" name="beslisregel" rows="2" maxlength="400">${esc(M.beslisregel||'')}</textarea></label>
+      <div class="row mx-breed"><button class="btn sm">Gegevens opslaan</button><span class="muted">Laatst gewijzigd ${M.gewijzigd?fmtD(M.gewijzigd):'onbekend'}</span></div></form>
+    <div class="opl-mxw"><table class="opl-mx mx-lijst"><thead><tr><th>Toets</th><th>Vak</th><th>Soort</th><th>Belang</th><th>Datum</th><th>Vragen / criteria</th><th>Weging</th><th aria-label="Acties"></th></tr></thead><tbody>
+    ${M.toetsen.length?M.toetsen.map((x,i)=>{const p=P.toetsen.find(t=>t.id===x.id);return`<tr><td>${esc(x.naam)}</td><td>${esc(vakNaam(x.vak)||'–')}</td><td>${x.soort==='summatief'?'Summatief':'Formatief'}</td><td>${MX_STAKES[x.stakes]||'–'}</td><td>${x.datum?fmtD(x.datum):`<span class="muted">${p?fmtD(p.datum):''} (automatisch)</span>`}</td><td>${mxTot(x)||'–'}</td><td>${esc(x.weging===''?'–':String(x.weging))}</td><td class="mx-act"><button class="btn ghost sm" data-mxbew="${i}">Bewerken</button><button class="btn ghost sm" data-mxweg="${i}" aria-label="${esc(x.naam)} verwijderen">Verwijderen</button></td></tr>`}).join(''):'<tr><td colspan="8" class="leeg">Nog geen toetsen. Voeg er een toe; tot die tijd toont de tijdlijn het concept.</td></tr>'}
+    </tbody></table></div>
+    <div class="row"><button class="btn sm" data-mxnieuw>Toets toevoegen</button></div>`
+   :`<p class="opl-sub"><span class="pill warn">Geen toetsmatrijs</span> De tijdlijn toont nu een concept op basis van de leerlijn. Plaats de moderne matrijs, importeer een bestand of begin met een lege matrijs.</p>`}
+   <div class="mx-acties">
+     <button class="btn ghost sm" data-mxmodern>${M?'Vervangen door de moderne matrijs':'Moderne matrijs plaatsen'}</button>
+     <button class="btn ghost sm" data-mximp>${M?'Vervangen door een bestand':'Bestand importeren'}</button>
+     ${M?'<button class="btn ghost sm" data-mxexp>Exporteren (JSON)</button><button class="btn ghost sm mx-gevaar" data-mxalles>Hele matrijs verwijderen</button>':'<button class="btn ghost sm" data-mxleeg>Lege matrijs</button>'}
+     ${v?`<button class="btn ghost sm" data-mxterug>Ongedaan maken: ${esc(v.melding||'laatste wijziging')}</button>`:''}
+   </div>
+   ${ar.length?`<details class="mx-arch"><summary>Archief: ${ar.length} ${ar.length===1?'uitslag':'uitslagen'} van vervallen toetsen</summary><ul>${ar.slice(-30).reverse().map(a=>`<li>${esc(a.naam)}${a.vak?' · '+esc(vakNaam(a.vak)):''}${a.uitslag?' · uitslag '+esc(a.uitslag.score||(a.uitslag.behaald?'behaald':a.uitslag.behaald===false?'niet behaald':'ingevoerd')):' · gemaakt'} · vervallen op ${fmtD(a.tot)}</li>`).join('')}</ul></details>`:''}
+  </div>`)}
+function mxRij(r){return`<tr data-ow="${esc(JSON.stringify(r.onderwerpen||[]))}"><td><input class="in" name="o" maxlength="120" value="${esc(r.onderwerp||'')}" aria-label="Onderwerp" placeholder="Onderwerp"></td><td><textarea class="in" name="l" maxlength="300" rows="3" aria-label="Leerdoel" placeholder="De lerende kan …">${esc(r.leerdoel||'')}</textarea></td>${BL.map(b=>`<td><input class="in mx-n" type="number" min="0" max="500" step="1" name="${b.k}" value="${+r[b.k]||0}" aria-label="${b.n}"></td>`).join('')}<td><button type="button" class="icobtn" data-mxrijweg aria-label="Rij verwijderen">✕</button></td></tr>`}
+function mxToetsForm(i){const M=S.opl.matrijs;if(!M)return;const x=i>=0?M.toetsen[i]:{naam:'',vak:S.vak||(S.vakken[0]||{}).id||'',soort:'formatief',stakes:'laag',datum:'',vorm:'',duur:'',weging:'',cesuur:'',feedback:'',matrijs:[]};if(!x)return;
+  const opt=(a,w)=>a.map(([k,n])=>`<option value="${esc(k)}"${k===w?' selected':''}>${esc(n)}</option>`).join('');
+  mxModal(i>=0?'Toets bewerken':'Toets toevoegen',`<form class="mx" data-mxtoets="${i}">
+    <div class="mx-tf">
+      <label class="mx-2">Naam<input class="in" name="naam" maxlength="80" required value="${esc(x.naam)}"></label>
+      <label>Vak<select class="in" name="vak">${opt(S.vakken.map(v=>[v.id,v.naam]),x.vak)}</select></label>
+      <label>Soort<select class="in" name="soort">${opt([['formatief','Formatief'],['summatief','Summatief']],x.soort)}</select></label>
+      <label class="mx-2">Belang<select class="in" name="stakes">${opt(Object.keys(MX_STAKES).map(k=>[k,MX_STAKES[k]+': '+MX_STAKES_UITLEG[k]]),x.stakes)}</select></label>
+      <label><span>Datum <span class="muted">(leeg = automatisch)</span></span><input class="in" type="date" name="datum" value="${esc(x.datum||'')}"></label>
+      <label>Weging<input class="in" name="weging" maxlength="20" value="${esc(x.weging===''?'':String(x.weging))}" placeholder="Bijv. 40%"></label>
+      <label>Duur<input class="in" name="duur" maxlength="40" value="${esc(x.duur||'')}" placeholder="Bijv. 60 min"></label>
+      
+      <label class="mx-3">Vorm<input class="in" name="vorm" maxlength="120" value="${esc(x.vorm||'')}"></label>
+      <label class="mx-breed">Cesuur<input class="in" name="cesuur" maxlength="160" value="${esc(x.cesuur||'')}"></label>
+      <label class="mx-breed">Feedback<textarea class="in" name="feedback" rows="2" maxlength="400">${esc(x.feedback||'')}</textarea></label>
+    </div>
+    <div class="opl-mxw"><table class="opl-mx mx-rijen"><thead><tr><th>Onderwerp</th><th>Leerdoel</th>${BL.map(b=>`<th title="${esc(b.v)}">${b.n}</th>`).join('')}<th aria-label="Verwijderen"></th></tr></thead><tbody>${(x.matrijs||[]).map(mxRij).join('')}</tbody>
+      <tfoot><tr><th colspan="2">Totaal <span class="mx-som">${mxTot(x)}</span></th>${BL.map(b=>`<th data-mxs="${b.k}">${(x.matrijs||[]).reduce((a,r)=>a+(+r[b.k]||0),0)}</th>`).join('')}<th></th></tr></tfoot></table></div>
+    <div class="row"><button type="button" class="btn ghost sm" data-mxrij>Rij toevoegen</button><button type="button" class="btn ghost sm" data-mxvak>Onderwerpen van het vak overnemen</button></div>
+    <div class="row mx-acties"><button class="btn sm">Opslaan</button><button type="button" class="btn ghost sm" data-mxterugnaar>Annuleren</button></div></form>`);
+  $('#mBody [name="naam"]')?.focus()}
+function mxSom(f){BL.forEach(b=>{const s=mxIn(`tbody [name="${b.k}"]`,f).reduce((a,i)=>a+(Math.max(0,+i.value)||0),0),c=f.querySelector(`[data-mxs="${b.k}"]`);if(c)c.textContent=s});
+  const t=f.querySelector('.mx-som');if(t)t.textContent=mxIn('tbody .mx-n',f).reduce((a,i)=>a+(Math.max(0,+i.value)||0),0)}
+function mxToetsOpslaan(f){const M=mxKloon(S.opl.matrijs),i=+f.dataset.mxtoets,g=n=>f.elements[n].value.trim();
+  if(!g('naam'))return agToast('Geef de toets een naam.');
+  const rows=mxIn('tbody tr',f).map(tr=>{const q=n=>tr.querySelector(`[name="${n}"]`).value.trim();let ow=[];try{ow=JSON.parse(tr.dataset.ow||'[]')}catch(e){}
+    const o={onderwerp:q('o'),leerdoel:q('l')};if(ow.length)o.onderwerpen=ow;BL.forEach(b=>o[b.k]=+q(b.k));return o});
+  const t={id:i>=0?M.toetsen[i].id:mxId(),naam:g('naam'),vak:g('vak'),soort:g('soort'),stakes:g('stakes'),datum:g('datum'),vorm:g('vorm'),duur:g('duur'),weging:g('weging'),cesuur:g('cesuur'),feedback:g('feedback'),matrijs:rows};
+  if(i>=0)M.toetsen[i]=t;else M.toetsen.push(t);
+  const r=mxNormaliseer(Object.assign(M,{status:M.status}),true);if(r.fout)return agToast('Niet opgeslagen: '+r.fout+'.');
+  mxVervang(r.m,`toets "${t.naam}" ${i>=0?'bewerkt':'toegevoegd'}`);mxBeheer();agToast(i>=0?'Toets opgeslagen.':'Toets toegevoegd.')}
+function mxExporteer(){const M=S.opl.matrijs;if(!M)return;const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({_uitleg:'Toetsmatrijs van A.I.D, Agent. Pas aan en importeer via Voortgang › Toetsmatrijs beheren. soort: formatief of summatief; stakes: laag, midden of hoog; datum: JJJJ-MM-DD of leeg (automatisch); per rij het aantal vragen per denkniveau van Bloom.'},M),null,2)],{type:'application/json'}));
+  const sl=(M.naam||'opleiding').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/^toetsmatrijs-?/,'');a.download=`toetsmatrijs-${sl?sl+'-':''}${M.versie?M.versie.replace(/[^\w.]+/g,'-')+'-':''}${ymd(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function mxGevolg(r){return[r.gearch?`${r.gearch} ${r.gearch===1?'uitslag':'uitslagen'} naar het archief`:'',r.uitAg?`${r.uitAg} uit de agenda`:''].filter(Boolean).join(', ')}
+document.addEventListener('submit',e=>{const f=e.target;
+  if(f.matches('[data-mxkop]')){e.preventDefault();const M=mxKloon(S.opl.matrijs);['naam','versie','status','bron','beslisregel'].forEach(k=>M[k]=f.elements[k].value.trim());
+    const r=mxNormaliseer(M,true);if(r.fout)return agToast('Niet opgeslagen: '+r.fout+'.');r.m.status=M.status==='concept'?'concept':'vastgesteld';mxVervang(r.m,'gegevens van de matrijs gewijzigd');mxBeheer();agToast('Gegevens opgeslagen.')}
+  else if(f.matches('[data-mxtoets]')){e.preventDefault();mxToetsOpslaan(f)}});
+document.addEventListener('input',e=>{const f=e.target.closest('[data-mxtoets]');if(f&&e.target.classList.contains('mx-n'))mxSom(f)});
+document.addEventListener('click',e=>{const b=e.target.closest('#modal button, [data-mxopen]');if(!b)return;const d=b.dataset;
+  if('mxopen' in d)return mxBeheer();
+  if('mxbew' in d)return mxToetsForm(+d.mxbew);
+  if('mxnieuw' in d)return mxToetsForm(-1);
+  if('mxterugnaar' in d)return mxBeheer();
+  if('mxweg' in d){const M=mxKloon(S.opl.matrijs),x=M.toetsen[+d.mxweg];if(!x)return;
+    if(!confirm(`"${x.naam}" verwijderen uit de toetsmatrijs? Een uitslag gaat naar het archief. Je kunt dit direct ongedaan maken.`))return;
+    M.toetsen.splice(+d.mxweg,1);const r=mxVervang(M,`toets "${x.naam}" verwijderd`);mxBeheer();return agToast('Toets verwijderd'+(mxGevolg(r)?' ('+mxGevolg(r)+')':'')+'.')}
+  if('mxalles' in d){const n=S.opl.matrijs.toetsen.length;
+    if(!confirm(`De hele toetsmatrijs verwijderen? Alle ${n} toetsen verdwijnen uit de tijdlijn en de agenda; uitslagen gaan naar het archief. De tijdlijn toont daarna het concept. Je kunt dit direct ongedaan maken.`))return;
+    const r=mxVervang(null,'matrijs verwijderd');mxBeheer();return agToast('Toetsmatrijs verwijderd'+(mxGevolg(r)?' ('+mxGevolg(r)+')':'')+'.')}
+  if('mxmodern' in d){if(S.opl.matrijs&&!confirm('De huidige toetsmatrijs in zijn geheel vervangen door de moderne matrijs? Uitslagen van toetsen die vervallen gaan naar het archief. Je kunt dit direct ongedaan maken.'))return;
+    const r=mxVervang(mxModern(),'moderne matrijs geplaatst');mxBeheer();return agToast('Moderne toetsmatrijs geplaatst'+(mxGevolg(r)?' ('+mxGevolg(r)+')':'')+'.')}
+  if('mxleeg' in d){mxVervang({naam:'Toetsmatrijs',versie:'',status:'concept',bron:'',beslisregel:'',opleiding:null,toetsen:[]},'lege matrijs aangemaakt');return mxBeheer()}
+  if('mximp' in d)return $('#oplFile').click();
+  if('mxexp' in d)return mxExporteer();
+  if('mxterug' in d){mxTerug();return mxBeheer()}
+  if('mxrij' in d){const tb=b.closest('form').querySelector('tbody');tb.insertAdjacentHTML('beforeend',mxRij({}));tb.lastElementChild.querySelector('input').focus();return}
+  if('mxrijweg' in d){const f=b.closest('form');b.closest('tr').remove();return mxSom(f)}
+  if('mxvak' in d){const f=b.closest('form'),tb=f.querySelector('tbody'),al=new Set(mxIn('tbody tr',f).flatMap(tr=>{let ow=[];try{ow=JSON.parse(tr.dataset.ow||'[]')}catch(e){}return[tr.querySelector('[name="o"]').value.trim(),...ow]}));
+    const nw=vakTopics(f.elements.vak.value).filter(t=>!al.has(t));nw.forEach(t=>tb.insertAdjacentHTML('beforeend',mxRij({onderwerp:t,onderwerpen:[t]})));return agToast(nw.length?`${nw.length} onderwerpen toegevoegd.`:'Alle onderwerpen van dit vak staan er al in.')}});
+
 $('#oplVG').addEventListener('submit',e=>{const f=e.target.closest('[data-tl-form]');if(!f)return;e.preventDefault();const id=OPL_SEL;if(!id)return;
   const sc=f.score.value.trim().slice(0,20),bh=f.behaald.value,op=f.opm.value.trim().slice(0,200);if(!sc&&bh===''){agToast('Vul een score in of kies een resultaat.');return f.score.focus()}
   S.opl.uitslag=S.opl.uitslag||{};S.opl.uitslag[id]={score:sc,behaald:bh===''?null:bh==='1',opm:op,datum:ymd(new Date())};S.opl.gedaan[id]=S.opl.gedaan[id]||ymd(new Date());OPL_EDIT=false;save();renderOpl();agToast('Uitslag opgeslagen.')});
@@ -861,7 +1046,7 @@ $('#oplVG').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.hasAttribute('data-tl-uitweg')){if(confirm('Deze uitslag verwijderen?')){delete S.opl.uitslag[OPL_SEL];delete S.opl.gedaan[OPL_SEL];save();renderOpl()}return}
   if(b.closest('.oh-dd')){const d=b.closest('details');if(d)d.open=false}
   if(b.id==='oplEdit')return oplAanpassen();
-  if(b.id==='oplImp')return modal('Toetsmatrijs importeren',`<p class="opl-sub">De toetsmatrijs wordt aangeleverd als JSON-bestand. Download eerst het sjabloon: daarin staan alle toetsen en onderwerpen al klaar, je vult alleen de aantallen, vorm, duur, weging en cesuur in.</p><div class="row"><button class="btn sm" id="oplKies">Bestand kiezen</button><button class="btn ghost sm" id="oplSj2">Sjabloon downloaden</button></div>`),$('#oplKies').onclick=()=>{closeModal();$('#oplFile').click()},$('#oplSj2').onclick=oplSjabloon;
+  if(b.id==='oplImp')return mxBeheer();
   if(b.id==='oplAg'){const P=oplPlan(),t=ymd(new Date());let n=0;P.toetsen.filter(x=>x.datum>=t).forEach(x=>{const id='eopl-'+x.id;if(S.agenda.some(a=>a.id===id))return;S.agenda.push({id,date:x.datum,time:'09:00',kind:'Toets',title:`${x.soort==='formatief'?'Formatieve':'Summatieve'} toets ${vakNaam(x.vak)}`,done:false});n++});save();refreshAll();return agToast(n?`${n} toetsmomenten in je agenda gezet.`:'Alle komende toetsen staan al in je agenda.')}
   if(b.dataset.oplMx)return oplToonMatrijs(b.dataset.oplMx);
   if(b.dataset.oplOef){setVak(b.dataset.oplOef);go('oef');const m=$('[data-m=mix]');if(m)m.click();return}
@@ -1043,7 +1228,7 @@ function IB(t){return`<button class="ib" type="button" aria-label="Uitleg" data-
     e.preventDefault();e.stopPropagation();if(cur===b)return hide();hide();cur=b;b.classList.add('on');const th=b.dataset.tiphtml&&TIPS_HTML[b.dataset.tiphtml];if(th){box.innerHTML=th();box.classList.add('rijk')}else{box.textContent=b.dataset.tip;box.classList.remove('rijk')}box.style.display='block';
     const r=b.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;let x=Math.min(innerWidth-w-8,Math.max(8,r.left-12)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;y=Math.max(8,Math.min(y,innerHeight-h-8));box.style.left=x+'px';box.style.top=y+'px'},true);
   addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,true);addEventListener('resize',hide)})();
-function modal(title,html){$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#modal').classList.add('show')}
+function modal(title,html){$('#modal').classList.remove('breed');$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#modal').classList.add('show')}
 const closeModal=()=>$('#modal').classList.remove('show');
 $('#mClose').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 function renderSources(){
@@ -1435,6 +1620,9 @@ const BL=[
   {k:'evalueren',n:'Evalueren',v:'beoordelen en feedback geven'},
   {k:'creeren',n:'Creëren',v:'iets nieuws maken'}];
 const KERN=['toepassen','analyseren','evalueren','creeren'];
+/* moderne toetsmatrijs één keer automatisch plaatsen (daarna nooit stiekem terugzetten) */
+if(!S.opl.matrijs&&!S.opl.mxGeplaatst){S.opl.matrijs=mxModern();S.opl.mxGeplaatst=ymd(new Date());save()}
+else if(!S.opl.mxGeplaatst)S.opl.mxGeplaatst=ymd(new Date());
 const BLn=k=>{const i=BL.findIndex(b=>b.k===k);return i<0?'':`${i+1} · ${BL[i].n}`};
 function bl(topic,level,v){if(!topic||!level)return;S.bloom[topic]=S.bloom[topic]||{};S.bloom[topic][level]=Math.max(S.bloom[topic][level]||0,Math.round(v*100)/100)}
 const reached=(topic,k)=>((S.bloom[topic]||{})[k]||0)>=.6;
@@ -2391,7 +2579,7 @@ Object.assign(CHAT_ACTIES,{
   oefenen_starten:{tekst:a=>`Oefenen in <b>${esc(vakNaam(actVak(a)))}</b>: ${({herhalen:'te herhalen kaarten',mix:'alles door elkaar',zwak:'zwakste eerst'})[a.modus]||'te herhalen kaarten'}`,ok:()=>true,
     doe:a=>{const v=actVak(a);if(v!==S.vak)setVak(v);setTimeout(()=>{go('oef');const m=$(`[data-m=${({herhalen:'due',mix:'mix',zwak:'weak'})[a.modus]||'due'}]`);if(m)m.click()},60);return'oef'}},
   looptijd_aanpassen:{tekst:a=>`Looptijd van de opleiding: ${isD(a.start)?'start <b>'+esc(fmtD(a.start))+'</b>':''}${a.weken&&typeof a.weken==='object'?' · '+Object.entries(a.weken).map(([k,n])=>esc(vakNaam((vindVak(k)||{}).id)||k)+' '+(+n)+' weken').join(', '):''}`,
-    ok:a=>!oplPlan().centraal&&(isD(a.start)||(a.weken&&typeof a.weken==='object'&&Object.entries(a.weken).some(([k,n])=>vindVak(k)&&+n>=2&&+n<=52))),
+    ok:a=>(isD(a.start)||(a.weken&&typeof a.weken==='object'&&Object.entries(a.weken).some(([k,n])=>vindVak(k)&&+n>=2&&+n<=52))),
     weiger:'De looptijd is vastgesteld door de opleiding.',
     doe:a=>{if(isD(a.start))S.opl.start=a.start;if(a.weken&&typeof a.weken==='object')Object.entries(a.weken).forEach(([k,n])=>{const v=vindVak(k);if(v&&+n>=2&&+n<=52)S.opl.weken[v.id]=Math.round(+n)});return'vg'}}});
 /* ================= Nikita als opleidingscoach =================

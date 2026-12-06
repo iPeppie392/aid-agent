@@ -949,3 +949,24 @@ body.norp .app{grid-template-columns:176px 1fr}
   .vkst{grid-template-columns:repeat(2,1fr)}
   .row{flex-wrap:wrap}
 }
+
+/* toetsmatrijs beheren */
+.modal.breed>.card{width:min(1120px,100%);max-height:90vh}
+.mx{display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0;padding-right:2px}
+.mx-kop,.mx-tf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mx-kop{grid-template-columns:2fr 1fr 1fr}
+.mx-kop label,.mx-tf label{display:flex;flex-direction:column;gap:4px;font-size:calc(12.5px*var(--fs));color:var(--muted)}
+.mx-kop .in,.mx-tf .in{color:var(--text);min-width:0}
+.mx-breed{grid-column:1/-1}.mx-2{grid-column:span 2}.mx-3{grid-column:span 3}
+.mx-rijen textarea.in{resize:vertical;line-height:1.35;min-height:44px;display:block}.mx-rijen td{vertical-align:top}
+.mx-acties{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.mx-gevaar{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 45%,transparent)!important}
+.mx-lijst td{vertical-align:middle}.mx-act{white-space:nowrap;text-align:right!important}.mx-act .btn+.btn{margin-left:6px}
+.mx-rijen td{padding:4px}.mx-rijen .in{padding:6px 8px;width:100%;min-width:0;font-size:calc(13px*var(--fs))}
+.mx-rijen td:nth-child(1){min-width:150px}.mx-rijen td:nth-child(2){min-width:300px}
+.mx-rijen .mx-n{width:64px;text-align:center}
+.mx-ld{display:block;color:var(--muted);font-weight:400;font-size:calc(11.5px*var(--fs));line-height:1.4;margin-top:2px}
+.mx-arch summary{cursor:pointer;color:var(--muted);font-size:calc(13px*var(--fs))}.mx-arch ul{margin:8px 0 0;padding-left:18px;font-size:calc(13px*var(--fs));color:var(--muted)}
+.oh-mxb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:inherit;min-height:24px;border-radius:6px}
+.oh-mxb:hover{text-decoration:underline}.oh-mxb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.mx-kop,.mx-tf{grid-template-columns:1fr}.mx-2,.mx-3{grid-column:auto}}
