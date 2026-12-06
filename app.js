@@ -3040,7 +3040,7 @@ $('#agPiNieuw').onclick=()=>agPiNieuw(null);
 const GC={ws:null,berichten:[],online:[],verbonden:false,poging:0,ongelezen:0,typen:{},laatstTypen:0,ping:null};
 const gcId=()=>String(S.agentId||'').replace(/[^a-z0-9]/gi,'').slice(0,24)||'anon';
 const gcNaam=()=>{let n='';try{n=localStorage.getItem('aid-groep-naam')||''}catch(e){}return n||S.profile.naam||''};
-const gcKleur=id=>{const h=[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return`hsl(${h} 55% 58%)`};
+const gcKleur=id=>{const h=[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return h};
 const gcIni=n=>String(n||'?').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';
 const gcLink=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).replace(/\n/g,'<br>');
 function gcVerbind(){if(GC.ws&&GC.ws.readyState<2)return;
@@ -3064,7 +3064,7 @@ function gcLijst(){const ik=gcId();let h='',vorige='',vorigeVan='',vorigeT=0;
   for(const b of GC.berichten){const d=new Date(b.ts),dag=ymd(d);if(dag!==vorige){h+=`<div class="gc-dag"><span>${dag===ymd(new Date())?'Vandaag':dag===ymd(addDays(new Date(),-1))?'Gisteren':DAGV[d.getDay()]+' '+d.getDate()+' '+MAANDV[d.getMonth()]}</span></div>`;vorige=dag;vorigeVan=''}
     const eigen=b.van===ik,reeks=b.van===vorigeVan&&b.ts-vorigeT<300000;vorigeVan=b.van;vorigeT=b.ts;
     h+=`<div class="gc-m ${eigen?'eigen':''} ${reeks?'reeks':''}" data-gcm="${b.id}">${eigen?'':`<span class="gc-av" style="--c:${gcKleur(b.van)}" aria-hidden="true">${reeks?'':esc(gcIni(b.naam))}</span>`}
-      <div class="gc-b">${!eigen&&!reeks?`<b class="gc-n" style="color:${gcKleur(b.van)}">${esc(b.naam)}</b>`:''}<div class="gc-t">${gcLink(b.tekst)}</div><span class="gc-tijd">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${eigen?`<button class="gc-weg" data-gcweg="${b.id}" aria-label="Bericht verwijderen" title="Verwijderen">✕</button>`:''}</span></div></div>`}
+      <div class="gc-b">${!eigen&&!reeks?`<b class="gc-n" style="--gch:${gcKleur(b.van)}">${esc(b.naam)}</b>`:''}<div class="gc-t">${gcLink(b.tekst)}</div><span class="gc-tijd">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${eigen?`<button class="gc-weg" data-gcweg="${b.id}" aria-label="Bericht verwijderen" title="Verwijderen">✕</button>`:''}</span></div></div>`}
   return h||`<div class="gc-leeg"><b>Nog geen berichten</b><p>Zeg hallo tegen de andere lerenden. Iedereen die de app gebruikt, leest mee.</p></div>`}
 function gcRender(naarOnder){gcBadge();const el=$('#gcBody'),zk=window.ISZAK&&typeof ZT!=='undefined'&&ZT==='groep'?$('#zkMain'):null;
   if(gcZichtbaar()){GC.ongelezen=0;gcBadge()}

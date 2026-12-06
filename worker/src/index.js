@@ -29,6 +29,9 @@ function teVaak(id) {
   return r.n > 120;
 }
 
+/* dagtegoed op: altijd dezelfde duidelijke melding (429) in plaats van een algemene fout */
+const DAGTEGOED = "Het dagtegoed van de gratis AI is op. Morgen (na 01:00) kan het weer.";
+const tegoedOp = (e) => /4006|daily|limit|neuron|capacity|3036/i.test(String(e && e.message || e));
 /* ---------- Cloudflare Workers AI: gratis dagtegoed, gegevens blijven bij Cloudflare ---------- */
 const aiModel = (env) => env.AI_MODEL || "@cf/openai/gpt-oss-120b";
 
@@ -148,7 +151,7 @@ async function chat(env, messages) {
     return new Response(String(aiTekst(st) || ""), { headers: { ...kop, "X-Model": aiModel(env) } });
   } catch (e) {
     const m = String(e && e.message || e);
-    if (/4006|daily|limit|neuron|capacity|3036/i.test(m)) return json({ fout: "Het dagtegoed van de gratis AI is op. Morgen (na 01:00) kan het weer." }, 429);
+    if (tegoedOp(m)) return json({ fout: DAGTEGOED }, 429);
     try { const r = await env.AI.run(aiModel(env), { messages, max_tokens: 3000, temperature: 0.6 }); return new Response(String(aiTekst(r) || ""), { headers: { ...kop, "X-Model": aiModel(env) } }); }
     catch (e2) { return json({ fout: "De AI gaf een fout: " + String(e2 && e2.message || e2).slice(0, 160) }, 502); }
   }
@@ -198,6 +201,7 @@ async function beeld(env, vraag) {
     if (!r || !r.image) return json({ fout: "Het beeldmodel gaf geen afbeelding terug." }, 502);
     return json({ beeld: r.image, prompt, model: beeldModel(env).split("/").pop() });
   } catch (e) {
+    if (tegoedOp(e)) return json({ fout: DAGTEGOED }, 429);
     return json({ fout: "Het beeldmodel is nu niet beschikbaar (mogelijk is het dagtegoed op).", detail: String(e && e.message).slice(0, 200) }, 502);
   }
 }
@@ -263,7 +267,7 @@ async function koppel(req, env, url) {
     if (!env.AI) return json({ fout: "Spraakherkenning is niet beschikbaar." }, 503);
     const buf = await req.arrayBuffer(); if (!buf.byteLength) return json({ fout: "Geen opname ontvangen." }, 400); if (buf.byteLength > 8 * 1024 * 1024) return json({ fout: "Opname te lang (max. ongeveer 15 minuten)." }, 413);
     try { const r = await env.AI.run(env.SPRAAK_MODEL || "@cf/openai/whisper-large-v3-turbo", { audio: b64(buf), language: "nl" }); return json({ tekst: String((r && (r.text || (r.result && r.result.text))) || "").trim() }); }
-    catch (e) { return json({ fout: "Omzetten naar tekst lukte niet: " + String(e && e.message || e).slice(0, 160) }, 502); }
+    catch (e) { if (tegoedOp(e)) return json({ fout: DAGTEGOED }, 429); return json({ fout: "Omzetten naar tekst lukte niet: " + String(e && e.message || e).slice(0, 160) }, 502); }
   }
   return json({ fout: "Onbekende koppelingsaanvraag." }, 404);
 }
@@ -395,6 +399,7 @@ Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet he
       }
       return json({ resultaat, model: gebruikt });
     } catch (e) {
+      if (tegoedOp(e)) return json({ fout: DAGTEGOED }, 429);
       return json({ fout: e.message === "weigering" ? "De agent heeft dit niet beoordeeld." : "Verwerking mislukt.", ...(String(body.code).startsWith("team-") ? { detail: String(e && e.message).slice(0, 300) } : {}) }, 502);
     }
   }
