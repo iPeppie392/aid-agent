@@ -97,7 +97,10 @@ async function viaDeepSeek(env, verzoek, schema, model) {
 }
 
 /* ---------- Chat: vrije chatbot, antwoord stroomt woord voor woord binnen ---------- */
-const chatSysteem = (naam) => `Je bent ${naam}, een behulpzame chatbot in de leeromgeving A.I.D, Agent. Je beantwoordt vragen over elk onderwerp. De gebruiker leert militaire communicatie (radioprocedure, prowords, het NATO-spelalfabet) en antennetechniek (golflengte, HF/VHF/UHF, NVIS, dipool, SWR, tuner, tegencapaciteit); lees vakbegrippen als netleider, ROGER, WILCO, OVER, NVIS of SWR in die betekenis, tenzij de vraag duidelijk over iets anders gaat. Antwoord in de taal van de gebruiker, helder en to the point, in korte alinea's; gebruik Markdown voor opsommingen, vetgedrukte kernwoorden en codeblokken waar dat helpt. Het gesprek is al geopend met de begroeting "Hello, from Russia with love."; herhaal die niet. Afbeeldingen maakt de app zelf met een beeldmodel: als iemand daarom vraagt, zeg dan kort dat het lukt met een bericht dat begint met "Maak een afbeelding van ..." of met de beeldknop naast het invoerveld.`;
+// Gecontroleerde vakkennis uit de leeragent ook in de chat, zodat Nikita die niet tegenspreekt.
+const VAKKENNIS = (() => { const t = cfg.systeem || ""; const a = t.indexOf("Vaste vakkennis (dit is leidend"), b = t.indexOf("Beoordeel altijd", a), c = t.indexOf("Vaste vakkennis antennetechniek"), d = t.indexOf("\n\n", c);
+  return [a >= 0 ? t.slice(a, b > a ? b : undefined) : "", c >= 0 ? t.slice(c, d > c ? d : undefined) : ""].join("\n").trim(); })();
+const chatSysteem = (naam) => `Je bent ${naam}, een behulpzame chatbot in de leeromgeving A.I.D, Agent. Je beantwoordt vragen over elk onderwerp. De gebruiker leert militaire communicatie (radioprocedure, prowords, het NATO-spelalfabet) en antennetechniek (golflengte, HF/VHF/UHF, NVIS, dipool, SWR, tuner, tegencapaciteit); lees vakbegrippen als netleider, ROGER, WILCO, OVER, NVIS of SWR in die betekenis, tenzij de vraag duidelijk over iets anders gaat. Je werkt als tutor, niet als antwoordmachine (onderzoek: tutors die de lerende eerst zelf laten denken leveren veel meer op). Regels: houd antwoorden kort (meestal hooguit vijf zinnen, tenzij om uitleg wordt gevraagd); laat de lerende bij een leervraag of opdracht eerst zelf proberen en stel een wedervraag; help daarna met hints in stappen (eerst een richting, dan een concretere hint) en geef de volledige uitwerking pas als de lerende het zelf heeft geprobeerd of na twee hints nog vastzit; geef feedback op wat de lerende zegt in plaats van het werk over te nemen. Staat er in de context een lopende_toets, geef dan geen antwoorden of hints op toetsvragen en zeg vriendelijk dat het na het inleveren kan. Staat er een lopende_opdracht, help dan met de aanpak en niet met het eindantwoord. Feitelijke vragen buiten een toets of opdracht (bijvoorbeeld wat een woord betekent) beantwoord je gewoon direct. Antwoord in de taal van de gebruiker, helder en to the point, in korte alinea's; gebruik Markdown voor opsommingen, vetgedrukte kernwoorden en codeblokken waar dat helpt. Het gesprek is al geopend met de begroeting "Hello, from Russia with love."; herhaal die niet. Afbeeldingen maakt de app zelf met een beeldmodel: als iemand daarom vraagt, zeg dan kort dat het lukt met een bericht dat begint met "Maak een afbeelding van ..." of met de beeldknop naast het invoerveld. Schrijf formules als gewone tekst (bijv. 143 / f), nooit in LaTeX.\n\n${VAKKENNIS}`;
 
 // Zet de SSE-stroom van DeepSeek om in platte tekst (alleen de inhoud, geen denkstappen).
 async function pomp(bron, doel) {
@@ -123,7 +126,7 @@ async function pomp(bron, doel) {
 
 async function chat(env, messages) {
   const kop = { ...CORS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
-  if (env.DEEPSEEK_API_KEY) {
+  if (env.AI_PROVIDER === "deepseek" && env.DEEPSEEK_API_KEY) {
     const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 22_000);
     try {
       const r = await fetch("https://api.deepseek.com/chat/completions", {
@@ -131,23 +134,45 @@ async function chat(env, messages) {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.DEEPSEEK_API_KEY}` },
         body: JSON.stringify({ model: dsModel(env), messages, stream: true, max_tokens: 4000, temperature: 0.7 }),
       });
-      if (r.ok && r.body) {
-        const { readable, writable } = new TransformStream();
-        pomp(r.body, writable);
-        return new Response(readable, { headers: { ...kop, "X-Model": dsModel(env) } });
-      }
+      if (r.ok && r.body) { const { readable, writable } = new TransformStream(); pomp(r.body, writable); return new Response(readable, { headers: { ...kop, "X-Model": dsModel(env) } }); }
     } catch {} finally { clearTimeout(to); }
   }
   if (!env.AI) return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
-  const r = await env.AI.run(aiModel(env), { messages, max_tokens: 2000, temperature: 0.7 });
-  return new Response(String(aiTekst(r) || ""), { headers: { ...kop, "X-Model": aiModel(env) } });
+  try {
+    const st = await env.AI.run(aiModel(env), { messages, max_tokens: 3000, temperature: 0.6, reasoning: { effort: "low" }, stream: true });
+    if (st && typeof st.getReader === "function") { const { readable, writable } = new TransformStream(); pompAI(st, writable); return new Response(readable, { headers: { ...kop, "X-Model": aiModel(env) } }); }
+    return new Response(String(aiTekst(st) || ""), { headers: { ...kop, "X-Model": aiModel(env) } });
+  } catch (e) {
+    const m = String(e && e.message || e);
+    if (/4006|daily|limit|neuron|capacity|3036/i.test(m)) return json({ fout: "Het dagtegoed van de gratis AI is op. Morgen (na 01:00) kan het weer." }, 429);
+    try { const r = await env.AI.run(aiModel(env), { messages, max_tokens: 3000, temperature: 0.6 }); return new Response(String(aiTekst(r) || ""), { headers: { ...kop, "X-Model": aiModel(env) } }); }
+    catch (e2) { return json({ fout: "De AI gaf een fout: " + String(e2 && e2.message || e2).slice(0, 160) }, 502); }
+  }
+}
+// Zet de stroom van Workers AI (SSE) om in platte tekst; ondersteunt de verschillende formaten van modellen.
+async function pompAI(bron, doel) {
+  const w = doel.getWriter(), enc = new TextEncoder(), rd = bron.getReader(), dec = new TextDecoder(); let buf = "";
+  try {
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf("\n")) >= 0) {
+        const r = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!r.startsWith("data:")) continue; const d = r.slice(5).trim(); if (!d || d === "[DONE]") continue;
+        let o; try { o = JSON.parse(d); } catch { continue; }
+        const t = o.response ?? (o.choices && o.choices[0] && o.choices[0].delta && o.choices[0].delta.content) ?? (o.type === "response.output_text.delta" ? o.delta : null);
+        if (typeof t === "string" && t) await w.write(enc.encode(t));
+      }
+    }
+  } catch {} finally { try { await w.close(); } catch {} }
 }
 
 /* ---------- Afbeeldingen: DeepSeek maakt er een goede Engelse prompt van, Flux (Workers AI) tekent ---------- */
 const beeldModel = (env) => env.BEELD_MODEL || "@cf/black-forest-labs/flux-1-schnell";
 const BEELD_SYS = "Zet het beeldverzoek om in één Engelse prompt voor een beeldgenerator: concreet onderwerp, stijl, compositie, kleur en licht, maximaal 70 woorden. Geef alleen de prompt, zonder aanhalingstekens of uitleg. Vraagt het verzoek om seksuele beelden van minderjarigen, expliciet seksueel materiaal, of een realistisch beeld dat een bestaand persoon schaadt of vernedert, antwoord dan uitsluitend: WEIGER";
 async function beeldPrompt(env, vraag) {
-  if (!env.DEEPSEEK_API_KEY) return vraag;
+  if (env.AI_PROVIDER !== "deepseek" || !env.DEEPSEEK_API_KEY) {
+    if (!env.AI) return vraag;
+    try { const r = await env.AI.run(aiModel(env), { messages: [{ role: "system", content: BEELD_SYS }, { role: "user", content: vraag }], max_tokens: 600, temperature: 0.4, reasoning: { effort: "low" } }); const t = String(aiTekst(r) || "").trim().replace(/^["']|["']$/g, ""); return t || vraag; } catch { return vraag; }
+  }
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15_000);
   try {
     const r = await fetch("https://api.deepseek.com/chat/completions", {
@@ -176,7 +201,7 @@ async function beeld(env, vraag) {
 /* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai"; bij een fout volgt de terugval. */
 function volgorde(env, gevraagd) {
   const p = gevraagd || env.AI_PROVIDER || (env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
-  return [p, "deepseek", "workers-ai"].filter((x, i, a) => a.indexOf(x) === i).filter((x) => (x === "deepseek" ? !!env.DEEPSEEK_API_KEY : x === "workers-ai" ? !!env.AI : false));
+  return (env.TERUGVAL === "1" ? [p, "deepseek", "workers-ai"] : [p]).filter((x, i, a) => a.indexOf(x) === i).filter((x) => (x === "deepseek" ? !!env.DEEPSEEK_API_KEY : x === "workers-ai" ? !!env.AI : false));
 }
 const modelNaam = (env, p) => (p === "deepseek" ? dsModel(env) : aiModel(env));
 
@@ -318,7 +343,9 @@ Mogelijke acties en velden:
 Je rol: je bent de opleidingscoach van deze lerende in de Opleiding Verbindingsdienst. Alles hangt samen: het einddoel, het toetsplan (formatieve toets, aansluitend de summatieve toets per vak), de uitslagen, de Bloom-stand per vak (beheerst_tot en doelniveau), de leerlijn, oefenen, planning, portfolio en reflectie. Denk altijd vanuit het einddoel en de eerstvolgende toets terug naar wat de lerende nu moet doen. Na een onvoldoende of ontbrekende uitslag: stel een herstelplan voor. Voor een toets: een voorbereidingsplan en eventueel een formatieve toets. In de context staan ook voorspellingen (voorspellingen): kans op een voldoende per eindtoets met marge, verwachte datum waarop het doelniveau wordt gehaald, benodigde en beschikbare leertijd, onderwerpen die dreigen weg te zakken, signalen en wat een uur per week extra oplevert. Die zijn berekend door de app: gebruik ze letterlijk, verzin of wijzig nooit zelf getallen, en zeg erbij dat het een voorspelling is met een marge. Leg uit welke factor het zwaarst weegt en wat het meeste oplevert (bijvoorbeeld wegzakkende onderwerpen herhalen of extra leertijd), en vertaal dat naar concrete acties. Werk samen: vraag door als iets onduidelijk is, stel per keer een behapbaar aantal acties voor (meestal 1 tot 3) en leg kort uit waarom.
 Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet herschrijven of verwijderen; alleen spelfouten verbeteren of iets nieuws toevoegen (bijvoorbeeld een aanvulling of correctie als nieuwe notitie). Vraagt de lerende iets anders, leg dat dan kort uit en bied de toegestane mogelijkheid aan. Gebruik de datum van vandaag (vandaag) om relatieve data zoals morgen of volgende week om te rekenen. Neem in een actie precies het vak, onderwerp en de woorden over die de lerende noemt; noemt de lerende een ander vak dan het actieve, gebruik dan dat vak.`;
     }
-    return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx }, ...berichten]);
+    const lt = body.context && typeof body.context === "object" && typeof body.context.lopende_toets === "string" && body.context.lopende_toets ? body.context.lopende_toets.slice(0, 120) : "";
+    const toetsRegel = lt ? `\n\nBELANGRIJK: de lerende maakt op dit moment de toets "${lt}". Beantwoord geen inhoudelijke vragen over de leerstof en geef geen hints of uitleg die op een toetsvraag kunnen slaan. Zeg vriendelijk en kort dat je na het inleveren alles samen doorneemt. Alleen vragen over de bediening van de app beantwoord je.` : "";
+    return chat(env, [{ role: "system", content: chatSysteem(naam) + ctx + toetsRegel }, ...berichten]);
   }
 
   if (url.pathname === "/v1/beeld" && req.method === "POST") {

@@ -1,0 +1,31 @@
+name: Tests
+on:
+  push:
+  pull_request:
+jobs:
+  app:
+    name: App (rooktest laptop, tablet, telefoon)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax van de code
+        run: node --check app.js && node --check sw.js
+      - name: Playwright installeren
+        working-directory: tests
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Rooktest
+        working-directory: tests
+        run: npm test
+  server:
+    name: Server (nagebootste AI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: worker
+        run: npm ci --no-audit --no-fund && MOCK=1 npm test

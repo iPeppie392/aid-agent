@@ -9,7 +9,62 @@
   "background_color": "#0a0d14",
   "theme_color": "#0a0d14",
   "icons": [
-    { "src": "assets/icoon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icoon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "assets/icoon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icoon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "share_target": {
+    "action": "./?deel=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "titel",
+      "text": "tekst",
+      "url": "url",
+      "files": [
+        {
+          "name": "bestanden",
+          "accept": [
+            "image/*",
+            "application/pdf",
+            ".pdf",
+            ".docx",
+            "text/plain",
+            ".txt",
+            "audio/*"
+          ]
+        }
+      ]
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Vastleggen",
+      "url": "./?zak=1#vastleggen",
+      "icons": [
+        {
+          "src": "assets/icoon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Praat met Nikita",
+      "url": "./?zak=1#nikita",
+      "icons": [
+        {
+          "src": "assets/icoon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

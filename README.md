@@ -77,6 +77,16 @@ Planning › Agenda is een volwaardige agenda (opdrachten staan hier ook, met ee
 
 Tab **Groepschat** (onder Leren; op de telefoon de knop **Groep**): iedereen die de app gebruikt, chat realtime met elkaar. Alleen tekst. Je kiest zelf een naam; je ziet wie er online is en wie er typt; een rode teller toont ongelezen berichten. Eigen berichten kun je verwijderen. Berichten blijven 30 dagen bewaard (de laatste 300 zichtbaar), hooguit één bericht per seconde per persoon. Server: Cloudflare Durable Object `Groepschat` (SQLite, WebSocket met hibernation; beschikbaar op het gratis abonnement), route `/v1/groep/ws`, code in `worker/src/groep.js`.
 
+## Opbouw en tests
+
+- `index.html` (pagina), `app.css` (opmaak), `app.js` (app), `sw.js` (service worker: offline, delen naar de app), `manifest.webmanifest` (installeren, snelkoppelingen, delen).
+- Offline: de app wordt op het apparaat bewaard; pagina en code worden altijd eerst vers opgehaald. Installeer de app (Chrome › Toevoegen aan startscherm) voor het beste resultaat; de app vraagt blijvende opslag aan.
+- Delen naar de app (Android): deel een foto of bestand met **A.I.D, Agent**; in de Zakmodus staat het klaar onder Vastleggen.
+- AI: Cloudflare Workers AI (`@cf/openai/gpt-oss-120b`, gratis dagtegoed van 10.000 neurons; daarna tot de volgende dag geen AI). DeepSeek kan terug met `AI_PROVIDER = "deepseek"`.
+- Nikita werkt als tutor: kort, eerst zelf laten proberen, hints in stappen, geen antwoorden tijdens een lopende toets; vaste vakkennis uit `agent/agent.json`.
+- Evaluatie voor het testpanel: na 5 leerdagen (en elke 14 dagen) een korte vragenlijst op Voortgang, ook via Instellingen; resultaten en gebruik per onderdeel in de back-up en in Producten (`00 Opleiding/Evaluatie en gebruik.md`).
+- Tests: `.github/workflows/tests.yml` draait bij elke push een rooktest (laptop, tablet, telefoon) en de servertests.
+
 ## Privacy en opslag
 
 - Er is **geen account**. Voortgang, portfolio en lesstof blijven in de browser van de gebruiker (localStorage en IndexedDB). Alleen leergegevens voor de leeragent en chatvragen gaan naar de [leeragent-server](worker/README.md), onder een willekeurige code.
