@@ -77,6 +77,31 @@ Planning › Agenda is een volwaardige agenda (opdrachten staan hier ook, met ee
 
 Tab **Groepschat** (onder Leren; op de telefoon de knop **Groep**): iedereen die de app gebruikt, chat realtime met elkaar. Alleen tekst. Je kiest zelf een naam; je ziet wie er online is en wie er typt; een rode teller toont ongelezen berichten. Eigen berichten kun je verwijderen. Berichten blijven 30 dagen bewaard (de laatste 300 zichtbaar), hooguit één bericht per seconde per persoon. Server: Cloudflare Durable Object `Groepschat` (SQLite, WebSocket met hibernation; beschikbaar op het gratis abonnement), route `/v1/groep/ws`, code in `worker/src/groep.js`.
 
+## CCNA 1: Introduction to Networks
+Het vak CCNA 1 volgt de opbouw van de Cisco Networking Academy-cursus (CCNA v7). Het staat in `ccna.js` en zit in het menu onder CCNA 1, met drie onderdelen.
+
+**CCNA 1 (overzicht)**
+- de 17 modules, elk met een leerdoel en de bijbehorende onderwerpen, gekleurd naar je niveau van Bloom;
+- de Packet Tracer-activiteiten en labs van elke module, om af te vinken;
+- per module de quiz en het checkpoint-examen, met een knop om je uitslag in te voeren;
+- knoppen voor een les en een oefenquiz met Nikita, en voor het voorbereiden op een checkpoint.
+
+**Subnettrainer**
+- telkens nieuwe vragen over binair, hexadecimaal, masker en prefix, netwerk- en broadcastadres, subnetten verdelen en het inkorten van IPv6-adressen;
+- na het controleren zie je de uitwerking.
+
+**IOS-trainer**
+- een gesimuleerde console met zeven oefeningen: navigeren, de basisconfiguratie van een switch, SVI en gateway, router-interfaces met IPv4 en IPv6, SSH, extra beveiliging en controleren;
+- afkortingen zoals in echte IOS mogen.
+
+**Toetsmomenten** (in de toetsmatrijs, volledig aan te passen)
+- 17 modulequizzen (formatief);
+- zes checkpoint-examens over de modules 1–3, 4–7, 8–10, 11–13, 14–15 en 16–17 (samen 30%);
+- het oefen-eindexamen en de oefen-PTSA (formatief);
+- het eindexamen (40%) en de PTSA (30%).
+
+De toetsmomenten zijn verdeeld over 12 weken. De officiële quizzen, examens en Packet Tracer-bestanden staan in je NetAcad-cursus.
+
 ## Toetsmatrijs
 Voortgang › klik op "Toetsmatrijs" in de kop (of ⋯ › Toetsmatrijs beheren). De app plaatst één keer een moderne matrijs als concept, opgebouwd volgens de Cito-werkwijze in 5 stappen, de herziene taxonomie van Bloom en programmatisch toetsen. Per vak zijn er drie toetsen: een formatieve kennistoets met feedback (laag belang), een summatieve kennistoets (40%) en een praktijktoets met rubric (60%). Elke rij heeft een leerdoel en het aantal vragen per denkniveau.
 

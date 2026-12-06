@@ -35,6 +35,7 @@
       <button data-g="vg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Voortgang</span></button>
       <button data-g="vk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg><span>Vakken</span></button>
       <button data-g="leren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></svg><span>Leren</span><em class="badge" id="dueBadge"></em></button>
+      <button data-g="ccna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="14" width="6" height="6" rx="1"/><rect x="16" y="14" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><path d="M12 9v3M5 14v-2h14v2"/></svg><span>CCNA 1</span></button>
       <button data-g="wp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Werkplaats</span></button>
       <button data-g="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Chat</span></button>
       <button data-g="groep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-1a4 4 0 0 0-5-3.9"/><path d="M9 20H2v-1a5 5 0 0 1 10 0v1z"/><circle cx="7" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/></svg><span>Groepschat</span><b class="gc-badge" hidden>0</b></button>
@@ -182,6 +183,11 @@
     </section>
 
     <!-- SPELALFABET -->
+    <!-- CCNA 1 -->
+    <section class="view" id="v-cc"><div class="pad" id="ccBody"></div></section>
+    <section class="view" id="v-sub"><div class="pad"><div class="card"><h4><span>Subnettrainer<button class="ib" type="button" aria-label="Uitleg" data-tip="Oefen de rekenvaardigheden uit CCNA 1, modules 5, 11 en 12: binair, hexadecimaal, maskers, netwerk- en broadcastadressen, subnetten en IPv6-notatie. Elke vraag is nieuw; na het controleren zie je de uitwerking.">i</button></span></h4><div id="subBody"></div></div></div></section>
+    <section class="view" id="v-cli"><div class="pad"><div class="card"><h4><span>IOS-trainer<button class="ib" type="button" aria-label="Uitleg" data-tip="Oefen de Cisco IOS-opdrachten uit CCNA 1 (modules 2, 10, 16 en 17) in een gesimuleerde console. Afkortingen zoals in echte IOS zijn toegestaan. Doe de configuratie daarna in Packet Tracer.">i</button></span></h4><div id="cliBody"></div></div></div></section>
+
     <section class="view" id="v-spel">
       <div class="pad">
         <div class="card"><h4><span>NATO-spelalfabet<button class="ib" type="button" aria-label="Uitleg" data-tip="Internationaal radiotelefonie-spelalfabet (ICAO/NAVO). Officiële spelling: Alfa en Juliett. Engelse cijferuitspraak volgens ICAO/NAVO. In het Nederlands spreek je de 7 uit als zeuven, zodat hij niet met 9 (negen) wordt verward. Volg altijd de voorschriften van je eigen eenheid. Het Nederlandse telefoonalfabet (Anton, Bernard…) gebruik je niet over de radio.">i</button></span>
@@ -346,5 +352,6 @@
 <div class="modal" id="modal"><div class="card"><div class="row"><b id="mTitle" style="font-size:calc(15px*var(--fs));flex:1"></b><button class="icobtn" id="mClose" aria-label="Sluiten">✕</button></div><div id="mBody" style="display:flex;flex-direction:column;gap:12px;min-height:0;flex:1"></div></div></div>
 
 <script src="app.js"></script>
+<script src="ccna.js"></script>
 </body>
 </html>

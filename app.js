@@ -536,7 +536,9 @@ addEventListener('resize',()=>{if(TI>=0)tourPlace()});addEventListener('scroll',
 $('#tourBtn').onclick=()=>tourStart(0);
 
 /* ---------- vakkenoverzicht ---------- */
-function setVak(id){if(!S.vakken.some(v=>v.id===id))return;S.vak=id;S.profile.vak=vakNaam(id);S.desk.topic='';LP=null;TOUT=null;save();refreshAll()}
+function setVak(id){if(!S.vakken.some(v=>v.id===id))return;const ander=S.vak!==id;S.vak=id;S.profile.vak=vakNaam(id);S.desk.topic='';LP=null;TOUT=null;save();
+  // oefenkaart van het vorige vak niet laten staan
+  if(ander&&cur&&vakOfCard(cur)!==id)nextCard();refreshAll()}
 function vakStats(id){const cs=S.cards.filter(c=>vakOfCard(c)===id),topics=[...new Set(cs.map(c=>c.topic))],tset=new Set(topics);
   const kern=topics.length?topics.reduce((a,t)=>a+KERN.filter(k=>((S.bloom[t]||{})[k]||0)>=.6).length,0)/(topics.length*KERN.length):0;
   const ts=S.beh.filter(e=>tset.has(e.topic)).map(e=>e.t);return{topics:topics.length,beheerst:cs.filter(c=>c.box>=4).length,due:cs.filter(c=>c.due<=now()).length,kern,last:ts.length?Math.max(...ts):0,bronnen:S.sources.filter(x=>x.vak===id).length}}
@@ -725,11 +727,14 @@ function oplPlan(){
   let t=parse(start);const blokken=S.vakken.map((v,i)=>{const tp=vakTopics(v.id),w=Math.max(2,+o.weken[v.id]||Math.max(3,Math.ceil(tp.length/OPL_TPW))+1),b={vak:v.id,naam:v.naam,start:ymd(t),eind:ymd(addDays(t,w*7-3)),weken:w,wk0:Math.round((t-parse(start))/DAY/7)+1,onderwerpen:tp,k:OPL_KL[i%OPL_KL.length]};t=addDays(t,w*7);return b});
   let toetsen;
   if(M&&Array.isArray(M.toetsen)&&M.toetsen.length){
-    toetsen=M.toetsen.map((x,i)=>{const v=oplVak(x.vak)||{},rows=Array.isArray(x.matrijs)?x.matrijs:[];return{id:x.id||'m'+i,naam:x.naam||'Toets '+(i+1),vak:v.id||'',soort:/sum/i.test(x.soort)?'summatief':'formatief',stakes:x.stakes||'',datum:isYmd(x.datum)?x.datum:'',vorm:x.vorm||'',duur:x.duur||'',weging:x.weging??'',cesuur:x.cesuur||'',feedback:x.feedback||'',matrijs:rows.length?rows:null,onderwerpen:rows.length?[...new Set(rows.flatMap(r=>Array.isArray(r.onderwerpen)&&r.onderwerpen.length?r.onderwerpen:[r.onderwerp]).filter(Boolean))]:(v.id?vakTopics(v.id):[]),concept:false}});
+    toetsen=M.toetsen.map((x,i)=>{const v=oplVak(x.vak)||{},rows=Array.isArray(x.matrijs)?x.matrijs:[];return{id:x.id||'m'+i,naam:x.naam||'Toets '+(i+1),vak:v.id||'',soort:/sum/i.test(x.soort)?'summatief':'formatief',stakes:x.stakes||'',week:+x.week>0?+x.week:0,dag:+x.dag>=0&&+x.dag<=6?+x.dag:null,datum:isYmd(x.datum)?x.datum:'',vorm:x.vorm||'',duur:x.duur||'',weging:x.weging??'',cesuur:x.cesuur||'',feedback:x.feedback||'',matrijs:rows.length?rows:null,onderwerpen:rows.length?[...new Set(rows.flatMap(r=>Array.isArray(r.onderwerpen)&&r.onderwerpen.length?r.onderwerpen:[r.onderwerp]).filter(Boolean))]:(v.id?vakTopics(v.id):[]),concept:false}});
     // blokken zonder vaste datum: toetsen zonder datum krijgen de toetsweek van hun vak
     // blokken laten aansluiten op de vastgestelde toetsdata: elk vak loopt tot en met zijn laatste toets
     let bs=parse(start);blokken.forEach(b=>{const d=toetsen.filter(x=>x.vak===b.vak&&x.datum).map(x=>x.datum).sort().at(-1);if(d&&parse(d)>=bs){b.start=ymd(bs);b.eind=d;b.weken=Math.max(1,Math.ceil(((parse(d)-bs)/DAY+1)/7));b.wk0=Math.round((maandagVan(bs)-parse(start))/DAY/7)+1;bs=maandagVan(addDays(parse(d),7))}else{const w=b.weken;b.start=ymd(bs);b.eind=ymd(addDays(bs,w*7-3));b.wk0=Math.round((bs-parse(start))/DAY/7)+1;bs=addDays(bs,w*7)}});
-    toetsen.forEach(x=>{if(!x.datum){const b=blokken.find(b=>b.vak===x.vak)||blokken.at(-1);x.datum=x.soort==='summatief'?b.eind:ymd(addDays(parse(b.eind),-4))}});
+    toetsen.forEach(x=>{if(!x.datum){const b=blokken.find(b=>b.vak===x.vak)||blokken.at(-1);
+      // toets met een vaste week in het vak (bijv. week 3, dag 4 = vrijdag); anders aan het eind van het vak
+      if(x.week){const d=addDays(maandagVan(parse(b.start)),(x.week-1)*7+(x.dag??(x.soort==='summatief'?4:2)));x.datum=ymd(d>parse(b.eind)?parse(b.eind):d)}
+      else x.datum=x.soort==='summatief'?b.eind:ymd(addDays(parse(b.eind),-4))}});
   }else toetsen=blokken.flatMap(b=>{const e=parse(b.eind);return[
     {id:'f-'+b.vak,naam:'Oefentoets met feedback',vak:b.vak,soort:'formatief',datum:ymd(addDays(e,-4)),onderwerpen:b.onderwerpen,matrijs:null,concept:true},
     {id:'s-'+b.vak,naam:'Eindtoets van het vak',vak:b.vak,soort:'summatief',datum:b.eind,onderwerpen:b.onderwerpen,matrijs:null,concept:true}]});
@@ -777,7 +782,7 @@ function oplDetail(P,pts,x,nuK){if(!x)return'<p class="muted">Klik op een punt i
     :`<form class="tl-form" data-tl-form><b>Uitslag invoeren</b><div class="row"><label>Score<input class="in" name="score" placeholder="bijv. 7,5 of 82%" maxlength="20" autocomplete="off" value="${u?esc(u.score||''):''}"></label><label>Resultaat<select class="in" name="behaald"><option value="">Kies</option><option value="1" ${u&&u.behaald===true?'selected':''}>Behaald</option><option value="0" ${u&&u.behaald===false?'selected':''}>Niet behaald</option></select></label></div><label>Opmerking<input class="in" name="opm" maxlength="200" placeholder="bijv. feedback van de instructeur" autocomplete="off" value="${u?esc(u.opm||''):''}"></label><div class="row"><button class="btn sm" type="submit">Opslaan</button>${x.datum>nuK?'<span class="muted" style="font-size:calc(12px*var(--fs))">Deze toets is nog niet geweest.</span>':''}</div></form>`;
   return`<div class="tl-dkop">${oplIcoon(x,st)}<div><h5>${esc(x.naam)}${x.vak&&x.soort!=='examen'?` · ${esc(vakNaam(x.vak))}`:''}</h5><span class="pill ${x.soort==='formatief'?'warn':x.soort==='summatief'?'ac':'pu'}">${oplSoortNaam(x.soort)}</span> <span class="tl-st ${st}">${stl}</span></div>
       <div class="tl-nav"><button class="act" data-tl-ga="${i-1}" ${i<=0?'disabled':''} aria-label="Vorig meetmoment">‹</button><span class="muted">${i+1} / ${pts.length}</span><button class="act" data-tl-ga="${i+1}" ${i>=pts.length-1?'disabled':''} aria-label="Volgend meetmoment">›</button></div></div>
-    <div class="tl-dgrid"><div><p class="tl-wat">${OPL_UITLEG[x.soort]}</p><dl class="opl-gegevens">${rij('Datum',`${DAGEN[parse(x.datum).getDay()]} ${fmtD(x.datum)} · week ${oplWeek(P,x.datum)}`)}${rij('Wanneer',wanneer)}${x.onderwerpen.length?rij('Inhoud',`${x.onderwerpen.length} onderwerpen · ${x.matrijs?'toetsmatrijs vastgesteld':'toetsmatrijs volgt'}`):''}${rij('Vorm',x.vorm&&esc(x.vorm))}${rij('Duur',x.duur&&esc(String(x.duur)))}${rij('Weging',x.weging!==undefined&&x.weging!==''?esc(String(x.weging)):'')}${rij('Cesuur',x.cesuur&&esc(x.cesuur))}</dl>
+    <div class="tl-dgrid"><div><p class="tl-wat">${OPL_UITLEG[x.soort]}</p><dl class="opl-gegevens">${rij('Datum',`${DAGEN[parse(x.datum).getDay()]} ${fmtD(x.datum)} · week ${oplWeek(P,x.datum)}`)}${rij('Wanneer',wanneer)}${x.onderwerpen.length?rij('Inhoud',`${x.onderwerpen.length} onderwerpen · ${x.matrijs?(P.vast?'toetsmatrijs vastgesteld':'volgens de toetsmatrijs (concept)'):'toetsmatrijs volgt'}`):''}${rij('Vorm',x.vorm&&esc(x.vorm))}${rij('Duur',x.duur&&esc(String(x.duur)))}${rij('Weging',x.weging!==undefined&&x.weging!==''?esc(String(x.weging)):'')}${rij('Cesuur',x.cesuur&&esc(x.cesuur))}</dl>
       ${x.soort==='summatief'&&typeof vsVak==='function'?vsDetail(x,u):''}<div class="row" style="margin-top:10px">${x.onderwerpen.length?`<button class="btn ghost sm" data-opl-mx="${esc(x.id)}">Toetsmatrijs</button>`:''}${x.soort==='formatief'&&!u?`<button class="btn sm" data-opl-oef="${esc(x.vak)}">Oefen nu</button>`:''}${oplNkKnoppen(x,u,nuK)}</div></div>
       <div>${uitslag}</div></div>`}
 let OPL_EDIT=false;
@@ -877,7 +882,7 @@ function mxNormaliseer(d,leegMag){
       BL.forEach(b=>{const n=Math.round(+r[b.k]||0);if(!(n>=0&&n<=500))fout.push(`toets ${i+1}: aantal bij ${b.n} moet tussen 0 en 500 liggen`);o[b.k]=Math.max(0,Math.min(500,n||0))});return o}).filter(r=>r.onderwerp||r.leerdoel);
     const sum=/sum/i.test(x.soort||''),v=oplVak(x.vak);
     return{id,naam:str(x.naam,80)||'Toets '+(i+1),vak:v?v.id:'',soort:sum?'summatief':'formatief',stakes:MX_STAKES[x.stakes]?x.stakes:(sum?'hoog':'laag'),
-      datum:isYmd(x.datum)?x.datum:'',vorm:str(x.vorm,120),duur:str(x.duur,40),weging:x.weging==null?'':str(x.weging,20),cesuur:str(x.cesuur,160),feedback:str(x.feedback,400),matrijs:rows}}).filter(Boolean);
+      datum:isYmd(x.datum)?x.datum:'',week:Math.round(+x.week)>=1&&Math.round(+x.week)<=52?Math.round(+x.week):0,dag:x.dag===''||x.dag==null||isNaN(+x.dag)?null:Math.max(0,Math.min(6,Math.round(+x.dag))),vorm:str(x.vorm,120),duur:str(x.duur,40),weging:x.weging==null?'':str(x.weging,20),cesuur:str(x.cesuur,160),feedback:str(x.feedback,400),matrijs:rows}}).filter(Boolean);
   if(fout.length)return{fout:fout.slice(0,3).join('; ')};
   const o=d.opleiding&&typeof d.opleiding==='object'?{start:isYmd(d.opleiding.start)?d.opleiding.start:'',eind:isYmd(d.opleiding.eind)?d.opleiding.eind:''}:null;
   return{m:{naam:Array.isArray(d)?'':str(d.naam,80),versie:Array.isArray(d)?'':str(d.versie,20),status:d.status==='concept'?'concept':'vastgesteld',bron:Array.isArray(d)?'':str(d.bron,500),beslisregel:Array.isArray(d)?'':str(d.beslisregel,400),
@@ -938,6 +943,7 @@ const MX_MODERN={
 function mxModern(){
   const BK=BL.map(b=>b.k),rij=(o,l,ow,a)=>Object.assign({onderwerp:o,leerdoel:l,onderwerpen:ow},Object.fromEntries(BK.map((k,i)=>[k,a[i]||0])));
   const toetsen=S.vakken.flatMap(v=>{
+    if(MX_MODERN[v.id]&&typeof MX_MODERN[v.id].toetsen==='function')return MX_MODERN[v.id].toetsen();
     let d=MX_MODERN[v.id];
     if(!d){const tp=vakTopics(v.id),gr=[];for(let i=0;i<tp.length;i+=4)gr.push(tp.slice(i,i+4));
       d={kennis:gr.map(g=>[g.join(', '),`Legt ${g.join(', ')} uit en past het toe in een praktijksituatie.`,g,[1,1,2,1,0,0],[1,1,1,0,0,0]]),
@@ -987,6 +993,7 @@ function mxToetsForm(i){const M=S.opl.matrijs;if(!M)return;const x=i>=0?M.toetse
       <label>Soort<select class="in" name="soort">${opt([['formatief','Formatief'],['summatief','Summatief']],x.soort)}</select></label>
       <label class="mx-2">Belang<select class="in" name="stakes">${opt(Object.keys(MX_STAKES).map(k=>[k,MX_STAKES[k]+': '+MX_STAKES_UITLEG[k]]),x.stakes)}</select></label>
       <label><span>Datum <span class="muted">(leeg = automatisch)</span></span><input class="in" type="date" name="datum" value="${esc(x.datum||'')}"></label>
+      <label>Week in het vak <span class="muted">(leeg = eind)</span><input class="in" type="number" min="1" max="52" name="week" value="${x.week||''}"></label>
       <label>Weging<input class="in" name="weging" maxlength="20" value="${esc(x.weging===''?'':String(x.weging))}" placeholder="Bijv. 40%"></label>
       <label>Duur<input class="in" name="duur" maxlength="40" value="${esc(x.duur||'')}" placeholder="Bijv. 60 min"></label>
       
@@ -1005,7 +1012,7 @@ function mxToetsOpslaan(f){const M=mxKloon(S.opl.matrijs),i=+f.dataset.mxtoets,g
   if(!g('naam'))return agToast('Geef de toets een naam.');
   const rows=mxIn('tbody tr',f).map(tr=>{const q=n=>tr.querySelector(`[name="${n}"]`).value.trim();let ow=[];try{ow=JSON.parse(tr.dataset.ow||'[]')}catch(e){}
     const o={onderwerp:q('o'),leerdoel:q('l')};if(ow.length)o.onderwerpen=ow;BL.forEach(b=>o[b.k]=+q(b.k));return o});
-  const t={id:i>=0?M.toetsen[i].id:mxId(),naam:g('naam'),vak:g('vak'),soort:g('soort'),stakes:g('stakes'),datum:g('datum'),vorm:g('vorm'),duur:g('duur'),weging:g('weging'),cesuur:g('cesuur'),feedback:g('feedback'),matrijs:rows};
+  const t={id:i>=0?M.toetsen[i].id:mxId(),naam:g('naam'),vak:g('vak'),soort:g('soort'),stakes:g('stakes'),datum:g('datum'),week:g('week'),dag:i>=0?M.toetsen[i].dag:null,vorm:g('vorm'),duur:g('duur'),weging:g('weging'),cesuur:g('cesuur'),feedback:g('feedback'),matrijs:rows};
   if(i>=0)M.toetsen[i]=t;else M.toetsen.push(t);
   const r=mxNormaliseer(Object.assign(M,{status:M.status}),true);if(r.fout)return agToast('Niet opgeslagen: '+r.fout+'.');
   mxVervang(r.m,`toets "${t.naam}" ${i>=0?'bewerkt':'toegevoegd'}`);mxBeheer();agToast(i>=0?'Toets opgeslagen.':'Toets toegevoegd.')}
@@ -1089,7 +1096,7 @@ function renderToday(){renderTodos()}
 function refreshSide(){const d=dueCards().length,b=$('#dueBadge');if(b){b.textContent=d||'';b.style.display=d?'':'none'}}
 function renderBoxes(){const VC=vakCards();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>{const n=VC.filter(c=>c.box===b).length;return`<div class="lb"><b>${n}</b><small>bak ${b} · ${["","< 2 d","2–4 d","4–10 d","10–25 d","> 25 d"][b]}</small><div class="bar" style="margin-top:8px"><i style="width:${n/S.cards.length*100}%"></i></div></div>`}).join('')}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tog');if(t&&(e.key===' '||e.key==='Enter')){e.preventDefault();t.click()}});
-function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}if(typeof prAuto==='function'){prAuto();if(document.querySelector('#v-prod.show')){PR_LIJST=null;renderProducten()}}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics()}
+function refreshAll(){if(typeof renderKoppelInst==='function'){renderKoppelInst();kpStuur()}if(typeof prAuto==='function'){prAuto();if(document.querySelector('#v-prod.show')){PR_LIJST=null;renderProducten()}}renderBotName();renderVakken();renderAI();renderAgentAdvies();if($('#v-spel.show'))renderSpel();renderProfiles();renderIns();if($('#rdList'))renderRadio();refreshSide();renderToday();renderBoxes();renderWeek();renderProgress();renderGoals();renderWorkspace();renderIG();renderLL();renderJourney();renderPF();renderThread();renderDeskTopics();if(window.ccna)ccna.herteken()}
 
 /* ---------- lesstof: inlezen & kaarten maken ---------- */
 const PRON=/^(het|dit|dat|er|hij|zij|ze|je|jij|ik|we|wij|u|deze|die|daar|hier|wat|dan|zo|men|iets|alles|niet|ook|wie|waar|hoe|dus|maar|en|of)$/i;
