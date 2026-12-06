@@ -1,8 +1,7 @@
 // Cloudflare Worker: de altijd-aan leeragent achter A.I.D, Agent.
-// - bewaart de Anthropic API-sleutel als geheim (nooit in de browser)
+// - bewaart de DeepSeek API-sleutel als geheim (nooit in de browser); Workers AI als reserve
 // - houdt per lerende (pseudoniem) een geheugen bij in KV
 // - toegang: met een toegangscode, of open vanaf de eigen website (met daglimieten)
-import Anthropic from "@anthropic-ai/sdk";
 import cfg from "../../agent/agent.json" with { type: "json" };
 import { bouwVerzoek, leesAntwoord } from "../../agent/verzoek.js";
 
@@ -174,12 +173,12 @@ async function beeld(env, vraag) {
   }
 }
 
-/* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai" | "claude"; bij een fout volgt de terugval. */
+/* Welk model eerst: AI_PROVIDER = "deepseek" | "workers-ai"; bij een fout volgt de terugval. */
 function volgorde(env, gevraagd) {
-  const p = gevraagd || env.AI_PROVIDER || (env.ANTHROPIC_API_KEY ? "claude" : env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
-  return [p, "deepseek", "workers-ai"].filter((x, i, a) => a.indexOf(x) === i).filter((x) => (x === "deepseek" ? !!env.DEEPSEEK_API_KEY : x === "claude" ? !!env.ANTHROPIC_API_KEY : !!env.AI));
+  const p = gevraagd || env.AI_PROVIDER || (env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
+  return [p, "deepseek", "workers-ai"].filter((x, i, a) => a.indexOf(x) === i).filter((x) => (x === "deepseek" ? !!env.DEEPSEEK_API_KEY : x === "workers-ai" ? !!env.AI : false));
 }
-const modelNaam = (env, p) => (p === "deepseek" ? dsModel(env) : p === "claude" ? cfg.model : aiModel(env));
+const modelNaam = (env, p) => (p === "deepseek" ? dsModel(env) : aiModel(env));
 
 /* daglimieten voor open toegang (bij benadering, KV-tellers per dag) */
 async function overDaglimiet(env, leerling) {
@@ -344,7 +343,7 @@ Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet he
       else {
         // instructeurs (code team-…) kunnen een aanbieder/model uitproberen
         const team = String(body.code).startsWith("team-");
-        const vraagP = team && ["deepseek", "workers-ai", "claude"].includes(body.aanbieder) ? body.aanbieder : undefined;
+        const vraagP = team && ["deepseek", "workers-ai"].includes(body.aanbieder) ? body.aanbieder : undefined;
         const vraagM = team && typeof body.model === "string" ? body.model : undefined;
         const lijst = volgorde(env, vraagP);
         if (!lijst.length) return json({ fout: "Er is geen AI-model gekoppeld aan de server." }, 503);
@@ -352,8 +351,7 @@ Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet he
         for (const p of lijst) {
           try {
             const schema = cfg.taken[body.taak].schema;
-            if (p === "claude") resultaat = leesAntwoord(await new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }).beta.messages.create(verzoek));
-            else if (p === "deepseek") resultaat = await viaDeepSeek(env, verzoek, schema, vraagM && !vraagM.startsWith("@cf/") ? vraagM : undefined);
+            if (p === "deepseek") resultaat = await viaDeepSeek(env, verzoek, schema, vraagM && !vraagM.startsWith("@cf/") ? vraagM : undefined);
             else resultaat = await viaWorkersAI(env, verzoek, schema, vraagM && vraagM.startsWith("@cf/") ? vraagM : undefined);
             gebruikt = p === "deepseek" && vraagM && !vraagM.startsWith("@cf/") ? vraagM : p === "workers-ai" && vraagM && vraagM.startsWith("@cf/") ? vraagM : modelNaam(env, p); break;
           } catch (e) { laatste = e; }
@@ -365,9 +363,6 @@ Belangrijk: het portfolio is verzegeld. Bestaande portfolio-items kun je niet he
       }
       return json({ resultaat, model: gebruikt });
     } catch (e) {
-      if (e instanceof Anthropic.RateLimitError) return json({ fout: "De AI-dienst is druk; probeer het zo opnieuw." }, 429);
-      if (e instanceof Anthropic.AuthenticationError) return json({ fout: "De API-sleutel van de server is ongeldig." }, 502);
-      if (e instanceof Anthropic.APIError) return json({ fout: "De AI-dienst gaf een fout." }, 502);
       return json({ fout: e.message === "weigering" ? "De agent heeft dit niet beoordeeld." : "Verwerking mislukt.", ...(String(body.code).startsWith("team-") ? { detail: String(e && e.message).slice(0, 300) } : {}) }, 502);
     }
   }

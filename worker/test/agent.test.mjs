@@ -1,14 +1,13 @@
 // Test van de leeragent: roept de Worker-logica aan met een nep-KV en een echte API-sleutel uit de omgeving.
-// Kost een paar cent per run.  Gebruik: ANTHROPIC_API_KEY=... npm test
+// Gebruik: MOCK=1 npm test (zonder netwerk, met een nep-client).
 import { handle } from "../src/index.js";
 
 const kv = new Map();
 const env = {
-  ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
   TOEGANGSCODES: "test-123",
   GEHEUGEN: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v), delete: async (k) => kv.delete(k) },
 };
-// MOCK=1: nagebootst Claude-antwoord, om de werking zonder API-sleutel te testen
+// MOCK=1: nagebootst model-antwoord, om de werking zonder API-sleutel te testen
 const nep = process.env.MOCK ? { beta: { messages: { create: async (p) => {
   const taak = p.output_config.format.schema.required.includes("oordeel") ? "antwoord" : "stap";
   const r = taak === "antwoord"

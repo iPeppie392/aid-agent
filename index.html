@@ -249,23 +249,9 @@ input[type=range]{accent-color:var(--accent);width:160px}
 .seg .act.sel{border-color:var(--accent);background:rgba(91,127,184,.18)}
 .meter{font-size:calc(12px*var(--fs));color:var(--muted)}
 /* Agenda */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px;min-height:150px;display:flex;flex-direction:column;gap:6px}
-.day.today{border-color:var(--accent);box-shadow:var(--glow)}
-.day header{display:flex;justify-content:space-between;font-size:calc(12px*var(--fs));color:var(--muted);margin-bottom:4px}
-.day header b{color:var(--text);font-size:calc(15px*var(--fs))}
-.ev{font-size:calc(12px*var(--fs));padding:5px 6px;border-radius:8px;background:var(--bg2);border-left:3px solid var(--accent);cursor:pointer;line-height:1.35;position:relative}
-.ev small{display:block;color:var(--muted);font-family:inherit;font-size:calc(11px*var(--fs))}
-.ev.done{opacity:.45;text-decoration:line-through}
-.ev .x{position:absolute;right:4px;top:3px;opacity:0;font-size:calc(11px*var(--fs));color:var(--muted);cursor:pointer}
-.ev:hover .x{opacity:1}
-.due{font-size:calc(11px*var(--fs));color:var(--ok);margin-top:auto}
+
 /* Voortgang */
-.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px}
-.heat i{border-radius:3px;background:var(--bg2)}
-.cal{display:flex;align-items:flex-end;gap:18px;height:140px;padding-top:10px}
-.cal div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:calc(11px*var(--fs));color:var(--muted)}
-.cal span{width:100%;max-width:48px;border-radius:8px 8px 3px 3px;background:var(--accent);transition:height .6s;min-height:3px}
+
 .topic{margin-bottom:12px}
 .topic .row{justify-content:space-between;font-size:calc(12px*var(--fs));margin-bottom:6px}
 .refl{border-left:3px solid var(--accent2);padding:6px 12px;margin-bottom:10px;font-size:calc(13px*var(--fs));line-height:1.5}
@@ -428,7 +414,6 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 @keyframes jrp{50%{opacity:.25;stroke-width:10}}
 .jr-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:calc(13px*var(--fs));line-height:1.5}
 .jr-f .jmsg{flex:1;min-width:200px;display:block}
-.dchip{font-size:calc(11px*var(--fs));padding:3px 10px;border-radius:99px;font-weight:600;border:1px solid}
 /* Leerlijn */
 .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rc{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--bg2);position:relative;transition:.2s}
@@ -453,8 +438,6 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .lrow i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none}
 .lrow small{color:var(--muted);display:block}
 .tq{font-size:calc(17px*var(--fs));font-weight:600;line-height:1.45;margin:6px 0 14px}
-.topt{display:flex;flex-direction:column;gap:8px}
-.topt .act{padding:7px 10px;font-size:calc(13px*var(--fs));text-align:left}
 @media (max-width:900px){.routes{grid-template-columns:1fr}}
 /* Leergesprek */
 .igwrap{display:grid;grid-template-columns:1fr 290px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0;min-width:0}
@@ -467,8 +450,6 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .pf b{text-align:right;font-weight:500}
 .pf b.unk{color:var(--muted);font-weight:400;font-style:italic;opacity:.6}
 .opl{margin-bottom:10px}
-.opl-kop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
-.opl-kop h3{font-size:calc(19px*var(--fs));margin-bottom:4px}
 .opl-sub{color:var(--muted);font-size:calc(13.5px*var(--fs));line-height:1.5}
 .opl-sub b{color:var(--text)}
 .opl-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:16px}
@@ -507,12 +488,6 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .bv-tr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .bv-tr .bb::after{content:"";position:absolute;top:0;bottom:0;left:80%;border-left:1px dashed rgba(230,233,242,.45)}
 @media (max-width:640px){.bv-grid{grid-template-columns:1fr}.bv-tr{grid-template-columns:96px 1fr 38px}}
-.tl-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
-.tl-kpi>div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tl-kpi span{font-size:calc(11.5px*var(--fs));color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.tl-kpi b{font-size:calc(17px*var(--fs));color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-kpi small{font-size:calc(12px*var(--fs));color:var(--muted)}
-.tl-kpi i{display:block;height:5px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:4px}.tl-kpi i em{display:block;height:100%;background:var(--tq)}
 .tl{position:relative;margin-top:14px;padding:0 2px}
 .tl-mnd{position:relative;height:20px}
 .tl-mnd span{position:absolute;transform:translateX(-50%);font-size:calc(11.5px*var(--fs));color:var(--muted);white-space:nowrap}
@@ -559,7 +534,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 .tl-form label{display:flex;flex-direction:column;gap:3px;font-size:calc(12px*var(--fs));color:var(--muted);flex:1;min-width:120px}
 .opl-rij.sel{background:rgba(134,165,219,.07);border-radius:6px}
 .pill.bad{background:rgba(207,107,107,.15);color:var(--bad)}
-@media (max-width:900px){.tl-kpi{grid-template-columns:repeat(2,1fr)}.tl-dgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.tl-dgrid{grid-template-columns:1fr}}
 @media (max-width:640px){.tl-blok small{display:none}.tl-blok{padding:6px;height:40px}.tl-blok span{font-size:calc(11px*var(--fs))}.tl-baan{height:150px}.tl-leg .sp{display:none}}
 .opl.card{padding:0 16px 16px;overflow:visible}
 .oh{position:relative;display:flex;align-items:center;gap:24px;padding:24px 26px;margin:0 -16px;border-radius:var(--r) var(--r) 0 0;background:radial-gradient(120% 140% at 0% 0%,rgba(71,106,159,.28),transparent 55%),linear-gradient(180deg,var(--panel2),var(--panel));border:0;border-bottom:1px solid var(--line)}
@@ -601,7 +576,7 @@ body.wdrag{user-select:none}body.wdrag iframe{pointer-events:none}
 @media (max-width:640px){.opl.card{padding:0 12px 12px}.oh{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 16px;margin:0 -12px}.oh-r{flex-direction:row;gap:12px;align-self:stretch}.oh-ring{width:72px;height:72px}.oh-ring>div{width:58px;height:58px}.oh-ring b{font-size:calc(14px*var(--fs))}.oh-ring small{font-size:calc(11px*var(--fs))}.oh-l{padding-right:36px}.oh-meta{gap:6px}.oh-meta>span{white-space:normal;padding:4px 9px;font-size:calc(12.5px*var(--fs))}.oh-meta .ib{width:24px;height:24px}}
 
 :root[data-theme="light"]{color-scheme:light;--side:rgba(255,255,255,.92);--rdtxt:#2a3350;--bg:#e9edf4;--bg2:#f4f6fa;--panel:#ffffff;--panel2:#f6f8fc;--line:#d5dbe7;--line2:#c3cbdb;--text:#141a2b;--muted:#535d76;--accent:#2f5694;--btn:#36609f;--accent2:#5a50a3;--ok:#2b7350;--warn:#8a5d0c;--bad:#b03636;--strong:#2a3350;--rose:#9a3a31;--rose2:#9a3a31;--rose3:#a8453c;--grid:#e1e6ef;--dim:#9aa3b8;--track:rgba(20,26,43,.09);--chip:rgba(20,26,43,.03);--dock:rgba(255,255,255,.95);--glow:0 0 0 1px rgba(47,86,148,.35)}
-:root[data-theme="light"] .tl-nu,:root[data-theme="light"] .tl-nu span,:root[data-theme="light"] .tl-kpi i em{--tq:#0a7d74}
+:root[data-theme="light"] .tl-nu,:root[data-theme="light"] .tl-nu span{--tq:#0a7d74}
 :root[data-theme="light"] .oh-ring{--tq:#0a7d74}
 :root[data-theme="light"] .oh{background:radial-gradient(120% 140% at 0% 0%,rgba(71,106,159,.16),transparent 55%),linear-gradient(180deg,#f7f9fd,#ffffff)}
 :root[data-theme="light"] .nav button[data-g="chat"]{color:#0a7d74}
@@ -1008,10 +983,10 @@ body.norp .app{grid-template-columns:176px 1fr}
 body.norp .right{display:none}
 .nudge,.todo{padding:10px}
 .src,.sk{padding:6px 0}
-@media (max-width:1150px){.app{grid-template-columns:176px 1fr}body.norp .app{grid-template-columns:176px 1fr}.right{display:none}.grid{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:1150px){.app{grid-template-columns:176px 1fr}body.norp .app{grid-template-columns:176px 1fr}.right{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
 /* pas op smalle schermen de zijbalk inklappen; het logo blijft dan groot */
 @media (max-width:900px){.app{grid-template-columns:76px 1fr}body.norp .app{grid-template-columns:76px 1fr}.logo{width:60px;height:60px;border-radius:13px}.brand{padding:4px 0 12px}.navkop,.brand div:last-child,.nav button span,.nav .badge,.side .foot{display:none}}
-@media (max-width:640px){.app{grid-template-columns:1fr}body.norp .app{grid-template-columns:1fr}.side{display:none}.top{padding:12px 16px}.msgs,.pad{padding:16px}.steps{padding:12px 16px 0}.composer{padding:10px 16px 14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.week{grid-template-columns:repeat(2,1fr)}.boxes{grid-template-columns:repeat(5,1fr);gap:4px}.status span{display:none}}
+@media (max-width:640px){.app{grid-template-columns:1fr}body.norp .app{grid-template-columns:1fr}.side{display:none}.top{padding:12px 16px}.msgs,.pad{padding:16px}.steps{padding:12px 16px 0}.composer{padding:10px 16px 14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.boxes{grid-template-columns:repeat(5,1fr);gap:4px}.status span{display:none}}
 
 /* telefoon: menu als balk onderin, kopbalk op twee regels, brede delen scrollen binnen hun vak */
 @media (max-width:640px){
@@ -1033,7 +1008,6 @@ body.norp .right{display:none}
   #subnav .act.sel{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
   .top:has(#subnav:empty){padding-bottom:8px}
   .steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 14px 0}.step{flex:none}
-  .week{grid-template-columns:1fr!important;gap:6px}.day{min-height:0}
   #kpis{grid-template-columns:1fr 1fr!important;gap:8px}#kpis .kpi{font-size:22px}
   .vkact{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vkact>*{width:100%}
   .card>h4{flex-wrap:wrap;gap:6px}.card>h4>.row,.card>h4>.seg{flex:1 1 100%;min-width:0}
@@ -1261,7 +1235,7 @@ body.norp .right{display:none}
     <!-- SPELALFABET -->
     <section class="view" id="v-spel">
       <div class="pad">
-        <div class="card"><h4><span>NATO-spelalfabet<button class="ib" type="button" aria-label="Uitleg" data-tip="Internationaal radiotelefonie-spelalfabet (ICAO/NAVO). Officiële spelling: Alfa en Juliett. Engelse cijferuitspraak volgens ICAO/NAVO. Nederlandse cijferuitspraak volgens het Handboek C2000 van de hulpdiensten; volg altijd de voorschriften van je eigen eenheid. Het Nederlandse telefoonalfabet (Anton, Bernard…) gebruik je niet over de radio.">i</button></span>
+        <div class="card"><h4><span>NATO-spelalfabet<button class="ib" type="button" aria-label="Uitleg" data-tip="Internationaal radiotelefonie-spelalfabet (ICAO/NAVO). Officiële spelling: Alfa en Juliett. Engelse cijferuitspraak volgens ICAO/NAVO. In het Nederlands spreek je de 7 uit als zeuven, zodat hij niet met 9 (negen) wordt verward. Volg altijd de voorschriften van je eigen eenheid. Het Nederlandse telefoonalfabet (Anton, Bernard…) gebruik je niet over de radio.">i</button></span>
           <span class="seg" id="spLang" role="tablist" aria-label="Taal van het net"><button class="act sel" data-sl="en">Engels (NAVO)</button><button class="act" data-sl="nl">Nederlands net</button></span></h4>
           <div class="seg" id="spMode" style="margin-bottom:10px"><button class="act sel" data-sm="tab">Naslag</button><button class="act" data-sm="flits">Flitsen</button><button class="act" data-sm="spel">Spellen</button></div>
           <div id="spBody"></div></div>
@@ -1474,7 +1448,7 @@ const SEED=[
  ['NATO-spelalfabet','Waarom gebruik je het NATO-spelalfabet bij radioverkeer?','Om letters ondubbelzinnig door te geven, ook bij een slechte verbinding of storing. Elke letter heeft een vast codewoord, van Alfa tot Zulu.','Roepnaam “BD” spel je als “Bravo Delta”, zodat niemand de B met de D verwart.'],
  ['Alfabet A tot M','Noem het spelalfabet van A tot en met M.','Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike.',''],
  ['Alfabet N tot Z','Noem het spelalfabet van N tot en met Z.','November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.',''],
- ['Cijfers uitspreken','Hoe spreek je cijfers uit over de radio, in het Engels en in het Nederlands?','In het Engels (NAVO/ICAO): zero, wun, too, tree, fower, fife, six, seven, ait, niner. In het Nederlands (Handboek C2000): nul, één (kort), twee, de-rie, vier, vijf, zes, zeuven, acht, neegen. Cijfers worden altijd één voor één uitgesproken.','59 wordt in het Engels “fife niner”, in het Nederlands “vijf neegen”.'],
+ ['Cijfers uitspreken','Hoe spreek je cijfers uit over de radio, in het Engels en in het Nederlands?','In het Engels (NAVO/ICAO): zero, wun, too, tree, fower, fife, six, seven, ait, niner. In het Nederlands: nul, één, twee, drie, vier, vijf, zes, zeuven, acht, negen; de 7 spreek je uit als zeuven, zodat hij niet met 9 (negen) wordt verward. Cijfers worden altijd één voor één uitgesproken.','59 wordt in het Engels “fife niner”, in het Nederlands “vijf neegen”.'],
  ['Spellen en cijfers aankondigen','Hoe kondig je aan dat je gaat spellen of cijfers doorgeeft?','In het Engels met “I spell” en “figures”, in het Nederlands met “ik spel” en “cijfers”. Daarna volgt het woord letter voor letter in het spelalfabet, of het getal cijfer voor cijfer.','“Roepnaam, I spell Bravo Delta.” · “Ik spel Kilo Alfa Mike Papa.”'],
  ['Telefoonalfabet en NATO-spelalfabet','Mag je over de radio het Nederlandse telefoonalfabet (Anton, Bernard, Cornelis) gebruiken?','Nee. Over de radio gebruik je het NATO-spelalfabet (Alfa, Bravo, Charlie). Het Nederlandse telefoonalfabet is bedoeld voor telefoongesprekken en wordt internationaal niet begrepen.','“Anton” kan een buitenlandse eenheid niet plaatsen; “Alfa” wel.'],
  ['ROGER','Wat betekent het proword ROGER?','Ik heb je laatste uitzending goed ontvangen. ROGER zegt niets over of je een opdracht gaat uitvoeren.','“Hotel Two Zero, this is Hotel Two One, roger, out.”'],
@@ -1483,7 +1457,7 @@ const SEED=[
  ['SAY AGAIN','Wat zeg je als je een bericht niet goed hebt verstaan?','SAY AGAIN: herhaal je laatste uitzending of een deel ervan. Het woord “repeat” gebruik je hiervoor niet, want bij vuursteun betekent dat: nogmaals vuren.','“Say again all after grid.”'],
  ['Oproepvolgorde','In welke volgorde noem je de roepnamen bij een oproep?','Eerst de roepnaam van de ontvanger, dan “this is” en daarna je eigen roepnaam.','“Hotel Two Zero, this is Hotel Two One, radio check, over.”'],
  ['Radio check','Wat antwoord je op een radio check?','Je meldt de signaalsterkte en de verstaanbaarheid, bijvoorbeeld “loud and clear” of “weak but readable”.','“Hotel Two One, this is Hotel Two Zero, loud and clear, over.”'],
- ['RSVP','Waar staat RSVP voor bij spreken over de radio?','Rhythm, Speed, Volume en Pitch: spreek in een rustig ritme, iets langzamer dan normaal, op normaal volume en met een iets hogere toon dan gewoonlijk.',''],
+ ['RSVP','Waar staat RSVP voor bij spreken over de radio?','Rhythm, Speed, Volume en Pitch: spreek in korte zinsdelen met een natuurlijk ritme, iets langzamer dan normaal, op normaal volume (niet schreeuwen, dat vervormt) en met een heldere toon; een iets hogere toon komt beter door storing heen, maar niet schril.',''],
  ['Verbindingsdiscipline','Noem drie regels van goede verbindingsdiscipline.','Bedenk je bericht voordat je zendt, houd het kort en duidelijk, wacht na het indrukken van de spreektoets even voordat je spreekt, en zend niet onnodig: ga ervan uit dat de tegenstander meeluistert.',''],
  ['COMSEC','Wat houdt COMSEC in bij radioverkeer?','Communicatiebeveiliging: maatregelen die voorkomen dat onbevoegden informatie uit je verbindingen halen. Je bespreekt geen gerubriceerde informatie over een onbeveiligde verbinding en gebruikt de voorgeschreven codes en authenticatie.',''],
  ['Zulu-tijd','Wat is Zulu-tijd en waarom wordt die gebruikt?','Zulu-tijd is UTC, de wereldtijd. Door één tijdzone te gebruiken voorkom je verwarring tussen eenheden in verschillende tijdzones.','“1430Z” betekent 14.30 uur UTC.'],
@@ -2129,7 +2103,7 @@ document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vk]')){
 /* ---------- NATO-spelalfabet ---------- */
 const NATO=[['A','Alfa','AL-fah','Alfa'],['B','Bravo','BRAH-voh','Bravo'],['C','Charlie','CHAR-lee','Tsjarlie'],['D','Delta','DELL-tah','Delta'],['E','Echo','ECK-oh','Ekko'],['F','Foxtrot','FOKS-trot','Fokstrot'],['G','Golf','GOLF','Golf'],['H','Hotel','hoh-TELL','Ho-tel'],['I','India','IN-dee-ah','India'],['J','Juliett','JEW-lee-ett','Dzjoe-li-et'],['K','Kilo','KEY-loh','Kie-lo'],['L','Lima','LEE-mah','Lie-ma'],['M','Mike','MIKE','Majk'],['N','November','no-VEM-ber','No-vember'],['O','Oscar','OSS-cah','Oskar'],['P','Papa','pah-PAH','Pa-pa'],['Q','Quebec','keh-BECK','Ke-bek'],['R','Romeo','ROW-me-oh','Ro-mee-o'],['S','Sierra','see-AIR-rah','Sie-erra'],['T','Tango','TANG-go','Tango'],['U','Uniform','YOU-nee-form','Joe-nie-form'],['V','Victor','VIK-tah','Viktor'],['W','Whiskey','WISS-key','Wis-kie'],['X','X-ray','ECKS-ray','Eks-ree'],['Y','Yankee','YANG-key','Jen-kie'],['Z','Zulu','ZOO-loo','Zoe-loe']];
 const NUM_EN=['ZE-RO','WUN','TOO','TREE','FOW-ER','FIFE','SIX','SEV-EN','AIT','NIN-ER'],NUM_EN_W=['zero','wun','too','tree','fower','fife','six','seven','ait','niner'];
-const NUM_NL=['nul','één (kort)','twee','de-rie','vier','vijf','zes','zeuven','acht','neegen'],NUM_NL_W=['nul','één','twee','de-rie','vier','vijf','zes','zeuven','acht','neegen'];
+const NUM_NL=['nul','één','twee','drie','vier','vijf','zes','zeuven','acht','negen'],NUM_NL_W=['nul','één','twee','drie','vier','vijf','zes','zeuven','acht','negen'];
 const SP_WORDS=['BD59','KAZERNE','RADIO','H21','GRID','NETLEIDER','ZULU','CP3','MEDEVAC','QRV','WILCO','RV7','FX20','JULIETT'];
 let SP={lang:'en',mode:'tab',q:null,stat:{}};
 const natoOf=ch=>NATO.find(x=>x[0]===ch);
@@ -2263,8 +2237,6 @@ $('#rdMic').onclick=()=>{const btn=$('#rdMic');if(rdRec){rdRec.stop();rdRec=null
   rdRec=listen(t=>{$('#rdInp').value=t},()=>{rdRec=null;btn.classList.remove('live')},'en-GB');if(rdRec)btn.classList.add('live')};
 
 /* ---------- agenda ---------- */
-let wkOff=0;
-const KC={Les:'var(--accent)',Herhalen:'var(--ok)',Toets:'var(--warn)',Deadline:'var(--bad)'};
 function monday(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d}
 function fmtDay(s){const d=parse(s),t=ymd(new Date());if(s===t)return'Vandaag';if(s===ymd(addDays(new Date(),1)))return'Morgen';return DAGEN[d.getDay()]+' '+d.getDate()+' '+MAAND[d.getMonth()]}
 function fmtWhen(ts){const d=Math.ceil((ts-now())/DAY);return d<=0?'vandaag nog':d===1?'morgen':`over ${d} dagen`}
@@ -2284,15 +2256,7 @@ function renderProgress(){
     ['Reeks',streak()+' ','dagen op rij'],['Deze week',weekMins(),`/ ${S.profile.week} min`],
     ['Ophalen goed',acc+'%',S.stats.answers+' vragen'],['Beheerst',m,`/ ${VC.length} kaarten`+(ex!==null?` · toets over ${ex} d`:'')]
   ].map(k=>`<div class="card"><h4>${k[0]}</h4><div class="kpi">${k[1]}<small>${k[2]}</small></div></div>`).join('');
-  const tp={};vakCards().forEach(c=>{(tp[c.topic]=tp[c.topic]||[]).push(c.box)});
-  if($('#topics'))$('#topics').innerHTML=Object.entries(tp).map(([t,b])=>{const v=Math.round((b.reduce((a,x)=>a+x,0)/b.length-1)/4*100);return`<div class="topic"><div class="row"><span>${esc(t)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${Math.max(2,v)}%"></i></div></div>`}).join('');
-  const cal=S.stats.cal,lbl=['Gok','Redelijk','Heel zeker'];
-  if($('#cal'))$('#cal').innerHTML=[1,2,3].map(i=>{const[c,n]=cal[i],p=n?Math.round(c/n*100):0;return`<div><b style="color:var(--text)">${n?p+'%':'–'}</b><span style="height:${n?Math.max(3,p):3}%"></span>${lbl[i-1]}<small>${n}×</small></div>`}).join('');
-  const h3=cal[3][1]?cal[3][0]/cal[3][1]:null;
-  if($('#calTxt'))$('#calTxt').textContent=!S.stats.answers?'Geef bij elke vraag aan hoe zeker je bent; dan zie je hier of je inschatting klopt.':h3!==null&&h3<.6?'Als je “heel zeker” bent, zit je vaak toch fout: je overschat jezelf. Herhaal ook de kaarten die makkelijk voelen.':'Je zelfinschatting loopt goed gelijk met je resultaten.';
-  let hh='';const start=addDays(monday(0),-77);for(let i=0;i<84;i++){const d=addDays(start,i),v=mins(d),fut=d>new Date();hh+=`<i title="${ymd(d)}: ${v} min" style="${fut?'opacity:.25':''}${v?`;background:rgba(91,127,184,${Math.min(1,.25+v/40)})`:''}"></i>`}
-  if($('#heat'))$('#heat').innerHTML=hh;
-  if($('#refls'))$('#refls').innerHTML=S.refl.length?S.refl.slice(0,5).map(r=>`<div class="refl"><small>${fmtDay(r.d)} · ${esc(r.topic)}</small>✓ ${esc(r.a[0])}<br>△ ${esc(r.a[1])}<br>→ ${esc(r.a[2])}</div>`).join(''):'<div class="empty">Na elke les vraagt '+BN()+' je kort te reflecteren. Die reflecties verschijnen hier.</div>';
+
 }
 
 /* ---------- opleiding Verbindingsdienst: looptijd, blokken en toetsplan ----------
@@ -3551,7 +3515,7 @@ function journeySVG(Wb){
   return s+'</svg>';
 }
 let jrRO=null;function jrWatch(){if(jrRO||!window.ResizeObserver)return;let t;jrRO=new ResizeObserver(es=>{if(es.some(e=>{const el=e.target,w=Math.round(e.contentRect.width);return w&&Math.abs(w-(+el.dataset.w||0))>4}))
-  {clearTimeout(t);t=setTimeout(renderJourney,60)}});['#jrLL','#jrWP'].forEach(id=>{const el=$(id);if(el)jrRO.observe(el)})}
+  {clearTimeout(t);t=setTimeout(renderJourney,60)}});['#jrWP'].forEach(id=>{const el=$(id);if(el)jrRO.observe(el)})}
 function renderJourney(){
   const ev=opdrachtEvents(),nx=curStep(),dp=nx?null:deepenStep();
   const kern=ev.filter(e=>KERN.includes(e.bloom)).length,top=ev.reduce((m,e)=>Math.max(m,BL.findIndex(b=>b.k===e.bloom)),-1);
@@ -3562,7 +3526,7 @@ function renderJourney(){
   const legend=STY.map(k=>`<span class="lg"><i style="background:${BAND[k]}"></i>${LV[k].n.replace('De ','').replace(/^./,c=>c.toUpperCase())}</span>`).join('');
   const btn=!S.route.start?'<button class="btn sm" data-jr="test">Startpositie bepalen</button>':nx||dp?'<button class="btn sm" data-jr="next">Volgende opdracht</button>':'';
   const html=`<div class="jr-h"><span class="jr-title">Jouw voortgang</span><span class="muted" style="font-size:calc(12px*var(--fs))">denkniveau per opdracht · kleur = stijl</span><div class="sp"></div>${legend}</div>%%SVG%%<div class="jr-f"><span class="jmsg">${msg}</span>${btn}</div>`;
-  ['#jrLL','#jrWP'].forEach(id=>{const el=$(id);if(!el)return;const w=el.clientWidth?el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight):0;el.dataset.w=Math.round(w);el.innerHTML=html.replace('%%SVG%%',journeySVG(w))});
+  ['#jrWP'].forEach(id=>{const el=$(id);if(!el)return;const w=el.clientWidth?el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight):0;el.dataset.w=Math.round(w);el.innerHTML=html.replace('%%SVG%%',journeySVG(w))});
   jrWatch();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jr]');if(!b)return;if(b.dataset.jr==='test')return openTest();LP=null;startStep()});

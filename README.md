@@ -100,7 +100,7 @@ Open https://ipeppie392.github.io/aid-agent/ in een browser (Chrome, Edge, Safar
 
 - NATO-spelalfabet en Engelse cijferuitspraak: ICAO/NAVO International Radiotelephony Spelling Alphabet.
 - Antennetechniek: vuistregels uit de radiotechniek (golflengte 300/f, dipool 143/f, radiohorizon 4,1 × (√h1 + √h2) km) en Amerikaanse legerhandboeken (FM 24-18, TM 11-5985). Het voorschrift van de eigen set gaat altijd voor.
-- Nederlandse cijferuitspraak en de procedurewoorden *ik spel* en *cijfers*: Handboek C2000 (hulpdiensten). Volg altijd de voorschriften van je eigen eenheid.
+- Nederlandse cijferuitspraak (*zeuven* voor 7, om verwarring met 9 te voorkomen) en de procedurewoorden *ik spel* en *cijfers*. Volg altijd de voorschriften van je eigen eenheid.
 
 ## Meegeleverde onderdelen
 

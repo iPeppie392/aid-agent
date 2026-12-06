@@ -1,4 +1,4 @@
-// Bouwt het verzoek aan Claude voor één taak van de leeragent.
+// Bouwt het verzoek (berichten, schema) voor één taak van de leeragent.
 // Wordt gebruikt door de Worker (server) en door de app (met eigen API-sleutel), zodat beide exact hetzelfde doen.
 export function bouwVerzoek(cfg, taak, gegevens, geheugen) {
   const t = cfg.taken[taak];
@@ -17,7 +17,7 @@ export function bouwVerzoek(cfg, taak, gegevens, geheugen) {
   };
 }
 
-// Leest het antwoord van Claude uit; gooit een fout bij een weigering of afgekapt antwoord.
+// Leest het antwoord van het model uit (testclient); gooit een fout bij een weigering of afgekapt antwoord.
 export function leesAntwoord(response) {
   if (response.stop_reason === "refusal") throw new Error("weigering");
   if (response.stop_reason === "max_tokens") throw new Error("antwoord afgekapt");

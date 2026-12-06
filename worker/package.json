@@ -6,10 +6,7 @@
     "deploy": "wrangler deploy",
     "test": "node test/agent.test.mjs"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "1.11.0"
-  },
   "devDependencies": {
-    "wrangler": "4.165.0"
+    "wrangler": "4.171.0"
   }
 }

@@ -2,7 +2,7 @@
 
 De altijd-aan leeragent achter A.I.D, Agent. Na elke leerstap stuurt de app een gebeurtenis naar deze Worker. Het AI-model beoordeelt die en geeft een besluit terug: feedback, aanpassing van aanpak, denkniveau en steun, en de volgende stap. De app voert dat direct uit.
 
-**AI-model:** eerste keus is **DeepSeek** (`deepseek-flash`, geheim `DEEPSEEK_API_KEY`). Lukt dat niet, dan valt de agent automatisch terug op **Cloudflare Workers AI** (`@cf/openai/gpt-oss-120b`, gratis dagtegoed). Instelbaar in `wrangler.toml` met `AI_PROVIDER`, `DEEPSEEK_MODEL` en `AI_MODEL`. Met een geheim `ANTHROPIC_API_KEY` en `AI_PROVIDER = "claude"` gebruikt de agent Claude.
+**AI-model:** eerste keus is **DeepSeek** (`deepseek-flash`, geheim `DEEPSEEK_API_KEY`). Lukt dat niet, dan valt de agent automatisch terug op **Cloudflare Workers AI** (`@cf/openai/gpt-oss-120b`, gratis dagtegoed). Instelbaar in `wrangler.toml` met `AI_PROVIDER`, `DEEPSEEK_MODEL` en `AI_MODEL`.
 
 Let op: met DeepSeek gaan de leergegevens (antwoorden, scores, onderwerpen, zonder namen) naar de servers van DeepSeek in China.
 
@@ -12,7 +12,7 @@ Let op: met DeepSeek gaan de leergegevens (antwoorden, scores, onderwerpen, zond
 
 ## Eenmalig opzetten
 
-Nodig: een Cloudflare-account (gratis). Een Anthropic API-sleutel is optioneel.
+Nodig: een Cloudflare-account (gratis) en een DeepSeek API-sleutel.
 
 ```bash
 cd worker
@@ -20,8 +20,6 @@ npm install
 npx wrangler login
 npx wrangler kv namespace create GEHEUGEN     # zet het getoonde id in wrangler.toml
 npx wrangler secret put TOEGANGSCODES          # bijv. groep1-x7k2,feedback-m3q9
-# optioneel, voor Claude in plaats van Workers AI:
-# npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler deploy
 ```
 
@@ -42,7 +40,6 @@ Je krijgt een adres zoals `https://aid-agent.<account>.workers.dev`. Vul dat adr
 
 ```bash
 MOCK=1 npm test                 # zonder API-sleutel, met nagebootst antwoord
-ANTHROPIC_API_KEY=… npm test    # echte aanroepen naar Claude (kost een paar cent)
 ```
 
 ## Kosten
@@ -51,8 +48,7 @@ Met DeepSeek (`deepseek-flash`): een beoordeling gebruikt ongeveer 1.000 invoer-
 
 Met Workers AI (terugval): gratis binnen het dagtegoed van 10.000 *neurons*. Elke beoordeling is één aanroep; dat is genoeg voor ruwweg honderd beoordelingen per dag. Daarboven stoppen verzoeken tot de volgende dag (00:00 UTC) en neemt de app de ingebouwde regels over, tenzij je het betaalde Workers-abonnement neemt.
 
-Met Claude (optioneel): ongeveer 1 à 2 cent per beoordeling met Claude Opus 5.5.
 
 ## Instructeurs: model uitproberen
 
-Met een code die begint met `team-` kun je per verzoek een aanbieder (`"aanbieder": "deepseek" | "workers-ai" | "claude"`) en een model (`"model": "deepseek-v4-pro"` of `"@cf/..."`) meegeven om de kwaliteit te vergelijken. Het antwoord vermeldt welk model is gebruikt.
+Met een code die begint met `team-` kun je per verzoek een aanbieder (`"aanbieder": "deepseek" | "workers-ai"`) en een model (`"model": "deepseek-v4-pro"` of `"@cf/..."`) meegeven om de kwaliteit te vergelijken. Het antwoord vermeldt welk model is gebruikt.
