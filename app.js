@@ -203,7 +203,13 @@ function addMinutes(n){const k=ymd(new Date());S.log[k]=(S.log[k]||0)+n;save();r
 function examDays(){if(!S.profile.exam)return null;return Math.ceil((parse(S.profile.exam)-parse(ymd(new Date())))/DAY)}
 const naam=()=>S.profile.naam?(' '+S.profile.naam):'';
 
-function setStatus(cls,txt){$('#dot').className='dot '+cls;$('#stat').textContent=txt}
+function setStatus(cls,txt){$('#dot').className='dot '+cls;$('#stat').textContent=txt;const k=$('#dicKnop');if(k){const aan=cls==='rec';k.setAttribute('aria-checked',aan?'true':'false');k.title=aan?'Uitzetten':'Weer aanzetten';k.setAttribute('aria-label',(LIVE&&LIVE.soort||'Dicteren')+(aan?' uitzetten':' aanzetten'))}}
+/* Schakelaar naast het knipperende lampje in de kopbalk: zet dicteren of opnemen uit, en weer aan
+   in hetzelfde veld. Na het uitzetten blijft het lampje (grijs) staan tot je naar een ander scherm gaat. */
+let LIVE=null;
+function liveAan(el,soort,tekst){LIVE={el,soort};setStatus('rec',tekst)}
+function liveUit(){if(!LIVE)return setStatus('','');setStatus('uit',LIVE.soort+' uit')}
+function liveWeg(){LIVE=null;setStatus('','')}
 
 /* ---------- speech: speech-to-text ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -243,9 +249,9 @@ function dictate(btn,target){
     if(r){r.stop();return}
     
     const base=target.value?target.value.trim()+' ':'';
-    btn.classList.add('live');setStatus('rec','Dicteren…');
-    r=listen(t=>{target.value=base+t;target.dispatchEvent(new Event('input'))},()=>{r=null;btn.classList.remove('live');setStatus('',''+BN()+' luistert')});
-    if(!r){btn.classList.remove('live');setStatus('',''+BN()+' luistert')}
+    btn.classList.add('live');liveAan(btn,'Dicteren','Dicteren…');
+    r=listen(t=>{target.value=base+t;target.dispatchEvent(new Event('input'))},()=>{r=null;btn.classList.remove('live');liveUit()});
+    if(!r){btn.classList.remove('live');liveWeg()}
   };
 }
 
@@ -1186,11 +1192,11 @@ $('#lsRec').onclick=async()=>{
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(lsRec.iv);
     const url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));
     $('#lsAudio').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px"><audio controls src="${url}" style="height:34px;flex:1;min-width:0"></audio><a class="act" href="${url}" download="lesstof-opname.webm">⬇ Bewaar opname</a></div>`);
-    lsRec=null;$('#lsRecbar').classList.remove('show');$('#lsRec').textContent='Opnemen';$('#lsRec').classList.remove('live');setStatus('',''+BN()+' luistert')};
+    lsRec=null;$('#lsRecbar').classList.remove('show');$('#lsRec').textContent='Opnemen';$('#lsRec').classList.remove('live');liveUit()};
   mr.start();
   lsRec.sr=listen(t=>{$('#lsText').value=(base?base+' ':'')+t});
   lsRec.iv=setInterval(()=>{const s=Math.floor((now()-t0)/1000);$('#lsRecTime').textContent=Math.floor(s/60)+':'+z(s%60)},250);
-  $('#lsRecbar').classList.add('show');$('#lsRec').textContent='Stop opname';$('#lsRec').classList.add('live');setStatus('rec','Lesstof opnemen');
+  $('#lsRecbar').classList.add('show');$('#lsRec').textContent='Stop opname';$('#lsRec').classList.add('live');liveAan($('#lsRec'),'Opnemen','Lesstof opnemen');
 };
 $('#lsSave').onclick=()=>{
   const t=$('#lsText').value.trim();if(t.length<20){$('#lsText').focus();$('#lsText').placeholder='Er is nog (bijna) geen tekst. Dicteer, neem op of typ eerst je lesstof.';return}
@@ -1464,14 +1470,14 @@ dictate($('#igMic'),$('#iinp'));
     mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
     mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(r.iv);
       const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'})),txt=r.text,secs=Math.round((now()-t0)/1000);r=null;
-      $('#igRecbar').classList.remove('show');btn.classList.remove('live');setStatus('',''+BN()+' luistert');
+      $('#igRecbar').classList.remove('show');btn.classList.remove('live');liveUit();
       iuser(`<audio controls src="${url}"></audio><span class="tr">${txt?'“'+esc(txt)+'”':'(geen transcriptie)'} · ${secs}s</span>`);
       if(txt)igHandle(txt);else iteacher('Ik heb je opname, maar kon er geen tekst van maken. Typ of dicteer je antwoord nog even.')};
     mr.start();
     r.sr=listen(t=>{if(r){r.text=t;$('#igRecLive').textContent=t||'Ik luister…'}});
     $('#igRecLive').textContent=SR?'Ik luister…':'Opname loopt (transcriptie niet beschikbaar in deze browser)';
     r.iv=setInterval(()=>{const s=Math.floor((now()-t0)/1000);$('#igRecTime').textContent=Math.floor(s/60)+':'+z(s%60)},250);
-    $('#igRecbar').classList.add('show');btn.classList.add('live');setStatus('rec','Opname loopt');
+    $('#igRecbar').classList.add('show');btn.classList.add('live');liveAan(btn,'Opnemen','Opname loopt');
   };
 })();
 function igEnter(){
@@ -2544,7 +2550,7 @@ $('#themaBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='li
 applyThema();
 addEventListener('resize',()=>{clearTimeout(applyFs.t);applyFs.t=setTimeout(()=>applyFs(),150)});
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v));
-function go(v){if(!document.getElementById('v-'+v))return;if(typeof gebruikTel==='function')gebruikTel('schermen',v);if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
+function go(v){if(!document.getElementById('v-'+v))return;if(LIVE&&!$('#dot').classList.contains('rec'))liveWeg();if(typeof gebruikTel==='function')gebruikTel('schermen',v);if(v==='groep'&&typeof gcRender==='function'){setTimeout(()=>{GC.ongelezen=0;gcRender(true);const L=$('#gcBody .gc-lijst');if(L)L.scrollTop=L.scrollHeight;const t=$('#gcBody .gc-in textarea');if(t&&!('ontouchstart' in window))t.focus()},0)}if(v==='prod'&&typeof renderProducten==='function'){PR_LIJST=null;PR_SEL='';setTimeout(renderProducten,0)}const g=groupOf(v);LASTV[g]=v;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.g===g));
   const sn=$('#subnav');if(sn){const vs=GROUPS[g]||[];sn.innerHTML=vs.length>1?vs.map(x=>`<button class="act ${x===v?'sel':''}" role="tab" aria-selected="${x===v}" data-sub="${x}">${TITLES[x]}</button>`).join(''):''}$$('.view').forEach(x=>x.classList.remove('show'));$('#v-'+v).classList.add('show');$('#title').textContent=TITLES[v];if(v==='oef'&&!$('#fAns'))nextCard();refreshAll();if(v==='ig')igEnter();if(v==='ll')renderRun();if(v==='wp')fitDesk();if(v==='spel')renderSpel();if(v==='refl')renderRefl()}
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;if(g==='chat')return chatToggle();if(g==='ins')return insGate(()=>go('ins'));go(LASTV[g]||GROUPS[g][0])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)go(b.dataset.sub)});
@@ -3315,3 +3321,5 @@ OPEN.stap(1,'klaar');OPEN.stap(2,'bezig');OPEN.doel(55);
 if(window.ISZAK){tourClose();zakStart();const h=location.hash.slice(1);if(['vastleggen','nikita','opnemen','groep','overzicht'].includes(h)){ZT=h;zRender();history.replaceState(null,'',location.pathname)}}
 zGedeeld();
 (function(){let t=null;try{t=JSON.parse(localStorage.getItem(TOUR_KEY))}catch(e){}if(!window.ISZAK&&(!t||!t.done))setTimeout(()=>{if(!window.ISZAK)tourStart(t&&t.step||0)},600)})();
+
+$('#dicKnop').onclick=()=>{if(!LIVE||!LIVE.el||!document.contains(LIVE.el)||LIVE.el.disabled){liveWeg();return}const aan=$('#dot').classList.contains('rec');LIVE.el.click();if(!aan){const t=LIVE.el.closest('.box,.composer,.card');const v=t&&t.querySelector('textarea');if(v)v.focus()}};

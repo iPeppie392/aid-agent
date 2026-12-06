@@ -60,7 +60,14 @@
 /* leesbreedte op brede schermen */
 @media (min-width:1200px){.view:not(#v-wp):not(#v-les):not(#v-ig)>.pad{max-width:1240px;margin-inline:auto;width:100%}}
 /* rustige kopbalk: status alleen tijdens dicteren of opnemen */
-.top .status:not(:has(.dot.rec)){display:none}
+.top .status:not(:has(.dot.rec)):not(:has(.dot.uit)){display:none}
+.dot.uit{background:var(--muted)}
+.dic-knop{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:38px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--muted) 45%,transparent);border:1px solid var(--line);margin-left:4px;transition:background .15s;flex:none}
+.dic-knop i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.dic-knop[aria-checked="true"]{background:var(--bad);border-color:var(--bad)}
+.dic-knop[aria-checked="true"] i{transform:translateX(16px)}
+.dic-knop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dic-knop,.dic-knop i{transition:none}}
 /* zijbalk in groepen */
 .navkop{font-size:calc(11px*var(--fs));text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:14px 10px 4px;font-weight:600}
 .nav .navkop:first-child{padding-top:4px}
